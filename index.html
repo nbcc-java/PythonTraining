@@ -615,7 +615,7 @@ body{overflow:auto;display:block}
 .lv-head .d{font-size:12.5px;color:#5a6c85}
 .lv-pill{font-size:12px;font-weight:800;border-radius:999px;padding:4px 11px}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
-.uc{display:block;text-decoration:none;color:inherit;background:#fff;border:1px solid #e1e8f4;border-radius:16px;
+.uc{display:flex;flex-direction:column;text-decoration:none;color:inherit;background:#fff;border:1px solid #e1e8f4;border-radius:16px;
   padding:20px 20px 18px;position:relative;overflow:hidden;transition:.22s;
   box-shadow:0 14px 32px -24px rgba(20,40,90,.55)}
 .uc::before{content:"";position:absolute;left:0;top:0;width:4px;height:100%;background:linear-gradient(180deg,#2f6bff,#0fb5c9)}
@@ -623,10 +623,23 @@ body{overflow:auto;display:block}
 .uc .id{font-family:ui-monospace,Menlo,monospace;font-size:11.5px;font-weight:800;color:#2f6bff;letter-spacing:.08em}
 .uc .t{font-size:17px;font-weight:800;margin-top:6px;line-height:1.45}
 .uc .s{font-size:12.5px;color:#5a6c85;line-height:1.65;margin-top:8px;min-height:42px}
-.uc .m{display:flex;gap:10px;align-items:center;margin-top:12px;font-size:11.5px;color:#8a99b1;
+.uc .m{display:flex;gap:10px;align-items:center;margin-top:12px;margin-bottom:13px;font-size:11.5px;color:#8a99b1;
   font-family:ui-monospace,Menlo,monospace}
 .uc .m b{color:#0e1b2e}
+.uc-hit{position:absolute;inset:0;z-index:1;border-radius:inherit}
+.uc-lab{position:relative;z-index:2;display:inline-flex;align-items:center;gap:6px;max-width:100%;
+  align-self:flex-start;margin-top:auto;padding:5px 11px 5px 8px;border-radius:999px;text-decoration:none;
+  font-size:11.5px;font-weight:700;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  color:#0A6E52;background:rgba(16,163,110,.10);border:1px solid rgba(16,163,110,.26);transition:.18s}
+.uc-lab:hover{background:rgba(16,163,110,.20);border-color:rgba(16,163,110,.48);color:#075540}
+.uc-lab .k{flex:none;font-weight:900;letter-spacing:.02em;color:#0A6E52;
+  background:#fff;border-radius:999px;padding:1px 7px;font-size:10.5px;border:1px solid rgba(16,163,110,.24)}
+.uc-lab .n{overflow:hidden;text-overflow:ellipsis}
+.uc-lab.empty{color:#5a6c85;background:#f2f5fb;border-color:#e1e8f4}
+.uc-lab.empty:hover{background:#e8eefa;border-color:#cdd9ee;color:#2f4a72}
+.uc-lab.empty .k{color:#5a6c85;border-color:#dde5f2}
 .foot{margin-top:44px;font-size:12px;color:#8a99b1;line-height:1.9;text-align:center}
+.foot a{color:#2f6bff}
 @media (max-width:640px){
   .page{padding:18px 14px 50px}.hero{padding:26px 22px;border-radius:20px}.hero h1{font-size:27px}
   .hero .sub{font-size:13px}.cards{grid-template-columns:1fr}
@@ -652,244 +665,324 @@ body{overflow:auto;display:block}
       <h2>一级 · 5 讲</h2>
       <span class="d">计算机基础与编程环境 · 变量与数据类型 · 三大结构 · 输入输出 · Turtle 绘图</span>
     </div>
-    <div class="cards" data-lv="1"><a class="uc" data-lv="1" data-text="%E8%B5%B0%E8%BF%9B%20Python%EF%BC%9A%E7%8E%AF%E5%A2%83%E3%80%81%E7%AC%AC%E4%B8%80%E4%B8%AA%E7%A8%8B%E5%BA%8F%E4%B8%8E%E4%BB%A3%E7%A0%81%E8%A7%84%E8%8C%83%E5%85%88%E8%AE%A9%E7%A8%8B%E5%BA%8F%E5%BC%80%E5%8F%A3%E8%AF%B4%E4%B8%80%E5%8F%A5%E8%AF%9D%EF%BC%8C%E5%86%8D%E6%8A%8A%E8%AE%A1%E7%AE%97%E6%9C%BA%E3%80%81%E8%A7%A3%E9%87%8A%E5%99%A8%E3%80%81%E7%BC%A9%E8%BF%9B%E8%BF%99%E4%BA%9B%E3%80%8C%E5%9C%B0%E5%9F%BA%E3%80%8D%E8%AE%B2%E9%80%8F" href="decks/一级-基础语法/U01%20%E8%B5%B0%E8%BF%9B%20Python%EF%BC%9A%E7%8E%AF%E5%A2%83%E3%80%81%E7%AC%AC%E4%B8%80%E4%B8%AA%E7%A8%8B%E5%BA%8F%E4%B8%8E%E4%BB%A3%E7%A0%81%E8%A7%84%E8%8C%83.html">
+    <div class="cards" data-lv="1"><div class="uc" data-lv="1" data-text="%E8%B5%B0%E8%BF%9B%20Python%EF%BC%9A%E7%8E%AF%E5%A2%83%E3%80%81%E7%AC%AC%E4%B8%80%E4%B8%AA%E7%A8%8B%E5%BA%8F%E4%B8%8E%E4%BB%A3%E7%A0%81%E8%A7%84%E8%8C%83%E5%85%88%E8%AE%A9%E7%A8%8B%E5%BA%8F%E5%BC%80%E5%8F%A3%E8%AF%B4%E4%B8%80%E5%8F%A5%E8%AF%9D%EF%BC%8C%E5%86%8D%E6%8A%8A%E8%AE%A1%E7%AE%97%E6%9C%BA%E3%80%81%E8%A7%A3%E9%87%8A%E5%99%A8%E3%80%81%E7%BC%A9%E8%BF%9B%E8%BF%99%E4%BA%9B%E3%80%8C%E5%9C%B0%E5%9F%BA%E3%80%8D%E8%AE%B2%E9%80%8F%E7%8E%AF%E5%A2%83%E4%B8%8E%E7%AC%AC%E4%B8%80%E4%B8%AA%E7%A8%8B%E5%BA%8F">
+        <a class="uc-hit" href="decks/一级-基础语法/U01%20%E8%B5%B0%E8%BF%9B%20Python%EF%BC%9A%E7%8E%AF%E5%A2%83%E3%80%81%E7%AC%AC%E4%B8%80%E4%B8%AA%E7%A8%8B%E5%BA%8F%E4%B8%8E%E4%BB%A3%E7%A0%81%E8%A7%84%E8%8C%83.html" aria-label="打开课件 U01 走进 Python：环境、第一个程序与代码规范"></a>
         <div class="id">U01 · Python 1 级</div>
         <div class="t">走进 Python：环境、第一个程序与代码规范</div>
         <div class="s">先让程序开口说一句话，再把计算机、解释器、缩进这些「地基」讲透</div>
         <div class="m"><span><b>29</b> 页</span><span>·</span><span><b>40</b> 分钟</span><span>·</span><span><b>5</b> 道随堂题</span></div>
-      </a><a class="uc" data-lv="1" data-text="%E5%8F%98%E9%87%8F%E3%80%81%E6%95%B0%E6%8D%AE%E7%B1%BB%E5%9E%8B%E4%B8%8E%E8%BF%90%E7%AE%97%E8%AE%A9%E7%A8%8B%E5%BA%8F%E8%AE%B0%E4%BD%8F%E4%B8%80%E4%B8%AA%E5%80%BC%EF%BC%8C%E5%86%8D%E5%AD%A6%E4%BC%9A%E7%AE%97%E6%95%B0%E5%92%8C%E7%B1%BB%E5%9E%8B%E8%BD%AC%E6%8D%A2" href="decks/一级-基础语法/U02%20%E5%8F%98%E9%87%8F%E3%80%81%E6%95%B0%E6%8D%AE%E7%B1%BB%E5%9E%8B%E4%B8%8E%E8%BF%90%E7%AE%97.html">
+        <a class="uc-lab" href="labs/%E7%AC%AC1%E7%AB%A0_%E4%B8%80%E7%BA%A7%E5%85%A5%E9%97%A8/%E5%AE%9E%E8%AE%AD1-1_%E7%8E%AF%E5%A2%83%E4%B8%8E%E7%AC%AC%E4%B8%80%E4%B8%AA%E7%A8%8B%E5%BA%8F.html" title="配套实训：实训 1-1 环境与第一个程序"><span class="k">实训 1-1</span><span class="n">环境与第一个程序</span></a>
+      </div><div class="uc" data-lv="1" data-text="%E5%8F%98%E9%87%8F%E3%80%81%E6%95%B0%E6%8D%AE%E7%B1%BB%E5%9E%8B%E4%B8%8E%E8%BF%90%E7%AE%97%E8%AE%A9%E7%A8%8B%E5%BA%8F%E8%AE%B0%E4%BD%8F%E4%B8%80%E4%B8%AA%E5%80%BC%EF%BC%8C%E5%86%8D%E5%AD%A6%E4%BC%9A%E7%AE%97%E6%95%B0%E5%92%8C%E7%B1%BB%E5%9E%8B%E8%BD%AC%E6%8D%A2%E5%8F%98%E9%87%8F%E4%B8%8E%E7%B1%BB%E5%9E%8B%E8%BD%AC%E6%8D%A2">
+        <a class="uc-hit" href="decks/一级-基础语法/U02%20%E5%8F%98%E9%87%8F%E3%80%81%E6%95%B0%E6%8D%AE%E7%B1%BB%E5%9E%8B%E4%B8%8E%E8%BF%90%E7%AE%97.html" aria-label="打开课件 U02 变量、数据类型与运算"></a>
         <div class="id">U02 · Python 1 级</div>
         <div class="t">变量、数据类型与运算</div>
         <div class="s">让程序记住一个值，再学会算数和类型转换</div>
         <div class="m"><span><b>24</b> 页</span><span>·</span><span><b>40</b> 分钟</span><span>·</span><span><b>5</b> 道随堂题</span></div>
-      </a><a class="uc" data-lv="1" data-text="%E5%AD%97%E7%AC%A6%E4%B8%B2%E4%B8%8E%E6%A0%BC%E5%BC%8F%E5%8C%96%E8%BE%93%E5%87%BA%E5%AD%A6%E4%BC%9A%E6%8B%86%E5%BC%80%E6%96%87%E5%AD%97%E3%80%81%E5%A4%84%E7%90%86%E6%96%87%E5%AD%97%EF%BC%8C%E5%86%8D%E6%8A%8A%E7%BB%93%E6%9E%9C%E6%8E%92%E5%BE%97%E6%BC%82%E6%BC%82%E4%BA%AE%E4%BA%AE" href="decks/一级-基础语法/U03%20%E5%AD%97%E7%AC%A6%E4%B8%B2%E4%B8%8E%E6%A0%BC%E5%BC%8F%E5%8C%96%E8%BE%93%E5%87%BA.html">
+        <a class="uc-lab" href="labs/%E7%AC%AC1%E7%AB%A0_%E4%B8%80%E7%BA%A7%E5%85%A5%E9%97%A8/%E5%AE%9E%E8%AE%AD1-2_%E5%8F%98%E9%87%8F%E4%B8%8E%E7%B1%BB%E5%9E%8B%E8%BD%AC%E6%8D%A2.html" title="配套实训：实训 1-2 变量与类型转换"><span class="k">实训 1-2</span><span class="n">变量与类型转换</span></a>
+      </div><div class="uc" data-lv="1" data-text="%E5%AD%97%E7%AC%A6%E4%B8%B2%E4%B8%8E%E6%A0%BC%E5%BC%8F%E5%8C%96%E8%BE%93%E5%87%BA%E5%AD%A6%E4%BC%9A%E6%8B%86%E5%BC%80%E6%96%87%E5%AD%97%E3%80%81%E5%A4%84%E7%90%86%E6%96%87%E5%AD%97%EF%BC%8C%E5%86%8D%E6%8A%8A%E7%BB%93%E6%9E%9C%E6%8E%92%E5%BE%97%E6%BC%82%E6%BC%82%E4%BA%AE%E4%BA%AE%E8%BF%90%E7%AE%97%E7%AC%A6%E4%B8%8E%E8%BE%93%E5%85%A5%E8%BE%93%E5%87%BA">
+        <a class="uc-hit" href="decks/一级-基础语法/U03%20%E5%AD%97%E7%AC%A6%E4%B8%B2%E4%B8%8E%E6%A0%BC%E5%BC%8F%E5%8C%96%E8%BE%93%E5%87%BA.html" aria-label="打开课件 U03 字符串与格式化输出"></a>
         <div class="id">U03 · Python 1 级</div>
         <div class="t">字符串与格式化输出</div>
         <div class="s">学会拆开文字、处理文字，再把结果排得漂漂亮亮</div>
         <div class="m"><span><b>24</b> 页</span><span>·</span><span><b>40</b> 分钟</span><span>·</span><span><b>5</b> 道随堂题</span></div>
-      </a><a class="uc" data-lv="1" data-text="%E5%88%86%E6%94%AF%E7%BB%93%E6%9E%84%EF%BC%9A%E8%AE%A9%E7%A8%8B%E5%BA%8F%E5%81%9A%E9%80%89%E6%8B%A9%E7%94%A8%20if%E3%80%81elif%E3%80%81else%20%E6%8A%8A%E3%80%8C%E5%A6%82%E6%9E%9C%E2%80%A6%E2%80%A6%E5%B0%B1%E2%80%A6%E2%80%A6%E3%80%8D%E5%86%99%E8%BF%9B%E7%A8%8B%E5%BA%8F" href="decks/一级-基础语法/U04%20%E5%88%86%E6%94%AF%E7%BB%93%E6%9E%84%EF%BC%9A%E8%AE%A9%E7%A8%8B%E5%BA%8F%E5%81%9A%E9%80%89%E6%8B%A9.html">
+        <a class="uc-lab" href="labs/%E7%AC%AC1%E7%AB%A0_%E4%B8%80%E7%BA%A7%E5%85%A5%E9%97%A8/%E5%AE%9E%E8%AE%AD1-3_%E8%BF%90%E7%AE%97%E7%AC%A6%E4%B8%8E%E8%BE%93%E5%85%A5%E8%BE%93%E5%87%BA.html" title="配套实训：实训 1-3 运算符与输入输出"><span class="k">实训 1-3</span><span class="n">运算符与输入输出</span></a>
+      </div><div class="uc" data-lv="1" data-text="%E5%88%86%E6%94%AF%E7%BB%93%E6%9E%84%EF%BC%9A%E8%AE%A9%E7%A8%8B%E5%BA%8F%E5%81%9A%E9%80%89%E6%8B%A9%E7%94%A8%20if%E3%80%81elif%E3%80%81else%20%E6%8A%8A%E3%80%8C%E5%A6%82%E6%9E%9C%E2%80%A6%E2%80%A6%E5%B0%B1%E2%80%A6%E2%80%A6%E3%80%8D%E5%86%99%E8%BF%9B%E7%A8%8B%E5%BA%8F%E5%88%86%E6%94%AF%E7%BB%93%E6%9E%84">
+        <a class="uc-hit" href="decks/一级-基础语法/U04%20%E5%88%86%E6%94%AF%E7%BB%93%E6%9E%84%EF%BC%9A%E8%AE%A9%E7%A8%8B%E5%BA%8F%E5%81%9A%E9%80%89%E6%8B%A9.html" aria-label="打开课件 U04 分支结构：让程序做选择"></a>
         <div class="id">U04 · Python 1 级</div>
         <div class="t">分支结构：让程序做选择</div>
         <div class="s">用 if、elif、else 把「如果……就……」写进程序</div>
         <div class="m"><span><b>24</b> 页</span><span>·</span><span><b>40</b> 分钟</span><span>·</span><span><b>5</b> 道随堂题</span></div>
-      </a><a class="uc" data-lv="1" data-text="%E5%BE%AA%E7%8E%AF%E7%BB%93%E6%9E%84%E4%B8%8E%20turtle%20%E7%BB%98%E5%9B%BE%E8%AE%A9%E7%A8%8B%E5%BA%8F%E9%87%8D%E5%A4%8D%E5%B9%B2%E6%B4%BB%EF%BC%8C%E5%86%8D%E7%94%A8%E5%BE%AA%E7%8E%AF%E6%8C%87%E6%8C%A5%E5%B0%8F%E6%B5%B7%E9%BE%9F%E7%94%BB%E5%9B%BE%E5%BD%A2" href="decks/一级-基础语法/U05%20%E5%BE%AA%E7%8E%AF%E7%BB%93%E6%9E%84%E4%B8%8E%20turtle%20%E7%BB%98%E5%9B%BE.html">
+        <a class="uc-lab" href="labs/%E7%AC%AC1%E7%AB%A0_%E4%B8%80%E7%BA%A7%E5%85%A5%E9%97%A8/%E5%AE%9E%E8%AE%AD1-4_%E5%88%86%E6%94%AF%E7%BB%93%E6%9E%84.html" title="配套实训：实训 1-4 分支结构"><span class="k">实训 1-4</span><span class="n">分支结构</span></a>
+      </div><div class="uc" data-lv="1" data-text="%E5%BE%AA%E7%8E%AF%E7%BB%93%E6%9E%84%E4%B8%8E%20turtle%20%E7%BB%98%E5%9B%BE%E8%AE%A9%E7%A8%8B%E5%BA%8F%E9%87%8D%E5%A4%8D%E5%B9%B2%E6%B4%BB%EF%BC%8C%E5%86%8D%E7%94%A8%E5%BE%AA%E7%8E%AF%E6%8C%87%E6%8C%A5%E5%B0%8F%E6%B5%B7%E9%BE%9F%E7%94%BB%E5%9B%BE%E5%BD%A2%E5%BE%AA%E7%8E%AF%E4%B8%8Eturtle">
+        <a class="uc-hit" href="decks/一级-基础语法/U05%20%E5%BE%AA%E7%8E%AF%E7%BB%93%E6%9E%84%E4%B8%8E%20turtle%20%E7%BB%98%E5%9B%BE.html" aria-label="打开课件 U05 循环结构与 turtle 绘图"></a>
         <div class="id">U05 · Python 1 级</div>
         <div class="t">循环结构与 turtle 绘图</div>
         <div class="s">让程序重复干活，再用循环指挥小海龟画图形</div>
         <div class="m"><span><b>27</b> 页</span><span>·</span><span><b>40</b> 分钟</span><span>·</span><span><b>5</b> 道随堂题</span></div>
-      </a></div><div class="lv-head" data-lv="2">
+        <a class="uc-lab" href="labs/%E7%AC%AC1%E7%AB%A0_%E4%B8%80%E7%BA%A7%E5%85%A5%E9%97%A8/%E5%AE%9E%E8%AE%AD1-5_%E5%BE%AA%E7%8E%AF%E4%B8%8Eturtle.html" title="配套实训：实训 1-5 循环与turtle"><span class="k">实训 1-5</span><span class="n">循环与turtle</span></a>
+      </div></div><div class="lv-head" data-lv="2">
       <span class="lv-pill" style="color:#C2601A;background:rgba(255,138,61,.12);border:1px solid rgba(255,138,61,.34)">Python 2 级</span>
       <h2>二级 · 5 讲</h2>
       <span class="d">存储与网络 · 流程图 · ASCII 与类型转换 · 多层分支循环 · 数学函数与随机数</span>
     </div>
-    <div class="cards" data-lv="2"><a class="uc" data-lv="2" data-text="%E8%AE%A1%E7%AE%97%E6%9C%BA%E5%B8%B8%E8%AF%86%E4%B8%8E%E6%B5%81%E7%A8%8B%E5%9B%BE%EF%BC%9A%E7%9C%8B%E6%87%82%E5%AD%98%E5%82%A8%E3%80%81%E7%BD%91%E7%BB%9C%E4%B8%8E%E7%A8%8B%E5%BA%8F%E8%AF%AD%E8%A8%80%E5%8F%AA%E8%80%83%E5%B8%B8%E8%AF%86%E8%AF%86%E5%88%AB%EF%BC%9A%E5%AD%98%E5%82%A8%E5%99%A8%E3%80%81%E7%BD%91%E7%BB%9C%E3%80%81%E8%AF%AD%E8%A8%80%E5%88%86%E7%B1%BB%E5%92%8C%E6%B5%81%E7%A8%8B%E5%9B%BE%E7%AC%A6%E5%8F%B7%EF%BC%8C%E4%B8%80%E6%AC%A1%E8%AE%B2%E6%B8%85%E4%B8%8D%E8%AE%B2%E6%B7%B1" href="decks/二级-结构与常识/U06%20%E8%AE%A1%E7%AE%97%E6%9C%BA%E5%B8%B8%E8%AF%86%E4%B8%8E%E6%B5%81%E7%A8%8B%E5%9B%BE%EF%BC%9A%E7%9C%8B%E6%87%82%E5%AD%98%E5%82%A8%E3%80%81%E7%BD%91%E7%BB%9C%E4%B8%8E%E7%A8%8B%E5%BA%8F%E8%AF%AD%E8%A8%80.html">
+    <div class="cards" data-lv="2"><div class="uc" data-lv="2" data-text="%E8%AE%A1%E7%AE%97%E6%9C%BA%E5%B8%B8%E8%AF%86%E4%B8%8E%E6%B5%81%E7%A8%8B%E5%9B%BE%EF%BC%9A%E7%9C%8B%E6%87%82%E5%AD%98%E5%82%A8%E3%80%81%E7%BD%91%E7%BB%9C%E4%B8%8E%E7%A8%8B%E5%BA%8F%E8%AF%AD%E8%A8%80%E5%8F%AA%E8%80%83%E5%B8%B8%E8%AF%86%E8%AF%86%E5%88%AB%EF%BC%9A%E5%AD%98%E5%82%A8%E5%99%A8%E3%80%81%E7%BD%91%E7%BB%9C%E3%80%81%E8%AF%AD%E8%A8%80%E5%88%86%E7%B1%BB%E5%92%8C%E6%B5%81%E7%A8%8B%E5%9B%BE%E7%AC%A6%E5%8F%B7%EF%BC%8C%E4%B8%80%E6%AC%A1%E8%AE%B2%E6%B8%85%E4%B8%8D%E8%AE%B2%E6%B7%B1%E6%9C%AC%E8%AE%B2%E4%BB%A5%E8%AF%86%E8%AE%B0%E4%B8%BA%E4%B8%BB%EF%BC%8C%E5%8E%BB%E6%80%BB%E7%9B%AE%E5%BD%95%E6%8C%91">
+        <a class="uc-hit" href="decks/二级-结构与常识/U06%20%E8%AE%A1%E7%AE%97%E6%9C%BA%E5%B8%B8%E8%AF%86%E4%B8%8E%E6%B5%81%E7%A8%8B%E5%9B%BE%EF%BC%9A%E7%9C%8B%E6%87%82%E5%AD%98%E5%82%A8%E3%80%81%E7%BD%91%E7%BB%9C%E4%B8%8E%E7%A8%8B%E5%BA%8F%E8%AF%AD%E8%A8%80.html" aria-label="打开课件 U06 计算机常识与流程图：看懂存储、网络与程序语言"></a>
         <div class="id">U06 · Python 2 级</div>
         <div class="t">计算机常识与流程图：看懂存储、网络与程序语言</div>
         <div class="s">只考常识识别：存储器、网络、语言分类和流程图符号，一次讲清不讲深</div>
         <div class="m"><span><b>24</b> 页</span><span>·</span><span><b>40</b> 分钟</span><span>·</span><span><b>5</b> 道随堂题</span></div>
-      </a><a class="uc" data-lv="2" data-text="ASCII%20%E4%B8%8E%E7%B1%BB%E5%9E%8B%E8%BD%AC%E6%8D%A2%EF%BC%9A%E5%AD%97%E7%AC%A6%E8%83%8C%E5%90%8E%E7%9A%84%E6%95%B0%E5%AD%97%E8%AE%B0%E7%89%A2%2048/65/97%20%E4%B8%89%E4%B8%AA%E9%97%A8%E7%89%8C%E5%8F%B7%EF%BC%8C%E5%86%8D%E6%8A%8A%E5%AD%97%E7%AC%A6%E5%92%8C%E6%95%B0%E5%AD%97%E6%9D%A5%E5%9B%9E%E5%88%87" href="decks/二级-结构与常识/U07%20ASCII%20%E4%B8%8E%E7%B1%BB%E5%9E%8B%E8%BD%AC%E6%8D%A2%EF%BC%9A%E5%AD%97%E7%AC%A6%E8%83%8C%E5%90%8E%E7%9A%84%E6%95%B0%E5%AD%97.html">
+        <a class="uc-lab empty" href="labs/index.html" title="配套实训：实训目录 本讲以识记为主，去总目录挑"><span class="k">实训目录</span><span class="n">本讲以识记为主，去总目录挑</span></a>
+      </div><div class="uc" data-lv="2" data-text="ASCII%20%E4%B8%8E%E7%B1%BB%E5%9E%8B%E8%BD%AC%E6%8D%A2%EF%BC%9A%E5%AD%97%E7%AC%A6%E8%83%8C%E5%90%8E%E7%9A%84%E6%95%B0%E5%AD%97%E8%AE%B0%E7%89%A2%2048/65/97%20%E4%B8%89%E4%B8%AA%E9%97%A8%E7%89%8C%E5%8F%B7%EF%BC%8C%E5%86%8D%E6%8A%8A%E5%AD%97%E7%AC%A6%E5%92%8C%E6%95%B0%E5%AD%97%E6%9D%A5%E5%9B%9E%E5%88%87ASCII%E4%B8%8E%E7%BC%96%E7%A0%81">
+        <a class="uc-hit" href="decks/二级-结构与常识/U07%20ASCII%20%E4%B8%8E%E7%B1%BB%E5%9E%8B%E8%BD%AC%E6%8D%A2%EF%BC%9A%E5%AD%97%E7%AC%A6%E8%83%8C%E5%90%8E%E7%9A%84%E6%95%B0%E5%AD%97.html" aria-label="打开课件 U07 ASCII 与类型转换：字符背后的数字"></a>
         <div class="id">U07 · Python 2 级</div>
         <div class="t">ASCII 与类型转换：字符背后的数字</div>
         <div class="s">记牢 48/65/97 三个门牌号，再把字符和数字来回切</div>
         <div class="m"><span><b>24</b> 页</span><span>·</span><span><b>40</b> 分钟</span><span>·</span><span><b>5</b> 道随堂题</span></div>
-      </a><a class="uc" data-lv="2" data-text="%E5%A4%9A%E5%B1%82%E5%88%86%E6%94%AF%E4%B8%8E%E7%BB%BC%E5%90%88%E5%88%A4%E6%96%AD%EF%BC%9A%E6%8A%8A%E7%9C%9F%E5%AE%9E%E9%97%AE%E9%A2%98%E6%8B%86%E6%88%90%E5%88%86%E6%AE%B5elif%20%E5%85%88%E4%B8%A5%E5%90%8E%E6%9D%BE%EF%BC%8C%E8%BE%B9%E7%95%8C%E9%80%90%E4%B8%AA%E6%B5%8B%EF%BC%8C%E9%97%B0%E5%B9%B4%E3%80%81%E6%97%A5%E6%9C%9F%E3%80%81%E8%AE%A1%E8%B4%B9%E4%B8%80%E6%AC%A1%E8%AE%B2%E9%80%8F" href="decks/二级-结构与常识/U08%20%E5%A4%9A%E5%B1%82%E5%88%86%E6%94%AF%E4%B8%8E%E7%BB%BC%E5%90%88%E5%88%A4%E6%96%AD%EF%BC%9A%E6%8A%8A%E7%9C%9F%E5%AE%9E%E9%97%AE%E9%A2%98%E6%8B%86%E6%88%90%E5%88%86%E6%AE%B5.html">
+        <a class="uc-lab" href="labs/%E7%AC%AC2%E7%AB%A0_%E4%BA%8C%E7%BA%A7%E8%BF%9B%E9%98%B6/%E5%AE%9E%E8%AE%AD2-1_ASCII%E4%B8%8E%E7%BC%96%E7%A0%81.html" title="配套实训：实训 2-1 ASCII与编码"><span class="k">实训 2-1</span><span class="n">ASCII与编码</span></a>
+      </div><div class="uc" data-lv="2" data-text="%E5%A4%9A%E5%B1%82%E5%88%86%E6%94%AF%E4%B8%8E%E7%BB%BC%E5%90%88%E5%88%A4%E6%96%AD%EF%BC%9A%E6%8A%8A%E7%9C%9F%E5%AE%9E%E9%97%AE%E9%A2%98%E6%8B%86%E6%88%90%E5%88%86%E6%AE%B5elif%20%E5%85%88%E4%B8%A5%E5%90%8E%E6%9D%BE%EF%BC%8C%E8%BE%B9%E7%95%8C%E9%80%90%E4%B8%AA%E6%B5%8B%EF%BC%8C%E9%97%B0%E5%B9%B4%E3%80%81%E6%97%A5%E6%9C%9F%E3%80%81%E8%AE%A1%E8%B4%B9%E4%B8%80%E6%AC%A1%E8%AE%B2%E9%80%8F%E5%A4%9A%E5%B1%82%E5%88%86%E6%94%AF">
+        <a class="uc-hit" href="decks/二级-结构与常识/U08%20%E5%A4%9A%E5%B1%82%E5%88%86%E6%94%AF%E4%B8%8E%E7%BB%BC%E5%90%88%E5%88%A4%E6%96%AD%EF%BC%9A%E6%8A%8A%E7%9C%9F%E5%AE%9E%E9%97%AE%E9%A2%98%E6%8B%86%E6%88%90%E5%88%86%E6%AE%B5.html" aria-label="打开课件 U08 多层分支与综合判断：把真实问题拆成分段"></a>
         <div class="id">U08 · Python 2 级</div>
         <div class="t">多层分支与综合判断：把真实问题拆成分段</div>
         <div class="s">elif 先严后松，边界逐个测，闰年、日期、计费一次讲透</div>
         <div class="m"><span><b>24</b> 页</span><span>·</span><span><b>40</b> 分钟</span><span>·</span><span><b>5</b> 道随堂题</span></div>
-      </a><a class="uc" data-lv="2" data-text="%E5%A4%9A%E5%B1%82%E5%BE%AA%E7%8E%AF%E4%B8%8E%E5%9B%BE%E5%BD%A2%E6%89%93%E5%8D%B0%EF%BC%9A%E4%B8%A4%E5%B1%82%20for%20%E7%94%BB%E5%87%BA%E6%95%85%E4%BA%8B%E5%A4%96%E5%B1%82%E7%AE%A1%E8%A1%8C%E3%80%81%E5%86%85%E5%B1%82%E7%AE%A1%E5%88%97%EF%BC%8C%E4%B8%89%E8%A7%92%E5%BD%A2%E3%80%81%E8%8F%B1%E5%BD%A2%E3%80%81%E4%B9%98%E6%B3%95%E8%A1%A8%E4%B8%80%E6%AC%A1%E6%8B%BF%E4%B8%8B" href="decks/二级-结构与常识/U09%20%E5%A4%9A%E5%B1%82%E5%BE%AA%E7%8E%AF%E4%B8%8E%E5%9B%BE%E5%BD%A2%E6%89%93%E5%8D%B0%EF%BC%9A%E4%B8%A4%E5%B1%82%20for%20%E7%94%BB%E5%87%BA%E6%95%85%E4%BA%8B.html">
+        <a class="uc-lab" href="labs/%E7%AC%AC2%E7%AB%A0_%E4%BA%8C%E7%BA%A7%E8%BF%9B%E9%98%B6/%E5%AE%9E%E8%AE%AD2-2_%E5%A4%9A%E5%B1%82%E5%88%86%E6%94%AF.html" title="配套实训：实训 2-2 多层分支"><span class="k">实训 2-2</span><span class="n">多层分支</span></a>
+      </div><div class="uc" data-lv="2" data-text="%E5%A4%9A%E5%B1%82%E5%BE%AA%E7%8E%AF%E4%B8%8E%E5%9B%BE%E5%BD%A2%E6%89%93%E5%8D%B0%EF%BC%9A%E4%B8%A4%E5%B1%82%20for%20%E7%94%BB%E5%87%BA%E6%95%85%E4%BA%8B%E5%A4%96%E5%B1%82%E7%AE%A1%E8%A1%8C%E3%80%81%E5%86%85%E5%B1%82%E7%AE%A1%E5%88%97%EF%BC%8C%E4%B8%89%E8%A7%92%E5%BD%A2%E3%80%81%E8%8F%B1%E5%BD%A2%E3%80%81%E4%B9%98%E6%B3%95%E8%A1%A8%E4%B8%80%E6%AC%A1%E6%8B%BF%E4%B8%8B%E5%A4%9A%E5%B1%82%E5%BE%AA%E7%8E%AF">
+        <a class="uc-hit" href="decks/二级-结构与常识/U09%20%E5%A4%9A%E5%B1%82%E5%BE%AA%E7%8E%AF%E4%B8%8E%E5%9B%BE%E5%BD%A2%E6%89%93%E5%8D%B0%EF%BC%9A%E4%B8%A4%E5%B1%82%20for%20%E7%94%BB%E5%87%BA%E6%95%85%E4%BA%8B.html" aria-label="打开课件 U09 多层循环与图形打印：两层 for 画出故事"></a>
         <div class="id">U09 · Python 2 级</div>
         <div class="t">多层循环与图形打印：两层 for 画出故事</div>
         <div class="s">外层管行、内层管列，三角形、菱形、乘法表一次拿下</div>
         <div class="m"><span><b>27</b> 页</span><span>·</span><span><b>40</b> 分钟</span><span>·</span><span><b>5</b> 道随堂题</span></div>
-      </a><a class="uc" data-lv="2" data-text="%E6%95%B0%E5%AD%A6%E5%87%BD%E6%95%B0%E4%B8%8E%E9%9A%8F%E6%9C%BA%E6%95%B0%EF%BC%9A%E8%AE%A9%E7%A8%8B%E5%BA%8F%E4%BC%9A%E7%AE%97%E8%B4%A6%E3%80%81%E4%BC%9A%E6%8A%BD%E5%A5%96round%20%E7%9A%84%E9%93%B6%E8%A1%8C%E5%AE%B6%E8%88%8D%E5%85%A5%E8%AE%B2%E6%B8%85%E6%A5%9A%EF%BC%8Crandint%20%E7%9A%84%E4%B8%A4%E7%AB%AF%E9%83%BD%E5%8C%85%E5%90%AB%E8%AE%B0%E7%89%A2%E5%9B%BA" href="decks/二级-结构与常识/U10%20%E6%95%B0%E5%AD%A6%E5%87%BD%E6%95%B0%E4%B8%8E%E9%9A%8F%E6%9C%BA%E6%95%B0%EF%BC%9A%E8%AE%A9%E7%A8%8B%E5%BA%8F%E4%BC%9A%E7%AE%97%E8%B4%A6%E3%80%81%E4%BC%9A%E6%8A%BD%E5%A5%96.html">
+        <a class="uc-lab" href="labs/%E7%AC%AC2%E7%AB%A0_%E4%BA%8C%E7%BA%A7%E8%BF%9B%E9%98%B6/%E5%AE%9E%E8%AE%AD2-3_%E5%A4%9A%E5%B1%82%E5%BE%AA%E7%8E%AF.html" title="配套实训：实训 2-3 多层循环"><span class="k">实训 2-3</span><span class="n">多层循环</span></a>
+      </div><div class="uc" data-lv="2" data-text="%E6%95%B0%E5%AD%A6%E5%87%BD%E6%95%B0%E4%B8%8E%E9%9A%8F%E6%9C%BA%E6%95%B0%EF%BC%9A%E8%AE%A9%E7%A8%8B%E5%BA%8F%E4%BC%9A%E7%AE%97%E8%B4%A6%E3%80%81%E4%BC%9A%E6%8A%BD%E5%A5%96round%20%E7%9A%84%E9%93%B6%E8%A1%8C%E5%AE%B6%E8%88%8D%E5%85%A5%E8%AE%B2%E6%B8%85%E6%A5%9A%EF%BC%8Crandint%20%E7%9A%84%E4%B8%A4%E7%AB%AF%E9%83%BD%E5%8C%85%E5%90%AB%E8%AE%B0%E7%89%A2%E5%9B%BA%E6%95%B0%E5%AD%A6%E5%87%BD%E6%95%B0%E4%B8%8E%E9%9A%8F%E6%9C%BA%E6%95%B0">
+        <a class="uc-hit" href="decks/二级-结构与常识/U10%20%E6%95%B0%E5%AD%A6%E5%87%BD%E6%95%B0%E4%B8%8E%E9%9A%8F%E6%9C%BA%E6%95%B0%EF%BC%9A%E8%AE%A9%E7%A8%8B%E5%BA%8F%E4%BC%9A%E7%AE%97%E8%B4%A6%E3%80%81%E4%BC%9A%E6%8A%BD%E5%A5%96.html" aria-label="打开课件 U10 数学函数与随机数：让程序会算账、会抽奖"></a>
         <div class="id">U10 · Python 2 级</div>
         <div class="t">数学函数与随机数：让程序会算账、会抽奖</div>
         <div class="s">round 的银行家舍入讲清楚，randint 的两端都包含记牢固</div>
         <div class="m"><span><b>26</b> 页</span><span>·</span><span><b>40</b> 分钟</span><span>·</span><span><b>5</b> 道随堂题</span></div>
-      </a></div><div class="lv-head" data-lv="3">
+        <a class="uc-lab" href="labs/%E7%AC%AC2%E7%AB%A0_%E4%BA%8C%E7%BA%A7%E8%BF%9B%E9%98%B6/%E5%AE%9E%E8%AE%AD2-4_%E6%95%B0%E5%AD%A6%E5%87%BD%E6%95%B0%E4%B8%8E%E9%9A%8F%E6%9C%BA%E6%95%B0.html" title="配套实训：实训 2-4 数学函数与随机数"><span class="k">实训 2-4</span><span class="n">数学函数与随机数</span></a>
+      </div></div><div class="lv-head" data-lv="3">
       <span class="lv-pill" style="color:#6D4AE0;background:rgba(124,92,255,.12);border:1px solid rgba(124,92,255,.32)">Python 3 级</span>
       <h2>三级 · 5 讲</h2>
       <span class="d">数据编码与进制 · 位运算 · 字符串处理 · 列表元组字典集合 · 枚举与模拟</span>
     </div>
-    <div class="cards" data-lv="3"><a class="uc" data-lv="3" data-text="%E6%95%B0%E6%8D%AE%E7%BC%96%E7%A0%81%E4%B8%8E%E8%BF%9B%E5%88%B6%EF%BC%9A%E4%BA%8C%E8%BF%9B%E5%88%B6%E3%80%81%E5%85%AB%E8%BF%9B%E5%88%B6%E3%80%81%E5%8D%81%E5%85%AD%E8%BF%9B%E5%88%B6%E8%AE%A1%E7%AE%97%E6%9C%BA%E5%8F%AA%E8%AE%A4%200%20%E5%92%8C%201%EF%BC%9B%E5%AD%A6%E4%BC%9A%208421%20%E4%B8%8E%E5%88%86%E7%BB%84%E6%B3%95%EF%BC%8C%E8%BF%9B%E5%88%B6%E9%A2%98%E5%B0%B1%E8%83%BD%E7%85%A7%E7%9D%80%E6%89%8B%E5%81%9A" href="decks/三级-编码与容器/U11%20%E6%95%B0%E6%8D%AE%E7%BC%96%E7%A0%81%E4%B8%8E%E8%BF%9B%E5%88%B6%EF%BC%9A%E4%BA%8C%E8%BF%9B%E5%88%B6%E3%80%81%E5%85%AB%E8%BF%9B%E5%88%B6%E3%80%81%E5%8D%81%E5%85%AD%E8%BF%9B%E5%88%B6.html">
+    <div class="cards" data-lv="3"><div class="uc" data-lv="3" data-text="%E6%95%B0%E6%8D%AE%E7%BC%96%E7%A0%81%E4%B8%8E%E8%BF%9B%E5%88%B6%EF%BC%9A%E4%BA%8C%E8%BF%9B%E5%88%B6%E3%80%81%E5%85%AB%E8%BF%9B%E5%88%B6%E3%80%81%E5%8D%81%E5%85%AD%E8%BF%9B%E5%88%B6%E8%AE%A1%E7%AE%97%E6%9C%BA%E5%8F%AA%E8%AE%A4%200%20%E5%92%8C%201%EF%BC%9B%E5%AD%A6%E4%BC%9A%208421%20%E4%B8%8E%E5%88%86%E7%BB%84%E6%B3%95%EF%BC%8C%E8%BF%9B%E5%88%B6%E9%A2%98%E5%B0%B1%E8%83%BD%E7%85%A7%E7%9D%80%E6%89%8B%E5%81%9A%E8%BF%9B%E5%88%B6%E4%B8%8E%E4%BD%8D%E8%BF%90%E7%AE%97">
+        <a class="uc-hit" href="decks/三级-编码与容器/U11%20%E6%95%B0%E6%8D%AE%E7%BC%96%E7%A0%81%E4%B8%8E%E8%BF%9B%E5%88%B6%EF%BC%9A%E4%BA%8C%E8%BF%9B%E5%88%B6%E3%80%81%E5%85%AB%E8%BF%9B%E5%88%B6%E3%80%81%E5%8D%81%E5%85%AD%E8%BF%9B%E5%88%B6.html" aria-label="打开课件 U11 数据编码与进制：二进制、八进制、十六进制"></a>
         <div class="id">U11 · Python 3 级</div>
         <div class="t">数据编码与进制：二进制、八进制、十六进制</div>
         <div class="s">计算机只认 0 和 1；学会 8421 与分组法，进制题就能照着手做</div>
         <div class="m"><span><b>25</b> 页</span><span>·</span><span><b>40</b> 分钟</span><span>·</span><span><b>5</b> 道随堂题</span></div>
-      </a><a class="uc" data-lv="3" data-text="%E4%BD%8D%E8%BF%90%E7%AE%97%EF%BC%9A%E4%B8%8E%E3%80%81%E6%88%96%E3%80%81%E5%BC%82%E6%88%96%E3%80%81%E5%8F%96%E5%8F%8D%E4%B8%8E%E7%A7%BB%E4%BD%8D%E6%8A%8A%E4%BA%8C%E8%BF%9B%E5%88%B6%E7%9A%84%E6%AF%8F%E4%B8%80%E4%BD%8D%E7%9B%B4%E6%8E%A5%E6%8B%BF%E6%9D%A5%E7%AE%97%EF%BC%8C%E6%8E%8C%E6%8F%A1%E7%9C%9F%E5%80%BC%E8%A1%A8%E5%92%8C%E5%9B%9B%E4%B8%AA%E9%AB%98%E9%A2%91%E6%8A%80%E5%B7%A7" href="decks/三级-编码与容器/U12%20%E4%BD%8D%E8%BF%90%E7%AE%97%EF%BC%9A%E4%B8%8E%E3%80%81%E6%88%96%E3%80%81%E5%BC%82%E6%88%96%E3%80%81%E5%8F%96%E5%8F%8D%E4%B8%8E%E7%A7%BB%E4%BD%8D.html">
+        <a class="uc-lab" href="labs/%E7%AC%AC3%E7%AB%A0_%E4%B8%89%E7%BA%A7%E5%86%B2%E5%88%BA/%E5%AE%9E%E8%AE%AD3-1_%E8%BF%9B%E5%88%B6%E4%B8%8E%E4%BD%8D%E8%BF%90%E7%AE%97.html" title="配套实训：实训 3-1 进制与位运算"><span class="k">实训 3-1</span><span class="n">进制与位运算</span></a>
+      </div><div class="uc" data-lv="3" data-text="%E4%BD%8D%E8%BF%90%E7%AE%97%EF%BC%9A%E4%B8%8E%E3%80%81%E6%88%96%E3%80%81%E5%BC%82%E6%88%96%E3%80%81%E5%8F%96%E5%8F%8D%E4%B8%8E%E7%A7%BB%E4%BD%8D%E6%8A%8A%E4%BA%8C%E8%BF%9B%E5%88%B6%E7%9A%84%E6%AF%8F%E4%B8%80%E4%BD%8D%E7%9B%B4%E6%8E%A5%E6%8B%BF%E6%9D%A5%E7%AE%97%EF%BC%8C%E6%8E%8C%E6%8F%A1%E7%9C%9F%E5%80%BC%E8%A1%A8%E5%92%8C%E5%9B%9B%E4%B8%AA%E9%AB%98%E9%A2%91%E6%8A%80%E5%B7%A7%E8%BF%9B%E5%88%B6%E4%B8%8E%E4%BD%8D%E8%BF%90%E7%AE%97">
+        <a class="uc-hit" href="decks/三级-编码与容器/U12%20%E4%BD%8D%E8%BF%90%E7%AE%97%EF%BC%9A%E4%B8%8E%E3%80%81%E6%88%96%E3%80%81%E5%BC%82%E6%88%96%E3%80%81%E5%8F%96%E5%8F%8D%E4%B8%8E%E7%A7%BB%E4%BD%8D.html" aria-label="打开课件 U12 位运算：与、或、异或、取反与移位"></a>
         <div class="id">U12 · Python 3 级</div>
         <div class="t">位运算：与、或、异或、取反与移位</div>
         <div class="s">把二进制的每一位直接拿来算，掌握真值表和四个高频技巧</div>
         <div class="m"><span><b>25</b> 页</span><span>·</span><span><b>40</b> 分钟</span><span>·</span><span><b>5</b> 道随堂题</span></div>
-      </a><a class="uc" data-lv="3" data-text="%E5%AD%97%E7%AC%A6%E4%B8%B2%E5%A4%84%E7%90%86%EF%BC%9A%E5%88%87%E7%89%87%E3%80%81%E6%96%B9%E6%B3%95%E4%B8%8E%E6%A0%BC%E5%BC%8F%E5%8C%96%E6%8A%8A%20%5B%3A%3A-1%5D%20%E4%B8%8E%20%5B1%3A3%5D%20%E5%90%AB%E5%A4%B4%E4%B8%8D%E5%90%AB%E5%B0%BE%E5%88%BB%E8%BF%9B%E8%84%91%E5%AD%90%EF%BC%8C%E5%AD%97%E7%AC%A6%E4%B8%B2%E9%A2%98%E5%B0%B1%E7%A8%B3%E4%BA%86" href="decks/三级-编码与容器/U13%20%E5%AD%97%E7%AC%A6%E4%B8%B2%E5%A4%84%E7%90%86%EF%BC%9A%E5%88%87%E7%89%87%E3%80%81%E6%96%B9%E6%B3%95%E4%B8%8E%E6%A0%BC%E5%BC%8F%E5%8C%96.html">
+        <a class="uc-lab" href="labs/%E7%AC%AC3%E7%AB%A0_%E4%B8%89%E7%BA%A7%E5%86%B2%E5%88%BA/%E5%AE%9E%E8%AE%AD3-1_%E8%BF%9B%E5%88%B6%E4%B8%8E%E4%BD%8D%E8%BF%90%E7%AE%97.html" title="配套实训：实训 3-1 进制与位运算"><span class="k">实训 3-1</span><span class="n">进制与位运算</span></a>
+      </div><div class="uc" data-lv="3" data-text="%E5%AD%97%E7%AC%A6%E4%B8%B2%E5%A4%84%E7%90%86%EF%BC%9A%E5%88%87%E7%89%87%E3%80%81%E6%96%B9%E6%B3%95%E4%B8%8E%E6%A0%BC%E5%BC%8F%E5%8C%96%E6%8A%8A%20%5B%3A%3A-1%5D%20%E4%B8%8E%20%5B1%3A3%5D%20%E5%90%AB%E5%A4%B4%E4%B8%8D%E5%90%AB%E5%B0%BE%E5%88%BB%E8%BF%9B%E8%84%91%E5%AD%90%EF%BC%8C%E5%AD%97%E7%AC%A6%E4%B8%B2%E9%A2%98%E5%B0%B1%E7%A8%B3%E4%BA%86%E5%AD%97%E7%AC%A6%E4%B8%B2%E5%A4%84%E7%90%86">
+        <a class="uc-hit" href="decks/三级-编码与容器/U13%20%E5%AD%97%E7%AC%A6%E4%B8%B2%E5%A4%84%E7%90%86%EF%BC%9A%E5%88%87%E7%89%87%E3%80%81%E6%96%B9%E6%B3%95%E4%B8%8E%E6%A0%BC%E5%BC%8F%E5%8C%96.html" aria-label="打开课件 U13 字符串处理：切片、方法与格式化"></a>
         <div class="id">U13 · Python 3 级</div>
         <div class="t">字符串处理：切片、方法与格式化</div>
         <div class="s">把 [::-1] 与 [1:3] 含头不含尾刻进脑子，字符串题就稳了</div>
         <div class="m"><span><b>25</b> 页</span><span>·</span><span><b>40</b> 分钟</span><span>·</span><span><b>5</b> 道随堂题</span></div>
-      </a><a class="uc" data-lv="3" data-text="%E5%88%97%E8%A1%A8%E3%80%81%E5%85%83%E7%BB%84%E3%80%81%E5%AD%97%E5%85%B8%E4%B8%8E%E9%9B%86%E5%90%88%E5%9B%9B%E7%A7%8D%E5%AE%B9%E5%99%A8%E5%90%84%E6%9C%89%E7%94%A8%E6%B3%95%EF%BC%9A%E5%88%97%E8%A1%A8%E8%83%BD%E6%94%B9%E3%80%81%E5%85%83%E7%BB%84%E5%B0%81%E6%AD%BB%E3%80%81%E5%AD%97%E5%85%B8%E6%8C%89%E5%90%8D%E6%9F%A5%E3%80%81%E9%9B%86%E5%90%88%E8%87%AA%E5%8A%A8%E5%8E%BB%E9%87%8D" href="decks/三级-编码与容器/U14%20%E5%88%97%E8%A1%A8%E3%80%81%E5%85%83%E7%BB%84%E3%80%81%E5%AD%97%E5%85%B8%E4%B8%8E%E9%9B%86%E5%90%88.html">
+        <a class="uc-lab" href="labs/%E7%AC%AC3%E7%AB%A0_%E4%B8%89%E7%BA%A7%E5%86%B2%E5%88%BA/%E5%AE%9E%E8%AE%AD3-2_%E5%AD%97%E7%AC%A6%E4%B8%B2%E5%A4%84%E7%90%86.html" title="配套实训：实训 3-2 字符串处理"><span class="k">实训 3-2</span><span class="n">字符串处理</span></a>
+      </div><div class="uc" data-lv="3" data-text="%E5%88%97%E8%A1%A8%E3%80%81%E5%85%83%E7%BB%84%E3%80%81%E5%AD%97%E5%85%B8%E4%B8%8E%E9%9B%86%E5%90%88%E5%9B%9B%E7%A7%8D%E5%AE%B9%E5%99%A8%E5%90%84%E6%9C%89%E7%94%A8%E6%B3%95%EF%BC%9A%E5%88%97%E8%A1%A8%E8%83%BD%E6%94%B9%E3%80%81%E5%85%83%E7%BB%84%E5%B0%81%E6%AD%BB%E3%80%81%E5%AD%97%E5%85%B8%E6%8C%89%E5%90%8D%E6%9F%A5%E3%80%81%E9%9B%86%E5%90%88%E8%87%AA%E5%8A%A8%E5%8E%BB%E9%87%8D%E5%88%97%E8%A1%A8%E5%AD%97%E5%85%B8%E9%9B%86%E5%90%88">
+        <a class="uc-hit" href="decks/三级-编码与容器/U14%20%E5%88%97%E8%A1%A8%E3%80%81%E5%85%83%E7%BB%84%E3%80%81%E5%AD%97%E5%85%B8%E4%B8%8E%E9%9B%86%E5%90%88.html" aria-label="打开课件 U14 列表、元组、字典与集合"></a>
         <div class="id">U14 · Python 3 级</div>
         <div class="t">列表、元组、字典与集合</div>
         <div class="s">四种容器各有用法：列表能改、元组封死、字典按名查、集合自动去重</div>
         <div class="m"><span><b>26</b> 页</span><span>·</span><span><b>40</b> 分钟</span><span>·</span><span><b>5</b> 道随堂题</span></div>
-      </a><a class="uc" data-lv="3" data-text="%E6%9E%9A%E4%B8%BE%E3%80%81%E6%A8%A1%E6%8B%9F%E4%B8%8E%E4%B8%89%E7%BA%A7%E5%86%B2%E5%88%BA%E6%8A%8A%E5%89%8D%E5%9B%9B%E8%AE%B2%E4%B8%B2%E6%88%90%E8%A7%A3%E9%A2%98%E5%A5%97%E8%B7%AF%EF%BC%9A%E6%9E%9A%E4%B8%BE%E6%9C%89%E8%8C%83%E5%9B%B4%EF%BC%8C%E6%A8%A1%E6%8B%9F%E6%8C%89%E5%89%A7%E6%9C%AC%EF%BC%8C%E8%80%83%E8%AF%95%E7%A8%B3%E8%BF%87%E7%BA%BF" href="decks/三级-编码与容器/U15%20%E6%9E%9A%E4%B8%BE%E3%80%81%E6%A8%A1%E6%8B%9F%E4%B8%8E%E4%B8%89%E7%BA%A7%E5%86%B2%E5%88%BA.html">
+        <a class="uc-lab" href="labs/%E7%AC%AC3%E7%AB%A0_%E4%B8%89%E7%BA%A7%E5%86%B2%E5%88%BA/%E5%AE%9E%E8%AE%AD3-3_%E5%88%97%E8%A1%A8%E5%AD%97%E5%85%B8%E9%9B%86%E5%90%88.html" title="配套实训：实训 3-3 列表字典集合"><span class="k">实训 3-3</span><span class="n">列表字典集合</span></a>
+      </div><div class="uc" data-lv="3" data-text="%E6%9E%9A%E4%B8%BE%E3%80%81%E6%A8%A1%E6%8B%9F%E4%B8%8E%E4%B8%89%E7%BA%A7%E5%86%B2%E5%88%BA%E6%8A%8A%E5%89%8D%E5%9B%9B%E8%AE%B2%E4%B8%B2%E6%88%90%E8%A7%A3%E9%A2%98%E5%A5%97%E8%B7%AF%EF%BC%9A%E6%9E%9A%E4%B8%BE%E6%9C%89%E8%8C%83%E5%9B%B4%EF%BC%8C%E6%A8%A1%E6%8B%9F%E6%8C%89%E5%89%A7%E6%9C%AC%EF%BC%8C%E8%80%83%E8%AF%95%E7%A8%B3%E8%BF%87%E7%BA%BF%E6%9E%9A%E4%B8%BE%E4%B8%8E%E6%A8%A1%E6%8B%9F">
+        <a class="uc-hit" href="decks/三级-编码与容器/U15%20%E6%9E%9A%E4%B8%BE%E3%80%81%E6%A8%A1%E6%8B%9F%E4%B8%8E%E4%B8%89%E7%BA%A7%E5%86%B2%E5%88%BA.html" aria-label="打开课件 U15 枚举、模拟与三级冲刺"></a>
         <div class="id">U15 · Python 3 级</div>
         <div class="t">枚举、模拟与三级冲刺</div>
         <div class="s">把前四讲串成解题套路：枚举有范围，模拟按剧本，考试稳过线</div>
         <div class="m"><span><b>26</b> 页</span><span>·</span><span><b>40</b> 分钟</span><span>·</span><span><b>5</b> 道随堂题</span></div>
-      </a></div><div class="lv-head" data-lv="4">
+        <a class="uc-lab" href="labs/%E7%AC%AC3%E7%AB%A0_%E4%B8%89%E7%BA%A7%E5%86%B2%E5%88%BA/%E5%AE%9E%E8%AE%AD3-4_%E6%9E%9A%E4%B8%BE%E4%B8%8E%E6%A8%A1%E6%8B%9F.html" title="配套实训：实训 3-4 枚举与模拟"><span class="k">实训 3-4</span><span class="n">枚举与模拟</span></a>
+      </div></div><div class="lv-head" data-lv="4">
       <span class="lv-pill" style="color:#1D6FD0;background:rgba(47,107,255,.10);border:1px solid rgba(47,107,255,.30)">Python 4 级</span>
       <h2>四级 · 5 讲</h2>
       <span class="d">函数与作用域 · 参数传递 · 复合类型嵌套 · 递推 · 三大排序 · 文件读写与异常</span>
     </div>
-    <div class="cards" data-lv="4"><a class="uc" data-lv="4" data-text="%E5%87%BD%E6%95%B0%EF%BC%9A%E6%8A%8A%E4%B8%80%E6%AE%B5%E4%BB%A3%E7%A0%81%E6%89%93%E5%8C%85%E4%BB%8E%E3%80%8C%E5%A4%8D%E5%88%B6%E7%B2%98%E8%B4%B4%E3%80%8D%E5%8D%87%E7%BA%A7%E5%88%B0%E3%80%8C%E5%AE%9A%E4%B9%89%E4%B8%80%E6%AC%A1%E3%80%81%E5%88%B0%E5%A4%84%E8%B0%83%E7%94%A8%E3%80%8D%EF%BC%8C%E6%8A%8A%E5%87%BD%E6%95%B0%E7%9A%84%E6%AF%8F%E6%9D%A1%E8%A7%84%E5%88%99%E8%AE%B2%E6%B8%85%E6%A5%9A" href="decks/四级-函数与文件/U16%20%E5%87%BD%E6%95%B0%EF%BC%9A%E6%8A%8A%E4%B8%80%E6%AE%B5%E4%BB%A3%E7%A0%81%E6%89%93%E5%8C%85.html">
+    <div class="cards" data-lv="4"><div class="uc" data-lv="4" data-text="%E5%87%BD%E6%95%B0%EF%BC%9A%E6%8A%8A%E4%B8%80%E6%AE%B5%E4%BB%A3%E7%A0%81%E6%89%93%E5%8C%85%E4%BB%8E%E3%80%8C%E5%A4%8D%E5%88%B6%E7%B2%98%E8%B4%B4%E3%80%8D%E5%8D%87%E7%BA%A7%E5%88%B0%E3%80%8C%E5%AE%9A%E4%B9%89%E4%B8%80%E6%AC%A1%E3%80%81%E5%88%B0%E5%A4%84%E8%B0%83%E7%94%A8%E3%80%8D%EF%BC%8C%E6%8A%8A%E5%87%BD%E6%95%B0%E7%9A%84%E6%AF%8F%E6%9D%A1%E8%A7%84%E5%88%99%E8%AE%B2%E6%B8%85%E6%A5%9A%E5%87%BD%E6%95%B0%E5%B0%81%E8%A3%85">
+        <a class="uc-hit" href="decks/四级-函数与文件/U16%20%E5%87%BD%E6%95%B0%EF%BC%9A%E6%8A%8A%E4%B8%80%E6%AE%B5%E4%BB%A3%E7%A0%81%E6%89%93%E5%8C%85.html" aria-label="打开课件 U16 函数：把一段代码打包"></a>
         <div class="id">U16 · Python 4 级</div>
         <div class="t">函数：把一段代码打包</div>
         <div class="s">从「复制粘贴」升级到「定义一次、到处调用」，把函数的每条规则讲清楚</div>
         <div class="m"><span><b>26</b> 页</span><span>·</span><span><b>40</b> 分钟</span><span>·</span><span><b>5</b> 道随堂题</span></div>
-      </a><a class="uc" data-lv="4" data-text="%E4%BD%9C%E7%94%A8%E5%9F%9F%E4%B8%8E%E5%8F%82%E6%95%B0%E4%BC%A0%E9%80%92%E4%B8%BA%E4%BB%80%E4%B9%88%E5%87%BD%E6%95%B0%E9%87%8C%E7%9A%84%E5%8F%98%E9%87%8F%E6%9C%89%E6%97%B6%E6%94%B9%E5%BE%97%E5%8A%A8%E3%80%81%E6%9C%89%E6%97%B6%E6%94%B9%E4%B8%8D%E5%8A%A8%EF%BC%9F%E6%8A%8A%E3%80%8C%E6%88%BF%E9%97%B4%E9%87%8C%E7%9A%84%E7%81%AF%E3%80%8D%E5%92%8C%E3%80%8C%E5%85%B1%E4%BA%AB%E6%9C%AC%E5%AD%90%E3%80%8D%E8%AE%B2%E9%80%8F" href="decks/四级-函数与文件/U17%20%E4%BD%9C%E7%94%A8%E5%9F%9F%E4%B8%8E%E5%8F%82%E6%95%B0%E4%BC%A0%E9%80%92.html">
+        <a class="uc-lab" href="labs/%E7%AC%AC4%E7%AB%A0_%E5%9B%9B%E7%BA%A7%E6%A8%A1%E5%9D%97%E5%8C%96/%E5%AE%9E%E8%AE%AD4-1_%E5%87%BD%E6%95%B0%E5%B0%81%E8%A3%85.html" title="配套实训：实训 4-1 函数封装"><span class="k">实训 4-1</span><span class="n">函数封装</span></a>
+      </div><div class="uc" data-lv="4" data-text="%E4%BD%9C%E7%94%A8%E5%9F%9F%E4%B8%8E%E5%8F%82%E6%95%B0%E4%BC%A0%E9%80%92%E4%B8%BA%E4%BB%80%E4%B9%88%E5%87%BD%E6%95%B0%E9%87%8C%E7%9A%84%E5%8F%98%E9%87%8F%E6%9C%89%E6%97%B6%E6%94%B9%E5%BE%97%E5%8A%A8%E3%80%81%E6%9C%89%E6%97%B6%E6%94%B9%E4%B8%8D%E5%8A%A8%EF%BC%9F%E6%8A%8A%E3%80%8C%E6%88%BF%E9%97%B4%E9%87%8C%E7%9A%84%E7%81%AF%E3%80%8D%E5%92%8C%E3%80%8C%E5%85%B1%E4%BA%AB%E6%9C%AC%E5%AD%90%E3%80%8D%E8%AE%B2%E9%80%8F%E4%BD%9C%E7%94%A8%E5%9F%9F%E4%B8%8E%E5%8F%82%E6%95%B0%E4%BC%A0%E9%80%92">
+        <a class="uc-hit" href="decks/四级-函数与文件/U17%20%E4%BD%9C%E7%94%A8%E5%9F%9F%E4%B8%8E%E5%8F%82%E6%95%B0%E4%BC%A0%E9%80%92.html" aria-label="打开课件 U17 作用域与参数传递"></a>
         <div class="id">U17 · Python 4 级</div>
         <div class="t">作用域与参数传递</div>
         <div class="s">为什么函数里的变量有时改得动、有时改不动？把「房间里的灯」和「共享本子」讲透</div>
         <div class="m"><span><b>24</b> 页</span><span>·</span><span><b>40</b> 分钟</span><span>·</span><span><b>5</b> 道随堂题</span></div>
-      </a><a class="uc" data-lv="4" data-text="%E5%A4%8D%E5%90%88%E7%B1%BB%E5%9E%8B%E5%B5%8C%E5%A5%97%E4%B8%8E%E9%80%92%E6%8E%A8%E6%8A%8A%E5%88%97%E8%A1%A8%E5%92%8C%E5%AD%97%E5%85%B8%E6%90%AD%E6%88%90%E6%88%90%E7%BB%A9%E5%86%8C%EF%BC%8C%E5%86%8D%E7%94%A8%E5%A4%9A%E7%B1%B3%E8%AF%BA%E9%AA%A8%E7%89%8C%E5%BC%8F%E7%9A%84%E9%80%92%E6%8E%A8%E4%B8%80%E6%AD%A5%E6%AD%A5%E6%8E%A8%E5%87%BA%E7%AD%94%E6%A1%88" href="decks/四级-函数与文件/U18%20%E5%A4%8D%E5%90%88%E7%B1%BB%E5%9E%8B%E5%B5%8C%E5%A5%97%E4%B8%8E%E9%80%92%E6%8E%A8.html">
+        <a class="uc-lab" href="labs/%E7%AC%AC4%E7%AB%A0_%E5%9B%9B%E7%BA%A7%E6%A8%A1%E5%9D%97%E5%8C%96/%E5%AE%9E%E8%AE%AD4-2_%E4%BD%9C%E7%94%A8%E5%9F%9F%E4%B8%8E%E5%8F%82%E6%95%B0%E4%BC%A0%E9%80%92.html" title="配套实训：实训 4-2 作用域与参数传递"><span class="k">实训 4-2</span><span class="n">作用域与参数传递</span></a>
+      </div><div class="uc" data-lv="4" data-text="%E5%A4%8D%E5%90%88%E7%B1%BB%E5%9E%8B%E5%B5%8C%E5%A5%97%E4%B8%8E%E9%80%92%E6%8E%A8%E6%8A%8A%E5%88%97%E8%A1%A8%E5%92%8C%E5%AD%97%E5%85%B8%E6%90%AD%E6%88%90%E6%88%90%E7%BB%A9%E5%86%8C%EF%BC%8C%E5%86%8D%E7%94%A8%E5%A4%9A%E7%B1%B3%E8%AF%BA%E9%AA%A8%E7%89%8C%E5%BC%8F%E7%9A%84%E9%80%92%E6%8E%A8%E4%B8%80%E6%AD%A5%E6%AD%A5%E6%8E%A8%E5%87%BA%E7%AD%94%E6%A1%88%E5%A4%8D%E5%90%88%E5%B5%8C%E5%A5%97%E4%B8%8E%E9%80%92%E6%8E%A8">
+        <a class="uc-hit" href="decks/四级-函数与文件/U18%20%E5%A4%8D%E5%90%88%E7%B1%BB%E5%9E%8B%E5%B5%8C%E5%A5%97%E4%B8%8E%E9%80%92%E6%8E%A8.html" aria-label="打开课件 U18 复合类型嵌套与递推"></a>
         <div class="id">U18 · Python 4 级</div>
         <div class="t">复合类型嵌套与递推</div>
         <div class="s">把列表和字典搭成成绩册，再用多米诺骨牌式的递推一步步推出答案</div>
         <div class="m"><span><b>28</b> 页</span><span>·</span><span><b>40</b> 分钟</span><span>·</span><span><b>5</b> 道随堂题</span></div>
-      </a><a class="uc" data-lv="4" data-text="%E4%B8%89%E5%A4%A7%E6%8E%92%E5%BA%8F%E4%B8%8E%E7%A8%B3%E5%AE%9A%E6%80%A7%E5%86%92%E6%B3%A1%E3%80%81%E9%80%89%E6%8B%A9%E3%80%81%E6%8F%92%E5%85%A5%E4%B8%89%E7%A7%8D%E6%8E%92%E5%BA%8F%E5%85%A8%E9%83%A8%E6%89%8B%E5%86%99%E4%B8%80%E9%81%8D%EF%BC%8C%E5%86%8D%E5%AD%A6%E4%BC%9A%E5%88%A4%E6%96%AD%E3%80%8C%E7%A8%B3%E5%AE%9A%E3%80%8D%E8%BF%99%E4%BB%B6%E5%B0%8F%E4%BA%8B" href="decks/四级-函数与文件/U19%20%E4%B8%89%E5%A4%A7%E6%8E%92%E5%BA%8F%E4%B8%8E%E7%A8%B3%E5%AE%9A%E6%80%A7.html">
+        <a class="uc-lab" href="labs/%E7%AC%AC4%E7%AB%A0_%E5%9B%9B%E7%BA%A7%E6%A8%A1%E5%9D%97%E5%8C%96/%E5%AE%9E%E8%AE%AD4-3_%E5%A4%8D%E5%90%88%E5%B5%8C%E5%A5%97%E4%B8%8E%E9%80%92%E6%8E%A8.html" title="配套实训：实训 4-3 复合嵌套与递推"><span class="k">实训 4-3</span><span class="n">复合嵌套与递推</span></a>
+      </div><div class="uc" data-lv="4" data-text="%E4%B8%89%E5%A4%A7%E6%8E%92%E5%BA%8F%E4%B8%8E%E7%A8%B3%E5%AE%9A%E6%80%A7%E5%86%92%E6%B3%A1%E3%80%81%E9%80%89%E6%8B%A9%E3%80%81%E6%8F%92%E5%85%A5%E4%B8%89%E7%A7%8D%E6%8E%92%E5%BA%8F%E5%85%A8%E9%83%A8%E6%89%8B%E5%86%99%E4%B8%80%E9%81%8D%EF%BC%8C%E5%86%8D%E5%AD%A6%E4%BC%9A%E5%88%A4%E6%96%AD%E3%80%8C%E7%A8%B3%E5%AE%9A%E3%80%8D%E8%BF%99%E4%BB%B6%E5%B0%8F%E4%BA%8B%E6%8E%92%E5%BA%8F%E4%B8%8E%E6%96%87%E4%BB%B6%E8%AF%BB%E5%86%99">
+        <a class="uc-hit" href="decks/四级-函数与文件/U19%20%E4%B8%89%E5%A4%A7%E6%8E%92%E5%BA%8F%E4%B8%8E%E7%A8%B3%E5%AE%9A%E6%80%A7.html" aria-label="打开课件 U19 三大排序与稳定性"></a>
         <div class="id">U19 · Python 4 级</div>
         <div class="t">三大排序与稳定性</div>
         <div class="s">冒泡、选择、插入三种排序全部手写一遍，再学会判断「稳定」这件小事</div>
         <div class="m"><span><b>29</b> 页</span><span>·</span><span><b>40</b> 分钟</span><span>·</span><span><b>5</b> 道随堂题</span></div>
-      </a><a class="uc" data-lv="4" data-text="%E6%96%87%E4%BB%B6%E8%AF%BB%E5%86%99%E3%80%81%E5%BC%82%E5%B8%B8%E4%B8%8E%E5%9B%9B%E7%BA%A7%E5%86%B2%E5%88%BA%E8%AE%A9%E7%A8%8B%E5%BA%8F%E6%8A%8A%E6%95%B0%E6%8D%AE%E5%AD%98%E4%B8%8B%E6%9D%A5%EF%BC%8C%E7%BB%99%E6%84%8F%E5%A4%96%E5%87%86%E5%A4%87%E5%A5%BD%E9%80%80%E8%B7%AF%EF%BC%8C%E5%86%8D%E7%94%A8%E4%B8%80%E5%BC%A0%E6%B8%85%E5%8D%95%E6%94%B6%E5%AE%98%E5%9B%9B%E7%BA%A7" href="decks/四级-函数与文件/U20%20%E6%96%87%E4%BB%B6%E8%AF%BB%E5%86%99%E3%80%81%E5%BC%82%E5%B8%B8%E4%B8%8E%E5%9B%9B%E7%BA%A7%E5%86%B2%E5%88%BA.html">
+        <a class="uc-lab" href="labs/%E7%AC%AC4%E7%AB%A0_%E5%9B%9B%E7%BA%A7%E6%A8%A1%E5%9D%97%E5%8C%96/%E5%AE%9E%E8%AE%AD4-4_%E6%8E%92%E5%BA%8F%E4%B8%8E%E6%96%87%E4%BB%B6%E8%AF%BB%E5%86%99.html" title="配套实训：实训 4-4 排序与文件读写"><span class="k">实训 4-4</span><span class="n">排序与文件读写</span></a>
+      </div><div class="uc" data-lv="4" data-text="%E6%96%87%E4%BB%B6%E8%AF%BB%E5%86%99%E3%80%81%E5%BC%82%E5%B8%B8%E4%B8%8E%E5%9B%9B%E7%BA%A7%E5%86%B2%E5%88%BA%E8%AE%A9%E7%A8%8B%E5%BA%8F%E6%8A%8A%E6%95%B0%E6%8D%AE%E5%AD%98%E4%B8%8B%E6%9D%A5%EF%BC%8C%E7%BB%99%E6%84%8F%E5%A4%96%E5%87%86%E5%A4%87%E5%A5%BD%E9%80%80%E8%B7%AF%EF%BC%8C%E5%86%8D%E7%94%A8%E4%B8%80%E5%BC%A0%E6%B8%85%E5%8D%95%E6%94%B6%E5%AE%98%E5%9B%9B%E7%BA%A7%E6%8E%92%E5%BA%8F%E4%B8%8E%E6%96%87%E4%BB%B6%E8%AF%BB%E5%86%99">
+        <a class="uc-hit" href="decks/四级-函数与文件/U20%20%E6%96%87%E4%BB%B6%E8%AF%BB%E5%86%99%E3%80%81%E5%BC%82%E5%B8%B8%E4%B8%8E%E5%9B%9B%E7%BA%A7%E5%86%B2%E5%88%BA.html" aria-label="打开课件 U20 文件读写、异常与四级冲刺"></a>
         <div class="id">U20 · Python 4 级</div>
         <div class="t">文件读写、异常与四级冲刺</div>
         <div class="s">让程序把数据存下来，给意外准备好退路，再用一张清单收官四级</div>
         <div class="m"><span><b>30</b> 页</span><span>·</span><span><b>40</b> 分钟</span><span>·</span><span><b>5</b> 道随堂题</span></div>
-      </a></div><div class="stage-head"><b>进阶跃升</b><span>五至八级 · 数论、数据结构、图论与效率优化</span></div><div class="lv-head" data-lv="5">
+        <a class="uc-lab" href="labs/%E7%AC%AC4%E7%AB%A0_%E5%9B%9B%E7%BA%A7%E6%A8%A1%E5%9D%97%E5%8C%96/%E5%AE%9E%E8%AE%AD4-4_%E6%8E%92%E5%BA%8F%E4%B8%8E%E6%96%87%E4%BB%B6%E8%AF%BB%E5%86%99.html" title="配套实训：实训 4-4 排序与文件读写"><span class="k">实训 4-4</span><span class="n">排序与文件读写</span></a>
+      </div></div><div class="stage-head"><b>进阶跃升</b><span>五至八级 · 数论、数据结构、图论与效率优化</span></div><div class="lv-head" data-lv="5">
       <span class="lv-pill" style="color:#0E8C86;background:rgba(15,181,201,.12);border:1px solid rgba(15,181,201,.32)">Python 5 级</span>
       <h2>五级 · 5 讲</h2>
       <span class="d">初等数论 · 辗转相除 · 素数筛与唯一分解 · 二分查找与二分答案 · 递归分治 · 贪心 · 链表</span>
     </div>
-    <div class="cards" data-lv="5"><a class="uc" data-lv="5" data-text="%E5%88%9D%E7%AD%89%E6%95%B0%E8%AE%BA%EF%BC%9A%E6%95%B4%E9%99%A4%E4%B8%8E%E8%BE%97%E8%BD%AC%E7%9B%B8%E9%99%A4%E6%8A%8A%E4%B8%A4%E5%BC%A0%E7%BA%B8%E8%A3%81%E6%88%90%E5%90%8C%E6%A0%B7%E5%A4%A7%E7%9A%84%E6%AD%A3%E6%96%B9%E5%BD%A2%EF%BC%8C%E4%BB%8E%E6%95%B4%E9%99%A4%E4%B8%80%E8%B7%AF%E8%B5%B0%E5%88%B0%20gcd%20%E5%92%8C%20lcm" href="decks/五级-数论与算法/U21%20%E5%88%9D%E7%AD%89%E6%95%B0%E8%AE%BA%EF%BC%9A%E6%95%B4%E9%99%A4%E4%B8%8E%E8%BE%97%E8%BD%AC%E7%9B%B8%E9%99%A4.html">
+    <div class="cards" data-lv="5"><div class="uc" data-lv="5" data-text="%E5%88%9D%E7%AD%89%E6%95%B0%E8%AE%BA%EF%BC%9A%E6%95%B4%E9%99%A4%E4%B8%8E%E8%BE%97%E8%BD%AC%E7%9B%B8%E9%99%A4%E6%8A%8A%E4%B8%A4%E5%BC%A0%E7%BA%B8%E8%A3%81%E6%88%90%E5%90%8C%E6%A0%B7%E5%A4%A7%E7%9A%84%E6%AD%A3%E6%96%B9%E5%BD%A2%EF%BC%8C%E4%BB%8E%E6%95%B4%E9%99%A4%E4%B8%80%E8%B7%AF%E8%B5%B0%E5%88%B0%20gcd%20%E5%92%8C%20lcm%E7%BA%A6%E5%88%86%E5%99%A8%E4%B8%8E%E7%B4%A0%E6%95%B0%E8%A1%A8">
+        <a class="uc-hit" href="decks/五级-数论与算法/U21%20%E5%88%9D%E7%AD%89%E6%95%B0%E8%AE%BA%EF%BC%9A%E6%95%B4%E9%99%A4%E4%B8%8E%E8%BE%97%E8%BD%AC%E7%9B%B8%E9%99%A4.html" aria-label="打开课件 U21 初等数论：整除与辗转相除"></a>
         <div class="id">U21 · Python 5 级</div>
         <div class="t">初等数论：整除与辗转相除</div>
         <div class="s">把两张纸裁成同样大的正方形，从整除一路走到 gcd 和 lcm</div>
         <div class="m"><span><b>25</b> 页</span><span>·</span><span><b>40</b> 分钟</span><span>·</span><span><b>5</b> 道随堂题</span></div>
-      </a><a class="uc" data-lv="5" data-text="%E7%B4%A0%E6%95%B0%E7%AD%9B%E4%B8%8E%E5%94%AF%E4%B8%80%E5%88%86%E8%A7%A3%E5%AE%9A%E7%90%86%E7%94%A8%E7%AD%9B%E5%AD%90%E7%AD%9B%E8%B1%86%E5%AD%90%E6%89%BE%E5%87%BA%E4%B8%80%E6%AE%B5%E7%B4%A0%E6%95%B0%EF%BC%8C%E5%86%8D%E6%8A%8A%E6%95%B4%E6%95%B0%E6%8B%86%E6%88%90%E8%B4%A8%E6%95%B0%E8%BF%9E%E4%B9%98" href="decks/五级-数论与算法/U22%20%E7%B4%A0%E6%95%B0%E7%AD%9B%E4%B8%8E%E5%94%AF%E4%B8%80%E5%88%86%E8%A7%A3%E5%AE%9A%E7%90%86.html">
+        <a class="uc-lab" href="labs/%E7%AC%AC5%E7%AB%A0_%E4%BA%94%E7%BA%A7%E7%AE%97%E6%B3%95/%E5%AE%9E%E8%AE%AD5-1_%E7%BA%A6%E5%88%86%E5%99%A8%E4%B8%8E%E7%B4%A0%E6%95%B0%E8%A1%A8.html" title="配套实训：实训 5-1 约分器与素数表"><span class="k">实训 5-1</span><span class="n">约分器与素数表</span></a>
+      </div><div class="uc" data-lv="5" data-text="%E7%B4%A0%E6%95%B0%E7%AD%9B%E4%B8%8E%E5%94%AF%E4%B8%80%E5%88%86%E8%A7%A3%E5%AE%9A%E7%90%86%E7%94%A8%E7%AD%9B%E5%AD%90%E7%AD%9B%E8%B1%86%E5%AD%90%E6%89%BE%E5%87%BA%E4%B8%80%E6%AE%B5%E7%B4%A0%E6%95%B0%EF%BC%8C%E5%86%8D%E6%8A%8A%E6%95%B4%E6%95%B0%E6%8B%86%E6%88%90%E8%B4%A8%E6%95%B0%E8%BF%9E%E4%B9%98%E7%BA%A6%E5%88%86%E5%99%A8%E4%B8%8E%E7%B4%A0%E6%95%B0%E8%A1%A8">
+        <a class="uc-hit" href="decks/五级-数论与算法/U22%20%E7%B4%A0%E6%95%B0%E7%AD%9B%E4%B8%8E%E5%94%AF%E4%B8%80%E5%88%86%E8%A7%A3%E5%AE%9A%E7%90%86.html" aria-label="打开课件 U22 素数筛与唯一分解定理"></a>
         <div class="id">U22 · Python 5 级</div>
         <div class="t">素数筛与唯一分解定理</div>
         <div class="s">用筛子筛豆子找出一段素数，再把整数拆成质数连乘</div>
         <div class="m"><span><b>26</b> 页</span><span>·</span><span><b>40</b> 分钟</span><span>·</span><span><b>5</b> 道随堂题</span></div>
-      </a><a class="uc" data-lv="5" data-text="%E4%BA%8C%E5%88%86%E6%9F%A5%E6%89%BE%E4%B8%8E%E4%BA%8C%E5%88%86%E7%AD%94%E6%A1%88%E4%BB%8E%E7%8C%9C%E6%95%B0%E5%AD%97%E5%AD%A6%E4%BC%9A%E6%8A%98%E5%8D%8A%E6%9F%A5%E6%89%BE%EF%BC%8C%E5%86%8D%E7%94%A8%E5%8D%95%E8%B0%83%E6%80%A7%E6%8A%8A%E7%AD%94%E6%A1%88%E4%B8%80%E6%AD%A5%E6%AD%A5%E9%80%BC%E5%87%BA%E6%9D%A5" href="decks/五级-数论与算法/U23%20%E4%BA%8C%E5%88%86%E6%9F%A5%E6%89%BE%E4%B8%8E%E4%BA%8C%E5%88%86%E7%AD%94%E6%A1%88.html">
+        <a class="uc-lab" href="labs/%E7%AC%AC5%E7%AB%A0_%E4%BA%94%E7%BA%A7%E7%AE%97%E6%B3%95/%E5%AE%9E%E8%AE%AD5-1_%E7%BA%A6%E5%88%86%E5%99%A8%E4%B8%8E%E7%B4%A0%E6%95%B0%E8%A1%A8.html" title="配套实训：实训 5-1 约分器与素数表"><span class="k">实训 5-1</span><span class="n">约分器与素数表</span></a>
+      </div><div class="uc" data-lv="5" data-text="%E4%BA%8C%E5%88%86%E6%9F%A5%E6%89%BE%E4%B8%8E%E4%BA%8C%E5%88%86%E7%AD%94%E6%A1%88%E4%BB%8E%E7%8C%9C%E6%95%B0%E5%AD%97%E5%AD%A6%E4%BC%9A%E6%8A%98%E5%8D%8A%E6%9F%A5%E6%89%BE%EF%BC%8C%E5%86%8D%E7%94%A8%E5%8D%95%E8%B0%83%E6%80%A7%E6%8A%8A%E7%AD%94%E6%A1%88%E4%B8%80%E6%AD%A5%E6%AD%A5%E9%80%BC%E5%87%BA%E6%9D%A5%E4%BA%8C%E5%88%86%E6%9F%A5%E6%89%BE%E4%B8%8E%E4%BA%8C%E5%88%86%E7%AD%94%E6%A1%88">
+        <a class="uc-hit" href="decks/五级-数论与算法/U23%20%E4%BA%8C%E5%88%86%E6%9F%A5%E6%89%BE%E4%B8%8E%E4%BA%8C%E5%88%86%E7%AD%94%E6%A1%88.html" aria-label="打开课件 U23 二分查找与二分答案"></a>
         <div class="id">U23 · Python 5 级</div>
         <div class="t">二分查找与二分答案</div>
         <div class="s">从猜数字学会折半查找，再用单调性把答案一步步逼出来</div>
         <div class="m"><span><b>26</b> 页</span><span>·</span><span><b>40</b> 分钟</span><span>·</span><span><b>5</b> 道随堂题</span></div>
-      </a><a class="uc" data-lv="5" data-text="%E9%80%92%E5%BD%92%E4%B8%8E%E5%88%86%E6%B2%BB%E5%83%8F%E4%BF%84%E7%BD%97%E6%96%AF%E5%A5%97%E5%A8%83%E4%B8%80%E6%A0%B7%E5%B1%82%E5%B1%82%E8%B0%83%E7%94%A8%EF%BC%8C%E5%86%8D%E7%94%A8%E5%88%86%E6%B2%BB%E6%8A%8A%E5%A4%A7%E9%97%AE%E9%A2%98%E6%8B%86%E6%88%90%E5%B0%8F%E9%97%AE%E9%A2%98" href="decks/五级-数论与算法/U24%20%E9%80%92%E5%BD%92%E4%B8%8E%E5%88%86%E6%B2%BB.html">
+        <a class="uc-lab" href="labs/%E7%AC%AC5%E7%AB%A0_%E4%BA%94%E7%BA%A7%E7%AE%97%E6%B3%95/%E5%AE%9E%E8%AE%AD5-2_%E4%BA%8C%E5%88%86%E6%9F%A5%E6%89%BE%E4%B8%8E%E4%BA%8C%E5%88%86%E7%AD%94%E6%A1%88.html" title="配套实训：实训 5-2 二分查找与二分答案"><span class="k">实训 5-2</span><span class="n">二分查找与二分答案</span></a>
+      </div><div class="uc" data-lv="5" data-text="%E9%80%92%E5%BD%92%E4%B8%8E%E5%88%86%E6%B2%BB%E5%83%8F%E4%BF%84%E7%BD%97%E6%96%AF%E5%A5%97%E5%A8%83%E4%B8%80%E6%A0%B7%E5%B1%82%E5%B1%82%E8%B0%83%E7%94%A8%EF%BC%8C%E5%86%8D%E7%94%A8%E5%88%86%E6%B2%BB%E6%8A%8A%E5%A4%A7%E9%97%AE%E9%A2%98%E6%8B%86%E6%88%90%E5%B0%8F%E9%97%AE%E9%A2%98%E9%80%92%E5%BD%92%E4%B8%8E%E5%BD%92%E5%B9%B6%E6%8E%92%E5%BA%8F">
+        <a class="uc-hit" href="decks/五级-数论与算法/U24%20%E9%80%92%E5%BD%92%E4%B8%8E%E5%88%86%E6%B2%BB.html" aria-label="打开课件 U24 递归与分治"></a>
         <div class="id">U24 · Python 5 级</div>
         <div class="t">递归与分治</div>
         <div class="s">像俄罗斯套娃一样层层调用，再用分治把大问题拆成小问题</div>
         <div class="m"><span><b>27</b> 页</span><span>·</span><span><b>40</b> 分钟</span><span>·</span><span><b>5</b> 道随堂题</span></div>
-      </a><a class="uc" data-lv="5" data-text="%E8%B4%AA%E5%BF%83%E3%80%81%E5%A4%8D%E6%9D%82%E5%BA%A6%E4%B8%8E%E9%93%BE%E8%A1%A8%E4%BB%8E%E5%8F%AA%E9%A1%BE%E7%9C%BC%E5%89%8D%E7%9A%84%E8%B4%AA%E5%BF%83%E5%87%BA%E5%8F%91%EF%BC%8C%E7%90%86%E6%B8%85%E5%A4%8D%E6%9D%82%E5%BA%A6%E4%B8%8E%E9%93%BE%E8%A1%A8%EF%BC%8C%E6%9C%80%E5%90%8E%E5%86%B2%E5%88%BA%E4%BA%94%E7%BA%A7" href="decks/五级-数论与算法/U25%20%E8%B4%AA%E5%BF%83%E3%80%81%E5%A4%8D%E6%9D%82%E5%BA%A6%E4%B8%8E%E9%93%BE%E8%A1%A8.html">
+        <a class="uc-lab" href="labs/%E7%AC%AC5%E7%AB%A0_%E4%BA%94%E7%BA%A7%E7%AE%97%E6%B3%95/%E5%AE%9E%E8%AE%AD5-3_%E9%80%92%E5%BD%92%E4%B8%8E%E5%BD%92%E5%B9%B6%E6%8E%92%E5%BA%8F.html" title="配套实训：实训 5-3 递归与归并排序"><span class="k">实训 5-3</span><span class="n">递归与归并排序</span></a>
+      </div><div class="uc" data-lv="5" data-text="%E8%B4%AA%E5%BF%83%E3%80%81%E5%A4%8D%E6%9D%82%E5%BA%A6%E4%B8%8E%E9%93%BE%E8%A1%A8%E4%BB%8E%E5%8F%AA%E9%A1%BE%E7%9C%BC%E5%89%8D%E7%9A%84%E8%B4%AA%E5%BF%83%E5%87%BA%E5%8F%91%EF%BC%8C%E7%90%86%E6%B8%85%E5%A4%8D%E6%9D%82%E5%BA%A6%E4%B8%8E%E9%93%BE%E8%A1%A8%EF%BC%8C%E6%9C%80%E5%90%8E%E5%86%B2%E5%88%BA%E4%BA%94%E7%BA%A7%E8%B4%AA%E5%BF%83%E4%B8%8E%E9%93%BE%E8%A1%A8">
+        <a class="uc-hit" href="decks/五级-数论与算法/U25%20%E8%B4%AA%E5%BF%83%E3%80%81%E5%A4%8D%E6%9D%82%E5%BA%A6%E4%B8%8E%E9%93%BE%E8%A1%A8.html" aria-label="打开课件 U25 贪心、复杂度与链表"></a>
         <div class="id">U25 · Python 5 级</div>
         <div class="t">贪心、复杂度与链表</div>
         <div class="s">从只顾眼前的贪心出发，理清复杂度与链表，最后冲刺五级</div>
         <div class="m"><span><b>29</b> 页</span><span>·</span><span><b>40</b> 分钟</span><span>·</span><span><b>5</b> 道随堂题</span></div>
-      </a></div><div class="lv-head" data-lv="6">
+        <a class="uc-lab" href="labs/%E7%AC%AC5%E7%AB%A0_%E4%BA%94%E7%BA%A7%E7%AE%97%E6%B3%95/%E5%AE%9E%E8%AE%AD5-4_%E8%B4%AA%E5%BF%83%E4%B8%8E%E9%93%BE%E8%A1%A8.html" title="配套实训：实训 5-4 贪心与链表"><span class="k">实训 5-4</span><span class="n">贪心与链表</span></a>
+      </div></div><div class="lv-head" data-lv="6">
       <span class="lv-pill" style="color:#B0257A;background:rgba(216,64,148,.12);border:1px solid rgba(216,64,148,.30)">Python 6 级</span>
       <h2>六级 · 5 讲</h2>
       <span class="d">树与二叉树 · 哈夫曼编码 · DFS/BFS · 一维 DP 与 01 背包 · 栈队列 · 面向对象</span>
     </div>
-    <div class="cards" data-lv="6"><a class="uc" data-lv="6" data-text="%E6%A0%91%E4%B8%8E%E4%BA%8C%E5%8F%89%E6%A0%91%E7%9A%84%E9%81%8D%E5%8E%86%E4%BB%8E%E5%AE%B6%E8%B0%B1%E7%9C%8B%E6%87%82%E6%A0%91%EF%BC%8C%E7%94%A8%E4%B8%8B%E6%A0%87%E5%AD%98%E4%BA%8C%E5%8F%89%E6%A0%91%EF%BC%8C%E5%86%8D%E6%8A%8A%E5%89%8D%E4%B8%AD%E5%90%8E%E5%BA%8F%E5%92%8C%E5%B1%82%E5%BA%8F%E4%B8%80%E6%AC%A1%E8%B5%B0%E6%98%8E%E7%99%BD" href="decks/六级-数据结构/U26%20%E6%A0%91%E4%B8%8E%E4%BA%8C%E5%8F%89%E6%A0%91%E7%9A%84%E9%81%8D%E5%8E%86.html">
+    <div class="cards" data-lv="6"><div class="uc" data-lv="6" data-text="%E6%A0%91%E4%B8%8E%E4%BA%8C%E5%8F%89%E6%A0%91%E7%9A%84%E9%81%8D%E5%8E%86%E4%BB%8E%E5%AE%B6%E8%B0%B1%E7%9C%8B%E6%87%82%E6%A0%91%EF%BC%8C%E7%94%A8%E4%B8%8B%E6%A0%87%E5%AD%98%E4%BA%8C%E5%8F%89%E6%A0%91%EF%BC%8C%E5%86%8D%E6%8A%8A%E5%89%8D%E4%B8%AD%E5%90%8E%E5%BA%8F%E5%92%8C%E5%B1%82%E5%BA%8F%E4%B8%80%E6%AC%A1%E8%B5%B0%E6%98%8E%E7%99%BD%E4%BA%8C%E5%8F%89%E6%A0%91%E4%B8%8E%E4%B8%89%E7%A7%8D%E9%81%8D%E5%8E%86">
+        <a class="uc-hit" href="decks/六级-数据结构/U26%20%E6%A0%91%E4%B8%8E%E4%BA%8C%E5%8F%89%E6%A0%91%E7%9A%84%E9%81%8D%E5%8E%86.html" aria-label="打开课件 U26 树与二叉树的遍历"></a>
         <div class="id">U26 · Python 6 级</div>
         <div class="t">树与二叉树的遍历</div>
         <div class="s">从家谱看懂树，用下标存二叉树，再把前中后序和层序一次走明白</div>
         <div class="m"><span><b>29</b> 页</span><span>·</span><span><b>40</b> 分钟</span><span>·</span><span><b>5</b> 道随堂题</span></div>
-      </a><a class="uc" data-lv="6" data-text="%E4%BA%8C%E5%8F%89%E6%8E%92%E5%BA%8F%E6%A0%91%E3%80%81%E5%93%88%E5%A4%AB%E6%9B%BC%E4%B8%8E%E6%A0%BC%E9%9B%B7%E7%BC%96%E7%A0%81%E8%AE%A9%E6%A0%91%E6%8E%92%E5%A5%BD%E9%98%9F%E3%80%81%E8%AE%A9%E7%BC%96%E7%A0%81%E4%B8%8D%E6%B5%AA%E8%B4%B9%E3%80%81%E8%AE%A9%E7%9B%B8%E9%82%BB%E6%95%B0%E5%AD%97%E5%8F%AA%E5%B7%AE%E4%B8%80%E4%BD%8D" href="decks/六级-数据结构/U27%20%E4%BA%8C%E5%8F%89%E6%8E%92%E5%BA%8F%E6%A0%91%E3%80%81%E5%93%88%E5%A4%AB%E6%9B%BC%E4%B8%8E%E6%A0%BC%E9%9B%B7%E7%BC%96%E7%A0%81.html">
+        <a class="uc-lab" href="labs/%E7%AC%AC6%E7%AB%A0_%E5%85%AD%E7%BA%A7%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/%E5%AE%9E%E8%AE%AD6-1_%E4%BA%8C%E5%8F%89%E6%A0%91%E4%B8%8E%E4%B8%89%E7%A7%8D%E9%81%8D%E5%8E%86.html" title="配套实训：实训 6-1 二叉树与三种遍历"><span class="k">实训 6-1</span><span class="n">二叉树与三种遍历</span></a>
+      </div><div class="uc" data-lv="6" data-text="%E4%BA%8C%E5%8F%89%E6%8E%92%E5%BA%8F%E6%A0%91%E3%80%81%E5%93%88%E5%A4%AB%E6%9B%BC%E4%B8%8E%E6%A0%BC%E9%9B%B7%E7%BC%96%E7%A0%81%E8%AE%A9%E6%A0%91%E6%8E%92%E5%A5%BD%E9%98%9F%E3%80%81%E8%AE%A9%E7%BC%96%E7%A0%81%E4%B8%8D%E6%B5%AA%E8%B4%B9%E3%80%81%E8%AE%A9%E7%9B%B8%E9%82%BB%E6%95%B0%E5%AD%97%E5%8F%AA%E5%B7%AE%E4%B8%80%E4%BD%8D%E5%93%88%E5%A4%AB%E6%9B%BC%E7%BC%96%E7%A0%81%E4%B8%8E%E6%A0%BC%E9%9B%B7%E7%A0%81">
+        <a class="uc-hit" href="decks/六级-数据结构/U27%20%E4%BA%8C%E5%8F%89%E6%8E%92%E5%BA%8F%E6%A0%91%E3%80%81%E5%93%88%E5%A4%AB%E6%9B%BC%E4%B8%8E%E6%A0%BC%E9%9B%B7%E7%BC%96%E7%A0%81.html" aria-label="打开课件 U27 二叉排序树、哈夫曼与格雷编码"></a>
         <div class="id">U27 · Python 6 级</div>
         <div class="t">二叉排序树、哈夫曼与格雷编码</div>
         <div class="s">让树排好队、让编码不浪费、让相邻数字只差一位</div>
         <div class="m"><span><b>28</b> 页</span><span>·</span><span><b>40</b> 分钟</span><span>·</span><span><b>5</b> 道随堂题</span></div>
-      </a><a class="uc" data-lv="6" data-text="DFS%E3%80%81BFS%20%E4%B8%8E%E6%A0%88%E9%98%9F%E5%88%97%E7%94%A8%E5%8F%A0%E7%9B%98%E5%AD%90%E5%92%8C%E6%8E%92%E9%98%9F%E4%B9%B0%E5%A5%B6%E8%8C%B6%E7%9A%84%E6%80%9D%E8%B7%AF%EF%BC%8C%E6%8A%8A%E8%BF%B7%E5%AE%AB%E6%9C%80%E7%9F%AD%E8%B7%AF%E5%92%8C%E8%BF%9E%E9%80%9A%E5%9D%97%E8%B5%B0%E6%98%8E%E7%99%BD" href="decks/六级-数据结构/U28%20DFS%E3%80%81BFS%20%E4%B8%8E%E6%A0%88%E9%98%9F%E5%88%97.html">
+        <a class="uc-lab" href="labs/%E7%AC%AC6%E7%AB%A0_%E5%85%AD%E7%BA%A7%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/%E5%AE%9E%E8%AE%AD6-2_%E5%93%88%E5%A4%AB%E6%9B%BC%E7%BC%96%E7%A0%81%E4%B8%8E%E6%A0%BC%E9%9B%B7%E7%A0%81.html" title="配套实训：实训 6-2 哈夫曼编码与格雷码"><span class="k">实训 6-2</span><span class="n">哈夫曼编码与格雷码</span></a>
+      </div><div class="uc" data-lv="6" data-text="DFS%E3%80%81BFS%20%E4%B8%8E%E6%A0%88%E9%98%9F%E5%88%97%E7%94%A8%E5%8F%A0%E7%9B%98%E5%AD%90%E5%92%8C%E6%8E%92%E9%98%9F%E4%B9%B0%E5%A5%B6%E8%8C%B6%E7%9A%84%E6%80%9D%E8%B7%AF%EF%BC%8C%E6%8A%8A%E8%BF%B7%E5%AE%AB%E6%9C%80%E7%9F%AD%E8%B7%AF%E5%92%8C%E8%BF%9E%E9%80%9A%E5%9D%97%E8%B5%B0%E6%98%8E%E7%99%BDDFS%E4%B8%8EBFS%E8%B5%B0%E8%BF%B7%E5%AE%AB">
+        <a class="uc-hit" href="decks/六级-数据结构/U28%20DFS%E3%80%81BFS%20%E4%B8%8E%E6%A0%88%E9%98%9F%E5%88%97.html" aria-label="打开课件 U28 DFS、BFS 与栈队列"></a>
         <div class="id">U28 · Python 6 级</div>
         <div class="t">DFS、BFS 与栈队列</div>
         <div class="s">用叠盘子和排队买奶茶的思路，把迷宫最短路和连通块走明白</div>
         <div class="m"><span><b>29</b> 页</span><span>·</span><span><b>40</b> 分钟</span><span>·</span><span><b>5</b> 道随堂题</span></div>
-      </a><a class="uc" data-lv="6" data-text="%E4%B8%80%E7%BB%B4%20DP%20%E4%B8%8E%2001%20%E8%83%8C%E5%8C%85%E6%8A%8A%E7%AE%97%E8%BF%87%E7%9A%84%E7%AD%94%E6%A1%88%E8%AE%B0%E5%9C%A8%E8%B4%A6%E6%9C%AC%E4%B8%8A%EF%BC%8C%E7%88%AC%E6%A5%BC%E6%A2%AF%E3%80%81%E6%89%93%E5%AE%B6%E5%8A%AB%E8%88%8D%E3%80%8101%20%E8%83%8C%E5%8C%85%E4%B8%80%E9%80%9A%E7%99%BE%E9%80%9A" href="decks/六级-数据结构/U29%20%E4%B8%80%E7%BB%B4%20DP%20%E4%B8%8E%2001%20%E8%83%8C%E5%8C%85.html">
+        <a class="uc-lab" href="labs/%E7%AC%AC6%E7%AB%A0_%E5%85%AD%E7%BA%A7%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/%E5%AE%9E%E8%AE%AD6-3_DFS%E4%B8%8EBFS%E8%B5%B0%E8%BF%B7%E5%AE%AB.html" title="配套实训：实训 6-3 DFS与BFS走迷宫"><span class="k">实训 6-3</span><span class="n">DFS与BFS走迷宫</span></a>
+      </div><div class="uc" data-lv="6" data-text="%E4%B8%80%E7%BB%B4%20DP%20%E4%B8%8E%2001%20%E8%83%8C%E5%8C%85%E6%8A%8A%E7%AE%97%E8%BF%87%E7%9A%84%E7%AD%94%E6%A1%88%E8%AE%B0%E5%9C%A8%E8%B4%A6%E6%9C%AC%E4%B8%8A%EF%BC%8C%E7%88%AC%E6%A5%BC%E6%A2%AF%E3%80%81%E6%89%93%E5%AE%B6%E5%8A%AB%E8%88%8D%E3%80%8101%20%E8%83%8C%E5%8C%85%E4%B8%80%E9%80%9A%E7%99%BE%E9%80%9A01%E8%83%8C%E5%8C%85%E4%B8%8E%E6%A0%88%E9%98%9F%E5%88%97">
+        <a class="uc-hit" href="decks/六级-数据结构/U29%20%E4%B8%80%E7%BB%B4%20DP%20%E4%B8%8E%2001%20%E8%83%8C%E5%8C%85.html" aria-label="打开课件 U29 一维 DP 与 01 背包"></a>
         <div class="id">U29 · Python 6 级</div>
         <div class="t">一维 DP 与 01 背包</div>
         <div class="s">把算过的答案记在账本上，爬楼梯、打家劫舍、01 背包一通百通</div>
         <div class="m"><span><b>28</b> 页</span><span>·</span><span><b>40</b> 分钟</span><span>·</span><span><b>5</b> 道随堂题</span></div>
-      </a><a class="uc" data-lv="6" data-text="%E9%9D%A2%E5%90%91%E5%AF%B9%E8%B1%A1%E4%B8%8E%E5%85%AD%E7%BA%A7%E5%86%B2%E5%88%BA%E7%94%A8%E6%A8%A1%E5%85%B7%E9%80%A0%E5%AF%B9%E8%B1%A1%EF%BC%8C%E6%8A%8A%E7%B1%BB%E3%80%81%E7%BB%A7%E6%89%BF%E3%80%81%E5%A4%9A%E6%80%81%E7%BB%83%E7%86%9F%EF%BC%8C%E5%86%8D%E5%B8%A6%E7%9D%80%E6%B8%85%E5%8D%95%E5%86%B2%E5%88%BA%E5%85%AD%E7%BA%A7" href="decks/六级-数据结构/U30%20%E9%9D%A2%E5%90%91%E5%AF%B9%E8%B1%A1%E4%B8%8E%E5%85%AD%E7%BA%A7%E5%86%B2%E5%88%BA.html">
+        <a class="uc-lab" href="labs/%E7%AC%AC6%E7%AB%A0_%E5%85%AD%E7%BA%A7%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/%E5%AE%9E%E8%AE%AD6-4_01%E8%83%8C%E5%8C%85%E4%B8%8E%E6%A0%88%E9%98%9F%E5%88%97.html" title="配套实训：实训 6-4 01背包与栈队列"><span class="k">实训 6-4</span><span class="n">01背包与栈队列</span></a>
+      </div><div class="uc" data-lv="6" data-text="%E9%9D%A2%E5%90%91%E5%AF%B9%E8%B1%A1%E4%B8%8E%E5%85%AD%E7%BA%A7%E5%86%B2%E5%88%BA%E7%94%A8%E6%A8%A1%E5%85%B7%E9%80%A0%E5%AF%B9%E8%B1%A1%EF%BC%8C%E6%8A%8A%E7%B1%BB%E3%80%81%E7%BB%A7%E6%89%BF%E3%80%81%E5%A4%9A%E6%80%81%E7%BB%83%E7%86%9F%EF%BC%8C%E5%86%8D%E5%B8%A6%E7%9D%80%E6%B8%85%E5%8D%95%E5%86%B2%E5%88%BA%E5%85%AD%E7%BA%A7%E6%9C%AC%E8%AE%B2%E4%BB%A5%E8%AF%86%E8%AE%B0%E4%B8%BA%E4%B8%BB%EF%BC%8C%E5%8E%BB%E6%80%BB%E7%9B%AE%E5%BD%95%E6%8C%91">
+        <a class="uc-hit" href="decks/六级-数据结构/U30%20%E9%9D%A2%E5%90%91%E5%AF%B9%E8%B1%A1%E4%B8%8E%E5%85%AD%E7%BA%A7%E5%86%B2%E5%88%BA.html" aria-label="打开课件 U30 面向对象与六级冲刺"></a>
         <div class="id">U30 · Python 6 级</div>
         <div class="t">面向对象与六级冲刺</div>
         <div class="s">用模具造对象，把类、继承、多态练熟，再带着清单冲刺六级</div>
         <div class="m"><span><b>29</b> 页</span><span>·</span><span><b>40</b> 分钟</span><span>·</span><span><b>5</b> 道随堂题</span></div>
-      </a></div><div class="lv-head" data-lv="7">
+        <a class="uc-lab empty" href="labs/index.html" title="配套实训：实训目录 本讲以识记为主，去总目录挑"><span class="k">实训目录</span><span class="n">本讲以识记为主，去总目录挑</span></a>
+      </div></div><div class="lv-head" data-lv="7">
       <span class="lv-pill" style="color:#8A6A00;background:rgba(191,124,0,.13);border:1px solid rgba(191,124,0,.32)">Python 7 级</span>
       <h2>七级 · 5 讲</h2>
       <span class="d">数学库函数 · 二维 DP 与最值优化 · LIS/LCS · 图的遍历与泛洪 · 哈希表</span>
     </div>
-    <div class="cards" data-lv="7"><a class="uc" data-lv="7" data-text="%E6%95%B0%E5%AD%A6%E5%BA%93%E5%B8%B8%E7%94%A8%E5%87%BD%E6%95%B0%E6%8A%8A%E8%A7%92%E5%BA%A6%E6%8D%A2%E6%88%90%E5%BC%A7%E5%BA%A6%EF%BC%8C%E6%8A%8A%E5%AF%B9%E6%95%B0%E6%8C%87%E6%95%B0%E8%AE%A4%E6%B8%85%EF%BC%8C%E5%86%8D%E5%AD%A6%E4%BC%9A%E5%92%8C%E6%B5%AE%E7%82%B9%E8%AF%AF%E5%B7%AE%E7%9B%B8%E5%A4%84" href="decks/七级-图论与动态规划/U31%20%E6%95%B0%E5%AD%A6%E5%BA%93%E5%B8%B8%E7%94%A8%E5%87%BD%E6%95%B0.html">
+    <div class="cards" data-lv="7"><div class="uc" data-lv="7" data-text="%E6%95%B0%E5%AD%A6%E5%BA%93%E5%B8%B8%E7%94%A8%E5%87%BD%E6%95%B0%E6%8A%8A%E8%A7%92%E5%BA%A6%E6%8D%A2%E6%88%90%E5%BC%A7%E5%BA%A6%EF%BC%8C%E6%8A%8A%E5%AF%B9%E6%95%B0%E6%8C%87%E6%95%B0%E8%AE%A4%E6%B8%85%EF%BC%8C%E5%86%8D%E5%AD%A6%E4%BC%9A%E5%92%8C%E6%B5%AE%E7%82%B9%E8%AF%AF%E5%B7%AE%E7%9B%B8%E5%A4%84%E6%95%B0%E5%AD%A6%E5%BA%93%E4%B8%8E%E5%87%A0%E4%BD%95%E8%AE%A1%E7%AE%97">
+        <a class="uc-hit" href="decks/七级-图论与动态规划/U31%20%E6%95%B0%E5%AD%A6%E5%BA%93%E5%B8%B8%E7%94%A8%E5%87%BD%E6%95%B0.html" aria-label="打开课件 U31 数学库常用函数"></a>
         <div class="id">U31 · Python 7 级</div>
         <div class="t">数学库常用函数</div>
         <div class="s">把角度换成弧度，把对数指数认清，再学会和浮点误差相处</div>
         <div class="m"><span><b>25</b> 页</span><span>·</span><span><b>40</b> 分钟</span><span>·</span><span><b>5</b> 道随堂题</span></div>
-      </a><a class="uc" data-lv="7" data-text="%E4%BA%8C%E7%BB%B4%E5%8A%A8%E6%80%81%E8%A7%84%E5%88%92%E7%94%A8%E4%B8%80%E5%BC%A0%E4%BA%8C%E7%BB%B4%E8%A1%A8%E7%BB%9F%E8%AE%A1%E8%B5%B0%E6%A0%BC%E5%AD%90%E7%9A%84%E8%B7%AF%E7%BA%BF%EF%BC%8C%E5%86%8D%E5%A1%AB%E4%B8%89%E8%A7%92%E5%BD%A2%E5%92%8C%E5%9B%9E%E6%96%87%E4%B8%B2" href="decks/七级-图论与动态规划/U32%20%E4%BA%8C%E7%BB%B4%E5%8A%A8%E6%80%81%E8%A7%84%E5%88%92.html">
+        <a class="uc-lab" href="labs/%E7%AC%AC7%E7%AB%A0_%E4%B8%83%E7%BA%A7%E5%9B%BE%E8%AE%BA%E4%B8%8EDP/%E5%AE%9E%E8%AE%AD7-1_%E6%95%B0%E5%AD%A6%E5%BA%93%E4%B8%8E%E5%87%A0%E4%BD%95%E8%AE%A1%E7%AE%97.html" title="配套实训：实训 7-1 数学库与几何计算"><span class="k">实训 7-1</span><span class="n">数学库与几何计算</span></a>
+      </div><div class="uc" data-lv="7" data-text="%E4%BA%8C%E7%BB%B4%E5%8A%A8%E6%80%81%E8%A7%84%E5%88%92%E7%94%A8%E4%B8%80%E5%BC%A0%E4%BA%8C%E7%BB%B4%E8%A1%A8%E7%BB%9F%E8%AE%A1%E8%B5%B0%E6%A0%BC%E5%AD%90%E7%9A%84%E8%B7%AF%E7%BA%BF%EF%BC%8C%E5%86%8D%E5%A1%AB%E4%B8%89%E8%A7%92%E5%BD%A2%E5%92%8C%E5%9B%9E%E6%96%87%E4%B8%B2%E4%BA%8C%E7%BB%B4DP%E8%B5%B0%E6%A0%BC%E5%AD%90">
+        <a class="uc-hit" href="decks/七级-图论与动态规划/U32%20%E4%BA%8C%E7%BB%B4%E5%8A%A8%E6%80%81%E8%A7%84%E5%88%92.html" aria-label="打开课件 U32 二维动态规划"></a>
         <div class="id">U32 · Python 7 级</div>
         <div class="t">二维动态规划</div>
         <div class="s">用一张二维表统计走格子的路线，再填三角形和回文串</div>
         <div class="m"><span><b>25</b> 页</span><span>·</span><span><b>40</b> 分钟</span><span>·</span><span><b>5</b> 道随堂题</span></div>
-      </a><a class="uc" data-lv="7" data-text="LIS%E3%80%81LCS%20%E4%B8%8E%E6%BB%9A%E5%8A%A8%E6%95%B0%E7%BB%84%E4%BB%8E%E6%9C%80%E9%95%BF%E4%B8%8A%E5%8D%87%E5%AD%90%E5%BA%8F%E5%88%97%E5%88%B0%E6%9C%80%E9%95%BF%E5%85%AC%E5%85%B1%E5%AD%90%E5%BA%8F%E5%88%97%EF%BC%8C%E5%86%8D%E6%8A%8A%E4%BA%8C%E7%BB%B4%E8%A1%A8%E5%8E%8B%E6%88%90%E4%B8%80%E8%A1%8C" href="decks/七级-图论与动态规划/U33%20LIS%E3%80%81LCS%20%E4%B8%8E%E6%BB%9A%E5%8A%A8%E6%95%B0%E7%BB%84.html">
+        <a class="uc-lab" href="labs/%E7%AC%AC7%E7%AB%A0_%E4%B8%83%E7%BA%A7%E5%9B%BE%E8%AE%BA%E4%B8%8EDP/%E5%AE%9E%E8%AE%AD7-2_%E4%BA%8C%E7%BB%B4DP%E8%B5%B0%E6%A0%BC%E5%AD%90.html" title="配套实训：实训 7-2 二维DP走格子"><span class="k">实训 7-2</span><span class="n">二维DP走格子</span></a>
+      </div><div class="uc" data-lv="7" data-text="LIS%E3%80%81LCS%20%E4%B8%8E%E6%BB%9A%E5%8A%A8%E6%95%B0%E7%BB%84%E4%BB%8E%E6%9C%80%E9%95%BF%E4%B8%8A%E5%8D%87%E5%AD%90%E5%BA%8F%E5%88%97%E5%88%B0%E6%9C%80%E9%95%BF%E5%85%AC%E5%85%B1%E5%AD%90%E5%BA%8F%E5%88%97%EF%BC%8C%E5%86%8D%E6%8A%8A%E4%BA%8C%E7%BB%B4%E8%A1%A8%E5%8E%8B%E6%88%90%E4%B8%80%E8%A1%8CLIS%E4%B8%8ELCS">
+        <a class="uc-hit" href="decks/七级-图论与动态规划/U33%20LIS%E3%80%81LCS%20%E4%B8%8E%E6%BB%9A%E5%8A%A8%E6%95%B0%E7%BB%84.html" aria-label="打开课件 U33 LIS、LCS 与滚动数组"></a>
         <div class="id">U33 · Python 7 级</div>
         <div class="t">LIS、LCS 与滚动数组</div>
         <div class="s">从最长上升子序列到最长公共子序列，再把二维表压成一行</div>
         <div class="m"><span><b>26</b> 页</span><span>·</span><span><b>40</b> 分钟</span><span>·</span><span><b>5</b> 道随堂题</span></div>
-      </a><a class="uc" data-lv="7" data-text="%E5%9B%BE%E7%9A%84%E5%AE%9A%E4%B9%89%E3%80%81%E5%AD%98%E5%82%A8%E4%B8%8E%E9%81%8D%E5%8E%86%E6%8A%8A%E7%82%B9%E5%92%8C%E7%BA%BF%E7%94%BB%E6%88%90%E5%9B%BE%EF%BC%8C%E7%94%A8%E4%B8%A4%E7%A7%8D%E8%A1%A8%E5%AD%98%E4%B8%8B%E6%9D%A5%EF%BC%8C%E5%86%8D%E8%AE%A9%20DFS%20%E5%92%8C%20BFS%20%E8%B5%B0%E4%B8%80%E9%81%8D" href="decks/七级-图论与动态规划/U34%20%E5%9B%BE%E7%9A%84%E5%AE%9A%E4%B9%89%E3%80%81%E5%AD%98%E5%82%A8%E4%B8%8E%E9%81%8D%E5%8E%86.html">
+        <a class="uc-lab" href="labs/%E7%AC%AC7%E7%AB%A0_%E4%B8%83%E7%BA%A7%E5%9B%BE%E8%AE%BA%E4%B8%8EDP/%E5%AE%9E%E8%AE%AD7-3_LIS%E4%B8%8ELCS.html" title="配套实训：实训 7-3 LIS与LCS"><span class="k">实训 7-3</span><span class="n">LIS与LCS</span></a>
+      </div><div class="uc" data-lv="7" data-text="%E5%9B%BE%E7%9A%84%E5%AE%9A%E4%B9%89%E3%80%81%E5%AD%98%E5%82%A8%E4%B8%8E%E9%81%8D%E5%8E%86%E6%8A%8A%E7%82%B9%E5%92%8C%E7%BA%BF%E7%94%BB%E6%88%90%E5%9B%BE%EF%BC%8C%E7%94%A8%E4%B8%A4%E7%A7%8D%E8%A1%A8%E5%AD%98%E4%B8%8B%E6%9D%A5%EF%BC%8C%E5%86%8D%E8%AE%A9%20DFS%20%E5%92%8C%20BFS%20%E8%B5%B0%E4%B8%80%E9%81%8D%E5%9B%BE%E7%9A%84%E9%81%8D%E5%8E%86%E4%B8%8E%E5%93%88%E5%B8%8C%E8%A1%A8">
+        <a class="uc-hit" href="decks/七级-图论与动态规划/U34%20%E5%9B%BE%E7%9A%84%E5%AE%9A%E4%B9%89%E3%80%81%E5%AD%98%E5%82%A8%E4%B8%8E%E9%81%8D%E5%8E%86.html" aria-label="打开课件 U34 图的定义、存储与遍历"></a>
         <div class="id">U34 · Python 7 级</div>
         <div class="t">图的定义、存储与遍历</div>
         <div class="s">把点和线画成图，用两种表存下来，再让 DFS 和 BFS 走一遍</div>
         <div class="m"><span><b>28</b> 页</span><span>·</span><span><b>40</b> 分钟</span><span>·</span><span><b>5</b> 道随堂题</span></div>
-      </a><a class="uc" data-lv="7" data-text="%E5%93%88%E5%B8%8C%E8%A1%A8%E4%B8%8E%E4%B8%83%E7%BA%A7%E5%86%B2%E5%88%BA%E5%83%8F%E6%8C%89%E7%BC%96%E5%8F%B7%E6%89%BE%E4%B9%A6%E6%9E%B6%E4%B8%80%E6%A0%B7%E6%9F%A5%E6%95%B0%E6%8D%AE%EF%BC%8C%E5%86%8D%E7%94%A8%E7%9C%9F%E9%A2%98%E5%92%8C%E6%B8%85%E5%8D%95%E5%86%B2%E5%88%BA%E4%B8%83%E7%BA%A7" href="decks/七级-图论与动态规划/U35%20%E5%93%88%E5%B8%8C%E8%A1%A8%E4%B8%8E%E4%B8%83%E7%BA%A7%E5%86%B2%E5%88%BA.html">
+        <a class="uc-lab" href="labs/%E7%AC%AC7%E7%AB%A0_%E4%B8%83%E7%BA%A7%E5%9B%BE%E8%AE%BA%E4%B8%8EDP/%E5%AE%9E%E8%AE%AD7-4_%E5%9B%BE%E7%9A%84%E9%81%8D%E5%8E%86%E4%B8%8E%E5%93%88%E5%B8%8C%E8%A1%A8.html" title="配套实训：实训 7-4 图的遍历与哈希表"><span class="k">实训 7-4</span><span class="n">图的遍历与哈希表</span></a>
+      </div><div class="uc" data-lv="7" data-text="%E5%93%88%E5%B8%8C%E8%A1%A8%E4%B8%8E%E4%B8%83%E7%BA%A7%E5%86%B2%E5%88%BA%E5%83%8F%E6%8C%89%E7%BC%96%E5%8F%B7%E6%89%BE%E4%B9%A6%E6%9E%B6%E4%B8%80%E6%A0%B7%E6%9F%A5%E6%95%B0%E6%8D%AE%EF%BC%8C%E5%86%8D%E7%94%A8%E7%9C%9F%E9%A2%98%E5%92%8C%E6%B8%85%E5%8D%95%E5%86%B2%E5%88%BA%E4%B8%83%E7%BA%A7%E5%9B%BE%E7%9A%84%E9%81%8D%E5%8E%86%E4%B8%8E%E5%93%88%E5%B8%8C%E8%A1%A8">
+        <a class="uc-hit" href="decks/七级-图论与动态规划/U35%20%E5%93%88%E5%B8%8C%E8%A1%A8%E4%B8%8E%E4%B8%83%E7%BA%A7%E5%86%B2%E5%88%BA.html" aria-label="打开课件 U35 哈希表与七级冲刺"></a>
         <div class="id">U35 · Python 7 级</div>
         <div class="t">哈希表与七级冲刺</div>
         <div class="s">像按编号找书架一样查数据，再用真题和清单冲刺七级</div>
         <div class="m"><span><b>29</b> 页</span><span>·</span><span><b>40</b> 分钟</span><span>·</span><span><b>5</b> 道随堂题</span></div>
-      </a></div><div class="lv-head" data-lv="8">
+        <a class="uc-lab" href="labs/%E7%AC%AC7%E7%AB%A0_%E4%B8%83%E7%BA%A7%E5%9B%BE%E8%AE%BA%E4%B8%8EDP/%E5%AE%9E%E8%AE%AD7-4_%E5%9B%BE%E7%9A%84%E9%81%8D%E5%8E%86%E4%B8%8E%E5%93%88%E5%B8%8C%E8%A1%A8.html" title="配套实训：实训 7-4 图的遍历与哈希表"><span class="k">实训 7-4</span><span class="n">图的遍历与哈希表</span></a>
+      </div></div><div class="lv-head" data-lv="8">
       <span class="lv-pill" style="color:#A32B2B;background:rgba(200,50,50,.11);border:1px solid rgba(200,50,50,.30)">Python 8 级</span>
       <h2>八级 · 5 讲</h2>
       <span class="d">计数原理与排列组合 · 杨辉三角 · 倍增法 · 平面几何 · 最小生成树 · 单源最短路 · 时空优化</span>
     </div>
-    <div class="cards" data-lv="8"><a class="uc" data-lv="8" data-text="%E8%AE%A1%E6%95%B0%E5%8E%9F%E7%90%86%E4%B8%8E%E6%8E%92%E5%88%97%E7%BB%84%E5%90%88%E4%BB%8E%E7%BB%84%E9%98%9F%E4%B8%8E%E9%80%89%E4%BA%BA%E5%AD%A6%E8%AE%A1%E6%95%B0%EF%BC%8C%E5%86%8D%E7%94%A8%E5%AE%B9%E6%96%A5%E5%92%8C%E5%8F%96%E6%A8%A1%E6%90%9E%E5%AE%9A%E5%85%AB%E7%BA%A7%E7%BB%84%E5%90%88%E9%A2%98" href="decks/八级-综合算法/U36%20%E8%AE%A1%E6%95%B0%E5%8E%9F%E7%90%86%E4%B8%8E%E6%8E%92%E5%88%97%E7%BB%84%E5%90%88.html">
+    <div class="cards" data-lv="8"><div class="uc" data-lv="8" data-text="%E8%AE%A1%E6%95%B0%E5%8E%9F%E7%90%86%E4%B8%8E%E6%8E%92%E5%88%97%E7%BB%84%E5%90%88%E4%BB%8E%E7%BB%84%E9%98%9F%E4%B8%8E%E9%80%89%E4%BA%BA%E5%AD%A6%E8%AE%A1%E6%95%B0%EF%BC%8C%E5%86%8D%E7%94%A8%E5%AE%B9%E6%96%A5%E5%92%8C%E5%8F%96%E6%A8%A1%E6%90%9E%E5%AE%9A%E5%85%AB%E7%BA%A7%E7%BB%84%E5%90%88%E9%A2%98%E6%8E%92%E5%88%97%E7%BB%84%E5%90%88%E4%B8%8E%E6%9D%A8%E8%BE%89%E4%B8%89%E8%A7%92">
+        <a class="uc-hit" href="decks/八级-综合算法/U36%20%E8%AE%A1%E6%95%B0%E5%8E%9F%E7%90%86%E4%B8%8E%E6%8E%92%E5%88%97%E7%BB%84%E5%90%88.html" aria-label="打开课件 U36 计数原理与排列组合"></a>
         <div class="id">U36 · Python 8 级</div>
         <div class="t">计数原理与排列组合</div>
         <div class="s">从组队与选人学计数，再用容斥和取模搞定八级组合题</div>
         <div class="m"><span><b>27</b> 页</span><span>·</span><span><b>40</b> 分钟</span><span>·</span><span><b>5</b> 道随堂题</span></div>
-      </a><a class="uc" data-lv="8" data-text="%E6%9D%A8%E8%BE%89%E4%B8%89%E8%A7%92%E4%B8%8E%E5%80%8D%E5%A2%9E%E6%B3%95%E4%B8%80%E8%A1%8C%E5%85%AC%E5%BC%8F%E9%95%BF%E5%87%BA%E6%95%B4%E5%BC%A0%E4%B8%89%E8%A7%92%EF%BC%8C%E5%86%8D%E7%94%A8%E4%BA%8C%E8%BF%9B%E5%88%B6%E6%8B%86%E5%88%86%E6%8A%8A%E6%8C%87%E6%95%B0%E7%AE%97%E5%BF%AB" href="decks/八级-综合算法/U37%20%E6%9D%A8%E8%BE%89%E4%B8%89%E8%A7%92%E4%B8%8E%E5%80%8D%E5%A2%9E%E6%B3%95.html">
+        <a class="uc-lab" href="labs/%E7%AC%AC8%E7%AB%A0_%E5%85%AB%E7%BA%A7%E7%BB%BC%E5%90%88/%E5%AE%9E%E8%AE%AD8-1_%E6%8E%92%E5%88%97%E7%BB%84%E5%90%88%E4%B8%8E%E6%9D%A8%E8%BE%89%E4%B8%89%E8%A7%92.html" title="配套实训：实训 8-1 排列组合与杨辉三角"><span class="k">实训 8-1</span><span class="n">排列组合与杨辉三角</span></a>
+      </div><div class="uc" data-lv="8" data-text="%E6%9D%A8%E8%BE%89%E4%B8%89%E8%A7%92%E4%B8%8E%E5%80%8D%E5%A2%9E%E6%B3%95%E4%B8%80%E8%A1%8C%E5%85%AC%E5%BC%8F%E9%95%BF%E5%87%BA%E6%95%B4%E5%BC%A0%E4%B8%89%E8%A7%92%EF%BC%8C%E5%86%8D%E7%94%A8%E4%BA%8C%E8%BF%9B%E5%88%B6%E6%8B%86%E5%88%86%E6%8A%8A%E6%8C%87%E6%95%B0%E7%AE%97%E5%BF%AB%E5%80%8D%E5%A2%9E%E4%B8%8E%E5%BF%AB%E9%80%9F%E5%B9%82">
+        <a class="uc-hit" href="decks/八级-综合算法/U37%20%E6%9D%A8%E8%BE%89%E4%B8%89%E8%A7%92%E4%B8%8E%E5%80%8D%E5%A2%9E%E6%B3%95.html" aria-label="打开课件 U37 杨辉三角与倍增法"></a>
         <div class="id">U37 · Python 8 级</div>
         <div class="t">杨辉三角与倍增法</div>
         <div class="s">一行公式长出整张三角，再用二进制拆分把指数算快</div>
         <div class="m"><span><b>27</b> 页</span><span>·</span><span><b>40</b> 分钟</span><span>·</span><span><b>5</b> 道随堂题</span></div>
-      </a><a class="uc" data-lv="8" data-text="%E4%BB%A3%E6%95%B0%E4%B8%8E%E5%B9%B3%E9%9D%A2%E5%87%A0%E4%BD%95%E7%94%A8%E6%96%B9%E7%A8%8B%E5%92%8C%E5%9D%90%E6%A0%87%E8%A1%A5%E9%BD%90%E5%85%AB%E7%BA%A7%E6%95%B0%E5%AD%A6%E5%B7%A5%E5%85%B7%EF%BC%8C%E9%A1%BA%E6%89%8B%E6%B2%BB%E5%A5%BD%E6%B5%AE%E7%82%B9%E6%AF%94%E8%BE%83%E7%9A%84%E8%80%81%E6%AF%9B%E7%97%85" href="decks/八级-综合算法/U38%20%E4%BB%A3%E6%95%B0%E4%B8%8E%E5%B9%B3%E9%9D%A2%E5%87%A0%E4%BD%95.html">
+        <a class="uc-lab" href="labs/%E7%AC%AC8%E7%AB%A0_%E5%85%AB%E7%BA%A7%E7%BB%BC%E5%90%88/%E5%AE%9E%E8%AE%AD8-2_%E5%80%8D%E5%A2%9E%E4%B8%8E%E5%BF%AB%E9%80%9F%E5%B9%82.html" title="配套实训：实训 8-2 倍增与快速幂"><span class="k">实训 8-2</span><span class="n">倍增与快速幂</span></a>
+      </div><div class="uc" data-lv="8" data-text="%E4%BB%A3%E6%95%B0%E4%B8%8E%E5%B9%B3%E9%9D%A2%E5%87%A0%E4%BD%95%E7%94%A8%E6%96%B9%E7%A8%8B%E5%92%8C%E5%9D%90%E6%A0%87%E8%A1%A5%E9%BD%90%E5%85%AB%E7%BA%A7%E6%95%B0%E5%AD%A6%E5%B7%A5%E5%85%B7%EF%BC%8C%E9%A1%BA%E6%89%8B%E6%B2%BB%E5%A5%BD%E6%B5%AE%E7%82%B9%E6%AF%94%E8%BE%83%E7%9A%84%E8%80%81%E6%AF%9B%E7%97%85%E6%9C%AC%E8%AE%B2%E4%BB%A5%E8%AF%86%E8%AE%B0%E4%B8%BA%E4%B8%BB%EF%BC%8C%E5%8E%BB%E6%80%BB%E7%9B%AE%E5%BD%95%E6%8C%91">
+        <a class="uc-hit" href="decks/八级-综合算法/U38%20%E4%BB%A3%E6%95%B0%E4%B8%8E%E5%B9%B3%E9%9D%A2%E5%87%A0%E4%BD%95.html" aria-label="打开课件 U38 代数与平面几何"></a>
         <div class="id">U38 · Python 8 级</div>
         <div class="t">代数与平面几何</div>
         <div class="s">用方程和坐标补齐八级数学工具，顺手治好浮点比较的老毛病</div>
         <div class="m"><span><b>28</b> 页</span><span>·</span><span><b>40</b> 分钟</span><span>·</span><span><b>5</b> 道随堂题</span></div>
-      </a><a class="uc" data-lv="8" data-text="%E6%9C%80%E5%B0%8F%E7%94%9F%E6%88%90%E6%A0%91%E7%BB%99%E5%87%A0%E4%B8%AA%E6%9D%91%E4%BF%AE%E8%B7%AF%E8%8A%B1%E6%9C%80%E5%B0%91%E7%9A%84%E9%92%B1%EF%BC%8C%E5%AD%A6%E4%BC%9A%20Kruskal%20%E4%B8%8E%20Prim%20%E4%B8%A4%E7%A7%8D%E8%B4%AA%E5%BF%83" href="decks/八级-综合算法/U39%20%E6%9C%80%E5%B0%8F%E7%94%9F%E6%88%90%E6%A0%91.html">
+        <a class="uc-lab empty" href="labs/index.html" title="配套实训：实训目录 本讲以识记为主，去总目录挑"><span class="k">实训目录</span><span class="n">本讲以识记为主，去总目录挑</span></a>
+      </div><div class="uc" data-lv="8" data-text="%E6%9C%80%E5%B0%8F%E7%94%9F%E6%88%90%E6%A0%91%E7%BB%99%E5%87%A0%E4%B8%AA%E6%9D%91%E4%BF%AE%E8%B7%AF%E8%8A%B1%E6%9C%80%E5%B0%91%E7%9A%84%E9%92%B1%EF%BC%8C%E5%AD%A6%E4%BC%9A%20Kruskal%20%E4%B8%8E%20Prim%20%E4%B8%A4%E7%A7%8D%E8%B4%AA%E5%BF%83%E6%9C%80%E5%B0%8F%E7%94%9F%E6%88%90%E6%A0%91">
+        <a class="uc-hit" href="decks/八级-综合算法/U39%20%E6%9C%80%E5%B0%8F%E7%94%9F%E6%88%90%E6%A0%91.html" aria-label="打开课件 U39 最小生成树"></a>
         <div class="id">U39 · Python 8 级</div>
         <div class="t">最小生成树</div>
         <div class="s">给几个村修路花最少的钱，学会 Kruskal 与 Prim 两种贪心</div>
         <div class="m"><span><b>27</b> 页</span><span>·</span><span><b>40</b> 分钟</span><span>·</span><span><b>5</b> 道随堂题</span></div>
-      </a><a class="uc" data-lv="8" data-text="%E5%8D%95%E6%BA%90%E6%9C%80%E7%9F%AD%E8%B7%AF%E3%80%81%E6%95%88%E7%8E%87%E4%BC%98%E5%8C%96%E4%B8%8E%E5%85%AB%E7%BA%A7%E5%86%B2%E5%88%BA%E5%AF%BC%E8%88%AA%E6%80%8E%E4%B9%88%E6%89%BE%E6%9C%80%E5%BF%AB%E8%B7%AF%E7%BA%BF%EF%BC%8C%E5%86%8D%E7%94%A8%E7%9C%9F%E9%A2%98%E4%B8%8E%E7%AD%96%E7%95%A5%E4%B8%BA%E5%85%AB%E7%BA%A7%E6%94%B6%E5%AE%98" href="decks/八级-综合算法/U40%20%E5%8D%95%E6%BA%90%E6%9C%80%E7%9F%AD%E8%B7%AF%E3%80%81%E6%95%88%E7%8E%87%E4%BC%98%E5%8C%96%E4%B8%8E%E5%85%AB%E7%BA%A7%E5%86%B2%E5%88%BA.html">
+        <a class="uc-lab" href="labs/%E7%AC%AC8%E7%AB%A0_%E5%85%AB%E7%BA%A7%E7%BB%BC%E5%90%88/%E5%AE%9E%E8%AE%AD8-3_%E6%9C%80%E5%B0%8F%E7%94%9F%E6%88%90%E6%A0%91.html" title="配套实训：实训 8-3 最小生成树"><span class="k">实训 8-3</span><span class="n">最小生成树</span></a>
+      </div><div class="uc" data-lv="8" data-text="%E5%8D%95%E6%BA%90%E6%9C%80%E7%9F%AD%E8%B7%AF%E3%80%81%E6%95%88%E7%8E%87%E4%BC%98%E5%8C%96%E4%B8%8E%E5%85%AB%E7%BA%A7%E5%86%B2%E5%88%BA%E5%AF%BC%E8%88%AA%E6%80%8E%E4%B9%88%E6%89%BE%E6%9C%80%E5%BF%AB%E8%B7%AF%E7%BA%BF%EF%BC%8C%E5%86%8D%E7%94%A8%E7%9C%9F%E9%A2%98%E4%B8%8E%E7%AD%96%E7%95%A5%E4%B8%BA%E5%85%AB%E7%BA%A7%E6%94%B6%E5%AE%98%E6%9C%80%E7%9F%AD%E8%B7%AF%E4%B8%8E%E6%95%88%E7%8E%87%E4%BC%98%E5%8C%96">
+        <a class="uc-hit" href="decks/八级-综合算法/U40%20%E5%8D%95%E6%BA%90%E6%9C%80%E7%9F%AD%E8%B7%AF%E3%80%81%E6%95%88%E7%8E%87%E4%BC%98%E5%8C%96%E4%B8%8E%E5%85%AB%E7%BA%A7%E5%86%B2%E5%88%BA.html" aria-label="打开课件 U40 单源最短路、效率优化与八级冲刺"></a>
         <div class="id">U40 · Python 8 级</div>
         <div class="t">单源最短路、效率优化与八级冲刺</div>
         <div class="s">导航怎么找最快路线，再用真题与策略为八级收官</div>
         <div class="m"><span><b>30</b> 页</span><span>·</span><span><b>40</b> 分钟</span><span>·</span><span><b>5</b> 道随堂题</span></div>
-      </a></div>
+        <a class="uc-lab" href="labs/%E7%AC%AC8%E7%AB%A0_%E5%85%AB%E7%BA%A7%E7%BB%BC%E5%90%88/%E5%AE%9E%E8%AE%AD8-4_%E6%9C%80%E7%9F%AD%E8%B7%AF%E4%B8%8E%E6%95%88%E7%8E%87%E4%BC%98%E5%8C%96.html" title="配套实训：实训 8-4 最短路与效率优化"><span class="k">实训 8-4</span><span class="n">最短路与效率优化</span></a>
+      </div></div>
   <p class="foot">考点口径：CCF《编程能力等级认证 C++&amp;Python 认证标准》一级～八级 | 语言参考：Python 官方文档 docs.python.org、菜鸟教程 runoob.com<br>
-  编撰：郑哲 · 2026 年 12 月 · 建议配合《Python 编程实训手册（GESP 一至八级）》边学边练</p>
+  编撰：郑哲 · 2026 年 12 月 · 建议配合《<a href="labs/index.html">Python 编程实训手册（GESP 一至八级）</a>》边学边练</p>
 </div>
 <script>
 (function(){

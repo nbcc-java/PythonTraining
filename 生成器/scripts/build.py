@@ -33,6 +33,44 @@ LEVEL_COLOR = {1: ("#12A150", "rgba(18,161,80,.10)", "rgba(18,161,80,.30)"),
                7: ("#8A6A00", "rgba(191,124,0,.13)", "rgba(191,124,0,.32)"),
                8: ("#A32B2B", "rgba(200,50,50,.11)", "rgba(200,50,50,.30)")}
 
+# ── 每讲对应的实训单元（相对 labs/ 的路径，末级为 .html 文件名，不含扩展名前缀路径）
+CHAP = {1: "第1章_一级入门", 2: "第2章_二级进阶", 3: "第3章_三级冲刺", 4: "第4章_四级模块化",
+        5: "第5章_五级算法", 6: "第6章_六级数据结构", 7: "第7章_七级图论与DP",
+        8: "第8章_八级综合"}
+LAB_MAP = {
+    "U01": ("1-1", "环境与第一个程序"), "U02": ("1-2", "变量与类型转换"),
+    "U03": ("1-3", "运算符与输入输出"), "U04": ("1-4", "分支结构"),
+    "U05": ("1-5", "循环与turtle"),
+    "U07": ("2-1", "ASCII与编码"), "U08": ("2-2", "多层分支"),
+    "U09": ("2-3", "多层循环"), "U10": ("2-4", "数学函数与随机数"),
+    "U11": ("3-1", "进制与位运算"), "U12": ("3-1", "进制与位运算"),
+    "U13": ("3-2", "字符串处理"), "U14": ("3-3", "列表字典集合"),
+    "U15": ("3-4", "枚举与模拟"),
+    "U16": ("4-1", "函数封装"), "U17": ("4-2", "作用域与参数传递"),
+    "U18": ("4-3", "复合嵌套与递推"), "U19": ("4-4", "排序与文件读写"),
+    "U20": ("4-4", "排序与文件读写"),
+    "U21": ("5-1", "约分器与素数表"), "U22": ("5-1", "约分器与素数表"),
+    "U23": ("5-2", "二分查找与二分答案"), "U24": ("5-3", "递归与归并排序"),
+    "U25": ("5-4", "贪心与链表"),
+    "U26": ("6-1", "二叉树与三种遍历"), "U27": ("6-2", "哈夫曼编码与格雷码"),
+    "U28": ("6-3", "DFS与BFS走迷宫"), "U29": ("6-4", "01背包与栈队列"),
+    "U31": ("7-1", "数学库与几何计算"), "U32": ("7-2", "二维DP走格子"),
+    "U33": ("7-3", "LIS与LCS"), "U34": ("7-4", "图的遍历与哈希表"),
+    "U35": ("7-4", "图的遍历与哈希表"),
+    "U36": ("8-1", "排列组合与杨辉三角"), "U37": ("8-2", "倍增与快速幂"),
+    "U39": ("8-3", "最小生成树"), "U40": ("8-4", "最短路与效率优化"),
+}
+
+
+def lab_link(uid, lv):
+    """返回 (href, 标签, 正文, 是否为空)。无对应实训时指向实训总目录。"""
+    if uid in LAB_MAP:
+        no, name = LAB_MAP[uid]
+        href = "labs/%s/实训%s_%s.html" % (CHAP.get(lv, CHAP[1]), no, name)
+        return href, "实训 " + no, name, False
+    return "labs/index.html", "实训目录", "本讲以识记为主，去总目录挑", True
+
+
 
 def load_units():
     units = []
@@ -106,7 +144,7 @@ body{overflow:auto;display:block}
 .lv-head .d{font-size:12.5px;color:#5a6c85}
 .lv-pill{font-size:12px;font-weight:800;border-radius:999px;padding:4px 11px}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
-.uc{display:block;text-decoration:none;color:inherit;background:#fff;border:1px solid #e1e8f4;border-radius:16px;
+.uc{display:flex;flex-direction:column;text-decoration:none;color:inherit;background:#fff;border:1px solid #e1e8f4;border-radius:16px;
   padding:20px 20px 18px;position:relative;overflow:hidden;transition:.22s;
   box-shadow:0 14px 32px -24px rgba(20,40,90,.55)}
 .uc::before{content:"";position:absolute;left:0;top:0;width:4px;height:100%;background:linear-gradient(180deg,#2f6bff,#0fb5c9)}
@@ -114,10 +152,23 @@ body{overflow:auto;display:block}
 .uc .id{font-family:ui-monospace,Menlo,monospace;font-size:11.5px;font-weight:800;color:#2f6bff;letter-spacing:.08em}
 .uc .t{font-size:17px;font-weight:800;margin-top:6px;line-height:1.45}
 .uc .s{font-size:12.5px;color:#5a6c85;line-height:1.65;margin-top:8px;min-height:42px}
-.uc .m{display:flex;gap:10px;align-items:center;margin-top:12px;font-size:11.5px;color:#8a99b1;
+.uc .m{display:flex;gap:10px;align-items:center;margin-top:12px;margin-bottom:13px;font-size:11.5px;color:#8a99b1;
   font-family:ui-monospace,Menlo,monospace}
 .uc .m b{color:#0e1b2e}
+.uc-hit{position:absolute;inset:0;z-index:1;border-radius:inherit}
+.uc-lab{position:relative;z-index:2;display:inline-flex;align-items:center;gap:6px;max-width:100%;
+  align-self:flex-start;margin-top:auto;padding:5px 11px 5px 8px;border-radius:999px;text-decoration:none;
+  font-size:11.5px;font-weight:700;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  color:#0A6E52;background:rgba(16,163,110,.10);border:1px solid rgba(16,163,110,.26);transition:.18s}
+.uc-lab:hover{background:rgba(16,163,110,.20);border-color:rgba(16,163,110,.48);color:#075540}
+.uc-lab .k{flex:none;font-weight:900;letter-spacing:.02em;color:#0A6E52;
+  background:#fff;border-radius:999px;padding:1px 7px;font-size:10.5px;border:1px solid rgba(16,163,110,.24)}
+.uc-lab .n{overflow:hidden;text-overflow:ellipsis}
+.uc-lab.empty{color:#5a6c85;background:#f2f5fb;border-color:#e1e8f4}
+.uc-lab.empty:hover{background:#e8eefa;border-color:#cdd9ee;color:#2f4a72}
+.uc-lab.empty .k{color:#5a6c85;border-color:#dde5f2}
 .foot{margin-top:44px;font-size:12px;color:#8a99b1;line-height:1.9;text-align:center}
+.foot a{color:#2f6bff}
 @media (max-width:640px){
   .page{padding:18px 14px 50px}.hero{padding:26px 22px;border-radius:20px}.hero h1{font-size:27px}
   .hero .sub{font-size:13px}.cards{grid-template-columns:1fr}
@@ -143,12 +194,15 @@ body{overflow:auto;display:block}
         c, bg, bd = LEVEL_COLOR[lv]
         cards = []
         for u in arr:
-            cards.append(f'''<a class="uc" data-lv="{lv}" data-text="{urllib.parse.quote(u["title"] + u.get("subtitle", ""))}" href="decks/{urllib.parse.quote(file_name(u))}">
+            lhref, ltag, lname, lempty = lab_link(u["id"], lv)
+            cards.append(f'''<div class="uc" data-lv="{lv}" data-text="{urllib.parse.quote(u["title"] + u.get("subtitle", "") + lname)}">
+        <a class="uc-hit" href="decks/{urllib.parse.quote(file_name(u))}" aria-label="打开课件 {u["id"]} {u["title"]}"></a>
         <div class="id">{u["id"]} · Python {lv} 级</div>
         <div class="t">{u["title"]}</div>
         <div class="s">{u.get("subtitle","")}</div>
         <div class="m"><span><b>{len(u.get("slides",[]))+2+(1 if u.get("ideology") else 0)+(1 if u.get("outline") else 0)+2}</b> 页</span><span>·</span><span><b>{u.get("minutes",40)}</b> 分钟</span><span>·</span><span><b>{sum(len(x.get("items",[])) for x in u.get("slides",[]) if x.get("kind")=="quiz")}</b> 道随堂题</span></div>
-      </a>''')
+        <a class="uc-lab{' empty' if lempty else ''}" href="{urllib.parse.quote(lhref, safe="/")}" title="配套实训：{ltag} {lname}"><span class="k">{ltag}</span><span class="n">{lname}</span></a>
+      </div>''')
         sections.append(f'''<div class="lv-head" data-lv="{lv}">
       <span class="lv-pill" style="color:{c};background:{bg};border:1px solid {bd}">Python {lv} 级</span>
       <h2>{LEVEL_NAME[lv]} · {len(arr)} 讲</h2>
@@ -171,7 +225,7 @@ body{overflow:auto;display:block}
   </div>
   {''.join(sections)}
   <p class="foot">考点口径：CCF《编程能力等级认证 C++&amp;Python 认证标准》一级～八级 | 语言参考：Python 官方文档 docs.python.org、菜鸟教程 runoob.com<br>
-  编撰：郑哲 · 2026 年 12 月 · 建议配合《Python 编程实训手册（GESP 一至八级）》边学边练</p>
+  编撰：郑哲 · 2026 年 12 月 · 建议配合《<a href="labs/index.html">Python 编程实训手册（GESP 一至八级）</a>》边学边练</p>
 </div>
 <script>
 (function(){{
