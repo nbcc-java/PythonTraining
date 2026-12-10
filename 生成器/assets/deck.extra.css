@@ -1,0 +1,122 @@
+/* ================= Python 课件扩展组件 ================= */
+/* 代码高亮补充色 */
+.cb-code .k{color:#ff8ab3;font-weight:600}
+.cb-code .fn{color:#c9a6ff}
+.cb-code .num{color:#f7c774}
+.cb-code .st{color:#a5e88a}
+.cb-code .c{color:#6b8099;font-style:italic}
+.cb-code .pr{color:#7f93ad}
+
+/* 四列 / 五列卡片 */
+.grid.cols-4{grid-template-columns:repeat(4,1fr)}
+.grid.cols-5{grid-template-columns:repeat(5,1fr)}
+.card.mini{padding:1.05cqw}
+.card.mini .card-t{font-size:1.2cqw;margin-bottom:.35cqw}
+.card.mini .card-d{font-size:1.02cqw;line-height:1.55}
+.card.mini .card-ico{font-size:1.5cqw;margin-bottom:.35cqw}
+
+/* 层级徽标（一级/二级/三级） */
+.lv{display:inline-block;font-size:.92cqw;font-weight:800;letter-spacing:.04em;
+  padding:.18cqw .62cqw;border-radius:.4cqw;vertical-align:.1cqw;margin-left:.6cqw}
+.lv.l1{color:#0b5f2f;background:rgba(18,161,80,.14);border:1px solid rgba(18,161,80,.3)}
+.lv.l2{color:#8a4b00;background:rgba(255,138,61,.16);border:1px solid rgba(255,138,61,.35)}
+.lv.l3{color:#4b2fa8;background:rgba(124,92,255,.14);border:1px solid rgba(124,92,255,.32)}
+
+/* 代码执行追踪 */
+.ctrace{display:flex;flex-direction:column;gap:.8cqw;height:100%;min-height:0}
+.ct-code{background:var(--code-bg);border-radius:1.1cqw;overflow:hidden;box-shadow:0 22px 44px -26px rgba(13,26,43,.75);flex:0 0 auto}
+.ct-bar{display:flex;align-items:center;gap:.7cqw;padding:.72cqw 1.1cqw;background:rgba(255,255,255,.06);border-bottom:1px solid rgba(255,255,255,.07)}
+.ct-lang{font-family:var(--mono);font-size:.9cqw;font-weight:700;color:#7fd7e4;letter-spacing:.12em}
+.ct-act{margin-left:auto;display:flex;gap:.5cqw}
+.ct-btn{cursor:pointer;font-family:var(--mono);font-size:.86cqw;font-weight:700;color:#d7e7ff;
+  background:rgba(127,215,228,.14);border:1px solid rgba(127,215,228,.35);border-radius:.45cqw;padding:.26cqw .7cqw;transition:.16s}
+.ct-btn:hover{background:rgba(127,215,228,.28);border-color:#7fd7e4}
+.ct-btn[data-on="1"]{background:linear-gradient(135deg,#2f6bff,#0fb5c9);border-color:transparent;color:#fff}
+.ct-lines{padding:.8cqw 0;font-family:var(--mono);font-size:.98cqw;line-height:1.62;overflow:auto}
+.ct-line{display:flex;gap:.9cqw;padding:.06cqw 1.2cqw;border-left:.24cqw solid transparent;transition:background .18s,border-color .18s}
+.ct-line .no{flex:0 0 auto;width:1.7cqw;text-align:right;color:#4e6379;user-select:none}
+.ct-line code{font-family:inherit;white-space:pre;color:var(--code-ink)}
+.ct-line.hit{background:rgba(15,181,201,.15);border-left-color:var(--brand2)}
+.ct-line.hit .no{color:#7fd7e4}
+.ct-out{background:#0a1421;border:1px solid rgba(127,215,228,.28);border-radius:.9cqw;padding:.85cqw 1.15cqw;
+  font-family:var(--mono);font-size:1.02cqw;color:#a7f0c0;min-height:4.4cqw;max-height:14cqw;overflow:auto;white-space:pre-wrap}
+.ct-out .op{color:#7f93ad;font-style:italic}
+.ct-out .ln{color:#e8f4ff}
+.ct-out .er{color:#ff9f9f}
+.ct-note{font-size:1.02cqw;color:var(--muted);line-height:1.6}
+.ct-note b{color:var(--brand-dk)}
+
+/* 规范条款 / 记忆卡 */
+.rule{background:linear-gradient(180deg,#f4f8ff,#eef4ff);border:1px solid #dbe6fb;border-radius:.8cqw;
+  padding:.85cqw 1.15cqw;font-size:1.1cqw;line-height:1.65}
+.rule b{color:var(--brand-dk)}
+.rule code{font-family:var(--mono);font-size:.92em;background:#e6eeff;color:#1d46b8;padding:.08em .4em;border-radius:.35em}
+
+/* 代码一律正体，避免合成斜体 */
+.cb-code,.cw-body,.ct-lines code,.ct-out,.cb-lang,.cb-file,code{font-style:normal}
+
+/* 让对比页 / 目标页 / 导览页撑满画面，减少投影时的空档 */
+.objs{height:100%;align-items:center}
+.obj{display:flex;flex-direction:column;justify-content:center}
+.cmp-wrap{height:100%;align-items:center}
+.cmp{display:flex;flex-direction:column;justify-content:center}
+.outline{height:100%;justify-content:center;gap:1.5cqw}
+.cmp li{font-size:1.22cqw;line-height:1.65}
+.obj li{font-size:1.16cqw;line-height:1.65}
+.ai-list li{overflow-wrap:anywhere}
+.ai-list code{white-space:normal}
+
+/* 随堂检测：5 题时压缩行高，保证一屏放得下 */
+.quiz.dense{gap:.45cqw}
+.quiz.dense .quiz-item{padding:.5cqw .9cqw}
+.quiz.dense .q{font-size:1.16cqw}
+.quiz.dense .opts{margin-top:.35cqw;gap:.4cqw}
+.quiz.dense .opt{font-size:.94cqw;padding:.18cqw .6cqw}
+.quiz.dense .q-foot{margin-top:.3cqw;min-height:0;gap:.55cqw}
+.quiz.dense .q-check,.quiz.dense .q-reset{font-size:.86cqw;padding:.13cqw .55cqw}
+.quiz.dense .q-code{font-size:.9cqw;margin-top:.35cqw;padding:.45cqw .7cqw}
+.q-code{background:var(--code-bg);border-radius:.5cqw;color:var(--code-ink);padding:.6cqw .9cqw;
+  font-family:var(--mono);font-size:.95cqw;line-height:1.6;white-space:pre;overflow:auto;margin-top:.5cqw}
+
+/* 5 题以上：两列题组，一屏放得下且字号不缩水 */
+.quiz.grid2{display:grid;grid-template-columns:1fr 1fr;gap:.7cqw .9cqw;align-content:start;overflow:auto}
+.quiz.grid2 .quiz-item{padding:.75cqw 1cqw}
+.quiz.grid2 .q{font-size:1.08cqw}
+.quiz.grid2 .opt{font-size:.92cqw;padding:.18cqw .6cqw}
+.quiz.grid2 .q-foot{margin-top:.35cqw;min-height:0}
+.quiz.grid2 .q-check,.quiz.grid2 .q-reset{font-size:.84cqw;padding:.12cqw .55cqw}
+.quiz.grid2 .q-ans{font-size:.9cqw;padding:.45cqw .7cqw}
+
+/* —— 代码按行数分档缩排：长代码整屏可见，不出现内部滚动 —— */
+.cb-t2 .cb-code{font-size:.98cqw;line-height:1.66;padding:1.05cqw 1.3cqw}
+.cb-t3 .cb-code{font-size:.88cqw;line-height:1.54;padding:.85cqw 1.1cqw}
+.cb-t4 .cb-code{font-size:.80cqw;line-height:1.46;padding:.78cqw 1cqw}
+.cb-t5 .cb-code{font-size:.72cqw;line-height:1.38;padding:.68cqw .92cqw}
+.cb-t4 .cb-bar,.cb-t5 .cb-bar{padding:.55cqw 1cqw}
+.cb-t4 .cb-lang,.cb-t5 .cb-lang,.cb-t4 .cb-file,.cb-t5 .cb-file{font-size:.78cqw}
+
+/* 表格密集模式 */
+.tbl.dense{font-size:1.02cqw}
+.tbl.dense th,.tbl.dense td{padding:.6cqw 1cqw}
+
+/* 章节页小提示 */
+.sec-tip{margin-top:1.6cqw;font-size:1.02cqw;color:var(--muted);font-family:var(--mono)}
+
+/* 竖屏补充 */
+@media (orientation: portrait){
+  .ct-lines{font-size:3.1vw;line-height:1.62}
+  .ct-line{padding:.4vw 3vw;gap:2.4vw}
+  .ct-line .no{width:5.4vw}
+  .ct-btn{font-size:2.8vw;padding:1.2vw 2.6vw;border-radius:1.6vw}
+  .ct-bar{padding:2.2vw 3vw;gap:2.4vw}
+  .ct-lang{font-size:2.7vw}
+  .ct-out{font-size:3vw;padding:3vw 3.4vw;min-height:0;max-height:none}
+  .ct-note{font-size:3.1vw}
+  .rule{font-size:3.2vw;padding:2.8vw 3.2vw;border-radius:2.2vw}
+  .grid.cols-4,.grid.cols-5{grid-template-columns:1fr}
+  .card.mini{padding:4vw;border-radius:2.4vw}
+  .card.mini .card-t{font-size:3.9vw}
+  .card.mini .card-d{font-size:3.2vw}
+  .lv{font-size:2.6vw;padding:.5vw 1.8vw;border-radius:1.2vw}
+  .tbl.dense{font-size:3.1vw}
+}

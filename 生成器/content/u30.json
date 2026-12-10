@@ -1,0 +1,368 @@
+{
+ "id": "U30",
+ "level": 6,
+ "title": "面向对象与六级冲刺",
+ "kicker": "六级 · 第 5 单元 / 共 5 讲",
+ "subtitle": "用模具造对象，把类、继承、多态练熟，再带着清单冲刺六级",
+ "minutes": 40,
+ "pills": ["类与对象", "__init__", "封装", "继承", "多态", "六级冲刺"],
+ "cover_code": "class Dog:\n    def __init__(self, name):\n        self.name = name\n    def speak(self):\n        return \"汪汪\"\nprint(Dog(\"小黑\").speak())",
+ "objectives": {
+  "knowledge": [
+   "说出类与对象的关系，理解 __init__ 与 self 的作用",
+   "掌握实例属性、方法、封装的基本写法",
+   "理解继承、super() 与多态的表现",
+   "知道 __str__ 的作用，能用类实现栈和队列"
+  ],
+  "skill": [
+   "定义一个类并创建对象，正确调用方法",
+   "用 super() 调用父类构造方法",
+   "用类实现栈，完成括号匹配",
+   "完成六级风格的读程序题、编程题与算法选择题"
+  ],
+  "literacy": [
+   "先设计类有哪些属性和方法，再写代码",
+   "交卷前按易错清单逐条自查",
+   "六级五讲收官，整理自己的知识地图"
+  ]
+ },
+ "ideology": {
+  "title": "模具与产品",
+  "sub": "好的设计，让复杂的事情变简单",
+  "quote": "一个类像一副模具，对象就是模具做出来的产品。<strong>模具设计得好，每个产品都可靠；设计得乱，做多少个都麻烦。</strong>写代码如此，做事也如此：先把结构想清楚，再动手，返工就少。把复杂留给设计，把简单留给使用者。",
+  "topic": "讨论：生活中还有什么东西是「模具与产品」的关系？它的设计好坏会影响什么？"
+ },
+ "outline": [
+  "类与对象：类像模具，对象像产品",
+  "__init__、self、实例属性与封装",
+  "继承、super()、多态与 __str__",
+  "六级真题精讲与高频易错清单"
+ ],
+ "refs": [
+  {"t": "Python 官方教程 · 类（面向对象入门）", "u": "https://docs.python.org/zh-cn/3/tutorial/classes.html"},
+  {"t": "CCF GESP 编程能力等级认证官网（六级真题与标准）", "u": "https://gesp.ccf.org.cn/"},
+  {"t": "Python 官方标准库 · collections（队列实现）", "u": "https://docs.python.org/zh-cn/3/library/collections.html"},
+  {"t": "菜鸟教程 · Python3 面向对象", "u": "https://www.runoob.com/python3/python3-class.html"}
+ ],
+ "slides": [
+  {
+   "kind": "section", "num": "1.1",
+   "title": "类与对象",
+   "sub": "先造模具，再做出一个个对象。",
+   "tip": "考纲条目：类与对象、__init__、self、实例属性、封装"
+  },
+  {
+   "kind": "bullets", "kicker": "知识讲解",
+   "title": "类与对象：一个类就是一副模具",
+   "sub": "生活类比：蛋糕模具是一个类，做出来的每块蛋糕是对象",
+   "items": [
+    "<strong>类</strong>是模板，规定这一类东西有哪些属性和方法。",
+    "<strong>对象</strong>是用类造出来的具体一个，叫类的实例。",
+    "用 <code>class Dog:</code> 定义类，类名习惯首字母大写。",
+    "用 <code>d = Dog()</code> 创建对象，这一步叫实例化。",
+    "每个对象有<strong>独立的一份属性</strong>，改一个不影响另一个。",
+    "类里写的函数叫<strong>方法</strong>，描述对象能做什么。"
+   ],
+   "hint": "<b>口诀：</b>类是图纸，对象是房子；图纸一张，房子可以盖很多栋。"
+  },
+  {
+   "kind": "codebullets", "kicker": "语法讲解",
+   "title": "__init__ 与 self：造对象时自动填属性",
+   "sub": "生活类比：蛋糕出炉时，自动写上名字贴上标签",
+   "bullets": [
+    "<code>__init__</code> 是构造方法，创建对象时<strong>自动调用</strong>。",
+    "<code>self</code> 指当前这个对象，写在每个方法第一个参数。",
+    "<code>self.name = name</code> 把传进来的值存成实例属性。",
+    "调用方法时写 <code>d.speak()</code>，不用手动传 self。"
+   ],
+   "code": {"file": "dog.py", "text": "class Dog:\n    def __init__(self, name):\n        self.name = name\n    def speak(self):\n        print(self.name, \"汪汪\")\nd = Dog(\"小黑\")\nd.speak()"},
+   "hint": "<b>输出：</b>小黑 汪汪。<code>self.name</code> 存名字，<code>speak</code> 方法把它打印出来。"
+  },
+  {
+   "kind": "codetrace", "kicker": "执行追踪",
+   "title": "用类实现栈：一步步看属性变化",
+   "sub": "栈用类写出来，push 和 pop 就是两个方法",
+   "code": "class Stack:\n    def __init__(self):\n        self.items = []\n    def push(self, x):\n        self.items.append(x)\n    def pop(self):\n        return self.items.pop()\ns = Stack()\ns.push(1); s.push(2)\nprint(s.items)\nprint(s.pop())\nprint(s.items)",
+   "trace": [
+    {"line": 1, "out": ""},
+    {"line": 2, "out": ""},
+    {"line": 3, "out": ""},
+    {"line": 4, "out": ""},
+    {"line": 5, "out": ""},
+    {"line": 6, "out": ""},
+    {"line": 7, "out": ""},
+    {"line": 8, "out": ""},
+    {"line": 9, "out": ""},
+    {"line": 10, "out": "[1, 2]"},
+    {"line": 11, "out": "2"},
+    {"line": 12, "out": "[1]"}
+   ],
+   "note": "<b>输出：</b>[1, 2] / 2 / [1]。<code>self.items</code> 是这个栈对象自己的列表，push 加、pop 取。"
+  },
+  {
+   "kind": "bullets", "kicker": "知识讲解",
+   "title": "封装：把数据藏进类里",
+   "sub": "生活类比：遥控器把按钮露在外面，电路藏在壳子里",
+   "items": [
+    "封装＝把属性和方法装进类，外面只通过方法使用。",
+    "属性名前加两个下划线 <code>__</code> 表示私有，如 <code>__balance</code>。",
+    "私有属性不能在类外直接改，要写 <code>get</code>、<code>set</code> 方法。",
+    "好处：内部改了实现，外部代码不用跟着改。",
+    "Python 的私有更多是<strong>约定</strong>，不是绝对锁死。",
+    "考试常考：封装有什么好处、怎么访问私有属性。"
+   ],
+   "hint": "<b>口诀：</b>该露的露出来，该藏的藏起来；要改先敲门，走方法这条道。"
+  },
+  {
+   "kind": "compare", "kicker": "易错对照",
+   "title": "易错对照：self 的四个坑",
+   "sub": "面向对象读程序题，大多错在 self 上",
+   "a": {"h": "常见错误", "items": [
+    "方法定义忘了写 self 参数",
+    "用 self.x 前没在 __init__ 定义",
+    "把 self 当成类名来用",
+    "调用时写成 d.speak(self)"
+   ]},
+   "b": {"h": "正确做法", "items": [
+    "第一个参数必须是 self",
+    "先在 __init__ 里定义属性",
+    "self 指当前这个对象",
+    "调用只写 d.speak()"
+   ]}
+  },
+  {
+   "kind": "section", "num": "1.2",
+   "title": "继承与多态",
+   "sub": "子类继承父类，同一个方法各做各的。",
+   "tip": "考纲条目：继承、super()、多态、__str__"
+  },
+  {
+   "kind": "bullets", "kicker": "知识讲解",
+   "title": "继承：子类站在父类的肩膀上",
+   "sub": "生活类比：孩子继承父母的姓氏，还能有自己的爱好",
+   "items": [
+    "<code>class Dog(Animal):</code> 表示 Dog 继承 Animal。",
+    "子类自动拥有父类的方法和属性，不用重新写。",
+    "子类可以<strong>重写</strong>父类方法，写成自己的版本。",
+    "<code>super().__init__(name)</code> 调用父类的构造方法。",
+    "写子类时，先 super() 初始化父类部分，再加自己的。",
+    "好处：公共代码写一次，各个子类只写差异。"
+   ],
+   "hint": "<b>口诀：</b>先 super 后加料；共用的给爸爸，特别的给自己。"
+  },
+  {
+   "kind": "codebullets", "kicker": "语法讲解",
+   "title": "继承的代码：三行就看出关系",
+   "sub": "生活类比：动物都会叫，狗的叫声和猫不一样",
+   "bullets": [
+    "父类 <code>Animal</code> 定义 <code>__init__</code> 和 <code>speak</code>。",
+    "子类 <code>Dog</code> 继承后，只重写 <code>speak</code>。",
+    "创建 <code>Dog(\"小黑\")</code> 时，name 由父类构造方法设置。",
+    "调用 <code>d.speak()</code> 用的是子类重写后的版本。"
+   ],
+   "code": {"file": "inherit.py", "text": "class Animal:\n    def __init__(self, name):\n        self.name = name\n    def speak(self):\n        return \"...\"\nclass Dog(Animal):\n    def speak(self):\n        return \"汪汪\"\nd = Dog(\"小黑\")\nprint(d.name, d.speak())"},
+   "hint": "<b>输出：</b>小黑 汪汪。name 来自父类，叫声来自子类重写的方法。"
+  },
+  {
+   "kind": "bullets", "kicker": "知识讲解",
+   "title": "多态：同一个接口，不同实现",
+   "sub": "生活类比：都是「叫一声」，狗汪汪、猫喵喵",
+   "items": [
+    "多态＝同一个方法名，不同对象有不同实现。",
+    "Dog、Cat 都有 <code>speak()</code>，调用方式完全一样。",
+    "调用者不用关心对象是哪一种，只管调用方法。",
+    "加一种新动物，只需新写一个类，调用代码不用改。",
+    "这是面向对象最核心的好处：<strong>好扩展</strong>。",
+    "六级常考：给一段多态代码问输出。"
+   ],
+   "hint": "<b>口诀：</b>同一个动词，不同角色演不同戏；台词不同，导演不用换。"
+  },
+  {
+   "kind": "codebullets", "kicker": "语法讲解",
+   "title": "多态代码：一个循环搞定两种动物",
+   "sub": "生活类比：主持人说「叫一声」，台下各自回应",
+   "bullets": [
+    "两个类都定义 <code>speak()</code>，方法名必须一致。",
+    "把它们放进同一个列表，循环里统一调用。",
+    "每个对象自动执行自己类里那个版本。",
+    "这就是「同一接口，不同实现」。"
+   ],
+   "code": {"file": "poly.py", "text": "class Dog:\n    def speak(self):\n        return \"汪汪\"\nclass Cat:\n    def speak(self):\n        return \"喵喵\"\nfor a in [Dog(), Cat()]:\n    print(a.speak())"},
+   "hint": "<b>输出：</b>汪汪、喵喵各一行。循环里代码没变，输出却不同，这就是多态。"
+  },
+  {
+   "kind": "bullets", "kicker": "知识讲解",
+   "title": "__str__：让对象打印出来看得懂",
+   "sub": "生活类比：给产品贴一张写明内容的标签",
+   "items": [
+    "不写 <code>__str__</code>，打印对象是 <code>&lt;对象 at 地址&gt;</code>，看不懂。",
+    "写了 <code>__str__</code>，<code>print(对象)</code> 就显示它返回的字符串。",
+    "<code>__str__</code> 必须 <code>return</code> 一个字符串，否则报错。",
+    "它和 <code>__init__</code> 一样，是双下划线开头的魔术方法。",
+    "调试时特别好用：一眼看清对象里装了什么。",
+    "用 <code>str(self.items)</code> 可以把列表转成字符串。"
+   ],
+   "hint": "<b>易错：</b><code>__str__</code> 里写 <code>print(...)</code> 而不 return，打印对象时会出错。"
+  },
+  {
+   "kind": "code", "kicker": "完整程序",
+   "title": "完整程序：栈 + 继承 + 多态",
+   "sub": "一段代码把本讲四个考点串起来",
+   "code": {"file": "oop_all.py", "text": "class Stack:\n    def __init__(self):\n        self.items = []\n    def push(self, x): self.items.append(x)\n    def pop(self): return self.items.pop()\n    def __str__(self): return \"栈:\" + str(self.items)\n\nclass Animal:\n    def speak(self): return \"...\"\nclass Dog(Animal):\n    def speak(self): return \"汪汪\"\nclass Cat(Animal):\n    def speak(self): return \"喵喵\"\n\ns = Stack(); s.push(1); s.push(2)\nprint(s); print(s.pop()); print(s)\nfor a in [Dog(), Cat()]:\n    print(a.speak())"},
+   "note": "输出：栈:[1, 2] / 2 / 栈:[1] / 汪汪 / 喵喵。栈是对象，Dog、Cat 体现多态。"
+  },
+  {
+   "kind": "section", "num": "1.3",
+   "title": "六级冲刺",
+   "sub": "五讲收官，带着清单上考场。",
+   "tip": "考纲条目：六级真题精讲、易错清单、考试策略"
+  },
+  {
+   "kind": "bullets", "kicker": "冲刺策略",
+   "title": "六级考场：180 分钟怎么安排",
+   "sub": "题型与一二到五级一致，难度集中在算法与读程序",
+   "items": [
+    "单选 15×2＝30 分，判断 10×2＝20 分，编程 2×25＝50 分。",
+    "满分 100，60 分通过，90 分可跳级。",
+    "客观题争取 40 分钟内做完，卡住的先跳过。",
+    "编程题先写暴力解法拿部分分，再想优化。",
+    "读程序题把变量当盒子，逐行抄下变化。",
+    "交卷前扫易错清单，下标、边界、循环方向最常丢分。"
+   ],
+   "hint": "<b>策略：</b>先易后难，先拿分再优化；写完一定跑一遍样例。"
+  },
+  {
+   "kind": "code", "kicker": "真题精讲 1",
+   "title": "真题精讲 1｜读程序写结果",
+   "sub": "两个对象各自算，再看相加的结果",
+   "code": {"file": "gesp_read.py", "text": "class A:\n    def __init__(self, x):\n        self.x = x\n    def f(self):\n        return self.x * 2\n\na = A(3)\nb = A(5)\nprint(a.f() + b.f())"},
+   "note": "输出 16。a.f()=3×2=6，b.f()=5×2=10，6+10=16。每个对象的 self.x 各自独立。"
+  },
+  {
+   "kind": "code", "kicker": "真题精讲 2",
+   "title": "真题精讲 2｜编程题",
+   "sub": "用类实现队列，先进先出",
+   "code": {"file": "gesp_queue.py", "text": "from collections import deque\nclass Queue:\n    def __init__(self):\n        self.q = deque()\n    def push(self, x):\n        self.q.append(x)\n    def pop(self):\n        return self.q.popleft()\n    def __str__(self):\n        return str(list(self.q))\nq = Queue()\nfor x in [1, 2, 3]: q.push(x)\nprint(q)\nprint(q.pop(), q.pop())\nprint(q)"},
+   "note": "输出：[1, 2, 3] / 1 2 / [3]。队列用 popleft 才是先进先出，用 pop 就变成栈了。"
+  },
+  {
+   "kind": "table", "kicker": "冲刺清单",
+   "title": "六级高频易错清单",
+   "sub": "交卷前逐条扫，每划掉一条少丢一分",
+   "head": ["易错点", "错误写法", "正确写法"],
+   "rows": [
+    ["self 参数", "方法不写 self", "第一个写 self"],
+    ["二叉树下标", "从 0 开始算", "从 1 开始算"],
+    ["遍历顺序", "根的位置记混", "根在哪叫啥序"],
+    ["哈夫曼 WPL", "权值直接相加", "乘路径长度"],
+    ["格雷码", "用 + 代替 ^", "i^(i>>1)"],
+    ["迷宫最短路", "用 DFS 找", "BFS 首次到达"],
+    ["01 背包", "容量正序", "必须倒序"]
+   ],
+   "note": "再加一条：类的方法忘写 self 会直接报错。这张清单配合前四讲一起看，六级重点就齐了。"
+  },
+  {
+   "kind": "task", "kicker": "任务驱动",
+   "title": "任务 30-1｜用栈做括号匹配",
+   "sub": "遇到左括号入栈，遇到右括号出栈",
+   "goal": "新建 <code>match.py</code>，用自己写的栈类判断一串括号是否配对，打印 True 或 False。",
+   "steps": [
+    "定义 Stack 类，写 push、pop、empty 三个方法。",
+    "遍历字符串，遇左括号就 push。",
+    "遇右括号先看栈空不空，不空才 pop。",
+    "遍历结束栈必须为空，否则字符串不配对。",
+    "用 '(())()' 验证，输出 True。"
+   ],
+   "code": {"text": "class Stack:\n    def __init__(self):\n        self.items = []\n    def push(self, x):\n        self.items.append(x)\n    def pop(self):\n        return self.items.pop()\n    def empty(self):\n        return len(self.items) == 0\n\ns = '(())()'\nst = Stack(); ok = True\nfor ch in s:\n    if ch == '(':\n        st.push(ch)\n    else:\n        if st.empty():\n            ok = False; break\n        st.pop()\nif not st.empty(): ok = False\nprint(ok)"},
+   "note": "输出：True。中间若出现多余的右括号，栈会空，ok 变 False；最后栈里剩左括号也算不配对。"
+  },
+  {
+   "kind": "ai", "kicker": "AI 前沿",
+   "title": "AI 写类，先看 self 对不对",
+   "sub": "面向对象代码能跑，不代表设计对",
+   "text": "AI 能很快写出一个类，但它可能忘写 self，或把属性定义在方法里。<strong>先跑一遍，再创建对象两次看属性是不是互不影响。</strong>会用 AI 生成，更要会验证——这是六级最后的通关本领。",
+   "items": [
+    "让 AI 给出类的定义",
+    "检查每个方法的 self",
+    "创建两个对象试属性",
+    "跑样例对照输出"
+   ]
+  },
+  {
+   "kind": "quiz", "kicker": "随堂检测",
+   "title": "随堂检测",
+   "sub": "5 题：单选 3 道 + 判断 1 道 + 多选 1 道，六级冲刺风格",
+   "items": [
+    {
+     "type": "single",
+     "q": "Python 中，类的构造方法 __init__ 在什么时候执行？（　　）",
+     "opts": ["定义类的时候", "创建对象的时候", "调用任意方法时", "程序结束时"],
+     "answer": "B",
+     "tip": "__init__ 在每次用 类名() 创建对象时自动调用，用来初始化实例属性。"
+    },
+    {
+     "type": "single",
+     "q": "在类的方法中，self 表示（　　）。",
+     "opts": ["类名本身", "当前对象自己", "父类对象", "一个字符串"],
+     "answer": "B",
+     "tip": "self 是方法的第一个参数，指向调用该方法的那个对象，用来读写它自己的属性。"
+    },
+    {
+     "type": "single",
+     "q": "「多态」指的是（　　）。",
+     "opts": [
+      "一个类只能有一个对象",
+      "同一个方法名，不同对象有不同实现",
+      "子类不能重写父类方法",
+      "属性必须全部私有"
+     ],
+     "answer": "B",
+     "tip": "多态让调用者用同一接口操作不同对象，例如 Dog 和 Cat 的 speak() 各有实现。"
+    },
+    {
+     "type": "judge",
+     "q": "子类重写了父类的方法后，对象调用这个方法时执行的仍是父类版本。（　　）",
+     "answer": "B",
+     "tip": "子类重写后，对象调用的是子类自己的版本；要用父类版本需显式 super().方法()。"
+    },
+    {
+     "type": "multi",
+     "q": "关于 Python 的类和对象，下列说法正确的有（　　）。",
+     "opts": [
+      "类是模板，对象是类的实例",
+      "__init__ 创建对象时自动调用",
+      "不同对象的实例属性互不影响",
+      "私有属性在类外绝对无法访问"
+     ],
+     "answer": "ABC",
+     "tip": "Python 的双下划线私有更多是命名约定，并不是绝对禁止访问，所以 D 错。"
+    }
+   ]
+  },
+  {
+   "kind": "summary", "kicker": "本讲小结",
+   "title": "五句话带走六级",
+   "sub": "合上课件能复述这五句，六级五讲就收官了",
+   "items": [
+    "类是模具，对象是产品；__init__ 造对象时自动调用。",
+    "self 指当前对象，实例属性每个对象各有一份。",
+    "封装把数据和方法装进类，外部通过方法访问。",
+    "继承用 super() 初始化父类，多态让同一接口不同实现。",
+    "六级五讲：树、哈夫曼、搜索、DP、类，加易错清单冲刺。"
+   ]
+  },
+  {
+   "kind": "homework", "kicker": "课后作业",
+   "title": "课后作业",
+   "sub": "六级收官作业：建议 30 分钟，模拟一次考场",
+   "items": [
+    "基础题：定义一个 Cat 类，有 name 属性和 speak 方法，打印「名字 喵喵」。",
+    "辨析题：self 能不能省略？写一个忘写 self 的方法，运行看报什么错。",
+    "编程题：用类实现队列，push/pop 各一次，验证先进先出。",
+    "综合题：写 Dog 和 Cat 两个类，用循环调用 speak()，体验多态。",
+    "冲刺：整理一张六级易错清单，写出至少 7 条，配一篇错题复盘。"
+   ]
+  }
+ ],
+ "end_note": "六级五讲到此收官。带着这张清单上考场，稳稳拿分——郑老师等你凯旋"
+}

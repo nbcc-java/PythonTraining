@@ -1,0 +1,294 @@
+{
+ "id": "U17",
+ "level": 4,
+ "title": "作用域与参数传递",
+ "kicker": "四级 · 第 2 单元 / 共 5 讲",
+ "subtitle": "为什么函数里的变量有时改得动、有时改不动？把「房间里的灯」和「共享本子」讲透",
+ "minutes": 40,
+ "pills": ["局部变量", "全局变量", "global", "可变与不可变", "传值与传引用", "默认参数坑"],
+ "cover_code": "x = 5\ndef f(): x = 9; return x\nprint(f())\nprint(x)",
+ "objectives": {
+  "knowledge": [
+   "说出局部变量与全局变量的有效范围，知道 global 的作用",
+   "区分不可变对象与可变对象的参数传递效果",
+   "解释 def f(a=[]) 默认参数坑的成因",
+   "记住「原地改影响外部、重新赋值不影响」的判断口诀"
+  ],
+  "skill": [
+   "用 global 在函数内正确修改全局变量",
+   "预测传入 list/dict 后函数内操作对外部的影响",
+   "用 None 占位改写可变默认参数",
+   "读懂含作用域与传参的读程序写结果题"
+  ],
+  "literacy": [
+   "写函数时尽量用 return 传结果，少依赖全局变量",
+   "遇到「外部没变化」的怪现象，先查是不是重新赋值了",
+   "对共享数据保持敬畏：能改别人的东西，就要说清楚"
+  ]
+ },
+ "ideology": {
+  "title": "能改别人的东西，更要说清楚",
+  "sub": "共享数据与边界意识",
+  "quote": "函数能直接改传进来的列表，就像拿着别人家的钥匙。<strong>方便是真的，责任也是真的：你在函数里 append 一下，调用者那边就跟着变了。</strong>写程序如此，做人也如此——越是能影响到别人，越要把规则讲明白。用 return 返回结果、把副作用写进注释，是对同伴的尊重，也是把自己的边界守住。",
+  "topic": "讨论：如果一个函数偷偷改了传进来的列表，调用它的人可能会吃哪些亏？"
+ },
+ "outline": [
+  "作用域：局部变量、全局变量与 global",
+  "参数传递：不可变像抄纸条，可变像递本子",
+  "可变默认参数坑：默认值只在定义时造一次"
+ ],
+ "refs": [
+  {"t": "Python 官方教程 · 函数与 global 语句", "u": "https://docs.python.org/zh-cn/3/tutorial/controlflow.html"},
+  {"t": "Python 官方 FAQ · 为什么默认参数会「记住」旧值", "u": "https://docs.python.org/zh-cn/3/faq/programming.html"},
+  {"t": "菜鸟教程 · Python3 函数与参数传递", "u": "https://www.runoob.com/python3/python3-function.html"},
+  {"t": "Python 官方标准库 · 可变与不可变序列类型", "u": "https://docs.python.org/zh-cn/3/library/stdtypes.html"},
+  {"t": "CCF GESP 编程能力等级认证官网（四级认证标准）", "u": "https://gesp.ccf.org.cn/"}
+ ],
+ "slides": [
+  {
+   "kind": "section", "num": "1.1",
+   "title": "作用域：变量住在哪里",
+   "sub": "同样叫 x，屋里屋外可能是两个完全不同的东西。",
+   "tip": "考纲条目：局部变量、全局变量、global 语句"
+  },
+  {
+   "kind": "bullets", "kicker": "知识讲解",
+   "title": "全局变量像客厅灯，局部变量像房间灯",
+   "sub": "生活类比：客厅的灯大家都看得见，房间灯出了门就管不着",
+   "items": [
+    "<strong>全局变量</strong>写在所有函数外面，整个文件都能读到它，像客厅的灯。",
+    "<strong>局部变量</strong>写在函数里面，只有这个函数能用，像你房间里的灯。",
+    "函数参数也是局部变量：调用一结束，这个名字就失效了。",
+    "函数里「只是读」全局变量没问题；一旦给它赋值，Python 就当你要造局部变量。",
+    "想真的改全局，先写一句 <code>global 变量名</code> 声明。",
+    "不同函数可以有同名的局部变量，互不干扰，就像每人房间都有自己的灯。"
+   ],
+   "hint": "<b>口诀：</b>读全局可以，改全局要声明；函数里一赋值，就变成了局部变量。"
+  },
+  {
+   "kind": "table", "kicker": "概念对照",
+   "title": "局部变量和全局变量，五处不同",
+   "sub": "重点看「函数里赋值」那一行，最容易踩坑",
+   "head": ["比较项", "局部变量", "全局变量"],
+   "rows": [
+    ["定义位置", "函数内部", "函数外部"],
+    ["有效范围", "仅本函数内", "整个文件可见"],
+    ["函数里赋值", "直接改局部", "需先 global 声明"],
+    ["生命周期", "调用结束就消失", "程序运行期间一直在"],
+    ["同名冲突", "各函数可同名", "全文件只有一份"]
+   ],
+   "note": "函数参数也是局部变量。不同函数里的 x 互不相干，别把它们当成同一个变量。"
+  },
+  {
+   "kind": "codetrace", "kicker": "执行追踪",
+   "title": "同样叫 x，屋里屋外两个数",
+   "sub": "函数里的 x = 20 并没有改到外面的 x",
+   "code": "x = 10\ndef f(): x = 20; print(\"屋里\", x)\nf()\nprint(\"屋外\", x)",
+   "trace": [
+    {"line": 1, "out": ""},
+    {"line": 2, "out": ""},
+    {"line": 3, "out": "屋里 20"},
+    {"line": 4, "out": "屋外 10"}
+   ],
+   "note": "函数里的 <code>x = 20</code> 造了一个<strong>新的局部变量</strong>，外面的 x 还是 10。想改外面，必须写 global（下一页）。"
+  },
+  {
+   "kind": "compare", "kicker": "易错对照",
+   "title": "想改全局变量？先喊一声 global",
+   "sub": "不声明就赋值，Python 会当你是新造的局部变量",
+   "a": {"h": "错误写法", "items": [
+    "def f(): count += 1 直接改全局 → 报错",
+    "函数里给全局变量赋值，以为外面跟着变",
+    "写 global 时把变量名拼错，改了个寂寞",
+    "global 声明后面又写 count = 0 重置"
+   ]},
+   "b": {"h": "正确写法", "items": [
+    "先写 global count，再写 count += 1",
+    "global 语句尽量放在函数体最前面",
+    "能用 return 返回值，就尽量别用 global",
+    "只是读全局变量，不需要写 global"
+   ]}
+  },
+  {
+   "kind": "section", "num": "1.2",
+   "title": "参数传递：抄纸条还是递本子",
+   "sub": "传数字像抄一份纸条，传列表像把同一个本子递过去。",
+   "tip": "考纲条目：可变对象与不可变对象的参数传递"
+  },
+  {
+   "kind": "bullets", "kicker": "知识讲解",
+   "title": "传值像抄纸条，传引用像递本子",
+   "sub": "改抄来的纸条不影响原件；改共享的本子，对方也看得见",
+   "items": [
+    "<strong>不可变对象</strong>：int、float、str、bool、tuple。函数里重新赋值，外面不变。",
+    "<strong>可变对象</strong>：list、dict、set。函数里 append、下标赋值，外面跟着变。",
+    "传参的本质是把对象交过去；不可变对象改不了内容，只能换新的，看起来就像传值。",
+    "可变对象能在原地改，外面也看到改动，这就是「传引用」的效果。",
+    "判断口诀：<strong>原地改</strong>（append、[i]=）影响外面；<strong>重新赋值</strong>（a = ...）不影响。",
+    "字符串也不可变：<code>s += \"!\"</code> 其实造了新字符串，外面不变。"
+   ],
+   "hint": "<b>关键区别：</b>不是争论「传值还是传地址」，而是看「这个对象能不能在原地改」。"
+  },
+  {
+   "kind": "codebullets", "kicker": "语法讲解",
+   "title": "一个函数，同时演示两种传参",
+   "sub": "n 是数字，lst 是列表；看看谁被真正改到了",
+   "bullets": [
+    "<code>n += 1</code>：整数不能原地改，函数里的 n 指向新数字，外面的 x 不变。",
+    "<code>lst.append(4)</code>：列表原地改，外面的 a 立刻多了一个元素。",
+    "<code>return n</code> 把新数字送回来；想让外面更新，就用返回值重新赋值。",
+    "所以：改数字靠 <strong>return</strong>，改列表靠 <strong>原地操作</strong>。"
+   ],
+   "code": {"file": "param_demo.py", "text": "def change(n, lst):\n    \"\"\"演示：n 改不动外面，lst 能改到外面。\"\"\"\n    n += 1\n    lst.append(4)\n    return n\n\nx = 10\na = [1, 2, 3]\nprint(change(x, a))\nprint(x, a)"},
+   "hint": "<b>输出：</b>第一行 11，第二行 10 [1, 2, 3, 4]。x 没变，因为函数里只是重新绑定了 n。"
+  },
+  {
+   "kind": "codetrace", "kicker": "执行追踪",
+   "title": "append 会串味，重新赋值不会",
+   "sub": "同一个列表传进去，两种改法结果完全不同",
+   "code": "def add_item(a): a.append(4)\ndef reset(a): a = [9]\nnums = [1, 2, 3]\nadd_item(nums)\nprint(nums)\nreset(nums)\nprint(nums)",
+   "trace": [
+    {"line": 1, "out": ""},
+    {"line": 2, "out": ""},
+    {"line": 3, "out": ""},
+    {"line": 4, "out": ""},
+    {"line": 5, "out": "[1, 2, 3, 4]"},
+    {"line": 6, "out": ""},
+    {"line": 7, "out": "[1, 2, 3, 4]"}
+   ],
+   "note": "add_item 用 <code>append</code> 原地改，外面的 nums 跟着变；reset 写 <code>a = [9]</code> 只让<b>局部变量</b>指向新列表，外面的 nums 没动。"
+  },
+  {
+   "kind": "section", "num": "1.3",
+   "title": "默认参数的坑",
+   "sub": "def f(a=[])：一个看起来无害、其实很危险的写法。",
+   "tip": "考纲条目：可变对象作为默认参数的陷阱"
+  },
+  {
+   "kind": "bullets", "kicker": "深度剖析",
+   "title": "默认值只造一次，不是每次都造",
+   "sub": "生活类比：公共笔记本没换，每次来的人都接着往上写",
+   "items": [
+    "程序运行到 def 那一行时，就创建好默认列表了，<strong>只创建这一次</strong>。",
+    "之后每次调用不传 a，用的都是<strong>同一个</strong>列表对象。",
+    "第一次 append(1) 得到 [1]；第二次继续往同一个列表写，得到 [1, 1]。",
+    "这不是 Python 的 bug，而是「默认值只算一次」的规则，很多语言都这样。",
+    "正确写法：<code>def f(a=None):</code>，函数里判断 a 是 None 时才新建空列表。",
+    "记住：<strong>默认参数别放可变对象</strong>，list、dict、set 都不行。"
+   ],
+   "hint": "<b>一句话：</b>默认值在函数定义时出生一次，之后每次调用都复用它。"
+  },
+  {
+   "kind": "codetrace", "kicker": "执行追踪",
+   "title": "连调三次，列表越来越长",
+   "sub": "先猜三次的输出，再运行验证",
+   "code": "def f(a=[]): a.append(1); return a\nprint(f())\nprint(f())\nprint(f())",
+   "trace": [
+    {"line": 1, "out": ""},
+    {"line": 2, "out": "[1]"},
+    {"line": 3, "out": "[1, 1]"},
+    {"line": 4, "out": "[1, 1, 1]"}
+   ],
+   "note": "三次返回的是<b>同一个列表</b>。避坑写法：<code>def f(a=None):</code>，里面加 <code>if a is None: a = []</code>。"
+  },
+  {
+   "kind": "code", "kicker": "完整程序",
+   "title": "global 计数 + 列表传参，合起来用",
+   "sub": "一份能直接运行的综合示例",
+   "code": {"file": "scope_demo.py", "text": "count = 0\n\ndef add_score(scores, name, score):\n    \"\"\"追加一条成绩，并累计处理次数。\"\"\"\n    global count\n    scores.append({\"name\": name, \"score\": score})\n    count += 1\n\nrecords = []\nadd_score(records, \"小智\", 95)\nadd_score(records, \"小美\", 88)\nprint(records)\nprint(\"处理次数:\", count)"},
+   "note": "records 是列表，用 append 原地改，外面看得见；count 是整数，必须 global 才能改，否则只是局部变量。"
+  },
+  {
+   "kind": "task", "kicker": "任务驱动",
+   "title": "任务 17-1｜两个小实验",
+   "sub": "验证 append 影响外部，以及 global 计数",
+   "goal": "新建 <code>scope_task.py</code>，先写一个往列表加元素的函数，再写一个用 global 计数的函数，分别运行看结果。",
+   "steps": [
+    "定义 <code>push(lst, item)</code>，函数体只写 <code>lst.append(item)</code>。",
+    "建列表 <code>books = [\"语文\", \"数学\"]</code>，调用 push 后打印 books。",
+    "定义 <code>total = 0</code> 和 <code>add(n)</code>，add 里写 global total 再 total += n。",
+    "调用 add(3)、add(5)，打印 total，应为 8。",
+    "把 push 里的 append 改成 <code>lst = [item]</code>，再运行，看 books 是否变化。"
+   ],
+   "code": {"text": "def push(lst, item):\n    \"\"\"把 item 加入 lst，观察外部列表是否被改变。\"\"\"\n    lst.append(item)\n\nbooks = [\"语文\", \"数学\"]\npush(books, \"英语\")\nprint(books)\n\ntotal = 0\ndef add(n):\n    global total\n    total += n\n\nadd(3)\nadd(5)\nprint(total)"}
+  },
+  {
+   "kind": "ai", "kicker": "AI 前沿",
+   "title": "AI 也经常踩可变默认值的坑",
+   "sub": "让 AI 写完，拿这几个问题去检查",
+   "text": "AI 生成的函数常带着 <code>a=[]</code> 这样的默认参数。它跑一次看着对，连调三次就露出马脚。<strong>你要会用「连续调用两次」去测它</strong>，这不是挑剔，是对代码负责。",
+   "items": [
+    "把 AI 给的函数连调两次",
+    "检查默认值是不是 [] 或 {}",
+    "看函数有没有偷偷改列表",
+    "让 AI 解释 global 的必要性"
+   ]
+  },
+  {
+   "kind": "quiz", "kicker": "随堂检测",
+   "title": "随堂检测",
+   "sub": "5 题：单选 3 道 + 判断 1 道 + 多选 1 道",
+   "items": [
+    {
+     "type": "single",
+     "q": "执行 x = 10；def f(): x = 20；f()；print(x)，输出是（　　）。",
+     "opts": ["10", "20", "报错", "None"],
+     "answer": "A",
+     "tip": "函数里的 x 是<strong>局部变量</strong>，外面的 x 仍是 10。"
+    },
+    {
+     "type": "single",
+     "q": "关于参数传递，下列说法正确的是（　　）。",
+     "opts": ["传 list 时，函数内 append 会影响外部", "传 int 时，函数内 += 1 会改外部", "传 str 时，函数内 += 会改外部", "所有类型传参都会影响外部"],
+     "answer": "A",
+     "tip": "list 是<strong>可变对象</strong>，原地修改会影响外部；int、str 重新赋值只改局部。"
+    },
+    {
+     "type": "single",
+     "q": "def f(a=[]): a.append(1); return a，连续调用 f()、f()，第二次返回（　　）。",
+     "opts": ["[1]", "[1, 1]", "[]", "报错"],
+     "answer": "B",
+     "tip": "默认列表只在定义时造一次，两次调用共用同一个列表，所以第二次是 [1, 1]。"
+    },
+    {
+     "type": "judge",
+     "q": "在函数里给全局变量赋值，不写 global 也能真正修改它。（　　）",
+     "answer": "B",
+     "tip": "不写 global 时，赋值会创建同名局部变量；想改全局必须先声明 <code>global</code>。"
+    },
+    {
+     "type": "multi",
+     "q": "关于作用域与参数传递，下列说法正确的有（　　）。",
+     "opts": ["不同函数里的同名局部变量互不影响", "函数里 append 会影响外部的列表", "函数里 a = [9] 一定会改到外面的列表", "只读全局变量不需要 global 声明"],
+     "answer": "ABD",
+     "tip": "重新赋值只改变局部变量的指向，<strong>不会</strong>影响外面的列表，所以 C 错。"
+    }
+   ]
+  },
+  {
+   "kind": "summary", "kicker": "本讲小结",
+   "title": "五句话带走这一讲",
+   "sub": "合上课件能复述这五句，作用域就不绕人了",
+   "items": [
+    "<strong>作用域</strong>：全局像客厅灯，局部像房间灯；函数里一赋值就变成局部。",
+    "<strong>global</strong>：想在函数里改全局变量，先声明；能用 return 就尽量别用。",
+    "<strong>传参</strong>：int/str/tuple 改不动外面；list/dict 原地改（append、[i]=）会影响外面。",
+    "<strong>重新赋值</strong>：a = [9] 只让局部 a 指向新列表，不影响外部。",
+    "<strong>默认值坑</strong>：可变对象别做默认参数；用 None 占位，函数里再新建。"
+   ]
+  },
+  {
+   "kind": "homework", "kicker": "课后作业",
+   "title": "课后作业",
+   "sub": "建议 25 分钟内完成，第 3 题下次课检查",
+   "items": [
+    "<strong>基础题：</strong>写出 x=1; def f(): x=2; f(); print(x) 的输出，并解释原因。",
+    "<strong>辨析题：</strong>分别说明 append 与 a=[9] 对外部列表的影响，各举一例。",
+    "<strong>改错题：</strong>修正 def add(a=[]): a.append(1); return a，使每次调用都从空列表开始。",
+    "<strong>编程题：</strong>写 add_to(d, k, v) 把键值对加入传入的字典 d，调用后打印原字典，验证外部变化。",
+    "<strong>预习：</strong>想一想：列表套字典的成绩册，怎么取出第 2 个同学的名字？"
+   ]
+  }
+ ],
+ "end_note": "下一讲：复合类型嵌套与递推——把列表和字典搭起来，再用多米诺骨牌推答案"
+}

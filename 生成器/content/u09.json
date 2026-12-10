@@ -1,0 +1,516 @@
+{
+ "id": "U09",
+ "level": 2,
+ "title": "多层循环与图形打印：两层 for 画出故事",
+ "kicker": "二级 · 第 9 单元 / 共 5 讲",
+ "subtitle": "外层管行、内层管列，三角形、菱形、乘法表一次拿下",
+ "minutes": 40,
+ "pills": [
+  "嵌套for",
+  "外层行内层列",
+  "end控同行",
+  "三角/菱形",
+  "九九乘法表",
+  "素数与穷举"
+ ],
+ "cover_code": "for i in range(1, 5):\n    for j in range(i):\n        print(\"*\", end=\"\")\n    print()",
+ "objectives": {
+  "knowledge": [
+   "说出嵌套 for 的执行顺序与内外层分工",
+   "知道 print 的 end 参数如何控制换行",
+   "掌握三角形、菱形、乘法表的行数规律",
+   "理解素数试除法与穷举法的基本思路"
+  ],
+  "skill": [
+   "能根据第 i 行的空格数和星数写出图形代码",
+   "能打印直角三角形、等腰三角形和菱形",
+   "能独立写出九九乘法表",
+   "能用穷举法解决百钱百鸡、鸡兔同笼"
+  ],
+  "literacy": [
+   "养成先找规律、再写表达式的习惯",
+   "理解复杂问题可以拆成一层层重复",
+   "体会穷举「不漏不重」的严谨思维"
+  ]
+ },
+ "ideology": {
+  "title": "一层一层来：循环里的秩序感",
+  "sub": "把大问题拆成可重复的小步骤，是工程思维的开始",
+  "quote": "从天文历法的推演到现代工厂的流水线，人类处理复杂任务时，靠的往往不是一次完成，而是<strong>把同一件事重复做很多遍，每遍只前进一小步</strong>。双层循环正是这种思想的缩影：外层走一步，内层跑一圈。学会把复杂图形拆成「行」和「列」，你也就学会了把复杂问题拆成可管理的部分。",
+  "topic": "讨论：生活里有哪些「外层做一次、内层做一圈」的例子？"
+ },
+ "outline": [
+  "嵌套 for：外层管行，内层管列",
+  "print 的 end：让多个输出留在同一行",
+  "三角形、菱形与九九乘法表",
+  "素数判定与百钱百鸡、鸡兔同笼"
+ ],
+ "refs": [
+  {
+   "t": "CCF GESP 编程能力等级认证官网（考纲、真题、报名）",
+   "u": "https://gesp.ccf.org.cn/"
+  },
+  {
+   "t": "Python 官方教程 · for 语句与 range 函数",
+   "u": "https://docs.python.org/zh-cn/3/tutorial/controlflow.html"
+  },
+  {
+   "t": "Python 官方文档 · print() 的 end 参数",
+   "u": "https://docs.python.org/zh-cn/3/library/functions.html"
+  },
+  {
+   "t": "菜鸟教程 · Python3 循环语句",
+   "u": "https://www.runoob.com/python3/python3-loop.html"
+  },
+  {
+   "t": "菜鸟教程 · Python3 while 与 for 嵌套",
+   "u": "https://www.runoob.com/python3/python3-loop.html"
+  }
+ ],
+ "slides": [
+  {
+   "kind": "section",
+   "num": "9.1",
+   "title": "双层循环",
+   "sub": "一层不够用，就套两层：外层走一格，内层跑一整圈。",
+   "tip": "考纲条目：嵌套循环与循环控制"
+  },
+  {
+   "kind": "bullets",
+   "kicker": "知识讲解",
+   "title": "嵌套 for：外层管行，内层管列",
+   "sub": "用时钟类比：时针走一格，分针正好转一圈",
+   "items": [
+    "<strong>类比</strong>：外层像时针，内层像分针；外层取一个值，内层把这一轮跑完。",
+    "<strong>执行顺序</strong>：外层取一个 i，内层完整跑一遍，再换外层的下一个 i。",
+    "<strong>核心分工</strong>：外层控制「第几行」，内层控制「这一行第几个」。",
+    "<strong>次数依赖</strong>：内层写 <code>range(i)</code>，每行的次数就随外层变化。",
+    "<strong>总次数</strong>：外层 3 次、内层平均 2 次，内层语句一共执行 6 次。"
+   ],
+   "hint": "<b>读码口诀：</b>先看外层定行数，再看内层定列数，最后看 print 在谁的缩进里。"
+  },
+  {
+   "kind": "bullets",
+   "kicker": "关键语法",
+   "title": "print 的 end：让输出留在同一行",
+   "sub": "默认每次 print 都换行，改 end 就能自己控制",
+   "items": [
+    "<strong>默认换行</strong>：print() 打完自动换行，因为 end 默认是 <code>\\n</code>。",
+    "<strong>同行输出</strong>：<code>print(x, end=\"\")</code> 打完不换行，下一句接着写。",
+    "<strong>收尾换行</strong>：内层跑完后单独写 <code>print()</code>，输出一个空行。",
+    "<strong>留出间隔</strong>：也可用 <code>end=\"  \"</code>，让同一行的算式之间空两格。",
+    "<strong>易错</strong>：漏掉收尾的 print()，整张图会挤在同一行。"
+   ],
+   "hint": "<b>记住位置：</b>带 end 的 print 在内层缩进里，收尾的 print() 与内层 for 平级。"
+  },
+  {
+   "kind": "codebullets",
+   "kicker": "语法讲解",
+   "title": "直角三角形：最经典的双层循环",
+   "sub": "第 i 行打印 i 个星号，内层次数正好等于 i",
+   "bullets": [
+    "<strong>外层</strong>：<code>for i in range(1, 6)</code> 控制 5 行。",
+    "<strong>内层</strong>：<code>for j in range(i)</code> 打印 i 个星号。",
+    "<strong>同行</strong>：每个星号用 <code>end=\"\"</code> 接在一起。",
+    "<strong>换行</strong>：内层结束后 <code>print()</code> 换到下一行。"
+   ],
+   "code": {
+    "file": "triangle.py",
+    "text": "for i in range(1, 6):\n    for j in range(i):\n        print(\"*\", end=\"\")\n    print()"
+   },
+   "hint": "<b>实跑输出：</b>依次是 *、**、***、****、*****，一共 5 行。"
+  },
+  {
+   "kind": "codetrace",
+   "kicker": "执行追踪",
+   "title": "内层次数怎么随外层变化",
+   "sub": "用字符串累积代替 end，看得见每一行是怎么攒出来的",
+   "code": "for i in range(1, 4):\n    s = \"\"\n    for j in range(i):\n        s = s + \"*\"\n    print(s)",
+   "trace": [
+    {
+     "line": 1,
+     "out": ""
+    },
+    {
+     "line": 2,
+     "out": ""
+    },
+    {
+     "line": 3,
+     "out": ""
+    },
+    {
+     "line": 4,
+     "out": ""
+    },
+    {
+     "line": 5,
+     "out": "*"
+    },
+    {
+     "line": 1,
+     "out": ""
+    },
+    {
+     "line": 2,
+     "out": ""
+    },
+    {
+     "line": 3,
+     "out": ""
+    },
+    {
+     "line": 4,
+     "out": ""
+    },
+    {
+     "line": 4,
+     "out": ""
+    },
+    {
+     "line": 5,
+     "out": "**"
+    },
+    {
+     "line": 1,
+     "out": ""
+    },
+    {
+     "line": 2,
+     "out": ""
+    },
+    {
+     "line": 3,
+     "out": ""
+    },
+    {
+     "line": 4,
+     "out": ""
+    },
+    {
+     "line": 4,
+     "out": ""
+    },
+    {
+     "line": 4,
+     "out": ""
+    },
+    {
+     "line": 5,
+     "out": "***"
+    }
+   ],
+   "note": "<b>看第 4 行：</b>i=1 时执行一次，i=2 时执行两次，i=3 时执行三次——这就是「内层次数依赖外层变量」。"
+  },
+  {
+   "kind": "section",
+   "num": "9.2",
+   "title": "图形打印",
+   "sub": "先找第 i 行的空格数和星数，再交给两层循环去画。",
+   "tip": "考纲条目：字符图形与循环嵌套"
+  },
+  {
+   "kind": "bullets",
+   "kicker": "找规律",
+   "title": "等腰三角形与菱形：先算空格再算星",
+   "sub": "图形看着复杂，其实每行只有两个数字要算",
+   "items": [
+    "<strong>空格数</strong>：第 i 行前面放 <code>n - i</code> 个空格，图形才会居中。",
+    "<strong>星号数</strong>：第 i 行放 <code>2 * i - 1</code> 个星号，形成 1、3、5、7……",
+    "<strong>拼成一行</strong>：<code>\" \" * (n-i) + \"*\" * (2*i-1)</code>。",
+    "<strong>菱形下半</strong>：让 i 从 n-1 倒着数到 1，用 <code>range(n-1, 0, -1)</code>。",
+    "<strong>倒着数</strong>：range 第三个参数是步长，写 -1 才递减。"
+   ],
+   "hint": "<b>口诀：</b>空格管对齐，星号管形状；一个加法拼起来，一行就出来了。"
+  },
+  {
+   "kind": "table",
+   "kicker": "规律表",
+   "title": "四种图形的第 i 行规律",
+   "sub": "把这张表背下来，图形题就有公式可套",
+   "head": [
+    "图形",
+    "空格数",
+    "星号数"
+   ],
+   "rows": [
+    [
+     "直角三角形",
+     "0",
+     "i"
+    ],
+    [
+     "等腰三角形",
+     "n-i",
+     "2*i-1"
+    ],
+    [
+     "菱形上半",
+     "n-i",
+     "2*i-1"
+    ],
+    [
+     "菱形下半",
+     "n-i",
+     "2*i-1 递减"
+    ],
+    [
+     "九九乘法表",
+     "0",
+     "i 个算式"
+    ]
+   ],
+   "note": "<b>核心：</b>外层控制 i，内层控制这一行的 j；先写公式，再放进循环。"
+  },
+  {
+   "kind": "code",
+   "kicker": "完整代码",
+   "title": "等腰三角形 + 菱形：真能跑出图形",
+   "sub": "两段循环拼起来，就得到一个完整的菱形",
+   "code": {
+    "file": "diamond.py",
+    "text": "n = 5\nfor i in range(1, n + 1):\n    print(\" \" * (n - i) + \"*\" * (2 * i - 1))\nfor i in range(n - 1, 0, -1):\n    print(\" \" * (n - i) + \"*\" * (2 * i - 1))"
+   },
+   "note": "实跑会打印出 9 行菱形：第一行 <code>    *</code>，中间最宽是 9 颗星，最后一行又是 <code>    *</code>。只保留前半段就是等腰三角形。"
+  },
+  {
+   "kind": "compare",
+   "kicker": "易错对照",
+   "title": "易错对照：循环里最常见的四个坑",
+   "sub": "这些错不会让程序崩溃，只会让图形悄悄变形",
+   "a": {
+    "h": "错误写法",
+    "items": [
+     "for i in range(5, 0) 想倒着打印 5 行",
+     "同行输出时漏写 end=\"\"",
+     "以为 break 能跳出所有循环",
+     "以为 range(1,10) 包含 10"
+    ]
+   },
+   "b": {
+    "h": "正确写法",
+    "items": [
+     "倒着数要写 range(5, 0, -1)",
+     "同行用 end=\"\"，一行结束再 print()",
+     "break 只跳出当前这一层循环",
+     "range 含头不含尾，到 10 写 range(1,11)"
+    ]
+   }
+  },
+  {
+   "kind": "codetrace",
+   "kicker": "执行追踪",
+   "title": "乘法表的一行是怎么攒出来的",
+   "sub": "循环里不断往字符串后面接内容，最后一次性打印",
+   "code": "row = \"\"\nfor j in range(1, 4):\n    row = row + str(j)\nprint(row)",
+   "trace": [
+    {
+     "line": 1,
+     "out": ""
+    },
+    {
+     "line": 2,
+     "out": ""
+    },
+    {
+     "line": 3,
+     "out": ""
+    },
+    {
+     "line": 2,
+     "out": ""
+    },
+    {
+     "line": 3,
+     "out": ""
+    },
+    {
+     "line": 2,
+     "out": ""
+    },
+    {
+     "line": 3,
+     "out": ""
+    },
+    {
+     "line": 4,
+     "out": "123"
+    }
+   ],
+   "note": "第 3 行执行三次，row 依次变成 \"1\"、\"12\"、\"123\"，最后打印 <code>123</code>。乘法表就是把每次接上的内容换成「j×i=积」。"
+  },
+  {
+   "kind": "code",
+   "kicker": "综合示例",
+   "title": "九九乘法表：双层循环的成名作",
+   "sub": "第 i 行有 i 个算式，每个算式用 end 留在一行",
+   "code": {
+    "file": "multitable.py",
+    "text": "for i in range(1, 10):\n    for j in range(1, i + 1):\n        print(f\"{j}×{i}={i*j}\", end=\"  \")\n    print()"
+   },
+   "note": "实跑能打印出完整的 9 行乘法表，例如第 3 行是 <code>1×3=3  2×3=6  3×3=9</code>。注意收尾的 print() 必须和内层 for 平级。"
+  },
+  {
+   "kind": "section",
+   "num": "9.3",
+   "title": "循环里的算法",
+   "sub": "把可能的答案一个个试过去，计算机最擅长这种笨办法。",
+   "tip": "考纲条目：素数判定与穷举法"
+  },
+  {
+   "kind": "bullets",
+   "kicker": "算法思路",
+   "title": "素数判定与穷举法",
+   "sub": "一个靠试除，一个靠枚举，都建立在循环之上",
+   "items": [
+    "<strong>素数</strong>：大于 1，且除了 1 和它本身没有别的因数。",
+    "<strong>试除范围</strong>：只试到 <code>int(n**0.5)</code>，因为因数总是成对出现。",
+    "<strong>标志变量</strong>：先设 <code>is_prime = True</code>，发现能整除就改 False 并 break。",
+    "<strong>穷举法</strong>：把可能情况一个个试，符合条件就输出（百钱百鸡、鸡兔同笼）。",
+    "<strong>break 范围</strong>：多层循环里，break 只跳出<strong>当前这一层</strong>。"
+   ],
+   "hint": "<b>穷举套路：</b>确定范围 → 枚举每个值 → 验证条件 → 输出结果，四步缺一不可。"
+  },
+  {
+   "kind": "code",
+   "kicker": "算法示例",
+   "title": "素数判定：break 用在哪里",
+   "sub": "试到平方根就够了——这是枚举法最常见的优化",
+   "code": {
+    "file": "prime.py",
+    "text": "n = 29\nis_prime = True\nfor i in range(2, int(n ** 0.5) + 1):\n    if n % i == 0:\n        is_prime = False\n        break\nprint(n, \"是素数\" if is_prime else \"不是素数\")"
+   },
+   "note": "只试到 <code>√29 ≈ 5.4</code>，即试 2、3、4、5 四个数；一旦找到因数就 <code>break</code>，不必试完。把 n 改成 91 再跑一次，体会 <code>break</code> 的作用。"
+  },
+  {
+   "kind": "code",
+   "kicker": "算法示例",
+   "title": "百钱百鸡与鸡兔同笼：穷举两步走",
+   "sub": "先固定一个量，另一个量用条件筛，第三个数用总量算出来",
+   "code": {
+    "file": "exhaust.py",
+    "text": "for x in range(0, 21):\n    for y in range(0, 34):\n        z = 100 - x - y\n        if 15 * x + 9 * y + z == 300:\n            print(x, y, z)\nfor c in range(0, 36):\n    r = 35 - c\n    if 2 * c + 4 * r == 94:\n        print(\"鸡\", c, \"兔\", r)"
+   },
+   "note": "百钱百鸡输出 4 组解：<code>0 25 75 / 4 18 78 / 8 11 81 / 12 4 84</code>；鸡兔同笼输出 <code>鸡 23 兔 12</code>。"
+  },
+  {
+   "kind": "task",
+   "kicker": "任务驱动",
+   "title": "任务 9-1｜打印数字金字塔",
+   "sub": "要求：第 i 行打印 i 个数字 i，用完 end 别忘换行",
+   "goal": "输入行数 n，打印一个数字金字塔：第 1 行一个 1，第 2 行两个 2，直到第 n 行 n 个 n。",
+   "steps": [
+    "用 n = 5 固定行数，外层写 for i in range(1, n+1)。",
+    "内层写 for j in range(1, i+1)，次数正好是 i。",
+    "内层打印 i，用 end=\" \" 让数字留在同一行。",
+    "内层结束后写 print() 换行。",
+    "运行后检查是不是 1 / 2 2 / 3 3 3 这样的形状。"
+   ],
+   "code": {
+    "text": "n = 5\nfor i in range(1, n + 1):\n    for j in range(1, i + 1):\n        print(i, end=\" \")\n    print()"
+   }
+  },
+  {
+   "kind": "ai",
+   "kicker": "AI 前沿",
+   "title": "AI 画图形，为什么总差一点",
+   "sub": "图形代码对缩进和空格极其敏感",
+   "text": "让 AI 写一个菱形，它常把空格数写成 i 而不是 n-i，结果图形歪到一边。你把「第 i 行几个空格、几个星」这张规律表给它，它就能写对。会找规律，才指挥得动 AI。",
+   "items": [
+    "<b>先列表</b>：写出每行空格数与星数。",
+    "<b>再套公式</b>：把规律写成表达式。",
+    "<b>会实测</b>：跑出来看形状是否对称。",
+    "<b>会纠错</b>：歪了就查空格数公式。"
+   ]
+  },
+  {
+   "kind": "quiz",
+   "kicker": "随堂检测",
+   "title": "随堂检测",
+   "sub": "5 题，单选 3 道 + 判断 1 道 + 多选 1 道，对应 GESP 二级客观题风格",
+   "items": [
+    {
+     "type": "single",
+     "q": "执行 for i in range(1, 4): print(\"*\" * i) 后，输出是（　　）。",
+     "opts": [
+      "一行 4 个星号",
+      "三行，分别是 1、2、3 个星号",
+      "一行 3 个星号",
+      "报错"
+     ],
+     "answer": "B",
+     "tip": "range(1,4) 给出 1、2、3；字符串乘整数表示重复，所以打印 1、2、3 颗星各一行。"
+    },
+    {
+     "type": "single",
+     "q": "range(1, 6, 2) 一共产生几个数？（　　）",
+     "opts": [
+      "5 个",
+      "3 个",
+      "6 个",
+      "2 个"
+     ],
+     "answer": "B",
+     "tip": "range 含头不含尾、步长为 2，得到 1、3、5 共 3 个数。"
+    },
+    {
+     "type": "single",
+     "q": "执行 print(\"A\", end=\"\") 的效果是（　　）。",
+     "opts": [
+      "输出 A 后换行",
+      "输出 A 后不换行",
+      "什么也不输出",
+      "直接报错"
+     ],
+     "answer": "B",
+     "tip": "end 默认是换行符；设成空字符串后，print 打完 A 不会换行，下一次输出会接在后面。"
+    },
+    {
+     "type": "judge",
+     "q": "在双层 for 循环中，内层使用 break 会同时跳出外层循环。",
+     "answer": "B",
+     "tip": "错误。break 只跳出当前所在的这一层循环；外层还会继续下一轮，需要额外标志变量才能一起跳出。"
+    },
+    {
+     "type": "multi",
+     "q": "关于 print 与循环，下列说法正确的有（　　）。",
+     "opts": [
+      "print() 默认以换行结束",
+      "end=\"\" 可以让多次输出留在同一行",
+      "range(1,10) 包含数字 10",
+      "内层循环的次数可以依赖外层变量"
+     ],
+     "answer": "ABD",
+     "tip": "C 错：range 含头不含尾，range(1,10) 只得到 1~9。其余三项都是正确说法。"
+    }
+   ]
+  },
+  {
+   "kind": "summary",
+   "kicker": "本讲小结",
+   "title": "五句话带走这一讲",
+   "sub": "合上课件，能复述这五句，图形题就有了套路",
+   "items": [
+    "<strong>嵌套 for</strong>：外层走一格，内层跑一圈；外层管行，内层管列。",
+    "<strong>end 参数</strong>：默认换行；end=\"\" 同行输出，收尾再单独 print()。",
+    "<strong>图形公式</strong>：空格 n-i，星号 2*i-1；倒着数用 range(n-1,0,-1)。",
+    "<strong>乘法表</strong>：外层 i 到 9，内层 j 到 i，算式 f\"{j}×{i}={i*j}\"。",
+    "<strong>算法</strong>：素数试除到 sqrt，穷举按范围逐个验证，break 只跳本层。"
+   ]
+  },
+  {
+   "kind": "homework",
+   "kicker": "课后作业",
+   "title": "课后作业",
+   "sub": "建议 25 分钟内完成，第 3 题下次课检查",
+   "items": [
+    "<strong>基础题：</strong>写出打印 6 行直角三角形的代码，并说出内层一共执行多少次。",
+    "<strong>辨析题：</strong>range(3, 0, -1) 产生哪些数？如果漏写 -1 会怎样？",
+    "<strong>操作题：</strong>把菱形代码改成 n=7，运行后数一数最中间一行是不是 13 颗星。",
+    "<strong>读程序：</strong>说出代码中 print(s) 一共执行几次、每次输出什么。",
+    "<strong>预习：</strong>想一想：random.randint(1, 6) 会掷出哪些点数，能掷出 0 吗？"
+   ]
+  }
+ ],
+ "end_note": "下一讲：数学函数与随机数——round 的银行家舍入和 randint 的两端都包含"
+}

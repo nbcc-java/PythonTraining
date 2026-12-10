@@ -1,0 +1,364 @@
+{
+ "id": "U40",
+ "level": 8,
+ "title": "单源最短路、效率优化与八级冲刺",
+ "kicker": "八级 · 第 5 单元 / 共 5 讲",
+ "subtitle": "导航怎么找最快路线，再用真题与策略为八级收官",
+ "minutes": 40,
+ "pills": ["Dijkstra", "heapq 堆优化", "Floyd", "复杂度", "真题精讲", "八级冲刺"],
+ "cover_code": "import heapq\nINF = 10**9\ndist = [INF, INF, INF]\ndist[0] = 0\npq = [(0, 0)]\nprint(\"起点距离 =\", dist[0])",
+ "objectives": {
+  "knowledge": [
+   "掌握 Dijkstra 的 dist 数组、选取最小点与松弛",
+   "理解堆优化写法及 heapq 的基本用法",
+   "掌握 Floyd 三重循环与 k 必须最外层的原理",
+   "知道 O(n²) 与 O(n³) 的差别和考试策略"
+  ],
+  "skill": [
+   "写出朴素 Dijkstra 与堆优化 Dijkstra",
+   "用 Floyd 求任意两点最短路并读出矩阵",
+   "分析时间空间复杂度并做常数优化",
+   "完成八级风格读程序题与编程题"
+  ],
+  "literacy": [
+   "交卷前按易错清单逐条检查",
+   "先拿暴力分，再想优化，不空着交卷",
+   "八级五讲收官，整理自己的知识地图"
+  ]
+ },
+ "ideology": {
+  "title": "选对路，比跑得快更重要",
+  "sub": "从导航看算法的取舍",
+  "quote": "导航不是把每条路都走一遍，而是边走边更新'目前最快'的路线。<strong>算法的意义，就是在有限时间里给出可靠的答案。</strong>八级五讲走到这里，组合、倍增、几何、图论都成了你的工具箱。会选工具、会验结果，比多背几个公式更重要。",
+  "topic": "讨论：同一个问题有暴力解和巧妙解时，你会怎么权衡时间与 correctness？"
+ },
+ "outline": [
+  "Dijkstra：dist 数组、取最小点、松弛",
+  "heapq 堆优化，复杂度降一档",
+  "Floyd 三重循环与任意两点最短路",
+  "时空效率、真题精讲与八级冲刺策略"
+ ],
+ "refs": [
+  {"t": "Python 标准库 · heapq（堆队列算法）", "u": "https://docs.python.org/zh-cn/3/library/heapq.html"},
+  {"t": "Python 标准库 · math", "u": "https://docs.python.org/zh-cn/3/library/math.html"},
+  {"t": "菜鸟教程 · Python3 数据结构与算法", "u": "https://www.runoob.com/python3/python3-data-structure.html"},
+  {"t": "OI Wiki · 最短路", "u": "https://oi-wiki.org/graph/shortest-path/"},
+  {"t": "CCF GESP 编程能力等级认证官网（八级真题与考纲）", "u": "https://gesp.ccf.org.cn/"}
+ ],
+ "slides": [
+  {
+   "kind": "section", "num": "1.1",
+   "title": "Dijkstra 最短路",
+   "sub": "像导航一样，每次确定离起点最近的点。",
+   "tip": "考纲条目：Dijkstra、dist 数组、松弛、堆优化"
+  },
+  {
+   "kind": "bullets", "kicker": "知识讲解",
+   "title": "生活类比：导航找最快路线",
+   "sub": "从家出发，一步步确定最近的地点",
+   "items": [
+    "生活类比：从家到学校，导航不会把每条路都走一遍。",
+    "它先确定最近的路口，再用它去更新其它路口。",
+    "dist[i] 表示起点到 i 目前已知的最短距离。",
+    "一开始 dist[起点]=0，其余设为无穷大 INF。",
+    "每轮从未确定点里取 dist 最小的那个，标记确定。",
+    "用它去'松弛'邻居：能不能走得更短？"
+   ],
+   "hint": "<b>口诀：</b>取最小、做标记、松弛邻居；重复到所有点确定。"
+  },
+  {
+   "kind": "bullets", "kicker": "知识讲解",
+   "title": "Dijkstra 的核心四步",
+   "sub": "松弛是唯一的更新动作",
+   "items": [
+    "第一步：dist 初始化，起点 0，其余 INF。",
+    "第二步：每次取 dist 最小的未确定点 u。",
+    "第三步：标记 u 已确定，它的 dist 以后不再变。",
+    "第四步：对每条邻边 (u,v,w)，若 dist[u]+w < dist[v] 就更新。",
+    "这就是松弛：发现更短的路，就把记录改掉。",
+    "重要限制：所有边权必须非负，否则结果可能错。"
+   ],
+   "hint": "<b>易错：</b>有负权边时别用 Dijkstra，改用 Floyd 或 Bellman-Ford。"
+  },
+  {
+   "kind": "code", "kicker": "完整程序",
+   "title": "朴素 Dijkstra：O(n²)",
+   "sub": "每轮线性扫一遍找最小点",
+   "code": {"file": "dijkstra.py", "text": "n = 5\ng = [[0]*n for _ in range(n)]\nE = [(0,1,4),(0,2,1),(1,2,2),(1,3,5),(2,3,8),(2,4,10),(3,4,2)]\nfor u, v, w in E:\n    g[u][v] = g[v][u] = w\nINF = 10**9\ndist = [INF]*n\ndist[0] = 0\nvis = [False]*n\nfor _ in range(n):\n    u = min((i for i in range(n) if not vis[i]), key=lambda i: dist[i])\n    vis[u] = True\n    for v in range(n):\n        if not vis[v] and g[u][v] and dist[u] + g[u][v] < dist[v]:\n            dist[v] = dist[u] + g[u][v]\nprint(dist)"},
+   "note": "<b>输出：</b>[0, 3, 1, 8, 10]。0 到 4 号点的最短距离是 10。"
+  },
+  {
+   "kind": "codetrace", "kicker": "执行追踪",
+   "title": "松弛一步：dist 怎么变小",
+   "sub": "从 2 号点走 2 步到 1 号点",
+   "code": "dist = [99, 4, 1, 99]\nvis = [False]*4\nu = 2\nvis[u] = True\nprint(\"选中\", u, dist[u])\ndist[1] = min(dist[1], dist[2] + 2)\nprint(\"dist =\", dist)",
+   "trace": [
+    {"line": 1, "out": ""},
+    {"line": 2, "out": ""},
+    {"line": 3, "out": ""},
+    {"line": 4, "out": ""},
+    {"line": 5, "out": "选中 2 1"},
+    {"line": 6, "out": ""},
+    {"line": 7, "out": "dist = [99, 3, 1, 99]"}
+   ],
+   "note": "<b>输出：</b>选中 2 1 与 dist = [99, 3, 1, 99]。4 被更新成 1+2=3。"
+  },
+  {
+   "kind": "codebullets", "kicker": "语法讲解",
+   "title": "heapq：一个小根堆",
+   "sub": "距离最小的元素最先弹出",
+   "bullets": [
+    "<code>heapq.heappush(pq, (d, u))</code> 把 (距离, 点) 放进堆。",
+    "<code>heapq.heappop(pq)</code> 弹出距离最小的那一项。",
+    "元组先比第一个元素，所以距离小的先出。",
+    "若弹出的 d 大于 dist[u]，说明是旧记录，跳过。"
+   ],
+   "code": {"file": "heapq_demo.py", "text": "import heapq\npq = []\nheapq.heappush(pq, (3, 1))\nheapq.heappush(pq, (1, 2))\nprint(heapq.heappop(pq))\nprint(heapq.heappop(pq))"},
+   "hint": "<b>输出：</b>(1, 2) 与 (3, 1)。先出的是距离 1 的那一项。"
+  },
+  {
+   "kind": "code", "kicker": "完整程序",
+   "title": "堆优化 Dijkstra",
+   "sub": "用 heapq 取代线性扫描",
+   "code": {"file": "dijkstra_heap.py", "text": "import heapq\nn = 5\nadj = [[] for _ in range(n)]\nE = [(0,1,4),(0,2,1),(1,2,2),(1,3,5),(2,3,8),(2,4,10),(3,4,2)]\nfor u, v, w in E:\n    adj[u].append((v, w))\n    adj[v].append((u, w))\nINF = 10**9\ndist = [INF]*n\ndist[0] = 0\npq = [(0, 0)]\nwhile pq:\n    d, u = heapq.heappop(pq)\n    if d > dist[u]:\n        continue\n    for v, w in adj[u]:\n        if dist[u] + w < dist[v]:\n            dist[v] = dist[u] + w\n            heapq.heappush(pq, (dist[v], v))\nprint(dist)"},
+   "note": "<b>输出：</b>[0, 3, 1, 8, 10]，与朴素版一致。<code>if d > dist[u]</code> 跳过过期记录。"
+  },
+  {
+   "kind": "compare", "kicker": "易错对照",
+   "title": "易错：负权与松弛",
+   "sub": "读程序题常在这里设陷阱",
+   "a": {"h": "常见错误", "items": [
+    "在有负权边上用 Dijkstra",
+    "dist 不初始化为 INF",
+    "取点后不标记已确定",
+    "松弛后忘记入堆"
+   ]},
+   "b": {"h": "正确做法", "items": [
+    "Dijkstra 要求边权非负",
+    "起点 0，其余 INF",
+    "每次取最小未确定点",
+    "dist[u]+w < dist[v] 才更新"
+   ]},
+   "note": "<b>陷阱：</b>有负权边请换 Floyd；Dijkstra 在负权图上可能给出错误答案。"
+  },
+  {
+   "kind": "section", "num": "1.2",
+   "title": "Floyd 任意两点",
+   "sub": "三重循环，k 一定放在最外层。",
+   "tip": "考纲条目：Floyd 算法、三重循环、负权边与负环"
+  },
+  {
+   "kind": "bullets", "kicker": "知识讲解",
+   "title": "Floyd：三重循环填表",
+   "sub": "一张表存下任意两点距离",
+   "items": [
+    "d[i][j] 表示 i 到 j 目前的最短距离。",
+    "初始 d[i][i]=0，有边填边权，其余 INF。",
+    "转移式：d[i][j] = min(d[i][j], d[i][k] + d[k][j])。",
+    "k 必须在最外层：它表示允许经过编号 ≤ k 的点中转。",
+    "做完一次，任意两点的最短路都求出来了。",
+    "能处理负权边，但图中不能有负环。"
+   ],
+   "hint": "<b>易错：</b>把 k 放到内层会漏掉中转状态，答案错误。记住'k  outermost'。"
+  },
+  {
+   "kind": "code", "kicker": "完整程序",
+   "title": "Floyd 完整实现",
+   "sub": "5 个点 7 条边，输出距离矩阵",
+   "code": {"file": "floyd.py", "text": "n = 5\nINF = 10**9\nd = [[INF]*n for _ in range(n)]\nfor i in range(n):\n    d[i][i] = 0\nE = [(0,1,4),(0,2,1),(1,2,2),(1,3,5),(2,3,8),(2,4,10),(3,4,2)]\nfor u, v, w in E:\n    d[u][v] = d[v][u] = w\nfor k in range(n):\n    for i in range(n):\n        for j in range(n):\n            if d[i][k] + d[k][j] < d[i][j]:\n                d[i][j] = d[i][k] + d[k][j]\nfor row in d:\n    print(row)"},
+   "note": "<b>输出第一行：</b>[0, 3, 1, 8, 10]，与 Dijkstra 的结果一致。"
+  },
+  {
+   "kind": "codetrace", "kicker": "执行追踪",
+   "title": "Floyd 小例子：0 到 2",
+   "sub": "0→1→2 比直接走更短",
+   "code": "d = [[0, 5, 99], [99, 0, 2], [99, 99, 0]]\nfor k in range(3):\n    for i in range(3):\n        for j in range(3):\n            if d[i][k] + d[k][j] < d[i][j]:\n                d[i][j] = d[i][k] + d[k][j]\nprint(d[0][2])",
+   "trace": [
+    {"line": 1, "out": ""},
+    {"line": 2, "out": ""},
+    {"line": 3, "out": ""},
+    {"line": 4, "out": ""},
+    {"line": 5, "out": ""},
+    {"line": 6, "out": ""},
+    {"line": 7, "out": "7"}
+   ],
+   "note": "<b>输出：</b>7。直接 0→2 是 99，经 1 中转变成 5+2=7。"
+  },
+  {
+   "kind": "table", "kicker": "复杂度对比",
+   "title": "O(n²) 与 O(n³) 怎么选",
+   "sub": "先估阶数，再看图大小",
+   "head": ["算法", "复杂度", "求什么", "限制"],
+   "rows": [
+    ["朴素 Dijkstra", "O(n²)", "一个起点到所有点", "边权非负"],
+    ["堆优化 Dijkstra", "O(E log V)", "一个起点到所有点", "边权非负"],
+    ["Floyd", "O(n³)", "任意两点之间", "不能有负环"],
+    ["怎么选", "n=500 用 O(n²)", "多源查询用 Floyd", "大图用堆优化"]
+   ],
+   "note": "<b>常数：</b>n=500 时 n³=1.25 亿容易超时；n=2000 时 n²=400 万还能跑。"
+  },
+  {
+   "kind": "section", "num": "1.3",
+   "title": "效率优化与八级冲刺",
+   "sub": "算法选对，还要考场上稳得住。",
+   "tip": "考纲条目：时空效率、常数优化、真题精讲、考试策略"
+  },
+  {
+   "kind": "bullets", "kicker": "知识讲解",
+   "title": "时空效率与常数优化",
+   "sub": "先估阶数，再抠细节",
+   "items": [
+    "时间：先数循环层数，再估每轮做什么操作。",
+    "空间：邻接矩阵 O(n²)，邻接表 O(n+E)，按图大小选。",
+    "常数优化：用 list 存数据，避免频繁建临时对象。",
+    "INF 用 10**9，别用 float('inf') 混整数比较。",
+    "提前退出：Dijkstra 找到目标点就可以 break。",
+    "复用中间值：Floyd 里把 d[i][k] 先存成变量。"
+   ],
+   "hint": "<b>口诀：</b>先估阶，再抠常数；能 break 就 break，能复用就复用。"
+  },
+  {
+   "kind": "code", "kicker": "真题精讲 1",
+   "title": "读程序写结果：朴素 Dijkstra",
+   "sub": "把变量当盒子，逐行抄变化",
+   "code": {"file": "exam1.py", "text": "INF = 10**9\ndist = [INF]*4\ndist[0] = 0\ng = [[0,2,9,INF],[0,0,3,5],[0,0,0,1],[0,0,0,0]]\nvis = [False]*4\nfor _ in range(4):\n    u = min((i for i in range(4) if not vis[i]), key=lambda i: dist[i])\n    vis[u] = True\n    for v in range(4):\n        if not vis[v] and g[u][v] and dist[u]+g[u][v] < dist[v]:\n            dist[v] = dist[u] + g[u][v]\nprint(dist)"},
+   "note": "<b>输出：</b>[0, 2, 5, 6]。0→2 走 0→1→2 = 2+3=5，比直接 9 短。"
+  },
+  {
+   "kind": "code", "kicker": "真题精讲 2",
+   "title": "编程题：最短路通用模板",
+   "sub": "建图 → 初始化 → 堆优化 → 输出",
+   "code": {"file": "exam2.py", "text": "import heapq\nn, m = 5, 7\nadj = [[] for _ in range(n)]\nfor u, v, w in [(0,1,4),(0,2,1),(1,2,2),(1,3,5),(2,3,8),(2,4,10),(3,4,2)]:\n    adj[u].append((v, w))\n    adj[v].append((u, w))\nINF = 10**9\ndist = [INF]*n\ndist[0] = 0\npq = [(0, 0)]\nwhile pq:\n    d, u = heapq.heappop(pq)\n    if d > dist[u]: continue\n    for v, w in adj[u]:\n        if dist[u] + w < dist[v]:\n            dist[v] = dist[u] + w\n            heapq.heappush(pq, (dist[v], v))\nprint(*dist)"},
+   "note": "<b>输出：</b>0 3 1 8 10。考试先写朴素版拿分，再改成堆优化冲满分。"
+  },
+  {
+   "kind": "table", "kicker": "易错清单",
+   "title": "八级高频易错清单",
+   "sub": "交卷前按这张表扫一遍",
+   "head": ["模块", "高频错误", "检查要点"],
+   "rows": [
+    ["排列组合", "顺序乱算", "交换看变不变"],
+    ["容斥", "忘加三重重叠", "奇加偶减"],
+    ["快速幂", "漏 n >>= 1", "指数会死循环"],
+    ["几何", "用 == 比浮点", "abs(a-b)<1e-9"],
+    ["Kruskal", "选满 n 条", "只选 n-1 条"],
+    ["Dijkstra", "有负权还用", "换 Floyd"],
+    ["Floyd", "k 放内层", "k 必须最外层"]
+   ],
+   "note": "再加一条：组合数取模要每步都模，别等最后才算。"
+  },
+  {
+   "kind": "bullets", "kicker": "冲刺策略",
+   "title": "八级考场：180 分钟怎么安排",
+   "sub": "题型不变，难度集中在算法与读程序",
+   "items": [
+    "五到八级机考 180 分钟，满分 100，60 分通过。",
+    "单选 15×2=30 分，判断 10×2=20 分，编程 2×25=50 分。",
+    "客观题控制在 40 分钟内，卡住就标记跳过。",
+    "编程题先写暴力版本拿部分分，再想优化。",
+    "读程序题把变量当盒子，逐行抄变化。",
+    "留 10 分钟扫易错清单，确认文件已保存。"
+   ],
+   "hint": "<b>节奏：</b>先稳客观题，再攻编程题；不会做也写暴力，别空着。"
+  },
+  {
+   "kind": "task", "kicker": "任务驱动",
+   "title": "任务40-1｜导航最短路线",
+   "sub": "输入图，输出 0 号点到各点距离",
+   "goal": "新建 <code>shortest.py</code>，用堆优化 Dijkstra 求本讲 5 点 7 边的最短路。",
+   "steps": [
+    "用邻接表 adj 存无向图。",
+    "dist 全设 INF，dist[0] = 0。",
+    "把 (0, 0) 放进小根堆 pq。",
+    "每轮弹出距离最小点，过期记录跳过。",
+    "松弛成功就更新 dist 并把新记录入堆。",
+    "输出 [0, 3, 1, 8, 10]，与 Floyd 第一行核对。"
+   ],
+   "code": {"text": "import heapq\nn = 5\nadj = [[] for _ in range(n)]\nE = [(0,1,4),(0,2,1),(1,2,2),(1,3,5),(2,3,8),(2,4,10),(3,4,2)]\nfor u, v, w in E:\n    adj[u].append((v, w))\n    adj[v].append((u, w))\nINF = 10**9\ndist = [INF]*n\ndist[0] = 0\npq = [(0, 0)]\nwhile pq:\n    d, u = heapq.heappop(pq)\n    if d > dist[u]:\n        continue\n    for v, w in adj[u]:\n        if dist[u] + w < dist[v]:\n            dist[v] = dist[u] + w\n            heapq.heappush(pq, (dist[v], v))\nprint(dist)"},
+   "note": "样例输出：[0, 3, 1, 8, 10]。与 Floyd 矩阵第一行完全相同。"
+  },
+  {
+   "kind": "ai", "kicker": "AI 前沿",
+   "title": "AI 前沿：八级收官，让 AI 陪你复盘",
+   "sub": "会验证，才敢用 AI",
+   "text": "把八级五讲的代码交给 AI，它能指出'这里该取模'或'Floyd 的 k 放错了'。<strong>但它给的复杂度结论也要自己拿小数据试。</strong>组合、倍增、几何、MST、最短路，这五张牌要能自己打出，也要能看懂别人怎么打。",
+   "items": [
+    "把错题交给 AI 分析",
+    "让 AI 解释而不是代写",
+    "用小数据验证结论",
+    "整理成自己的易错清单"
+   ]
+  },
+  {
+   "kind": "quiz", "kicker": "随堂检测",
+   "title": "随堂检测",
+   "sub": "5 题：单选 3 道 + 判断 1 道 + 多选 1 道，八级冲刺风格",
+   "items": [
+    {
+     "type": "single",
+     "q": "Dijkstra 算法不能处理下面哪种情况？（　　）",
+     "opts": ["正权边", "零权边", "负权边", "无向图"],
+     "answer": "C",
+     "tip": "Dijkstra 要求边权非负；有负权边要改用 Floyd 或 Bellman-Ford。"
+    },
+    {
+     "type": "single",
+     "q": "Floyd 三重循环中，必须放在最外层的是（　　）。",
+     "opts": ["i", "j", "k", "任意"],
+     "answer": "C",
+     "tip": "k 表示允许的中转点，必须最外层，否则会漏掉中转状态。"
+    },
+    {
+     "type": "single",
+     "q": "朴素 Dijkstra 与 Floyd 的时间复杂度分别是（　　）。",
+     "opts": ["O(n²) 和 O(n³)", "O(n³) 和 O(n²)", "都是 O(n²)", "都是 O(n log n)"],
+     "answer": "A",
+     "tip": "朴素 Dijkstra 是 O(n²)，Floyd 是 O(n³)；堆优化 Dijkstra 是 O(E log V)。"
+    },
+    {
+     "type": "judge",
+     "q": "Floyd 可以处理负权边，但图中不能有负环。（　　）",
+     "answer": "A",
+     "tip": "负环会让最短路无限变小，Floyd 无法给出正确答案。"
+    },
+    {
+     "type": "multi",
+     "q": "关于八级考试策略，下列说法正确的有（　　）。",
+     "opts": [
+      "五到八级机考 180 分钟",
+      "客观题争取 40 分钟内完成",
+      "编程题先写暴力版本拿部分分",
+      "满分 100，60 分通过"
+     ],
+     "answer": "ABCD",
+     "tip": "四项全对。先稳客观题，编程题别空着，暴力也能拿分。"
+    }
+   ]
+  },
+  {
+   "kind": "summary", "kicker": "本讲小结",
+   "title": "五句话带走八级",
+   "sub": "能复述这五句，八级五讲就收官了",
+   "items": [
+    "Dijkstra 每次取最小未确定点并松弛，要求边权非负。",
+    "堆优化用 heapq，把 O(n²) 降到 O(E log V)。",
+    "Floyd 三重循环 k 最外层，求任意两点，不能有负环。",
+    "八级五讲：计数、倍增、几何、MST、最短路。",
+    "考场 180 分钟：客观题 40 分钟，编程先暴力后优化，60 分通过。"
+   ]
+  },
+  {
+   "kind": "homework", "kicker": "课后作业",
+   "title": "课后作业",
+   "sub": "八级收官作业：建议 30 分钟，模拟一次考场",
+   "items": [
+    "基础题：用堆优化 Dijkstra 求本讲 5 点 7 边的最短距离。",
+    "对比题：用 Floyd 求同一张图，核对矩阵第一行。",
+    "思维题：说明为什么 Dijkstra 遇到负权边可能出错。",
+    "冲刺题：整理八级易错清单，至少 10 条并配例子。",
+    "模拟题：按 180 分钟安排，完整做一套八级模拟卷。"
+   ]
+  }
+ ],
+ "end_note": "八级五讲到此收官。组合、倍增、几何、MST、最短路都已收入囊中——郑老师祝你旗开得胜"
+}

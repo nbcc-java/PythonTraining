@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>实训 8-4　最短路与效率优化</title>
+<style>
+* { box-sizing: border-box; }
+body { margin:0; padding:0; background:#eef1f6;
+  font-family:-apple-system,"PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;
+  color:#1f2937; line-height:1.85; font-size:15px; }
+.page { max-width:900px; margin:0 auto; background:#fff; padding:56px 64px 72px;
+  box-shadow:0 2px 24px rgba(15,23,42,.08); }
+h1.title { font-size:26px; line-height:1.45; margin:0 0 22px; color:#10325e;
+  border-bottom:3px solid #2563eb; padding-bottom:16px; }
+h2 { font-size:20px; color:#14395f; margin:34px 0 14px; padding-left:12px;
+  border-left:5px solid #2563eb; line-height:1.5; }
+h3 { font-size:16.5px; color:#1d4ed8; margin:22px 0 10px; }
+h4 { font-size:15px; color:#334155; margin:18px 0 8px; }
+p { margin:9px 0; }
+strong { color:#0f2f57; }
+ul, ol { margin:9px 0 9px 4px; padding-left:26px; }
+li { margin:5px 0; }
+code { font-family:"JetBrains Mono",Consolas,Menlo,monospace; font-size:13px;
+  background:#eef2f8; color:#b02a37; padding:1.5px 5px; border-radius:4px; border:1px solid #e0e7f0; }
+pre { background:#f6f8fb; border:1px solid #dfe6ef; border-left:4px solid #2563eb;
+  border-radius:6px; padding:14px 16px; overflow-x:auto; margin:12px 0; }
+pre code { background:none; border:none; color:#1e293b; padding:0; font-size:13px; line-height:1.7; }
+kbd { font-family:Consolas,monospace; font-size:12px; background:#fff; border:1px solid #c3ccda;
+  border-bottom-width:2px; border-radius:4px; padding:1px 6px; color:#334155; }
+table { border-collapse:collapse; width:100%; margin:14px 0; font-size:14px; }
+th, td { border:1px solid #d7dee8; padding:9px 12px; text-align:left; vertical-align:top; }
+th { background:#eaf1fb; color:#14395f; font-weight:600; }
+tbody tr:nth-child(even) { background:#fafbfd; }
+blockquote { margin:12px 0; padding:12px 16px; background:#eef6ff; border-left:4px solid #38bdf8;
+  border-radius:0 6px 6px 0; color:#0c4a6e; }
+blockquote p { margin:3px 0; }
+blockquote p:first-child { margin-top:0; }
+blockquote p:last-child { margin-bottom:0; }
+hr { border:none; border-top:1px dashed #cbd5e1; margin:22px 0; }
+@media print { body{background:#fff;} .page{box-shadow:none; max-width:none; padding:0;} }
+@media (max-width:680px){ .page{padding:24px 18px;} h1.title{font-size:22px;} }
+</style>
+</head>
+<body>
+<div class="page">
+<h1 class="title">实训 8-4　最短路与效率优化</h1>
+<blockquote><p><strong>适用对象</strong>：14 岁左右初中生（GESP 一至八级备考，按级别递进）</p><p><strong>课程性质</strong>：青少年编程实训课（GESP 一至八级备考） · 实训课</p><p><strong>建议课时</strong>：1 课时（45 分钟）</p><p><strong>技术栈</strong>：Python 3.10+ · Thonny / IDLE / VS Code · Windows 10+ 或 macOS 12+</p><p><strong>教学理念</strong>：任务驱动，边做边学，做完能讲清</p><p><strong>对应教程</strong>：第 8 章 八级综合 · 项目任务 4（对应课件 U40 第 5 讲）</p><p><strong>更新时间</strong>：2026年12月10日</p><p><strong>编撰人</strong>：郑哲</p></blockquote>
+<hr>
+<h2>一、实训目标</h2>
+<ol><li>能用邻接矩阵存下 5 个路口、7 条单行道的导航图；</li><li>能写朴素 Dijkstra 求出 0 号路口到其余各点的最短时间；</li><li>能用 <code>heapq</code> 改写成堆优化版本，并核对两种写法结果一致；</li><li>能用 Floyd 求出任意两点的最短时间，读懂三种算法的快慢差别。</li></ol>
+<h2>二、知识要点</h2>
+<table><thead><tr><th>概念 / 工具</th><th>要点说明</th></tr></thead><tbody><tr><td>有向图</td><td>单行道。A 能开车到 B，不代表 B 能开回 A。</td></tr><tr><td>邻接矩阵</td><td>用二维表 <code>g[u][v]</code> 记 u 到 v 的路程，走不通就记无穷大。</td></tr><tr><td>Dijkstra</td><td>每次挑"目前已知最近"的路口确定下来，再用它更新邻居，专管一个起点。</td></tr><tr><td>朴素写法</td><td>每轮用循环找最小点，5 个点转 4 圈，复杂度是 <code>O(n²)</code>。</td></tr><tr><td>堆优化</td><td>用 <code>heapq</code> 小根堆直接弹出最小点，跳过过期记录，点多边多时更快。</td></tr><tr><td>Floyd</td><td>让每个路口都当一次中转站，三重循环后得到任意两点的最短路。</td></tr></tbody></table>
+<blockquote><p><strong>小贴士</strong>：这是 GESP 八级考点。单源最短路（Dijkstra）和任意两点最短路（Floyd）都在八级大纲里，选择题常考复杂度，编程题常考堆优化。</p></blockquote>
+<h2>三、实训步骤</h2>
+<p><strong>第 1 步：把单行道画成邻接矩阵</strong></p>
+<p>新建 <code>navi.py</code>。5 个路口编号 0 到 4，元组是 <code>(起点, 终点, 用时)</code>，单位是分钟。自己到自己记 0，走不通记无穷大。</p>
+<pre><code class="language-python">INF = float('inf')
+roads = [
+    (0, 1, 4), (0, 2, 2), (1, 2, 1),
+    (1, 3, 5), (2, 3, 8), (2, 4, 10), (3, 4, 2),
+]
+g = [[INF] * 5 for _ in range(5)]
+for i in range(5):
+    g[i][i] = 0
+for u, v, w in roads:
+    g[u][v] = min(g[u][v], w)
+print("0 号路口到各路口的直接用时：", g[0])</code></pre>
+<p>看到什么：<code>0 号路口到各路口的直接用时： [0, 4, 2, inf, inf]</code>。0 能直达 1（4 分钟）和 2（2 分钟），暂时到不了 3 和 4。</p>
+<blockquote><p><strong>注意</strong>：<code>g = [[INF] * 5 for _ in range(5)]</code> 要用列表推导式。写成 <code>[[INF] * 5] * 5</code> 会让 5 行共用同一个列表，改一行其余全变。</p></blockquote>
+<p><strong>第 2 步：朴素 Dijkstra，求出 0 到各点的最短时间</strong></p>
+<p>每轮先找没确定过的、距离最小的路口 u，再用它试着刷新所有邻居。</p>
+<pre><code class="language-python">def dijkstra(graph, s):
+    n = len(graph)
+    dist = graph[s][:]
+    used = [False] * n
+    used[s] = True
+    for _ in range(n - 1):
+        u = -1
+        for i in range(n):
+            if not used[i] and (u == -1 or dist[i] &lt; dist[u]):
+                u = i
+        used[u] = True
+        for v in range(n):
+            if graph[u][v] &lt; INF and dist[u] + graph[u][v] &lt; dist[v]:
+                dist[v] = dist[u] + graph[u][v]
+    return dist
+
+print("朴素 Dijkstra：", dijkstra(g, 0))</code></pre>
+<p>看到什么：<code>朴素 Dijkstra： [0, 4, 2, 9, 11]</code>。到 1 号要 4 分钟，到 2 号只要 2 分钟；到 3 号得走 <code>0→1→3</code>（4 加 5 等于 9），比直接绕 2 号过去更快；到 4 号最快是 <code>0→1→3→4</code>，9 加 2 等于 11 分钟。</p>
+<p><strong>第 3 步：用 heapq 堆优化，验证结果一致</strong></p>
+<p>朴素写法每次"扫一遍找最小"要花 <code>O(n)</code>。改成小根堆，最小距离直接弹出来，遇到旧记录就跳过。</p>
+<pre><code class="language-python">import heapq
+
+def dijkstra_heap(graph, s):
+    n = len(graph)
+    dist = [INF] * n
+    dist[s] = 0
+    pq = [(0, s)]
+    while pq:
+        d, u = heapq.heappop(pq)
+        if d != dist[u]:
+            continue
+        for v in range(n):
+            if graph[u][v] &lt; INF and d + graph[u][v] &lt; dist[v]:
+                dist[v] = d + graph[u][v]
+                heapq.heappush(pq, (dist[v], v))
+    return dist
+
+a = dijkstra(g, 0)
+b = dijkstra_heap(g, 0)
+print("堆优化 Dijkstra：", b)
+print("两种写法一致？", a == b)</code></pre>
+<p>看到什么：<code>堆优化 Dijkstra： [0, 4, 2, 9, 11]</code>，<code>两种写法一致？ True</code>。堆里会留下过期的旧距离，<code>if d != dist[u]: continue</code> 就是把它们丢掉的关键。</p>
+<blockquote><p><strong>注意</strong>：元组装进堆时 <code>d</code> 必须写在前面。写成 <code>(v, d)</code> 会按路口编号排序，弹出来的就不是最近的路口了。</p></blockquote>
+<p><strong>第 4 步：Floyd，一次算出任意两点最短路</strong></p>
+<p>Dijkstra 只管一个起点。想知道"任意路口到任意路口"，就让每个路口都当一次中转站。</p>
+<pre><code class="language-python">def floyd(graph):
+    n = len(graph)
+    d = [row[:] for row in graph]
+    for k in range(n):
+        for i in range(n):
+            for j in range(n):
+                if d[i][k] + d[k][j] &lt; d[i][j]:
+                    d[i][j] = d[i][k] + d[k][j]
+    return d
+
+f = floyd(g)
+print("Floyd 首行（0 到各点）：", f[0])
+for row in f:
+    print("   ", row)</code></pre>
+<p>看到什么：<code>Floyd 首行（0 到各点）： [0, 4, 2, 9, 11]</code>，和 Dijkstra 一样。完整矩阵里第 1 行是 <code>[inf, 0, 1, 5, 7]</code>，表示 1 能到 2、3、4，但到不了 0——单行道的方向性一眼就能看出来。</p>
+<h2>四、动手练习</h2>
+<ul><li>【必做】把 <code>(2, 3, 8)</code> 的用时改成 3，重跑第 2 步，0 到 3 和 0 到 4 的最短时间各变成多少？</li><li>【必做】用第 3 步的 <code>dijkstra_heap</code>，求从 2 号路口出发到各点的最短距离。</li><li>【选做】在第 4 步的矩阵里找出"1 到 4"和"4 到 1"两个值，说说为什么不一样。</li><li>【选做】给 <code>dijkstra_heap</code> 加一个 <code>prev</code> 数组记录前驱路口，倒推出 0 到 4 的具体路线。</li></ul>
+<h2>五、思考题</h2>
+<ol><li>Dijkstra 为什么要"确定一个点就不再改它"？这对边权有什么要求？</li><li>堆优化快在哪里？<code>if d != dist[u]: continue</code> 这句不写会怎样？</li><li>Floyd 的三重循环里，为什么 <code>k</code> 必须写在最外层？</li></ol>
+<h2>六、常见错误速查表</h2>
+<table><thead><tr><th>报错 / 现象</th><th>原因</th><th>解决方法</th></tr></thead><tbody><tr><td>无向路只算了一个方向</td><td>边表只写一遍</td><td>建矩阵时 <code>g[u][v]</code> 和 <code>g[v][u]</code> 都填</td></tr><tr><td>修改一行矩阵后整片都变</td><td>用了 <code>[[INF] * 5] * 5</code></td><td>改成列表推导式</td></tr><tr><td>堆优化弹出错误路口</td><td>元组写成 <code>(v, d)</code></td><td>距离放前面，写成 <code>(d, v)</code></td></tr><tr><td>堆优化结果偏大</td><td>没有跳过过期记录</td><td>加 <code>if d != dist[u]: continue</code></td></tr><tr><td>Floyd 矩阵原地算出混乱结果</td><td>直接修改了原图</td><td>先 <code>d = [row[:] for row in graph]</code> 复制</td></tr></tbody></table>
+<hr>
+<h2>八级冲刺自测</h2>
+<ol><li>朴素 Dijkstra 算法的时间复杂度是哪一个？</li></ol>
+<p>A. <code>O(n)</code>　B. <code>O(n²)</code>　C. <code>O(log n)</code>　D. <code>O(n³)</code></p>
+<ol><li>关于 Floyd 算法，下面说法正确的是哪一个？</li></ol>
+<p>A. 只能求一个起点的最短路　B. 必须先用 <code>heapq</code> 建堆　C. 能求任意两点的最短路　D. 不能处理有向图</p>
+<ol><li>编程思路题：把实训 8-3 的村庄公路看成双向道路，怎样求"从 0 村运货到 4 村的最少运费"？请说清建图、初始化、每步更新和结束条件四件事（不必写完整代码）。</li></ol>
+<p><strong>参考答案</strong>：</p>
+<ol><li>B。朴素 Dijkstra 每轮线性扫描找最小点，共 <code>n - 1</code> 轮，所以是 <code>O(n²)</code>。</li><li>C。Floyd 用三重循环枚举中转点，一次得到任意两点最短路；它不需要堆，也能处理有向图。</li><li>建图：用邻接矩阵，每条无向边在 <code>g[u][v]</code> 和 <code>g[v][u]</code> 都填上造价；初始化：<code>dist[0] = 0</code>，其余为无穷大；每步更新：重复 <code>n - 1</code> 次，选没确定且 <code>dist</code> 最小的村庄 u，用 <code>dist[u] + g[u][v]</code> 去刷新每个邻居；结束：所有村庄确定后输出 <code>dist[4]</code>。按 8-3 的数据，<code>0→1→4</code> 花费 <code>2 + 5 = 7</code> 万元。</li></ol>
+</div>
+</body>
+</html>

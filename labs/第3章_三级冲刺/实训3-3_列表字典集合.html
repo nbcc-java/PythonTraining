@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>实训 3-3　列表字典集合：班级成绩单分析</title>
+<style>
+* { box-sizing: border-box; }
+body { margin:0; padding:0; background:#eef1f6;
+  font-family:-apple-system,"PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;
+  color:#1f2937; line-height:1.85; font-size:15px; }
+.page { max-width:900px; margin:0 auto; background:#fff; padding:56px 64px 72px;
+  box-shadow:0 2px 24px rgba(15,23,42,.08); }
+h1.title { font-size:26px; line-height:1.45; margin:0 0 22px; color:#10325e;
+  border-bottom:3px solid #2563eb; padding-bottom:16px; }
+h2 { font-size:20px; color:#14395f; margin:34px 0 14px; padding-left:12px;
+  border-left:5px solid #2563eb; line-height:1.5; }
+h3 { font-size:16.5px; color:#1d4ed8; margin:22px 0 10px; }
+h4 { font-size:15px; color:#334155; margin:18px 0 8px; }
+p { margin:9px 0; }
+strong { color:#0f2f57; }
+ul, ol { margin:9px 0 9px 4px; padding-left:26px; }
+li { margin:5px 0; }
+code { font-family:"JetBrains Mono",Consolas,Menlo,monospace; font-size:13px;
+  background:#eef2f8; color:#b02a37; padding:1.5px 5px; border-radius:4px; border:1px solid #e0e7f0; }
+pre { background:#f6f8fb; border:1px solid #dfe6ef; border-left:4px solid #2563eb;
+  border-radius:6px; padding:14px 16px; overflow-x:auto; margin:12px 0; }
+pre code { background:none; border:none; color:#1e293b; padding:0; font-size:13px; line-height:1.7; }
+kbd { font-family:Consolas,monospace; font-size:12px; background:#fff; border:1px solid #c3ccda;
+  border-bottom-width:2px; border-radius:4px; padding:1px 6px; color:#334155; }
+table { border-collapse:collapse; width:100%; margin:14px 0; font-size:14px; }
+th, td { border:1px solid #d7dee8; padding:9px 12px; text-align:left; vertical-align:top; }
+th { background:#eaf1fb; color:#14395f; font-weight:600; }
+tbody tr:nth-child(even) { background:#fafbfd; }
+blockquote { margin:12px 0; padding:12px 16px; background:#eef6ff; border-left:4px solid #38bdf8;
+  border-radius:0 6px 6px 0; color:#0c4a6e; }
+blockquote p { margin:3px 0; }
+blockquote p:first-child { margin-top:0; }
+blockquote p:last-child { margin-bottom:0; }
+hr { border:none; border-top:1px dashed #cbd5e1; margin:22px 0; }
+@media print { body{background:#fff;} .page{box-shadow:none; max-width:none; padding:0;} }
+@media (max-width:680px){ .page{padding:24px 18px;} h1.title{font-size:22px;} }
+</style>
+</head>
+<body>
+<div class="page">
+<h1 class="title">实训 3-3　列表字典集合：班级成绩单分析</h1>
+<blockquote><p><strong>适用对象</strong>：14 岁左右初中生（GESP 一至八级备考，按级别递进）</p><p><strong>课程性质</strong>：青少年编程实训课（GESP 一至八级备考） · 实训课</p><p><strong>建议课时</strong>：1 课时（45 分钟）</p><p><strong>技术栈</strong>：Python 3.10+ · Thonny / IDLE / VS Code · Windows 10+ 或 macOS 12+</p><p><strong>教学理念</strong>：任务驱动，边做边学，做完能讲清</p><p><strong>对应教程</strong>：第 3 章 三级冲刺 · 项目任务 3（对应课件 U14 第 4 讲）</p><p><strong>更新时间</strong>：2026年12月10日</p><p><strong>编撰人</strong>：郑哲</p></blockquote>
+<hr>
+<h2>一、实训目标</h2>
+<ol><li>能用 <code>append</code> 收集成绩，用 <code>sort</code> 与 <code>sorted</code> 排序，用 <code>sum</code>、<code>max</code>、<code>min</code> 算总分与极值；</li><li>能用列表推导式快速筛出及格分数，算出平均分和及格率；</li><li>能用字典统计姓名出现次数，并用 <code>items()</code> 遍历输出；</li><li>能用集合去重，并求出两组姓名的交集、并集、差集。</li></ol>
+<h2>二、知识要点</h2>
+<table><thead><tr><th>概念 / 工具</th><th>要点说明</th></tr></thead><tbody><tr><td>列表</td><td>一串有顺序的数据，像一排格子。<code>append(x)</code> 往末尾加一个，<code>sort()</code> 直接把这排格子重排。</td></tr><tr><td><code>sorted</code> 与推导式</td><td><code>sorted(列表)</code> 返回一个新的有序列表，不改原列表；<code>[x for x in a if 条件]</code> 一行筛出想要的。</td></tr><tr><td><code>sum/max/min</code></td><td>分别求总和、最大值、最小值。平均分就用 <code>sum(分数) / len(分数)</code>。</td></tr><tr><td>字典</td><td>用"名字 → 次数"这样的键值对存数据。<code>d.get(k, 0)</code> 取不到时给默认值 0，<code>d.items()</code> 取出每一对。</td></tr><tr><td>集合</td><td>一堆不重复的元素，用花括号 <code>{}</code> 表示。<code>set(列表)</code> 能自动去重。</td></tr><tr><td>交并差</td><td><code>&amp;</code> 取两边都有的，<code>-</code> 取 A 里去掉 B 剩下的，<code>^</code> 取只出现在一边的。</td></tr></tbody></table>
+<blockquote><p><strong>小贴士</strong>：这是 GESP 三级的高频考点。列表、字典、集合经常混在一道大题里，看清题目要求"排序"还是"去重"再动手。</p></blockquote>
+<h2>三、实训步骤</h2>
+<p><strong>第 1 步：把成绩收进列表</strong></p>
+<p>新建 <code>score.py</code>，输入下面代码，按 F5 运行：</p>
+<pre><code class="language-python">scores = []
+for x in (88, 92, 75, 55, 60, 99, 75):
+    scores.append(x)
+print("人数:", len(scores))
+print("总分:", sum(scores), "最高:", max(scores), "最低:", min(scores))</code></pre>
+<p>看到什么：<code>人数: 7</code>，<code>总分: 544 最高: 99 最低: 55</code>。<code>append</code> 像往购物车里一件件放东西。</p>
+<p><strong>第 2 步：平均分与及格率</strong></p>
+<pre><code class="language-python">passed = [x for x in scores if x &gt;= 60]
+print("平均分:", round(sum(scores) / len(scores), 2))
+print("及格率:", round(len(passed) / len(scores) * 100, 1), "%")</code></pre>
+<p>看到什么：<code>平均分: 77.71</code>，<code>及格率: 85.7 %</code>。列表推导式一行就挑出了 6 个及格分。</p>
+<blockquote><p><strong>注意</strong>：<code>round(77.714..., 2)</code> 表示保留两位小数，考试里题目没说保留几位时，不要随便四舍五入。</p></blockquote>
+<p><strong>第 3 步：两种排序方式</strong></p>
+<pre><code class="language-python">print("原列表:", scores)
+print("sorted 后:", sorted(scores))
+print("降序排名:", sorted(scores, reverse=True))
+scores.sort()
+print("sort 后:", scores)</code></pre>
+<p>看到什么：<code>原列表: [88, 92, 75, 55, 60, 99, 75]</code>，<code>sorted 后: [55, 60, 75, 75, 88, 92, 99]</code>，<code>降序排名: [99, 92, 88, 75, 75, 60, 55]</code>，<code>sort 后: [55, 60, 75, 75, 88, 92, 99]</code>。</p>
+<p><strong>第 4 步：用字典数名字</strong></p>
+<pre><code class="language-python">names = ["小明", "小红", "小明", "小刚", "小红", "小明"]
+cnt = {}
+for nm in names:
+    cnt[nm] = cnt.get(nm, 0) + 1
+for k, v in cnt.items():
+    print(k, "出现", v, "次")</code></pre>
+<p>看到什么：<code>小明 出现 3 次</code>、<code>小红 出现 2 次</code>、<code>小刚 出现 1 次</code>。<code>items()</code> 把每对"名字和次数"交给你处理。</p>
+<p><strong>第 5 步：集合去重与交并差</strong></p>
+<pre><code class="language-python">print("去重姓名:", sorted(set(names)))
+hong = {"小红", "小明"}
+gang = {"小刚", "小明"}
+print("共同:", hong &amp; gang)
+print("全部:", hong | gang)
+print("小红独有:", hong - gang)</code></pre>
+<p>看到什么：<code>去重姓名: ['小刚', '小明', '小红']</code>，<code>共同: {'小明'}</code>，<code>全部: {'小红', '小刚', '小明'}</code>，<code>小红独有: {'小红'}</code>。</p>
+<blockquote><p><strong>注意</strong>：集合里元素没有顺序，直接打印时顺序可能和你的预期不同；要固定顺序就套一层 <code>sorted()</code>。</p></blockquote>
+<h2>四、动手练习</h2>
+<ul><li>【必做】给成绩单再加一个 0 分，重新算平均分和及格率，看变化。</li><li>【必做】用字典统计一串数字里每个数字出现的次数。</li><li>【选做】用列表推导式筛出 90 分以上的"学霸名单"。</li><li>【选做】用集合求 <code>A = {1,2,3}</code> 与 <code>B = {3,4,5}</code> 的对称差集（<code>A ^ B</code>）。</li></ul>
+<h2>五、思考题</h2>
+<ol><li><code>sort()</code> 和 <code>sorted()</code> 有什么区别？只想临时看一眼排序结果该用哪个？</li><li><code>cnt.get(nm, 0)</code> 里的 0 能不能省略？为什么？</li><li>集合为什么能自动去重？交并差符号各像什么生活场景？</li></ol>
+<h2>六、常见错误速查表</h2>
+<table><thead><tr><th>报错 / 现象</th><th>原因</th><th>解决方法</th></tr></thead><tbody><tr><td><code>AttributeError: 'list' object has no attribute 'sort'</code></td><td>把 <code>sort()</code> 当返回值用</td><td><code>sort()</code> 返回 None，直接改原列表</td></tr><tr><td>平均分算成整数</td><td>用了 <code>//</code> 整除</td><td>改成 <code>/</code> 得小数</td></tr><tr><td><code>KeyError</code></td><td>字典里没有这个键</td><td>用 <code>d.get(k, 0)</code> 给默认值</td></tr><tr><td>集合打印顺序乱</td><td>集合本来无序</td><td>套 <code>sorted()</code> 固定顺序</td></tr><tr><td>去重后用 <code>append</code> 报 <code>TypeError</code></td><td>类型用混了</td><td>列表用 <code>append</code>，集合用 <code>add</code></td></tr></tbody></table>
+</div>
+</body>
+</html>

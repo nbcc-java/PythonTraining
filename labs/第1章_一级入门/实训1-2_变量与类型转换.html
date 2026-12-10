@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>实训 1-2　变量与类型转换：身高体重小档案</title>
+<style>
+* { box-sizing: border-box; }
+body { margin:0; padding:0; background:#eef1f6;
+  font-family:-apple-system,"PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;
+  color:#1f2937; line-height:1.85; font-size:15px; }
+.page { max-width:900px; margin:0 auto; background:#fff; padding:56px 64px 72px;
+  box-shadow:0 2px 24px rgba(15,23,42,.08); }
+h1.title { font-size:26px; line-height:1.45; margin:0 0 22px; color:#10325e;
+  border-bottom:3px solid #2563eb; padding-bottom:16px; }
+h2 { font-size:20px; color:#14395f; margin:34px 0 14px; padding-left:12px;
+  border-left:5px solid #2563eb; line-height:1.5; }
+h3 { font-size:16.5px; color:#1d4ed8; margin:22px 0 10px; }
+h4 { font-size:15px; color:#334155; margin:18px 0 8px; }
+p { margin:9px 0; }
+strong { color:#0f2f57; }
+ul, ol { margin:9px 0 9px 4px; padding-left:26px; }
+li { margin:5px 0; }
+code { font-family:"JetBrains Mono",Consolas,Menlo,monospace; font-size:13px;
+  background:#eef2f8; color:#b02a37; padding:1.5px 5px; border-radius:4px; border:1px solid #e0e7f0; }
+pre { background:#f6f8fb; border:1px solid #dfe6ef; border-left:4px solid #2563eb;
+  border-radius:6px; padding:14px 16px; overflow-x:auto; margin:12px 0; }
+pre code { background:none; border:none; color:#1e293b; padding:0; font-size:13px; line-height:1.7; }
+kbd { font-family:Consolas,monospace; font-size:12px; background:#fff; border:1px solid #c3ccda;
+  border-bottom-width:2px; border-radius:4px; padding:1px 6px; color:#334155; }
+table { border-collapse:collapse; width:100%; margin:14px 0; font-size:14px; }
+th, td { border:1px solid #d7dee8; padding:9px 12px; text-align:left; vertical-align:top; }
+th { background:#eaf1fb; color:#14395f; font-weight:600; }
+tbody tr:nth-child(even) { background:#fafbfd; }
+blockquote { margin:12px 0; padding:12px 16px; background:#eef6ff; border-left:4px solid #38bdf8;
+  border-radius:0 6px 6px 0; color:#0c4a6e; }
+blockquote p { margin:3px 0; }
+blockquote p:first-child { margin-top:0; }
+blockquote p:last-child { margin-bottom:0; }
+hr { border:none; border-top:1px dashed #cbd5e1; margin:22px 0; }
+@media print { body{background:#fff;} .page{box-shadow:none; max-width:none; padding:0;} }
+@media (max-width:680px){ .page{padding:24px 18px;} h1.title{font-size:22px;} }
+</style>
+</head>
+<body>
+<div class="page">
+<h1 class="title">实训 1-2　变量与类型转换：身高体重小档案</h1>
+<blockquote><p><strong>适用对象</strong>：14 岁左右初中生（GESP 一至八级备考，按级别递进）</p><p><strong>课程性质</strong>：青少年编程实训课（GESP 一至八级备考） · 实训课</p><p><strong>建议课时</strong>：1 课时（45 分钟）</p><p><strong>技术栈</strong>：Python 3.10+ · Thonny / IDLE / VS Code · Windows 10+ 或 macOS 12+</p><p><strong>教学理念</strong>：任务驱动，边做边学，做完能讲清</p><p><strong>对应教程</strong>：第 1 章 一级入门 · 项目任务 2（对应课件 U02 第 2 讲）</p><p><strong>更新时间</strong>：2026年12月10日</p><p><strong>编撰人</strong>：郑哲</p></blockquote>
+<hr>
+<h2>一、实训目标</h2>
+<ol><li>能用"变量 = 值"的形式保存姓名、身高、体重，并说出变量名的命名规则；</li><li>能用 <code>type()</code> 查看数据的类型，分清字符串、整数、小数三类；</li><li>能用 <code>int()</code>、<code>float()</code>、<code>str()</code> 完成转换，并用 <code>round()</code> 保留一位小数；</li><li>能独立跑通一张 BMI 小档案，并解释最后一行输出是怎么算出来的。</li></ol>
+<h2>二、知识要点</h2>
+<table><thead><tr><th>概念 / 工具</th><th>要点说明</th></tr></thead><tbody><tr><td>变量</td><td>装数据的"盒子"。写 <code>height = 165</code>，就是把 165 放进叫 height 的盒子里，以后用名字就能取。</td></tr><tr><td>字符串 <code>str</code></td><td>一段文字，必须加引号。比如 <code>"小智"</code>、<code>"165"</code>，注意带引号的 165 不是数字。</td></tr><tr><td>整数 <code>int</code> / 小数 <code>float</code></td><td>不带小数点的是整数（165），带小数点的是小数（1.65）。</td></tr><tr><td><code>type()</code></td><td>问 Python"这是什么类型"。括号里放变量或值，会打印出 <code>&lt;class 'int'&gt;</code> 这样的结果。</td></tr><tr><td><code>int()</code> / <code>float()</code> / <code>str()</code></td><td>把数据换成另一种类型。<code>int("165")</code> 变整数，<code>float("52")</code> 变小数，<code>str(165)</code> 变文字。</td></tr><tr><td><code>round(x, 1)</code></td><td>把 x 四舍五入到一位小数。BMI 算出一长串数字时，用它变好看。</td></tr></tbody></table>
+<blockquote><p><strong>小贴士</strong>：变量名只能用字母、数字和下划线，不能以数字开头，也不能用 <code>print</code> 这种已被占用的词。这是 GESP 一级的常考基础，考试常让你判断一段代码打印什么类型。</p></blockquote>
+<h2>三、实训步骤</h2>
+<p><strong>第 1 步：把个人信息装进变量</strong></p>
+<p>打开 Thonny，新建文件并保存为 <code>bmi.py</code>。输入下面代码，按 F5 运行：</p>
+<pre><code class="language-python">name = "小智"
+height = 165
+weight = 52
+print("姓名：", name)
+print("身高：", height, "厘米")
+print("体重：", weight, "千克")</code></pre>
+<p>看到什么：屏幕依次显示 <code>姓名： 小智</code>、<code>身高： 165 厘米</code>、<code>体重： 52 千克</code>。三个变量就像三个贴了标签的盒子。</p>
+<blockquote><p><strong>注意</strong>：<code>=</code> 在这里是"放进去"，不是数学里的"等于"。<code>height = 165</code> 读作"把 165 放进 height"。</p></blockquote>
+<p>**第 2 步：用 <code>type()</code> 看看盒子里装的是什么**</p>
+<p>接着往下写：</p>
+<pre><code class="language-python">print(type(name))
+print(type(height))
+print(type(weight))
+print(type(3.14))</code></pre>
+<p>看到什么：依次输出 <code>&lt;class 'str'&gt;</code>、<code>&lt;class 'int'&gt;</code>、<code>&lt;class 'int'&gt;</code>、<code>&lt;class 'float'&gt;</code>。说明 name 是文字，两个身体数据是整数，3.14 是小数。</p>
+<p><strong>第 3 步：把"假数字"变成真数字</strong></p>
+<p>如果从网页复制身高体重，粘进来的往往是文字。去掉原来的三行赋值，改成这样：</p>
+<pre><code class="language-python">height = "165"
+weight = "52"
+print(type(height))
+h = int(height)
+w = float(weight)
+print(type(h), type(w))
+print("身高是" + str(h) + "厘米")
+print("体重是" + str(w) + "千克")</code></pre>
+<p>看到什么：第一行仍是 <code>&lt;class 'str'&gt;</code>，转换后是 <code>&lt;class 'int'&gt; &lt;class 'float'&gt;</code>，接着输出 <code>身高是165厘米</code> 和 <code>体重是52.0千克</code>。</p>
+<blockquote><p><strong>注意</strong>：<code>+</code> 两边必须都是文字才能拼接。所以 <code>str(h)</code> 不能省，否则会报 <code>TypeError</code>。</p></blockquote>
+<p><strong>第 4 步：算出身体质量指数 BMI</strong></p>
+<p>BMI 用体重（千克）除以身高（米）的平方。接着输入：</p>
+<pre><code class="language-python">h = 1.65
+w = 52
+bmi = w / (h * h)
+print("BMI 原始值：", bmi)
+print("保留一位小数：", round(bmi, 1))</code></pre>
+<p>看到什么：<code>BMI 原始值： 19.100091827364558</code>，下一行 <code>保留一位小数： 19.1</code>。一长串数字被 <code>round</code> 收拾得整整齐齐。</p>
+<p><strong>第 5 步：拼出完整小档案</strong></p>
+<p>把前面的结果合成一张档案，运行下面完整代码：</p>
+<pre><code class="language-python">name = "小智"
+h = 1.65
+w = 52
+bmi = w / (h * h)
+print("==" * 12)
+print("姓名：" + name)
+print("身高：" + str(h) + " 米，体重：" + str(w) + " 千克")
+print("BMI：" + str(round(bmi, 1)))
+print("==" * 12)</code></pre>
+<p>看到什么：一条 24 个等号的边框，中间是姓名、身高体重和 <code>BMI：19.1</code>，最后又一条边框。一张小档案就做好了。</p>
+<h2>四、动手练习</h2>
+<ul><li>【必做】把档案里的名字、身高、体重改成你自己的，重新算一遍 BMI，把输出结果抄在课本上。</li><li>【必做】写三行代码，分别打印 <code>type("100")</code>、<code>type(100)</code>、<code>type(100.0)</code>，说说三者有什么不同。</li><li>【选做】给档案加一行 <code>print("明年身高：" + str(round(h + 0.05, 2)) + " 米")</code>，看看会输出什么。</li><li>【选做】把第 5 步里的 <code>str(round(bmi, 1))</code> 改成 <code>round(bmi, 1)</code>，运行看报错，再改回来。</li></ul>
+<h2>五、思考题</h2>
+<ol><li><code>165</code> 和 <code>"165"</code> 看起来差不多，为什么一个能做除法、一个不能？</li><li>如果 <code>h</code> 里存的是字符串 <code>"1.65"</code>，直接写 <code>w / (h * h)</code> 为什么会报错？该用哪个函数先转换？</li><li><code>round(19.100091827364558, 1)</code> 得到 19.1，那么 <code>round</code> 的第二个参数如果改成 2，结果会变成多少？</li></ol>
+<h2>六、常见错误速查表</h2>
+<table><thead><tr><th>报错 / 现象</th><th>原因</th><th>解决方法</th></tr></thead><tbody><tr><td><code>TypeError: can only concatenate str (not "int") to str</code></td><td>用 <code>+</code> 拼接时混进了整数</td><td>把数字套上 <code>str()</code> 再拼接，或改用逗号分隔</td></tr><tr><td><code>TypeError: unsupported operand type(s) for /: 'str' and 'float'</code></td><td>拿字符串直接做除法</td><td>先用 <code>float()</code> 把字符串转成小数</td></tr><tr><td><code>NameError: name 'height' is not defined</code></td><td>变量名拼错或没先赋值</td><td>检查拼写，确认赋值写在前面</td></tr><tr><td>打印出 <code>&lt;class 'str'&gt;</code> 而不是数字</td><td>数据带着引号，是文字</td><td>用 <code>int()</code> 或 <code>float()</code> 转换后再运算</td></tr><tr><td><code>SyntaxError: invalid syntax</code> 指向 <code>round(bmi, 1))</code></td><td>括号多了或少了</td><td>数一数左右括号是否成对</td></tr></tbody></table>
+</div>
+</body>
+</html>

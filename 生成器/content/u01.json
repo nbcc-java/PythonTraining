@@ -1,0 +1,585 @@
+{
+ "id": "U01",
+ "level": 1,
+ "title": "走进 Python：环境、第一个程序与代码规范",
+ "kicker": "一级 · 第 1 单元 / 共 5 讲",
+ "subtitle": "先让程序开口说一句话，再把计算机、解释器、缩进这些「地基」讲透",
+ "minutes": 40,
+ "pills": [
+  "冯·诺依曼五部件",
+  "解释器",
+  "IDLE / Thonny",
+  "print()",
+  "缩进与注释",
+  "标识符"
+ ],
+ "cover_code": "# 我的第一个 Python 程序\nname = \"GESP\"\nprint(f\"你好，{name}！\")\nprint(\"1 + 1 =\", 1 + 1)",
+ "objectives": {
+  "knowledge": [
+   "说出计算机五大逻辑部件与「程序」的含义",
+   "知道 Python 是解释型语言及其执行过程",
+   "掌握 print() 的字符串、sep、end 三种写法",
+   "记住标识符命名规则与 35 个关键字"
+  ],
+  "skill": [
+   "独立安装 Python，并用 python --version 验证",
+   "在 IDLE / Thonny 中新建、保存、运行 .py 文件",
+   "用 print() 输出带分隔符与换行控制的文本",
+   "看懂并修正缩进、中文标点两类报错"
+  ],
+  "literacy": [
+   "养成「先保存、再运行、改一处验一处」的习惯",
+   "遇到报错先读报错信息，不猜、不慌、不删代码",
+   "尊重开源许可，引用他人代码要注明出处"
+  ]
+ },
+ "ideology": {
+  "title": "一行 print 背后的开源协作",
+  "sub": "从「两弹一星」的集体攻关到今天的开源社区",
+  "quote": "1991 年，Guido van Rossum 在新闻组里贴出 Python 的第一版，并<a>把源代码全部公开</a>。三十多年后，这份「愿意让别人看懂、让别人改」的代码，长成了今天世界上最活跃的编程语言社区之一。我国的开源生态同样如此：openEuler、openGauss、MindSpore 等项目把成果交给全世界使用，也把「协作」写进了技术人的基因。<strong>你今天写的每一行注释、起的每一个规范变量名，都是让别人（和未来的你）能读懂这份代码的善意。</strong>",
+  "topic": "讨论：为什么说「代码规范」不是形式主义？请举一个你见过的、因为命名混乱而看不懂的例子，说明规范如何降低协作成本。"
+ },
+ "outline": [
+  "计算机到底在做什么？五大部件与「程序」的含义",
+  "把 Python 装进电脑：解释器、IDLE、Thonny 三件套",
+  "print() 让程序开口说话：分隔符、换行与表达式",
+  "代码规范三条铁律：缩进、注释、命名"
+ ],
+ "refs": [
+  {
+   "t": "CCF GESP 编程能力等级认证官网（考纲、真题、报名）",
+   "u": "https://gesp.ccf.org.cn/"
+  },
+  {
+   "t": "Python 官方文档 · 中文版（3.x）",
+   "u": "https://docs.python.org/zh-cn/3/"
+  },
+  {
+   "t": "Python 官方教程 · 第 1~3 章（唤醒解释器、非正式介绍）",
+   "u": "https://docs.python.org/zh-cn/3/tutorial/index.html"
+  },
+  {
+   "t": "菜鸟教程 · Python3 基础语法与 print 输出",
+   "u": "https://www.runoob.com/python3/python3-basic-syntax.html"
+  },
+  {
+   "t": "PEP 8 · Python 代码风格指南（缩进、命名、注释）",
+   "u": "https://peps.python.org/pep-0008/"
+  }
+ ],
+ "slides": [
+  {
+   "kind": "section",
+   "num": "1.1",
+   "title": "计算机与程序：从硬件到代码",
+   "sub": "先弄清楚「谁在执行我的代码」，后面的报错才看得懂。",
+   "tip": "考纲条目：计算机基础与编程环境 · 计算机历史"
+  },
+  {
+   "kind": "bullets",
+   "kicker": "知识讲解",
+   "title": "一台计算机，五个部件，一条指令流",
+   "sub": "冯·诺依曼体系结构：程序和数据一起放在存储器里，由控制器逐条取出执行",
+   "items": [
+    "<strong>运算器</strong>（ALU）：做加减乘除与逻辑判断，CPU 里真正「算」的部分。",
+    "<strong>控制器</strong>：从内存取出指令、解释指令、指挥各部件干活，与运算器合称 CPU。",
+    "<strong>存储器</strong>：内存（RAM，断电即失）与外存（硬盘/U 盘，断电保留）两级。",
+    "<strong>输入设备</strong>：键盘、鼠标、摄像头、麦克风——把外界信息送进电脑。",
+    "<strong>输出设备</strong>：显示器、打印机、音箱——把结果送回给人。",
+    "<strong>程序</strong>＝为完成某项任务而编排的<strong>指令序列</strong>；写程序＝把「人想做的事」翻译成「机器能执行的步骤」。"
+   ],
+   "hint": "<b>一句话记住：</b>输入 → 存储器 → CPU 运算 → 输出。你敲下的每个字符，都要走完这条流水线。"
+  },
+  {
+   "kind": "table",
+   "kicker": "概念对照",
+   "title": "硬件与软件：谁负责「看得见」，谁负责「想得到」",
+   "sub": "GESP 一级只考常识性识别，不考具体型号参数",
+   "head": [
+    "类别",
+    "典型代表",
+    "作用（一句话）"
+   ],
+   "rows": [
+    [
+     "硬件 · 主机",
+     "CPU、内存条、主板、硬盘",
+     "执行指令、存放程序与数据"
+    ],
+    [
+     "硬件 · 外设",
+     "键盘、鼠标、显示器、打印机",
+     "输入信息、输出结果"
+    ],
+    [
+     "系统软件",
+     "Windows / macOS / Linux、驱动程序",
+     "管理硬件，为程序提供运行环境"
+    ],
+    [
+     "应用软件",
+     "浏览器、WPS、Python 解释器",
+     "解决用户的具体问题"
+    ],
+    [
+     "编程语言",
+     "Python、C++、图形化编程",
+     "人机交流的「中间语言」"
+    ]
+   ],
+   "note": "教材式记忆：<b>没有软件的硬件是「一堆零件」，没有硬件的软件是「一纸空文」</b>。"
+  },
+  {
+   "kind": "compare",
+   "kicker": "概念辨析",
+   "title": "编译型 vs 解释型：Python 为什么「写完就能跑」",
+   "sub": "这是 GESP 二级「程序设计语言的特点」的必考前置知识",
+   "a": {
+    "h": "编译型：C / C++",
+    "items": [
+     "先把<strong>整个源程序</strong>翻译成机器码，生成可执行文件",
+     "一次翻译，多次运行，<strong>执行效率高</strong>",
+     "改一个字符就要<strong>重新编译</strong>，跨平台要重新编译",
+     "典型工具：g++、Dev-C++"
+    ]
+   },
+   "b": {
+    "h": "解释型：Python",
+    "items": [
+     "由<strong>解释器逐行读取、逐行执行</strong>，不生成可执行文件",
+     "写完即可运行，<strong>开发快、调试方便</strong>",
+     "同一份 .py 文件在 Windows / macOS / Linux 上都能跑（跨平台）",
+     "代价：执行速度比编译型慢，且<strong>必须装解释器</strong>"
+    ]
+   }
+  },
+  {
+   "kind": "section",
+   "num": "1.2",
+   "title": "开发环境：把 Python 装进电脑",
+   "sub": "装对一次，后面十五讲都省心；装错了，第一节课就卡住。",
+   "tip": "考纲条目：可以使用集成开发环境进行编程与调试"
+  },
+  {
+   "kind": "cards",
+   "kicker": "环境三件套",
+   "title": "解释器、编辑器、调试器，各管一段",
+   "sub": "初学者最常见的困惑：我装的到底是哪一个？",
+   "cards": [
+    {
+     "ico": "⚙️",
+     "t": "Python 解释器",
+     "d": "真正的「执行者」。装好后命令行输入 <code>python --version</code> 能看到版本号，例如 Python 3.12.4。"
+    },
+    {
+     "ico": "🪟",
+     "t": "IDLE",
+     "d": "官方随解释器一起安装的轻量编辑器，自带交互式窗口（<code>&gt;&gt;&gt;</code> 提示符），适合课堂即席演示。"
+    },
+    {
+     "ico": "🐍",
+     "t": "Thonny",
+     "d": "专为初学者设计，能单步执行、逐步显示变量值，是理解「程序怎么跑」的最佳工具。"
+    },
+    {
+     "ico": "💻",
+     "t": "VS Code",
+     "d": "职业开发常用，装 Python 扩展后支持补全、调试、运行；后续三级做项目时更顺手。"
+    }
+   ],
+   "hint": "<b>认准一件事：</b>所有工具最终都是在调用同一个「解释器」。工具换了，语言没换。"
+  },
+  {
+   "kind": "steps",
+   "kicker": "动手配置",
+   "title": "四步装好环境并验证",
+   "sub": "Windows 与 macOS 步骤基本一致，差异只在安装包",
+   "steps": [
+    {
+     "t": "下载安装包",
+     "d": "打开 python.org → Downloads → 选择与系统匹配的版本（64 位）。课堂统一用 3.10 及以上版本。"
+    },
+    {
+     "t": "勾选关键选项",
+     "d": "Windows 安装第一屏务必勾选 <b>Add python.exe to PATH</b>，否则命令行找不到 python 命令。"
+    },
+    {
+     "t": "验证安装",
+     "d": "打开终端（Windows 用 cmd），输入 <code>python --version</code>；macOS 若提示找不到，改试 <code>python3 --version</code>。"
+    },
+    {
+     "t": "进入交互模式",
+     "d": "输入 <code>python</code> 回车，出现 <code>&gt;&gt;&gt;</code> 即成功；输入 <code>exit()</code> 退出。"
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "kicker": "两种运行方式",
+   "title": "交互式 vs 脚本式：什么时候用哪个",
+   "sub": "GESP 机考用的是「脚本式」——提交的是完整的 .py 文件",
+   "a": {
+    "h": "交互式（REPL）",
+    "items": [
+     "在 <code>&gt;&gt;&gt;</code> 后输入一行，回车<strong>立刻出结果</strong>",
+     "适合试算、验证某个写法、临时查语法",
+     "<strong>关掉窗口代码就没了</strong>，不能保存",
+     "不能写多行结构的完整程序（需注意缩进空行）"
+    ]
+   },
+   "b": {
+    "h": "脚本式（.py 文件）",
+    "items": [
+     "把代码写进文件，<strong>保存为 .py</strong> 后整体运行",
+     "可以很长、可以反复修改、可以交给别人",
+     "考试与作业<strong>一律用这种方式</strong>",
+     "运行方式：IDLE 按 F5，或命令行 <code>python 文件名.py</code>"
+    ]
+   }
+  },
+  {
+   "kind": "section",
+   "num": "1.3",
+   "title": "print()：让程序开口说话",
+   "sub": "输出是程序与人之间的第一条通道，也是所有调试的起点。",
+   "tip": "考纲条目：输入输出语句"
+  },
+  {
+   "kind": "codebullets",
+   "kicker": "语法讲解",
+   "title": "print() 的三件事：打印什么、怎么隔、怎么收尾",
+   "sub": "记住这个签名：print(*objects, sep=' ', end='\\n')",
+   "bullets": [
+    "<strong>打印多个值</strong>：<code>print(\"我\", 14)</code> 用逗号分隔，默认以一个空格连接。",
+    "<strong>sep 改分隔符</strong>：<code>sep=\"-\"</code> 输出 <code>我-14</code>；<code>sep=\"\"</code> 就是紧贴。",
+    "<strong>end 改结尾</strong>：默认结尾是换行 <code>\\n</code>；<code>end=\"\"</code> 表示不换行，下一句接着写。",
+    "<strong>能打印表达式</strong>：<code>print(3 + 4)</code> 输出 <code>7</code>；带引号则是字符串，原样输出。",
+    "<strong>引号成对</strong>：单引号、双引号都行，但<strong>必须成对</strong>，中文引号会直接报错。"
+   ],
+   "code": {
+    "file": "print_demo.py",
+    "text": "print(\"你好，Python\")          # 打印一个字符串\nprint(\"姓名\", \"小智\")           # 两个值，默认空格分隔\nprint(\"2026\", \"12\", \"10\", sep=\"-\")   # 自定义分隔符\nprint(\"加载中\", end=\"\")          # 不换行\nprint(\"...完成\")                 # 接着上一行输出\nprint(3 + 4)                    # 打印表达式的结果：7\nprint(\"3 + 4\")                  # 打印字符串：3 + 4"
+   },
+   "hint": "<b>易错点：</b><code>print(3 + 4)</code> 是 7，<code>print(\"3 + 4\")</code> 是 3 + 4。加不加引号，结果是两回事。"
+  },
+  {
+   "kind": "codetrace",
+   "kicker": "执行追踪",
+   "title": "一行一行看：这段代码到底输出了什么",
+   "sub": "点「运行」，注意每一行执行后输出面板的变化",
+   "code": "name = \"小智\"\nage = 14\nprint(\"我叫\" + name)\nprint(\"我今年\", age, \"岁\")\nprint(\"明年我\", age + 1, \"岁\", sep=\"\")",
+   "trace": [
+    {
+     "line": 1,
+     "out": ""
+    },
+    {
+     "line": 2,
+     "out": ""
+    },
+    {
+     "line": 3,
+     "out": "我叫小智"
+    },
+    {
+     "line": 4,
+     "out": "我今年 14 岁"
+    },
+    {
+     "line": 5,
+     "out": "明年我15岁"
+    }
+   ],
+   "note": "第 3 行用 <b>+</b> 把两个字符串「粘」起来；第 4 行用逗号，Python 自动补空格；第 5 行用 <code>sep=\"\"</code> 把空格去掉。"
+  },
+  {
+   "kind": "table",
+   "kicker": "对照表",
+   "title": "六种常见写法与它们的输出",
+   "sub": "GESP 客观题最爱在这里设「陷阱选项」",
+   "head": [
+    "写法",
+    "输出",
+    "说明"
+   ],
+   "rows": [
+    [
+     "print(\"你好\")",
+     "你好",
+     "最基本：输出字符串"
+    ],
+    [
+     "print(\"a\", \"b\")",
+     "a b",
+     "逗号分隔，默认空格"
+    ],
+    [
+     "print(\"a\", \"b\", sep=\"-\")",
+     "a-b",
+     "sep 替换默认空格"
+    ],
+    [
+     "print(\"a\", end=\"\")",
+     "a（不换行）",
+     "end 默认是换行符"
+    ],
+    [
+     "print(3 + 4)",
+     "7",
+     "表达式先算再打印"
+    ],
+    [
+     "print(\"3 + 4\")",
+     "3 + 4",
+     "加了引号就是普通文字"
+    ]
+   ],
+   "note": "还有一个高频点：<code>print()</code> 空括号输出一个<b>空行</b>，常用来分隔版面。"
+  },
+  {
+   "kind": "section",
+   "num": "1.4",
+   "title": "代码规范：缩进、注释、命名",
+   "sub": "Python 用缩进表示「谁属于谁」，这不是排版习惯，而是语法。",
+   "tip": "考纲条目：编程规范（缩进、注释、空格、括号）"
+  },
+  {
+   "kind": "bullets",
+   "kicker": "三条铁律",
+   "title": "缩进：Python 用空格划分代码块",
+   "sub": "其它语言用 { }，Python 用「缩进层级」，所以缩进错＝语法错",
+   "items": [
+    "<strong>统一用 4 个空格</strong>缩进一级（PEP 8 规定），不要混用 Tab 与空格。",
+    "<strong>同一代码块的缩进必须完全一致</strong>：多一个空格都会报 <code>IndentationError</code>。",
+    "<strong>冒号后面才缩进</strong>：<code>if</code>、<code>for</code>、<code>while</code>、<code>def</code> 行末有冒号，下一行开始缩进。",
+    "<strong>缩进结束＝代码块结束</strong>：退回到上一级，表示这一段做完了。",
+    "<strong>空行不影响语法</strong>，但会被当成代码块的边界提示，初学阶段少用空行更安全。"
+   ],
+   "hint": "<b>看报错秒懂：</b><code>IndentationError: unexpected indent</code>＝多缩进了；<code>expected an indented block</code>＝该缩进却没缩进。"
+  },
+  {
+   "kind": "compare",
+   "kicker": "注释",
+   "title": "注释是写给人看的：单行 # 与多行三引号",
+   "sub": "注释不参与执行，却是团队协作与自学的关键",
+   "a": {
+    "h": "单行注释 #",
+    "items": [
+     "<code>#</code> 之后到行尾全部被解释器忽略",
+     "可写在代码<strong>上方</strong>说明意图，也可写在<strong>行尾</strong>做标注",
+     "快捷键：IDLE 中 <code>Alt+3</code> 注释、<code>Alt+4</code> 取消",
+     "适合：一句话解释「这一步在干什么」"
+    ]
+   },
+   "b": {
+    "h": "多行：三引号字符串",
+    "items": [
+     "<code>\"\"\"…\"\"\"</code> 本质是<strong>字符串</strong>，单独成句时不产生任何效果",
+     "常被当作<strong>文档字符串（docstring）</strong>放在函数/文件开头",
+     "适合：说明整段程序的用途、作者、版本",
+     "<strong>注意</strong>：它仍是字符串，放在表达式里会参与运算"
+    ]
+   }
+  },
+  {
+   "kind": "table",
+   "kicker": "命名规则",
+   "title": "标识符：变量名能怎么起、不能怎么起",
+   "sub": "标识符＝你给变量、函数起的名字；GESP 客观题常考「哪个名字合法」",
+   "head": [
+    "规则",
+    "合法示例",
+    "非法示例"
+   ],
+   "rows": [
+    [
+     "只能由字母、数字、下划线组成",
+     "my_age、score2",
+     "my-age、score 2"
+    ],
+    [
+     "不能以数字开头",
+     "s2、_tmp",
+     "2s、9name"
+    ],
+    [
+     "区分大小写",
+     "Age 与 age 是两个变量",
+     "把 Age 当 age 用"
+    ],
+    [
+     "不能使用关键字",
+     "num、total",
+     "class、for、if"
+    ],
+    [
+     "建议：小写＋下划线（蛇形）",
+     "student_name",
+     "StudentName（类名才用大驼峰）"
+    ]
+   ],
+   "note": "Python 允许中文标识符（如 <code>成绩 = 90</code>），但<b>正式代码、考试作答一律用英文</b>，避免输入法与编码问题。"
+  },
+  {
+   "kind": "bullets",
+   "kicker": "新手三大报错",
+   "title": "第一次运行就会遇到的三个错",
+   "sub": "读懂报错信息，比背语法更重要——这也是 AI 时代最核心的能力",
+   "items": [
+    "<strong>SyntaxError: invalid character</strong>——用了中文引号 <code>“”</code>、中文括号 <code>（）</code> 或中文逗号，改回半角。",
+    "<strong>IndentationError</strong>——缩进多了、少了，或 Tab 与空格混用；统一改成 4 个空格。",
+    "<strong>NameError: name 'x' is not defined</strong>——变量还没赋值就用了，或名字拼错（大小写不同也算拼错）。",
+    "<strong>SyntaxError: expected ':'</strong>——<code>if / for / while</code> 行末漏了冒号。",
+    "<strong>文件找不到</strong>——先 <code>cd</code> 到文件所在目录，或直接 <code>python 完整路径</code>。"
+   ],
+   "hint": "<b>读报错的顺序：</b>先看<b>最后一行</b>（错误类型与原因），再看报错指出的<b>行号</b>，最后回头看那一行代码。"
+  },
+  {
+   "kind": "task",
+   "kicker": "任务驱动",
+   "title": "任务 1-1｜打印一张「个人信息卡」",
+   "sub": "要求：只用 print，不用变量也能做；做完对照输出逐字检查",
+   "goal": "在 Thonny 或 IDLE 中新建 <code>card.py</code>，输出一张宽 30 个字符的信息卡，包含边框、姓名、年龄、目标等级与一句座右铭。",
+   "steps": [
+    "新建文件并<b>立刻保存</b>为 card.py（先保存，再写代码）。",
+    "第一行用 <code>print(\"=\" * 30)</code> 画出上边框——字符串乘整数表示重复。",
+    "第二行到第四行分别打印姓名、年龄、报考等级，注意冒号用<b>中文全角</b>，引号用<b>英文半角</b>。",
+    "第五行再画一次边框，最后用 <code>print()</code> 输出一个空行收尾。",
+    "按 F5 运行，逐字对照；把「=」换成「-」再运行一次，比较两次结果。"
+   ],
+   "code": {
+    "text": "print(\"=\" * 30)\nprint(\"姓名：小智\")\nprint(\"年龄：14 岁\")\nprint(\"目标：GESP Python 一级\")\nprint(\"座右铭：先跑起来，再跑得漂亮\")\nprint(\"=\" * 30)\nprint()"
+   }
+  },
+  {
+   "kind": "codetrace",
+   "kicker": "进阶",
+   "title": "把「文字」和「算式」分开：一次看懂输出规律",
+   "sub": "下面的代码里，哪一行是字符串拼接，哪一行是数学运算？",
+   "code": "a = \"7\"\nb = 7\nprint(a * 3)\nprint(b * 3)\nprint(a + a)\nprint(b + b)",
+   "trace": [
+    {
+     "line": 1,
+     "out": ""
+    },
+    {
+     "line": 2,
+     "out": ""
+    },
+    {
+     "line": 3,
+     "out": "777"
+    },
+    {
+     "line": 4,
+     "out": "21"
+    },
+    {
+     "line": 5,
+     "out": "77"
+    },
+    {
+     "line": 6,
+     "out": "14"
+    }
+   ],
+   "note": "<b>字符串</b>乘 3 是重复三次，加号是拼接；<b>数字</b>乘 3 是真的乘法。类型不同，结果完全不同——这正是第 2 单元的核心。"
+  },
+  {
+   "kind": "ai",
+   "kicker": "AI 前沿",
+   "title": "AI 时代，为什么还要背缩进和命名",
+   "sub": "AI 能写代码，但判断「这段代码对不对」仍然是人的活",
+   "text": "把报错信息整段复制给 DeepSeek、文心一言或通义千问，它能立刻指出「第 3 行用了中文引号」。但<strong>它也会一本正经地给出跑不通的代码</strong>。能否一眼看出问题，取决于你脑子里有没有「缩进 4 空格、标识符不以数字开头」这些硬规则。",
+   "items": [
+    "<b>会提问</b>：目标 + 报错原文 + 你的代码，一次给全。",
+    "<b>会验证</b>：AI 给的代码必须自己跑一遍，看输出与边界。",
+    "<b>会追问</b>：让它解释每行为什么这么写，转成自己的注释。",
+    "<b>会守界</b>：引用他人或 AI 的代码，要写明来源。"
+   ]
+  },
+  {
+   "kind": "quiz",
+   "kicker": "随堂检测",
+   "title": "随堂检测",
+   "sub": "5 题，单选 2 道 + 判断 2 道 + 多选 1 道，对应 GESP 一级客观题风格",
+   "items": [
+    {
+     "type": "single",
+     "q": "下列关于 Python 的说法中，正确的是（　　）。",
+     "opts": [
+      "Python 是编译型语言，运行前必须生成 .exe",
+      "Python 源程序由解释器逐行读取并执行",
+      "Python 用一对花括号表示代码块",
+      "Python 中变量名不区分大小写"
+     ],
+     "answer": "B",
+     "tip": "Python 是解释型语言；用<b>缩进</b>表示代码块；标识符<b>区分大小写</b>。"
+    },
+    {
+     "type": "single",
+     "q": "执行 print(\"3 + 4\") 后，屏幕上的输出是（　　）。",
+     "opts": [
+      "7",
+      "3 + 4",
+      "\"3 + 4\"",
+      "报错"
+     ],
+     "answer": "B",
+     "tip": "加了引号就是<b>字符串</b>，原样输出；要去掉引号 print(3 + 4) 才输出 7。"
+    },
+    {
+     "type": "judge",
+     "q": "同一个代码块内的语句，缩进空格数必须完全一致，否则会引发 IndentationError。",
+     "answer": "A",
+     "tip": "Python 用缩进划分代码块，同一层级缩进必须严格一致，且不要混用 Tab 与空格。"
+    },
+    {
+     "type": "judge",
+     "q": "在 Python 中，可以把关键字 class 用作变量名，例如 class = 3。",
+     "answer": "B",
+     "tip": "关键字有特殊语法含义，<b>不能</b>作标识符使用，写 <code>class = 3</code> 会直接 SyntaxError。"
+    },
+    {
+     "type": "multi",
+     "q": "关于 Python 标识符的命名，下列说法正确的有（　　）。",
+     "opts": [
+      "可以由字母、数字、下划线组成",
+      "可以以数字开头，如 2score",
+      "区分大小写，Age 与 age 是不同变量",
+      "不能与关键字同名"
+     ],
+     "answer": "ACD",
+     "tip": "标识符<b>不能以数字开头</b>；其余三项均为正确规则。"
+    }
+   ]
+  },
+  {
+   "kind": "summary",
+   "kicker": "本讲小结",
+   "title": "五句话带走这一讲",
+   "sub": "合上课件，能复述这五句，一级的第一块地基就稳了",
+   "items": [
+    "<strong>五大部件</strong>：运算器、控制器、存储器、输入设备、输出设备；程序是<b>指令序列</b>。",
+    "<strong>解释型</strong>：Python 由解释器逐行执行，跨平台、开发快，但必须装解释器。",
+    "<strong>print()</strong>：逗号分隔默认一个空格，<code>sep</code> 改分隔，<code>end</code> 改结尾；带引号是文字，不带引号是算式。",
+    "<strong>缩进即语法</strong>：一级 4 个空格，同一代码块必须一致，冒号之后才缩进。",
+    "<strong>命名与报错</strong>：字母/数字/下划线、不以数字开头、不用关键字；报错先看最后一行和行号。"
+   ]
+  },
+  {
+   "kind": "homework",
+   "kicker": "课后作业",
+   "title": "课后作业",
+   "sub": "建议 25 分钟内完成，第 3 题下次课检查",
+   "items": [
+    "<strong>基础题：</strong>用一行 print 输出 <code>2026-12-10</code>，要求使用 <code>sep</code> 而不是直接写成一整串。",
+    "<strong>辨析题：</strong>分别写出 <code>print(\"1\" + \"2\")</code> 与 <code>print(1 + 2)</code> 的输出，并说明原因。",
+    "<strong>操作题：</strong>改造任务 1-1 的信息卡，把边框换成「★」重复 20 次，并在最后一行输出自己的目标等级。",
+    "<strong>排错题：</strong>抄下这段错误代码并修正：<code>print（\"hello\")</code>、<code>print(\"hi\"</code>、缩进 3 个空格的 print，各错在哪？",
+    "<strong>预习：</strong>阅读下一讲，思考：为什么 <code>age + 1</code> 能算，而 <code>\"14\" + 1</code> 会报错？"
+   ]
+  }
+ ],
+ "end_note": "下一讲：变量、数据类型与输入输出——让程序记住东西，并能跟人对话"
+}

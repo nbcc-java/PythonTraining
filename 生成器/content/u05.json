@@ -1,0 +1,558 @@
+{
+ "id": "U05",
+ "level": 1,
+ "title": "循环结构与 turtle 绘图",
+ "kicker": "一级 · 第 5 单元 / 共 5 讲",
+ "subtitle": "让程序重复干活，再用循环指挥小海龟画图形",
+ "minutes": 40,
+ "pills": [
+  "while 循环",
+  "for 与 range",
+  "break / continue",
+  "循环嵌套",
+  "累加与计数",
+  "turtle 绘图"
+ ],
+ "cover_code": "total = 0\nfor i in range(1, 5):\n    total += i\nprint(total)\nimport turtle\nturtle.forward(100)\nturtle.done()",
+ "objectives": {
+  "knowledge": [
+   "掌握 while 与 for…in range() 两种循环写法",
+   "理解 range 含起点不含终点、步长可正负",
+   "知道 break 结束整个循环、continue 跳过本轮",
+   "记住 turtle 常用画笔命令与正多边形转角公式"
+  ],
+  "skill": [
+   "能用循环完成累加、累乘和计数",
+   "能用 break/continue 控制循环流程",
+   "能写二重循环打印乘法表",
+   "能用循环加 turtle 画出正多边形"
+  ],
+  "literacy": [
+   "循环体里一定要有让条件变化的语句，避免死循环",
+   "先想清楚循环几次、每次做什么，再动手写代码",
+   "把重复的劳动交给程序，培养自动化思维"
+  ]
+ },
+ "ideology": {
+  "title": "重复，是最朴素的力量",
+  "sub": "从水滴石穿到持续迭代",
+  "quote": "「绳锯木断，水滴石穿」，重复看似简单，却最有力量。循环就是这个道理：<strong>把一件事交给程序反复做，一遍不行再来一遍，直到条件满足为止。</strong>科研中的大量实验、工程里的反复测试，靠的都是这种不偷懒的坚持。学会循环你会明白：厉害的不是一次做到位，而是懂得持续迭代。",
+  "topic": "讨论：生活里哪些事是「重复做才见成效」的？它和循环有什么相似之处？"
+ },
+ "outline": [
+  "while 循环：条件成立就一直做",
+  "for 与 range：按次数重复，累加与计数",
+  "break / continue 与循环嵌套乘法表",
+  "turtle 绘图基础与循环画正多边形"
+ ],
+ "refs": [
+  {
+   "t": "Python 官方教程 · 控制流（循环与 break/continue/range）",
+   "u": "https://docs.python.org/zh-cn/3/tutorial/controlflow.html"
+  },
+  {
+   "t": "菜鸟教程 · Python3 循环语句",
+   "u": "https://www.runoob.com/python3/python3-loop.html"
+  },
+  {
+   "t": "菜鸟教程 · Python3 range() 函数",
+   "u": "https://www.runoob.com/python3/python3-range.html"
+  },
+  {
+   "t": "Python 官方文档 · turtle 海龟绘图",
+   "u": "https://docs.python.org/zh-cn/3/library/turtle.html"
+  },
+  {
+   "t": "CCF GESP 编程能力等级认证官网",
+   "u": "https://gesp.ccf.org.cn/"
+  }
+ ],
+ "slides": [
+  {
+   "kind": "section",
+   "num": "5.1",
+   "title": "循环：让程序重复干活",
+   "sub": "生活类比：跑 10 圈跑道，不用写 10 次「跑一圈」。",
+   "tip": "考纲条目：循环结构"
+  },
+  {
+   "kind": "bullets",
+   "kicker": "知识讲解",
+   "title": "while：条件成立就一直做",
+   "sub": "生活类比：只要水没开，就继续加热",
+   "items": [
+    "<strong>生活类比：</strong>只要水还没开，就继续加热；水开了才停。",
+    "<strong>语法：</strong>while 条件: 下一行缩进写循环体。",
+    "<strong>先判断再执行：</strong>每做一遍叫一次「迭代」。",
+    "<strong>必须改变条件：</strong>循环体里要让条件最终变成不成立。",
+    "<strong>否则死循环：</strong>条件永远成立，程序就停不下来了。"
+   ],
+   "hint": "<b>标准写法：</b>i = 0; while i < 3: print(i); i += 1。最后那句 i += 1 千万别漏。"
+  },
+  {
+   "kind": "table",
+   "kicker": "概念对照",
+   "title": "while 与 for：什么时候用谁",
+   "sub": "知道次数用 for，不知道次数用 while",
+   "head": [
+    "循环",
+    "适合场景",
+    "例子"
+   ],
+   "rows": [
+    [
+     "for",
+     "已知循环次数",
+     "打印 1 到 10"
+    ],
+    [
+     "while",
+     "次数不确定",
+     "一直输入直到正确"
+    ],
+    [
+     "for + range",
+     "按数字序列重复",
+     "range(1, 11)"
+    ],
+    [
+     "while True",
+     "无限循环配 break",
+     "猜数字游戏"
+    ]
+   ],
+   "note": "for 常配 range 使用；while 一定要有一句让条件变化的语句，不然就是死循环。"
+  },
+  {
+   "kind": "bullets",
+   "kicker": "知识讲解",
+   "title": "range()：生成一串整数",
+   "sub": "记住口诀：含起点，不含终点，步长可正可负",
+   "items": [
+    "<strong>一个参数：</strong>range(5) 得到 0、1、2、3、4。",
+    "<strong>两个参数：</strong>range(1, 6) 得到 1 到 5，不含 6。",
+    "<strong>三个参数：</strong>range(1, 10, 2) 得到 1、3、5、7、9。",
+    "<strong>终点不算：</strong>想取到 10，就写 range(1, 11)。",
+    "<strong>倒着数：</strong>range(5, 0, -1) 得到 5、4、3、2、1。"
+   ],
+   "hint": "<b>高频陷阱：</b>range(1, 10) 只有 9 个数，因为终点 10 不在里面。"
+  },
+  {
+   "kind": "codebullets",
+   "kicker": "语法讲解",
+   "title": "for + range：累加与计数",
+   "sub": "两件最常做的事：把数加起来，把个数数出来",
+   "bullets": [
+    "<strong>循环变量：</strong>for i in range(n) 让 i 依次取每个值。",
+    "<strong>累加：</strong>total += i，把每一个 i 都加进去。",
+    "<strong>计数：</strong>count += 1，数一数符合条件的有几个。",
+    "<strong>边界：</strong>range(1, n+1) 才能取到 n 本身。"
+   ],
+   "code": {
+    "file": "sum_count.py",
+    "text": "total = 0\nfor i in range(1, 6):\n    total += i\nprint(total)\ncount = 0\nfor i in range(1, 11):\n    if i % 2 == 0:\n        count += 1\nprint(count)"
+   },
+   "hint": "<b>对照输出：</b>先输出 15（1+2+3+4+5），再输出 5（1 到 10 里的偶数个数）。"
+  },
+  {
+   "kind": "codetrace",
+   "kicker": "执行追踪",
+   "title": "逐行看：1 到 3 怎么加起来",
+   "sub": "同一行执行多遍，就记录多遍，注意 total 的变化",
+   "code": "total = 0\nfor i in range(1, 4):\n    total += i\n    print(i, total)\nprint(total)",
+   "trace": [
+    {
+     "line": 1,
+     "out": ""
+    },
+    {
+     "line": 2,
+     "out": ""
+    },
+    {
+     "line": 3,
+     "out": ""
+    },
+    {
+     "line": 4,
+     "out": "1 1"
+    },
+    {
+     "line": 2,
+     "out": ""
+    },
+    {
+     "line": 3,
+     "out": ""
+    },
+    {
+     "line": 4,
+     "out": "2 3"
+    },
+    {
+     "line": 2,
+     "out": ""
+    },
+    {
+     "line": 3,
+     "out": ""
+    },
+    {
+     "line": 4,
+     "out": "3 6"
+    },
+    {
+     "line": 5,
+     "out": "6"
+    }
+   ],
+   "note": "循环体跑了 3 轮，total 依次变成 1、3、6。for 循环不含 range 的终点 4。"
+  },
+  {
+   "kind": "section",
+   "num": "5.2",
+   "title": "跳出循环与嵌套",
+   "sub": "提前结束、跳过本轮、循环里再套一层循环。",
+   "tip": "考纲条目：break/continue、循环嵌套"
+  },
+  {
+   "kind": "bullets",
+   "kicker": "知识讲解",
+   "title": "break 与 continue：两种跳出",
+   "sub": "一个提前下课，一个跳过这题做下一题",
+   "items": [
+    "<strong>break：</strong>立刻结束整个循环，后面的轮次都不做了。",
+    "<strong>continue：</strong>跳过本轮剩下的语句，直接进入下一轮。",
+    "<strong>生活类比：</strong>break 是提前下课；continue 是这题跳过，做下一题。",
+    "<strong>常见搭配：</strong>while True 里用 break，等条件满足再跳出。",
+    "<strong>例子：</strong>一直输入，输入 q 时 break，游戏就结束了。"
+   ],
+   "hint": "<b>别搞混：</b>break 是「不玩了」，continue 是「这轮不算，下轮继续」。"
+  },
+  {
+   "kind": "compare",
+   "kicker": "易错对照",
+   "title": "易错：range 边界与死循环",
+   "sub": "循环题最常见的两个翻车点",
+   "a": {
+    "h": "错误写法",
+    "items": [
+     "for i in range(1, 10) 想打印到 10 → 只到 9。",
+     "while i < 5: print(i) 忘了 i += 1 → 死循环。",
+     "以为 break 会跳出所有循环 → 它只跳本层。"
+    ]
+   },
+   "b": {
+    "h": "正确写法",
+    "items": [
+     "要含 10 就写 range(1, 11)。",
+     "循环体里写 i += 1，让条件最终不成立。",
+     "嵌套时想跳出外层，需要再设标志变量。"
+    ]
+   }
+  },
+  {
+   "kind": "bullets",
+   "kicker": "知识讲解",
+   "title": "嵌套循环：循环里还有循环",
+   "sub": "外层走一轮，内层要把自己全部走完",
+   "items": [
+    "<strong>规则：</strong>外层每走一轮，内层都要完整跑一遍。",
+    "<strong>经典题：</strong>乘法表，外层控制行，内层控制列。",
+    "<strong>核心模板：</strong>for i in range(1,10): 里面再 for j in range(1,i+1)。",
+    "<strong>同一行输出：</strong>print 默认换行，要加 end=\"\" 才行。",
+    "<strong>列对齐：</strong>用 \\t 分开各列，表格更整齐。"
+   ],
+   "hint": "<b>数次数：</b>外层 3 轮、内层每轮 2 次，里面的语句一共执行 3 × 2 = 6 次。"
+  },
+  {
+   "kind": "code",
+   "kicker": "进阶示例",
+   "title": "九九乘法表：嵌套循环经典题",
+   "sub": "外层管行，内层管列，内层结束才换行",
+   "code": {
+    "file": "multi_table.py",
+    "text": "for i in range(1, 4):\n    for j in range(1, i + 1):\n        print(f\"{j}×{i}={i*j}\", end=\"\\t\")\n    print()"
+   },
+   "note": "外层 i 控制第几行，内层 j 控制这一行的第几列。这里只打印到 3×3，改成 10 就是完整乘法表。"
+  },
+  {
+   "kind": "codetrace",
+   "kicker": "执行追踪",
+   "title": "break / continue：谁被跳过",
+   "sub": "推一遍 1 到 5，看看 break 和 continue 各干了什么",
+   "code": "for i in range(1, 6):\n    if i == 3:\n        continue\n    if i == 5:\n        break\n    print(i)",
+   "trace": [
+    {
+     "line": 1,
+     "out": ""
+    },
+    {
+     "line": 2,
+     "out": ""
+    },
+    {
+     "line": 4,
+     "out": ""
+    },
+    {
+     "line": 6,
+     "out": "1"
+    },
+    {
+     "line": 1,
+     "out": ""
+    },
+    {
+     "line": 2,
+     "out": ""
+    },
+    {
+     "line": 4,
+     "out": ""
+    },
+    {
+     "line": 6,
+     "out": "2"
+    },
+    {
+     "line": 1,
+     "out": ""
+    },
+    {
+     "line": 2,
+     "out": ""
+    },
+    {
+     "line": 3,
+     "out": ""
+    },
+    {
+     "line": 1,
+     "out": ""
+    },
+    {
+     "line": 2,
+     "out": ""
+    },
+    {
+     "line": 4,
+     "out": ""
+    },
+    {
+     "line": 6,
+     "out": "4"
+    },
+    {
+     "line": 1,
+     "out": ""
+    },
+    {
+     "line": 2,
+     "out": ""
+    },
+    {
+     "line": 4,
+     "out": ""
+    },
+    {
+     "line": 5,
+     "out": ""
+    }
+   ],
+   "note": "输出只有 1、2、4：i=3 被 continue 跳过，i=5 被 break 直接结束循环。"
+  },
+  {
+   "kind": "section",
+   "num": "5.3",
+   "title": "turtle 绘图入门",
+   "sub": "让小海龟拿着笔，按我们的指令在屏幕上画图。",
+   "tip": "考纲条目：turtle 绘图、循环画正多边形"
+  },
+  {
+   "kind": "table",
+   "kicker": "命令速查",
+   "title": "turtle 常用画笔命令",
+   "sub": "先记移动和转向，再记颜色和填充",
+   "head": [
+    "命令",
+    "作用"
+   ],
+   "rows": [
+    [
+     "forward(n)",
+     "向前走 n 步"
+    ],
+    [
+     "backward(n)",
+     "向后退 n 步"
+    ],
+    [
+     "left(度)",
+     "向左转指定角度"
+    ],
+    [
+     "right(度)",
+     "向右转指定角度"
+    ],
+    [
+     "penup/pendown",
+     "抬笔 / 落笔"
+    ],
+    [
+     "pencolor(\"red\")",
+     "设置画笔颜色"
+    ],
+    [
+     "pensize(3)",
+     "设置画笔粗细"
+    ]
+   ],
+   "note": "再记这几个：fillcolor() 设填色、begin_fill()/end_fill() 圈定填充范围、circle(r) 画圆、done() 让窗口留着。"
+  },
+  {
+   "kind": "bullets",
+   "kicker": "知识讲解",
+   "title": "用循环画正多边形",
+   "sub": "转角算对了，海龟就能画出一个标准的正多边形",
+   "items": [
+    "<strong>转角公式：</strong>正 n 边形每次转 360 / n 度。",
+    "<strong>正方形：</strong>range(4)，每次 forward 后 left(90)。",
+    "<strong>正三角形：</strong>range(3)，每次转 120 度。",
+    "<strong>正六边形：</strong>range(6)，每次转 60 度。",
+    "<strong>收尾：</strong>画完写 turtle.done()，窗口才不会一闪就关。"
+   ],
+   "hint": "<b>小规律：</b>边数越多，转角越小；转的角度总和正好是 360 度。"
+  },
+  {
+   "kind": "code",
+   "kicker": "进阶示例",
+   "title": "while True 做累加器",
+   "sub": "一直读数，输入 q 就结束并报出总和",
+   "code": {
+    "file": "sum_input.py",
+    "text": "total = 0\nwhile True:\n    s = input(\"输入数字（q 结束）：\")\n    if s == \"q\":\n        break\n    total += int(s)\nprint(\"总和是\", total)"
+   },
+   "note": "while True 是无限循环，全靠 break 跳出来。每次输入先转成整数再累加。"
+  },
+  {
+   "kind": "task",
+   "kicker": "任务驱动",
+   "title": "任务：画一个彩色正方形",
+   "sub": "用循环代替四条重复的前进指令",
+   "goal": "用 turtle 和循环画一个蓝色边框、黄色填充的正方形",
+   "steps": [
+    "先 import turtle，再建一只海龟 t = turtle.Turtle()。",
+    "设置画笔颜色和粗细：pencolor、pensize。",
+    "设置填色并用 begin_fill() 开始记录填充。",
+    "写 for 循环 4 次，每次 forward(100) 后 left(90)。",
+    "循环结束写 end_fill() 和 turtle.done()，运行看效果。"
+   ],
+   "code": {
+    "text": "import turtle\nt = turtle.Turtle()\nt.pencolor(\"blue\")\nt.pensize(3)\nt.fillcolor(\"yellow\")\nt.begin_fill()\nfor i in range(4):\n    t.forward(100)\n    t.left(90)\nt.end_fill()\nturtle.done()"
+   }
+  },
+  {
+   "kind": "ai",
+   "kicker": "AI 前沿",
+   "title": "让 AI 帮你画图形",
+   "sub": "图形代码看得见，最适合边跑边改",
+   "text": "想要画五角星还是花瓣，AI 能很快给出 turtle 代码。但循环几次、每次转多少度，还得你来判断：转角不对，图形就合不拢。把画出来的图和目标对照，再改角度重跑，这种「看图—改代码」的循环，正是学编程最快的路。",
+   "items": [
+    "<b>说清图形：</b>几边形、多大。",
+    "<b>算准转角：</b>360 除以边数。",
+    "<b>跑来看图：</b>不对就改角度。",
+    "<b>自己验证：</b>别照抄不改。"
+   ]
+  },
+  {
+   "kind": "quiz",
+   "kicker": "随堂检测",
+   "title": "随堂检测",
+   "sub": "5 题，对应 GESP 一级客观题风格",
+   "items": [
+    {
+     "type": "single",
+     "q": "range(1, 6) 一共产生多少个整数？（　　）",
+     "opts": [
+      "5",
+      "6",
+      "4",
+      "7"
+     ],
+     "answer": "A",
+     "tip": "range 含起点不含终点，产生 1、2、3、4、5 共 5 个数。"
+    },
+    {
+     "type": "single",
+     "q": "执行 total = 0; for i in range(1,4): total += i 后，total 的值是（　　）。",
+     "opts": [
+      "3",
+      "6",
+      "10",
+      "4"
+     ],
+     "answer": "B",
+     "tip": "循环把 1、2、3 加起来得 6；range(1,4) 不含 4。"
+    },
+    {
+     "type": "single",
+     "q": "循环中想跳过本轮、直接开始下一轮，应使用（　　）。",
+     "opts": [
+      "break",
+      "continue",
+      "pass",
+      "exit()"
+     ],
+     "answer": "B",
+     "tip": "continue 跳过本轮剩余语句；break 是结束整个循环。"
+    },
+    {
+     "type": "judge",
+     "q": "for i in range(5) 的循环体执行 5 次，i 依次取 0、1、2、3、4。",
+     "answer": "A",
+     "tip": "range(5) 从 0 开始、不含 5，正好产生 5 个数，循环 5 次。"
+    },
+    {
+     "type": "multi",
+     "q": "关于 turtle 绘图，下列说法正确的有（　　）。",
+     "opts": [
+      "forward(100) 表示向前走 100 步",
+      "left(90) 表示向右转 90 度",
+      "penup() 表示抬笔",
+      "done() 让窗口保持不关闭"
+     ],
+     "answer": "ACD",
+     "tip": "left() 是向左转，right() 才是向右转，所以 B 错误。"
+    }
+   ]
+  },
+  {
+   "kind": "summary",
+   "kicker": "本讲小结",
+   "title": "五句话带走这一讲",
+   "sub": "能复述这五句，循环这一关就稳了",
+   "items": [
+    "<strong>两种循环：</strong>次数已知用 for + range，次数未知用 while。",
+    "<strong>range 规则：</strong>含起点不含终点，步长默认是 1，可正可负。",
+    "<strong>三件常用事：</strong>累加 total += i、累乘、计数 count += 1。",
+    "<strong>两种跳出：</strong>break 结束整个循环，continue 只跳过本轮。",
+    "<strong>turtle：</strong>forward/left 配合循环，转角 360 / n 画出正 n 边形。"
+   ]
+  },
+  {
+   "kind": "homework",
+   "kicker": "课后作业",
+   "title": "课后作业",
+   "sub": "建议 25 分钟内完成，第 3 题下次课检查",
+   "items": [
+    "<strong>基础题：</strong>用 for 循环输出 1 到 20 之间所有的偶数。",
+    "<strong>读程序：</strong>写出 for i in range(1, 6): total += i 执行后 total 的值。",
+    "<strong>操作题：</strong>用 while 循环算出 1+2+…+100 的和，并输出结果。",
+    "<strong>绘图题：</strong>用 turtle 和循环画一个正六边形，每次转角写清楚是多少度。",
+    "<strong>预习：</strong>下一单元进入二级，先想想「字符 A 的编号是多少」。"
+   ]
+  }
+ ],
+ "end_note": "一级五讲到此收官；下一单元进入二级：计算机常识与流程图"
+}

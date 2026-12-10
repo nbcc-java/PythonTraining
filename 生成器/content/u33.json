@@ -1,0 +1,326 @@
+{
+ "id": "U33",
+ "level": 7,
+ "title": "LIS、LCS 与滚动数组",
+ "kicker": "七级 · 第 3 单元 / 共 5 讲",
+ "subtitle": "从最长上升子序列到最长公共子序列，再把二维表压成一行",
+ "minutes": 40,
+ "pills": ["LIS", "tails 数组", "bisect_left", "LCS 回溯", "滚动数组", "空间复杂度"],
+ "cover_code": "from bisect import bisect_left\ntails = []\nfor x in [2, 5, 3, 7]:\n    k = bisect_left(tails, x)\n    if k == len(tails): tails.append(x)\n    else: tails[k] = x\nprint(len(tails))",
+ "objectives": {
+  "knowledge": [
+   "理解 LIS 的 O(n²) 状态转移与 tails 贪心思想",
+   "知道 bisect_left 在有序数组里找插入位置",
+   "掌握 LCS 二维表的定义与回溯出具体串",
+   "了解滚动数组如何降低空间复杂度"
+  ],
+  "skill": [
+   "写出 LIS 的 O(n²) 与 O(n log n) 两种写法",
+   "用二维表求 LCS 并回溯出一个公共子序列",
+   "用 prev/cur 两行滚动把 LCS 压成一维",
+   "说清 01 背包倒序与 LCS 正序的区别"
+  ],
+  "literacy": [
+   "同一个问题先写暴力解，再想优化",
+   "比较算法时同时看时间复杂度和空间复杂度",
+   "遇到滚动数组先画依赖图，确定覆盖顺序"
+  ]
+ },
+ "ideology": {
+  "title": "从笨办法到聪明办法",
+  "sub": "优化不是魔法，是把重复劳动看清楚",
+  "quote": "LIS 的 O(n²) 写法谁都想得到，O(n log n) 写法却要看穿重复比较：<strong>tails 数组只保留每个长度下最小的结尾，把不必要的比较省掉。</strong>先写出能跑的笨办法，再一步步削掉浪费，这是算法学习最踏实的路。做事也一样：先完成，再完美。",
+  "topic": "讨论：你经历过「先做完再优化」的事吗？说说当时的笨办法和后来改进的地方。"
+ },
+ "outline": [
+  "LIS：O(n²) 状态转移与 tails 贪心 + 二分",
+  "bisect_left 的作用与 O(n log n) 写法",
+  "LCS：二维表、填表顺序与回溯出串",
+  "滚动数组：两行滚动与倒序规则辨析"
+ ],
+ "refs": [
+  {"t": "OI Wiki · 最长上升子序列（LIS）", "u": "https://oi-wiki.org/dp/lis/"},
+  {"t": "OI Wiki · 最长公共子序列（LCS）", "u": "https://oi-wiki.org/dp/lcs/"},
+  {"t": "Python 标准库 · bisect（有序数组二分插入）", "u": "https://docs.python.org/zh-cn/3/library/bisect.html"},
+  {"t": "Python 官方教程 · 数据结构", "u": "https://docs.python.org/zh-cn/3/tutorial/datastructures.html"},
+  {"t": "CCF GESP 编程能力等级认证官网（七级真题）", "u": "https://gesp.ccf.org.cn/"}
+ ],
+ "slides": [
+  {
+   "kind": "section", "num": "1.1",
+   "title": "最长上升子序列",
+   "sub": "在一串数里挑人排队：后面的人必须比前面高。",
+   "tip": "考纲条目：LIS、状态转移、贪心 + 二分、bisect_left"
+  },
+  {
+   "kind": "bullets", "kicker": "知识讲解",
+   "title": "LIS：挑出最长的一支上升队伍",
+   "sub": "生活类比：从队伍里挑人，每个人都要比前面挑的高",
+   "items": [
+    "子序列可以从原串里跳着挑，但顺序不能打乱。",
+    "上升指严格变大，相邻不要求挨着。",
+    "样例 [10, 9, 2, 5, 3, 7, 101, 18] 的 LIS 长度是 4。",
+    "比如挑 2、3、7、18 就是一支长度为 4 的队伍。",
+    "101 虽然很大，但放在 7 后面会把 18 挡住。",
+    "求长度用 DP，求具体方案还要多记一个前驱。"
+   ],
+   "hint": "<b>口诀：</b>子序列可跳不可乱，严格上升才算数；先求长度最简单。"
+  },
+  {
+   "kind": "codebullets", "kicker": "语法讲解",
+   "title": "LIS 的 O(n²) 写法：每个格子问一遍前面",
+   "sub": "状态 dp[i] 表示以第 i 个数结尾的最长上升长度",
+   "bullets": [
+    "<code>dp[i]</code> 初值都是 1，表示自己一个人也算。",
+    "枚举 <code>j &lt; i</code>，若 a[j] &lt; a[i]，就能接在后面。",
+    "转移：<code>dp[i] = max(dp[i], dp[j] + 1)</code>。",
+    "答案是 max(dp)，n=1000 时约 50 万次比较。"
+   ],
+   "code": {"file": "lis_n2.py", "text": "a = [10, 9, 2, 5, 3, 7, 101, 18]\ndp = [1] * len(a)\nfor i in range(len(a)):\n    for j in range(i):\n        if a[j] < a[i]:\n            dp[i] = max(dp[i], dp[j] + 1)\nprint(max(dp))"},
+   "hint": "<b>输出：</b>4。两层循环共约 n²/2 次，n 大了会慢，于是有了 O(n log n) 写法。"
+  },
+  {
+   "kind": "codetrace", "kicker": "执行追踪",
+   "title": "逐格算一遍：小数组的 LIS",
+   "sub": "把 dp 数组打出来，看每个结尾值对应的长度",
+   "code": "a = [2, 5, 3, 7]\ndp = [1] * len(a)\nfor i in range(len(a)):\n    for j in range(i):\n        if a[j] < a[i]:\n            dp[i] = max(dp[i], dp[j] + 1)\nprint(dp)\nprint(max(dp))",
+   "trace": [
+    {"line": 1, "out": ""},
+    {"line": 2, "out": ""},
+    {"line": 3, "out": ""},
+    {"line": 4, "out": ""},
+    {"line": 5, "out": ""},
+    {"line": 6, "out": ""},
+    {"line": 7, "out": "[1, 2, 2, 3]"},
+    {"line": 8, "out": "3"}
+   ],
+   "note": "<b>输出：</b>[1, 2, 2, 3] 与 3。3 比 5 小，但以 3 结尾的队伍长度仍是 2。"
+  },
+  {
+   "kind": "bullets", "kicker": "知识讲解",
+   "title": "贪心 + 二分：tails 只留最划算的结尾",
+   "sub": "生活类比：每个长度的队伍，只记「结尾最矮」的那支",
+   "items": [
+    "tails[k] 表示长度为 k+1 的上升队伍的最小结尾。",
+    "结尾越小，后面越容易接上新数，所以越小越好。",
+    "新数 x 来了，用 bisect_left 找它在 tails 里的位置。",
+    "位置 k 处替换成 x；如果 k 到末尾，就追加一个位置。",
+    "tails 始终保持有序，所以每次二分只要 O(log n)。",
+    "最后 tails 的长度就是 LIS 长度，样例得到 4。"
+   ],
+   "hint": "<b>口诀：</b>小结尾更吃香，二分找位置；替换或追加，队伍就变长。"
+  },
+  {
+   "kind": "code", "kicker": "完整程序",
+   "title": "完整程序：O(n log n) 求 LIS 长度",
+   "sub": "bisect_left 是标准库自带的二分查找工具",
+   "code": {"file": "lis_fast.py", "text": "from bisect import bisect_left\na = [10, 9, 2, 5, 3, 7, 101, 18]\ntails = []\nfor x in a:\n    k = bisect_left(tails, x)\n    if k == len(tails):\n        tails.append(x)\n    else:\n        tails[k] = x\nprint('LIS 长度 =', len(tails))\nprint('tails =', tails)"},
+   "note": "<b>输出：</b>LIS 长度 = 4；tails = [2, 3, 7, 18]。注意 tails 本身不一定是一条真实序列。"
+  },
+  {
+   "kind": "table", "kicker": "复杂度对比",
+   "title": "两种 LIS 写法的取舍",
+   "sub": "复杂度用 O 记号，括号里给一句大白话",
+   "head": ["写法", "时间复杂度", "空间"],
+   "rows": [
+    ["O(n²) DP", "约 n²/2 次", "O(n)"],
+    ["贪心 + 二分", "n 次二分", "O(n)"],
+    ["n=1000", "50 万次", "都能过"],
+    ["n=100000", "约 50 亿次", "会超时"],
+    ["n=100000", "约 170 万次", "能过"],
+    ["tails 含义", "最小结尾", "每次替换"]
+   ],
+   "note": "n=10 万时，O(n log n) 约 170 万次操作能过；O(n²) 约 50 亿次，肯定超时。"
+  },
+  {
+   "kind": "section", "num": "1.2",
+   "title": "最长公共子序列",
+   "sub": "两段文字找共同骨架，再把二维表压成一行。",
+   "tip": "考纲条目：LCS、二维表、回溯、滚动数组"
+  },
+  {
+   "kind": "bullets", "kicker": "知识讲解",
+   "title": "LCS：找出两段文字的共同骨架",
+   "sub": "生活类比：两篇作文里都出现的词，按顺序挑出来",
+   "items": [
+    "LCS 是最长公共子序列，子序列同样可以跳过字符。",
+    "<code>dp[i][j]</code> 表示 s1 前 i 个与 s2 前 j 个的 LCS 长度。",
+    "末尾字符相等：<code>dp[i][j] = dp[i-1][j-1] + 1</code>。",
+    "末尾不等：<code>dp[i][j] = max(dp[i-1][j], dp[i][j-1])</code>。",
+    "表格多开一行一列 0，用来表示「空串」，初始化最省事。",
+    "样例 s1=ABCBDAB、s2=BDCABA 的 LCS 长度是 4。"
+   ],
+   "hint": "<b>口诀：</b>相等就斜着加一，不等就上边左边取最大。"
+  },
+  {
+   "kind": "codebullets", "kicker": "语法讲解",
+   "title": "LCS 回溯：把具体的串也找出来",
+   "sub": "填完表，从右下角倒着走回左上角",
+   "bullets": [
+    "相等时把这个字符记下来，然后斜着退一格。",
+    "不等时看上方和左方谁大，往大的那边退。",
+    "退到边界就停，记下来的字符是倒序的。",
+    "最后用 <code>reversed(res)</code> 翻回来才是答案。"
+   ],
+   "code": {"file": "lcs_back.py", "text": "s1, s2 = 'ABCBDAB', 'BDCABA'\nm, n = len(s1), len(s2)\ndp = [[0]*(n+1) for _ in range(m+1)]\nfor i in range(1, m+1):\n    for j in range(1, n+1):\n        if s1[i-1] == s2[j-1]:\n            dp[i][j] = dp[i-1][j-1] + 1\n        else:\n            dp[i][j] = max(dp[i-1][j], dp[i][j-1])"},
+   "hint": "<b>要点：</b>dp 表填好后 dp[m][n]=4。回溯部分写在下页的完整程序里。"
+  },
+  {
+   "kind": "code", "kicker": "完整程序",
+   "title": "完整程序：LCS 长度 + 回溯出串",
+   "sub": "同一张表，先求长度再倒着走",
+   "code": {"file": "lcs_all.py", "text": "s1, s2 = 'ABCBDAB', 'BDCABA'\nm, n = len(s1), len(s2)\ndp = [[0]*(n+1) for _ in range(m+1)]\nfor i in range(1, m+1):\n    for j in range(1, n+1):\n        if s1[i-1] == s2[j-1]:\n            dp[i][j] = dp[i-1][j-1] + 1\n        else:\n            dp[i][j] = max(dp[i-1][j], dp[i][j-1])\ni, j, res = m, n, []\nwhile i > 0 and j > 0:\n    if s1[i-1] == s2[j-1]:\n        res.append(s1[i-1]); i -= 1; j -= 1\n    elif dp[i-1][j] >= dp[i][j-1]:\n        i -= 1\n    else:\n        j -= 1\nprint('LCS 长度 =', dp[m][n])\nprint('一个 LCS =', ''.join(reversed(res)))"},
+   "note": "<b>输出：</b>LCS 长度 = 4；一个 LCS = BCBA。回溯取等时向上，得到的是其中一种答案。"
+  },
+  {
+   "kind": "bullets", "kicker": "知识讲解",
+   "title": "滚动数组：两张草稿纸轮流用",
+   "sub": "生活类比：只写下一行和当前行，旧行用完就扔",
+   "items": [
+    "LCS 算第 i 行时，只用到了第 i-1 行和本行左边。",
+    "更早的行以后都用不到，没必要一直占内存。",
+    "用 prev 存上一行，cur 存当前行，算完交换。",
+    "空间从 O(m×n) 降到 O(n)，这是质变的节省。",
+    "代价：不能回溯出具体的串，只保留长度。",
+    "要回溯就得保留整张表，这是空间换信息。"
+   ],
+   "hint": "<b>口诀：</b>prev 是昨天，cur 是今天；今天算完，昨天退休。"
+  },
+  {
+   "kind": "code", "kicker": "完整程序",
+   "title": "完整程序：LCS 的两行滚动写法",
+   "sub": "同样输入，输出仍然是 4",
+   "code": {"file": "lcs_roll.py", "text": "s1, s2 = 'ABCBDAB', 'BDCABA'\nm, n = len(s1), len(s2)\nprev = [0] * (n + 1)\nfor i in range(1, m + 1):\n    cur = [0] * (n + 1)\n    for j in range(1, n + 1):\n        if s1[i-1] == s2[j-1]:\n            cur[j] = prev[j-1] + 1\n        else:\n            cur[j] = max(prev[j], cur[j-1])\n    prev = cur\nprint('LCS 长度 =', prev[n])"},
+   "note": "<b>输出：</b>LCS 长度 = 4。空间只用了两行，n 很大时比整表省得多。"
+  },
+  {
+   "kind": "compare", "kicker": "易错对照",
+   "title": "易错对照：倒序到底是给谁用的",
+   "sub": "\"LCS 内层必须倒序\"其实是把背包的规则记混了",
+   "a": {"h": "常见误区", "items": [
+    "看到滚动数组就把内层倒着写",
+    "LCS 单数组原地覆盖，丢掉旧值",
+    "把 01 背包的倒序套给 LIS",
+    "以为正序倒序结果一定一样"
+   ]},
+   "b": {"h": "正确理解", "items": [
+    "倒序是 01 背包的专属规则",
+    "LCS 用 prev/cur 两行，内层正序",
+    "单数组 LCS 要留 diag 旧值",
+    "LIS 用 tails，和倒序无关"
+   ]},
+   "note": "为什么背包要倒序？因为 dp[j] 依赖同一行的 dp[j-w]，正序会让一件物品被反复使用。LCS 依赖上一行，双行滚动正序就安全。"
+  },
+  {
+   "kind": "code", "kicker": "进阶示例",
+   "title": "进阶：只留一行的 LCS 怎么写",
+   "sub": "用一个变量记住被覆盖前的旧值",
+   "code": {"file": "lcs_one.py", "text": "s1, s2 = 'ABCBDAB', 'BDCABA'\nn = len(s2)\ndp = [0] * (n + 1)\nfor i in range(1, len(s1) + 1):\n    diag = 0\n    for j in range(1, n + 1):\n        up = dp[j]\n        if s1[i-1] == s2[j-1]:\n            dp[j] = diag + 1\n        else:\n            dp[j] = max(up, dp[j-1])\n        diag = up\nprint(dp[n])"},
+   "note": "<b>输出：</b>4。diag 保存的是覆盖前的 dp[j-1]，也就是左上角旧值；少了它就会算错。"
+  },
+  {
+   "kind": "task", "kicker": "任务驱动",
+   "title": "任务 33-1｜求最长上升子序列",
+   "sub": "输入一串数，输出 LIS 的长度",
+   "goal": "新建 <code>lis.py</code>，第一行读 n，第二行读 n 个整数，输出最长上升子序列的长度。",
+   "steps": [
+    "读入 n 和这 n 个数组成的列表。",
+    "用 <code>dp = [1] * n</code> 初始化。",
+    "双重循环，若 a[j] &lt; a[i] 就更新 dp[i]。",
+    "输出 <code>max(dp)</code>。",
+    "输入 8 与 10 9 2 5 3 7 101 18 验证。",
+    "应输出 4，与课上的样例一致。"
+   ],
+   "code": {"text": "n = int(input())\na = list(map(int, input().split()))\ndp = [1] * n\nfor i in range(n):\n    for j in range(i):\n        if a[j] < a[i]:\n            dp[i] = max(dp[i], dp[j] + 1)\nprint(max(dp))"},
+   "note": "样例输入 8 / 10 9 2 5 3 7 101 18，输出 4。n 变大后可改写成 tails + bisect_left 版本。"
+  },
+  {
+   "kind": "ai", "kicker": "AI 前沿",
+   "title": "AI 给你的优化，要有办法验证",
+   "sub": "两种写法结果应该一样，这就是最好的测试",
+   "text": "让 AI 写 LIS 的 O(n log n) 版本，它给的 tails 数组可能忘记用 bisect_left。<strong>用同一组数据跑两种写法，长度必须一致。</strong>样例 2、5、3、7 的答案是 3，不一致就说明优化写错了。",
+   "items": [
+    "让 AI 给出两种写法",
+    "用同一组数据分别跑",
+    "核对长度是否一致",
+    "检查是否真的用了二分"
+   ]
+  },
+  {
+   "kind": "quiz", "kicker": "随堂检测",
+   "title": "随堂检测",
+   "sub": "5 题：单选 3 道 + 判断 1 道 + 多选 1 道，七级 LIS/LCS 风格",
+   "items": [
+    {
+     "type": "single",
+     "q": "序列 [2, 5, 3, 7] 的最长上升子序列长度是（　　）。",
+     "opts": ["2", "3", "4", "1"],
+     "answer": "B",
+     "tip": "可挑 2、3、7 或 2、5、7，长度都是 3；5 后面接不了 3。"
+    },
+    {
+     "type": "single",
+     "q": "LIS 的贪心写法中，bisect_left(tails, x) 用来（　　）。",
+     "opts": [
+      "求数组最大值",
+      "找 x 在有序 tails 中的插入位置",
+      "统计元素个数",
+      "把 tails 排序"
+     ],
+     "answer": "B",
+     "tip": "tails 始终有序，bisect_left 用二分找到第一个不小于 x 的位置，耗时 O(log n)。"
+    },
+    {
+     "type": "single",
+     "q": "s1=ABCBDAB、s2=BDCABA 的最长公共子序列长度是（　　）。",
+     "opts": ["2", "3", "4", "5"],
+     "answer": "C",
+     "tip": "填 LCS 表得 dp[7][6]=4；回溯可得到 BCBA 等长度为 4 的公共子序列。"
+    },
+    {
+     "type": "judge",
+     "q": "LCS 用 prev/cur 两行滚动时，内层循环必须像 01 背包那样倒序。（　　）",
+     "answer": "B",
+     "tip": "LCS 依赖的是上一行，两行滚动内层正序即可；倒序是 01 背包的规则。"
+    },
+    {
+     "type": "multi",
+     "q": "关于 LIS 与 LCS，下列说法正确的有（　　）。",
+     "opts": [
+      "LIS 的 O(n²) 写法状态是 dp[i]",
+      "tails 数组始终保持有序",
+      "LCS 回溯要把记录的字符翻转过来",
+      "滚动数组后还能直接回溯出具体序列"
+     ],
+     "answer": "ABC",
+     "tip": "滚动数组丢掉了旧行，只能保留长度；要回溯必须保留整张表，所以 D 错。"
+    }
+   ]
+  },
+  {
+   "kind": "summary", "kicker": "本讲小结",
+   "title": "五句话带走这一讲",
+   "sub": "能复述这五句，LIS 与 LCS 就掌握了",
+   "items": [
+    "LIS 的 O(n²)：dp[i]=max(dp[j]+1)，j&lt;i 且 a[j]&lt;a[i]。",
+    "LIS 的 O(n log n)：tails + bisect_left，只留最小结尾。",
+    "LCS 二维表：相等斜加一，不等取上方与左方最大。",
+    "LCS 回溯从右下角倒走，记录后要 reversed 翻回来。",
+    "滚动数组用 prev/cur 省空间；倒序是背包的规则，不是 LCS 的。"
+   ]
+  },
+  {
+   "kind": "homework", "kicker": "课后作业",
+   "title": "课后作业",
+   "sub": "建议 30 分钟完成，第 4 题下次课检查",
+   "items": [
+    "基础题：手算 [3, 1, 2, 4] 的 LIS 长度，再用两种写法验证。",
+    "辨析题：说出「子序列」和「子串」的区别，各举一个例子。",
+    "编程题：输入两个字符串，输出 LCS 长度和一个具体的 LCS。",
+    "综合题：把 LCS 改成两行滚动，确认长度仍是 4。",
+    "预习：图里从一个点出发能走到哪些点？怎么存一张图？"
+   ]
+  }
+ ],
+ "end_note": "下一讲：图的定义、存储与遍历——把点和线画出来，再用 DFS 和 BFS 走一遍"
+}

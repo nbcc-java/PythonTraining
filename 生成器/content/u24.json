@@ -1,0 +1,349 @@
+{
+ "id": "U24",
+ "level": 5,
+ "title": "递归与分治",
+ "kicker": "五级 · 第 4 单元 / 共 5 讲",
+ "subtitle": "像俄罗斯套娃一样层层调用，再用分治把大问题拆成小问题",
+ "minutes": 40,
+ "pills": ["递归三要素", "调用栈", "阶乘", "斐波那契", "汉诺塔", "归并排序", "快速排序"],
+ "cover_code": "def fact(n):\n    if n <= 1:\n        return 1\n    return n * fact(n - 1)\n\nprint(fact(3))\nprint(fact(5))",
+ "objectives": {
+  "knowledge": [
+   "说出递归三要素：出口、规模缩小、调用自身",
+   "理解调用栈的后进先出，能画出 f(3) 的展开过程",
+   "知道递归深度限制与重复计算问题",
+   "掌握分治思想，理解归并排序与快速排序的区别"
+  ],
+  "skill": [
+   "写出阶乘、斐波那契、汉诺塔的递归版本",
+   "用调用栈分析递归程序的执行顺序与输出",
+   "实现归并排序，正确合并两个有序段",
+   "实现快速排序，并分析最坏 O(n²) 的成因"
+  ],
+  "literacy": [
+   "写递归先写出口，养成「最小情况先解决」的习惯",
+   "看到重复计算就想缓存，体会优化的价值",
+   "用「拆开再合起来」的思路看待复杂问题"
+  ]
+ },
+ "ideology": {
+  "title": "一层层打开，再一层层合上",
+  "sub": "递归里的秩序与耐心",
+  "quote": "俄罗斯套娃一层套一层，最小的那个不能再拆，递归的「出口」就是它。<strong>先把最深处解决好，再让答案一层层传回来</strong>——这份耐心和秩序，正是解决复杂问题最可靠的方式。大事化小，小事化了，说的就是这个道理。",
+  "topic": "讨论：为什么递归一定要先写「出口」？生活里有没有「不设终点就会一直做下去」的例子？"
+ },
+ "outline": [
+  "递归三要素与调用栈：把 f(3) 逐层画出来",
+  "阶乘、斐波那契、汉诺塔与重复计算",
+  "分治思想：分、治、合三步走",
+  "归并排序与快速排序，含快排最坏 O(n²)"
+ ],
+ "refs": [
+  {"t": "Python 官方教程 · 函数与递归", "u": "https://docs.python.org/zh-cn/3/tutorial/controlflow.html"},
+  {"t": "Python 官方标准库 · sys.setrecursionlimit", "u": "https://docs.python.org/zh-cn/3/library/sys.html"},
+  {"t": "菜鸟教程 · Python3 函数与递归示例", "u": "https://www.runoob.com/python3/python3-function.html"},
+  {"t": "CCF GESP 编程能力等级认证官网（五级考纲与真题）", "u": "https://gesp.ccf.org.cn/"}
+ ],
+ "slides": [
+  {
+   "kind": "section", "num": "1.1",
+   "title": "递归基础",
+   "sub": "从俄罗斯套娃出发，搞懂「自己调用自己」。",
+   "tip": "考纲条目：递归三要素、调用栈、阶乘、斐波那契、汉诺塔"
+  },
+  {
+   "kind": "bullets", "kicker": "知识讲解",
+   "title": "递归三要素：像俄罗斯套娃",
+   "sub": "生活类比：大娃娃里套小娃娃，最小的那个不能再拆",
+   "items": [
+    "<strong>出口</strong>：最简单的情况直接给答案，不再调用自己。",
+    "<strong>规模缩小</strong>：每次调用，问题要比原来小一点。",
+    "<strong>调用自身</strong>：用更小的问题去解当前问题。",
+    "阶乘：5! = 5 × 4!，一直拆到 1! = 1 就到底了。",
+    "没写出口会无限调用，最终报 <code>RecursionError</code>。",
+    "Python 默认递归深度约 1000 层，太深会栈溢出。"
+   ],
+   "hint": "<b>口诀：</b>先写出口，再缩小，最后自己调自己。"
+  },
+  {
+   "kind": "codebullets", "kicker": "语法讲解",
+   "title": "递归版阶乘，四行搞定",
+   "sub": "把出口写在最前面，这是递归的固定套路",
+   "bullets": [
+    "<code>if n &lt;= 1: return 1</code> 是出口。",
+    "<code>return n * fact(n-1)</code> 调用自己，规模减 1。",
+    "每个调用都有自己的 n，互不干扰。"
+   ],
+   "code": {"file": "factorial.py", "text": "def fact(n):\n    if n <= 1:\n        return 1\n    return n * fact(n - 1)\n\nprint(fact(3))\nprint(fact(5))"},
+   "hint": "<b>输出：</b>6 和 120。fact(3) 会展开成 3 × 2 × 1 × 1。"
+  },
+  {
+   "kind": "codetrace", "kicker": "执行追踪",
+   "title": "把 f(3) 的调用栈画出来",
+   "sub": "看缩进一层层加深，再一层层变浅，返回顺序相反",
+   "code": "def f(n, d):\n    print(\"  \" * d, \"进入 f(\", n, \")\", sep=\"\")\n    if n <= 1:\n        print(\"  \" * d, \"返回 1\", sep=\"\")\n        return 1\n    r = n * f(n - 1, d + 1)\n    print(\"  \" * d, \"f(\", n, \")= \", r, sep=\"\")\n    return r\nf(3, 0)",
+   "trace": [
+    {"line": 1, "out": ""},
+    {"line": 9, "out": ""},
+    {"line": 2, "out": "进入 f(3)"},
+    {"line": 3, "out": ""},
+    {"line": 6, "out": ""},
+    {"line": 2, "out": "  进入 f(2)"},
+    {"line": 3, "out": ""},
+    {"line": 6, "out": ""},
+    {"line": 2, "out": "    进入 f(1)"},
+    {"line": 3, "out": ""},
+    {"line": 4, "out": "    返回 1"},
+    {"line": 5, "out": ""},
+    {"line": 7, "out": "  f(2)= 2"},
+    {"line": 8, "out": ""},
+    {"line": 7, "out": "f(3)= 6"},
+    {"line": 8, "out": ""}
+   ],
+   "note": "先层层进入 f(3)→f(2)→f(1)，到出口返回 1，再算 f(2)=2、f(3)=6 逐层弹出。缩进越深，层数越多。"
+  },
+  {
+   "kind": "bullets", "kicker": "知识讲解",
+   "title": "调用栈：后进先出",
+   "sub": "生活类比：叠盘子，最后放上去的先拿下来",
+   "items": [
+    "每调用一次函数，就压入一个<strong>栈帧</strong>，存自己的参数和局部变量。",
+    "最上面的栈帧先执行完，弹出后回到上一层，叫 LIFO。",
+    "f(3) 展开：f(3) → f(2) → f(1)，到出口后再逐层返回。",
+    "返回顺序和调用顺序正好相反，这就是「后进先出」。",
+    "递归太深会把栈撑爆，报 <code>RecursionError</code>。",
+    "用 <code>sys.setrecursionlimit()</code> 能调深度，但别乱调。"
+   ],
+   "hint": "看上一页的缩进：进入时缩进变深，返回时一层层变浅。"
+  },
+  {
+   "kind": "code", "kicker": "完整程序",
+   "title": "完整程序：斐波那契与重复计算",
+   "sub": "fib(6) 结果是 8，但函数被调用了 25 次",
+   "code": {"file": "fib.py", "text": "def fib(n):\n    if n <= 1:\n        return n\n    return fib(n - 1) + fib(n - 2)\n\nprint([fib(i) for i in range(8)])\n\ncount = 0\ndef fib_count(n):\n    global count\n    count += 1\n    if n <= 1:\n        return n\n    return fib_count(n - 1) + fib_count(n - 2)\n\nfib_count(6)\nprint(\"fib(6) 调用次数\", count)"},
+   "note": "输出：[0, 1, 1, 2, 3, 5, 8, 13] 和 25。fib(6) 只有几个不同结果，却算了 25 次，大量重复。"
+  },
+  {
+   "kind": "compare", "kicker": "易错对照",
+   "title": "递归四个高频错",
+   "sub": "出口、规模、深度与重复计算",
+   "a": {"h": "错误写法", "items": [
+    "忘写出口，无限调用自己",
+    "递归时参数没变小，f(n) 调 f(n)",
+    "以为递归一定比循环快",
+    "算 fib 时反复算同一个值"
+   ]},
+   "b": {"h": "正确写法", "items": [
+    "先写最小情况可直接返回",
+    "每次调用让规模减 1 或减半",
+    "注意深度限制与栈开销",
+    "用变量存已算过的值（记忆化）"
+   ]}
+  },
+  {
+   "kind": "code", "kicker": "完整程序",
+   "title": "完整程序：汉诺塔",
+   "sub": "三根柱子，n 个盘子，打印每一步移动",
+   "code": {"file": "hanoi.py", "text": "moves = []\n\ndef hanoi(n, a, b, c):\n    if n == 1:\n        moves.append(a + \"->\" + c)\n        return\n    hanoi(n - 1, a, c, b)\n    moves.append(a + \"->\" + c)\n    hanoi(n - 1, b, a, c)\n\nhanoi(3, \"A\", \"B\", \"C\")\nprint(\"移动次数\", len(moves))\nprint(moves)"},
+   "note": "输出：移动次数 7；步骤 A->C, A->B, C->B, A->C, B->A, B->C, A->C。n 个盘子要 2ⁿ-1 步。"
+  },
+  {
+   "kind": "section", "num": "1.2",
+   "title": "分治与排序",
+   "sub": "把大问题拆成小问题，排好之后再合起来。",
+   "tip": "考纲条目：分治思想、归并排序、快速排序、最坏 O(n²)"
+  },
+  {
+   "kind": "bullets", "kicker": "知识讲解",
+   "title": "分治：先拆开，再合起来",
+   "sub": "生活类比：整理一大摞试卷，先分两半各自理好，再合并",
+   "items": [
+    "分治三步：<strong>分</strong>（拆小块）、<strong>治</strong>（解决）、<strong>合</strong>（合并结果）。",
+    "递归常用来实现「分」和「治」，天然匹配。",
+    "归并排序：分成两半各自排好，再把两个有序段合并。",
+    "快速排序：选基准，小的放左边、大的放右边，再递归。",
+    "两者都是分治，差别在「合」这一步怎么做。"
+   ],
+   "hint": "归并排序认真合并；快排几乎不用合并——基准的位置排的时候自然就定了。"
+  },
+  {
+   "kind": "codebullets", "kicker": "语法讲解",
+   "title": "归并的核心：合并两有序段",
+   "sub": "两个指针谁小取谁，剩下的整段接上",
+   "bullets": [
+    "递归到长度 ≤ 1 就返回，单个元素天然有序。",
+    "两个指针 i、j 各指一个数组，比较后取小的那个。",
+    "相等时取左边的，这样排序才稳定。",
+    "一边取完，另一边剩下的直接接到末尾。"
+   ],
+   "code": {"file": "merge.py", "text": "def merge(l, r):\n    i = j = 0\n    res = []\n    while i < len(l) and j < len(r):\n        if l[i] <= r[j]:\n            res.append(l[i]); i += 1\n        else:\n            res.append(r[j]); j += 1\n    res += l[i:] + r[j:]\n    return res\nprint(merge([1,5,9], [2,5,6]))"},
+   "hint": "<b>输出：</b>[1, 2, 5, 5, 6, 9]。相等取左边，结果稳定。"
+  },
+  {
+   "kind": "codetrace", "kicker": "执行追踪",
+   "title": "两有序段是怎么合并的",
+   "sub": "看 i、j 两个指针每一步取了谁",
+   "code": "a = [1, 5, 9]\nb = [2, 5, 6]\ni = j = 0\nres = []\nwhile i < len(a) and j < len(b):\n    if a[i] <= b[j]:\n        res.append(a[i]); i += 1\n    else:\n        res.append(b[j]); j += 1\nres += a[i:] + b[j:]\nprint(res)",
+   "trace": [
+    {"line": 1, "out": ""},
+    {"line": 2, "out": ""},
+    {"line": 3, "out": ""},
+    {"line": 4, "out": ""},
+    {"line": 5, "out": ""},
+    {"line": 6, "out": ""},
+    {"line": 7, "out": ""},
+    {"line": 5, "out": ""},
+    {"line": 6, "out": ""},
+    {"line": 9, "out": ""},
+    {"line": 5, "out": ""},
+    {"line": 6, "out": ""},
+    {"line": 7, "out": ""},
+    {"line": 5, "out": ""},
+    {"line": 6, "out": ""},
+    {"line": 9, "out": ""},
+    {"line": 5, "out": ""},
+    {"line": 6, "out": ""},
+    {"line": 9, "out": ""},
+    {"line": 5, "out": ""},
+    {"line": 10, "out": ""},
+    {"line": 11, "out": "[1, 2, 5, 5, 6, 9]"}
+   ],
+   "note": "1 和 2 比取 1，5 和 2 比取 2……最后把剩下的 9 接到末尾，得到 [1, 2, 5, 5, 6, 9]。"
+  },
+  {
+   "kind": "code", "kicker": "完整程序",
+   "title": "完整程序：归并排序",
+   "sub": "分两半递归排序，再把结果合并成一个升序数组",
+   "code": {"file": "merge_sort.py", "text": "def merge_sort(a):\n    if len(a) <= 1:\n        return a\n    mid = len(a) // 2\n    l = merge_sort(a[:mid])\n    r = merge_sort(a[mid:])\n    i = j = 0\n    res = []\n    while i < len(l) and j < len(r):\n        if l[i] <= r[j]:\n            res.append(l[i]); i += 1\n        else:\n            res.append(r[j]); j += 1\n    res += l[i:] + r[j:]\n    return res\n\na = [5, 2, 9, 1, 5, 6]\nprint(\"排序前\", a)\nprint(\"排序后\", merge_sort(a))"},
+   "note": "输出：排序前 [5, 2, 9, 1, 5, 6]；排序后 [1, 2, 5, 5, 6, 9]。试试 [3,8,2,7,1]，结果是 [1,2,3,7,8]。"
+  },
+  {
+   "kind": "bullets", "kicker": "知识讲解",
+   "title": "快速排序：选基准，分两边",
+   "sub": "生活类比：挑一个同学当标准，比他矮的站左边，高的站右边",
+   "items": [
+    "选基准（pivot）：这里取第一个元素。",
+    "划分：小于等于基准的放左边，大于的放右边。",
+    "对左右两边递归重复，直到子数组长度 ≤ 1。",
+    "基准的最终位置自然确定，不用额外合并。",
+    "平均 O(n log n)；若每次都选到最值，退化成 O(n²)。"
+   ],
+   "hint": "例：[5,2,9,1,5,6] 选 5 → 左 [2,1,5]、右 [9,6] → 再递归，得 [1,2,5,5,6,9]。"
+  },
+  {
+   "kind": "code", "kicker": "完整程序",
+   "title": "完整程序：快速排序",
+   "sub": "列表推导式写法，看清选基准、划分、递归三步",
+   "code": {"file": "quick.py", "text": "def quick(a):\n    if len(a) <= 1:\n        return a\n    p = a[0]\n    less = [x for x in a[1:] if x <= p]\n    greater = [x for x in a[1:] if x > p]\n    return quick(less) + [p] + quick(greater)\n\na = [5, 2, 9, 1, 5, 6]\nprint(\"排序前\", a)\nprint(\"排序后\", quick(a))"},
+   "note": "输出：排序前 [5, 2, 9, 1, 5, 6]；排序后 [1, 2, 5, 5, 6, 9]。写法清楚，但会多用一些内存。"
+  },
+  {
+   "kind": "table", "kicker": "对照表",
+   "title": "归并排序 vs 快速排序",
+   "sub": "都属分治，差别在合并方式与最坏复杂度",
+   "head": ["对比项", "归并排序", "快速排序"],
+   "rows": [
+    ["核心动作", "先拆再合并", "选基准再划分"],
+    ["合并步骤", "需要额外合并", "基准位置自然定"],
+    ["平均复杂度", "O(n log n)", "O(n log n)"],
+    ["最坏复杂度", "O(n log n)", "O(n²)"],
+    ["稳定性", "稳定", "不稳定"],
+    ["额外空间", "需要 O(n)", "原地版很省"]
+   ],
+   "note": "快排最坏 <b>O(n²)</b>：数组已排序时总选第一个当基准，每轮只缩小 1 个，慢得像冒泡。"
+  },
+  {
+   "kind": "task", "kicker": "任务驱动",
+   "title": "任务 24-1｜递归求和数次数",
+   "sub": "用递归算 1+2+…+n，顺便数调用次数",
+   "goal": "新建 <code>recursive.py</code>，用递归求 1 到 n 的和，并打印函数调用了几次。",
+   "steps": [
+    "写 sum_to(n)，出口是 n == 1 时返回 1。",
+    "否则返回 n + sum_to(n-1)。",
+    "用全局计数器 count 统计调用次数。",
+    "分别算 n=5 和 n=100，观察次数变化。",
+    "思考：n=1000 会发生什么？"
+   ],
+   "code": {"text": "count = 0\ndef sum_to(n):\n    global count\n    count += 1\n    if n == 1:\n        return 1\n    return n + sum_to(n - 1)\n\nfor n in [5, 100]:\n    count = 0\n    print(n, sum_to(n), \"调用\", count, \"次\")"},
+   "note": "输出：5 15 调用 5 次；100 5050 调用 100 次。调用次数和 n 一样多，说明递归深度随 n 增长。"
+  },
+  {
+   "kind": "ai", "kicker": "AI 前沿",
+   "title": "AI 爱写递归，栈深要你盯",
+   "sub": "出口、规模缩小、深度限制，三件事别漏",
+   "text": "让 AI 写递归，它常忘写出口，或让参数不变。<strong>判断递归对不对，就问三句：出口在哪？规模变小了吗？会不会调用太深？</strong>把 n=1 和很大的 n 各跑一次，问题就暴露了。",
+   "items": [
+    "让 AI 写出递归函数",
+    "检查出口是否覆盖最小情况",
+    "检查参数是否变小",
+    "用大 n 测试深度限制"
+   ]
+  },
+  {
+   "kind": "quiz", "kicker": "随堂检测",
+   "title": "随堂检测",
+   "sub": "5 题：单选 3 道 + 判断 1 道 + 多选 1 道，递归与排序风格",
+   "items": [
+    {
+     "type": "single",
+     "q": "一个正确的递归函数必须有的是（　　）。",
+     "opts": ["循环语句", "出口（递归终止条件）", "全局变量", "列表参数"],
+     "answer": "B",
+     "tip": "没有出口会无限调用自己，最终报 RecursionError。出口必须写在最前面。"
+    },
+    {
+     "type": "single",
+     "q": "归并排序 [5,2,9,1,5,6] 的结果是（　　）。",
+     "opts": ["[1,2,5,5,6,9]", "[1,2,5,6,9,5]", "[5,2,9,1,5,6]", "[1,5,2,5,9,6]"],
+     "answer": "A",
+     "tip": "归并排序把两半各自排好再合并，结果是升序 [1,2,5,5,6,9]。"
+    },
+    {
+     "type": "single",
+     "q": "快速排序在最坏情况下的时间复杂度是（　　）。",
+     "opts": ["O(1)", "O(n)", "O(n log n)", "O(n²)"],
+     "answer": "D",
+     "tip": "每次都选到最值当基准，规模只减 1，退化成 O(n²)。"
+    },
+    {
+     "type": "judge",
+     "q": "递归调用时，每一层函数都有自己的局部变量，互不干扰。（　　）",
+     "answer": "A",
+     "tip": "每次调用产生新栈帧，参数和局部变量独立，这是递归能正确工作的基础。"
+    },
+    {
+     "type": "multi",
+     "q": "关于递归与分治，下列说法正确的有（　　）。",
+     "opts": ["递归三要素是出口、规模缩小、调用自身", "斐波那契递归有大量重复计算", "归并排序是分治算法", "递归一定比循环省内存"],
+     "answer": "ABC",
+     "tip": "递归要压栈，通常<b>更费内存</b>；其余三项正确。"
+    }
+   ]
+  },
+  {
+   "kind": "summary", "kicker": "本讲小结",
+   "title": "五句话带走递归",
+   "sub": "合上课件能复述这五句，递归与分治就入门了",
+   "items": [
+    "递归三要素：出口、规模缩小、调用自身。",
+    "调用栈后进先出；f(3) 展开到 f(1) 再逐层返回。",
+    "斐波那契递归重复多；汉诺塔 n 个盘子要 2ⁿ-1 步。",
+    "分治三步：分、治、合；归并认真合并，快排靠划分。",
+    "归并稳定且最坏 O(n log n)；快排最坏 O(n²)。"
+   ]
+  },
+  {
+   "kind": "homework", "kicker": "课后作业",
+   "title": "课后作业",
+   "sub": "建议 25 分钟完成，第 4 题下次课检查",
+   "items": [
+    "基础题：写出 fact(4) 的递归展开过程。",
+    "辨析题：为什么递归必须先写「出口」？",
+    "编程题：用递归写斐波那契，打印 fib(7)。",
+    "编程题：手写归并排序，对 [3,8,2,7,1] 排序。",
+    "预习：下一讲学贪心，想想「只顾眼前」什么时候对、什么时候错。"
+   ]
+  }
+ ],
+ "end_note": "下一讲：贪心、复杂度与链表——从「只顾眼前」出发，给五级冲刺收官"
+}

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>实训 2-4　数学函数与随机数：掷骰子与猜数字</title>
+<style>
+* { box-sizing: border-box; }
+body { margin:0; padding:0; background:#eef1f6;
+  font-family:-apple-system,"PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;
+  color:#1f2937; line-height:1.85; font-size:15px; }
+.page { max-width:900px; margin:0 auto; background:#fff; padding:56px 64px 72px;
+  box-shadow:0 2px 24px rgba(15,23,42,.08); }
+h1.title { font-size:26px; line-height:1.45; margin:0 0 22px; color:#10325e;
+  border-bottom:3px solid #2563eb; padding-bottom:16px; }
+h2 { font-size:20px; color:#14395f; margin:34px 0 14px; padding-left:12px;
+  border-left:5px solid #2563eb; line-height:1.5; }
+h3 { font-size:16.5px; color:#1d4ed8; margin:22px 0 10px; }
+h4 { font-size:15px; color:#334155; margin:18px 0 8px; }
+p { margin:9px 0; }
+strong { color:#0f2f57; }
+ul, ol { margin:9px 0 9px 4px; padding-left:26px; }
+li { margin:5px 0; }
+code { font-family:"JetBrains Mono",Consolas,Menlo,monospace; font-size:13px;
+  background:#eef2f8; color:#b02a37; padding:1.5px 5px; border-radius:4px; border:1px solid #e0e7f0; }
+pre { background:#f6f8fb; border:1px solid #dfe6ef; border-left:4px solid #2563eb;
+  border-radius:6px; padding:14px 16px; overflow-x:auto; margin:12px 0; }
+pre code { background:none; border:none; color:#1e293b; padding:0; font-size:13px; line-height:1.7; }
+kbd { font-family:Consolas,monospace; font-size:12px; background:#fff; border:1px solid #c3ccda;
+  border-bottom-width:2px; border-radius:4px; padding:1px 6px; color:#334155; }
+table { border-collapse:collapse; width:100%; margin:14px 0; font-size:14px; }
+th, td { border:1px solid #d7dee8; padding:9px 12px; text-align:left; vertical-align:top; }
+th { background:#eaf1fb; color:#14395f; font-weight:600; }
+tbody tr:nth-child(even) { background:#fafbfd; }
+blockquote { margin:12px 0; padding:12px 16px; background:#eef6ff; border-left:4px solid #38bdf8;
+  border-radius:0 6px 6px 0; color:#0c4a6e; }
+blockquote p { margin:3px 0; }
+blockquote p:first-child { margin-top:0; }
+blockquote p:last-child { margin-bottom:0; }
+hr { border:none; border-top:1px dashed #cbd5e1; margin:22px 0; }
+@media print { body{background:#fff;} .page{box-shadow:none; max-width:none; padding:0;} }
+@media (max-width:680px){ .page{padding:24px 18px;} h1.title{font-size:22px;} }
+</style>
+</head>
+<body>
+<div class="page">
+<h1 class="title">实训 2-4　数学函数与随机数：掷骰子与猜数字</h1>
+<blockquote><p><strong>适用对象</strong>：14 岁左右初中生（GESP 一至八级备考，按级别递进）</p><p><strong>课程性质</strong>：青少年编程实训课（GESP 一至八级备考） · 实训课</p><p><strong>建议课时</strong>：1 课时（45 分钟）</p><p><strong>技术栈</strong>：Python 3.10+ · Thonny / IDLE / VS Code · Windows 10+ 或 macOS 12+</p><p><strong>教学理念</strong>：任务驱动，边做边学，做完能讲清</p><p><strong>对应教程</strong>：第 2 章 二级进阶 · 项目任务 4（对应课件 U10 第 5 讲）</p><p><strong>更新时间</strong>：2026年12月10日</p><p><strong>编撰人</strong>：郑哲</p></blockquote>
+<hr>
+<h2>一、实训目标</h2>
+<ol><li>能调用 <code>abs()</code>、<code>max()</code>、<code>min()</code>、<code>round()</code> 处理数字，说清每个函数的返回值；</li><li>能用 <code>math.sqrt()</code> 求平方根，并判断一个数是不是完全平方数；</li><li>能用 <code>random.randint()</code>、<code>choice()</code>、<code>random()</code> 生成随机数，并用 <code>seed()</code> 让结果可复现；</li><li>能统计 100 次掷骰子的频率，并写出有"大了／小了"提示的猜数字游戏。</li></ol>
+<h2>二、知识要点</h2>
+<table><thead><tr><th>概念 / 工具</th><th>要点说明</th></tr></thead><tbody><tr><td><code>abs()</code> / <code>max()</code> / <code>min()</code></td><td>绝对值、最大值、最小值。<code>abs(-7)</code> 是 7，<code>max(3, 9, 5)</code> 是 9，<code>min(3, 9, 5)</code> 是 3。</td></tr><tr><td><code>round()</code></td><td>四舍五入取近似值。<code>round(3.14159, 2)</code> 是 3.14，第二个参数表示保留几位小数。</td></tr><tr><td>银行家舍入</td><td>Python 的 <code>round()</code> 遇到 <code>.5</code> 不总是进位，而是"凑偶数"：<code>round(2.5)</code> 是 2，<code>round(3.5)</code> 是 4。</td></tr><tr><td><code>math.sqrt()</code></td><td>求平方根，要先 <code>import math</code>。<code>math.sqrt(9)</code> 得到 <code>3.0</code>，是浮点数。</td></tr><tr><td><code>random</code> 模块</td><td>随机数的工具箱。<code>random()</code> 出 0～1 的小数，<code>randint(1, 6)</code> 出 1～6 的整数，<code>choice()</code> 从列表里抽一个。</td></tr><tr><td><code>random.seed()</code></td><td>给随机数"定种子"。同一个种子，每次运行生成的数列完全一样，方便调试和自查。</td></tr></tbody></table>
+<blockquote><p><strong>小贴士</strong>：这是 GESP 二级的常考组合——<code>round()</code> 的银行家舍入和 <code>seed()</code> 之后的结果几乎必考。做题时先在心里默念"<code>.5</code> 凑偶"。</p></blockquote>
+<h2>三、实训步骤</h2>
+<p><strong>第 1 步：四个数学函数热身</strong></p>
+<p>打开 Thonny，新建文件保存为 <code>dice.py</code>。先认识最常用的四个函数：</p>
+<pre><code class="language-python">print("abs(-7) =", abs(-7))
+print("max(3, 9, 5) =", max(3, 9, 5))
+print("min(3, 9, 5) =", min(3, 9, 5))
+print("round(3.14159, 2) =", round(3.14159, 2))</code></pre>
+<p>看到什么：</p>
+<pre><code class="language-text">abs(-7) = 7
+max(3, 9, 5) = 9
+min(3, 9, 5) = 3
+round(3.14159, 2) = 3.14</code></pre>
+<p><code>max</code> 和 <code>min</code> 可以一次比较任意多个数，中间用逗号隔开。</p>
+<p>**第 2 步：小心 <code>round()</code> 的"银行家舍入"**</p>
+<p>这不是 bug，是 Python 故意的规矩：</p>
+<pre><code class="language-python">print("round(2.5) =", round(2.5))
+print("round(3.5) =", round(3.5))
+print("round(1.25, 1) =", round(1.25, 1))
+print("round(1.35, 1) =", round(1.35, 1))</code></pre>
+<p>看到什么：<code>round(2.5) = 2</code>、<code>round(3.5) = 4</code>、<code>round(1.25, 1) = 1.2</code>、<code>round(1.35, 1) = 1.4</code>。2.5 舍到偶数 2，3.5 进到偶数 4。</p>
+<blockquote><p><strong>注意</strong>：这也是 GESP 二级考点。考试若按"四舍五入"算成 3，就掉进陷阱了。</p></blockquote>
+<p>**第 3 步：用 <code>math.sqrt()</code> 判断完全平方数**</p>
+<pre><code class="language-python">import math
+print("math.sqrt(9) =", math.sqrt(9))
+print("math.sqrt(2) =", math.sqrt(2))
+for n in [9, 16, 20]:
+    root = math.sqrt(n)
+    print(f"{n} 是完全平方数吗？{root == int(root)}")</code></pre>
+<p>看到什么：<code>math.sqrt(9) = 3.0</code>、<code>math.sqrt(2) = 1.4142135623730951</code>，然后是 <code>9 ... True</code>、<code>16 ... True</code>、<code>20 ... False</code>。</p>
+<p><code>import math</code> 要写在文件最上面。判断方法是：平方根取整后再平方，能还原原数就是完全平方数。浮点数直接比较可能因精度出错，所以这里只对 9、16 这样的整数开方。</p>
+<p>**第 4 步：认识随机数，并用 <code>seed()</code> 锁住它**</p>
+<pre><code class="language-python">import random
+random.seed(7)
+print("random.random() =", random.random())
+print("random.randint(1, 6) =", random.randint(1, 6))
+print("random.choice(['红','黄','蓝']) =", random.choice(["红", "黄", "蓝"]))</code></pre>
+<p>看到什么：</p>
+<pre><code class="language-text">random.random() = 0.32383276483316237
+random.randint(1, 6) = 2
+random.choice(['红','黄','蓝']) = 黄</code></pre>
+<p>只要 <code>seed(7)</code> 不变，你和我运行的结果一模一样。把 7 改成 8，三个数全变。</p>
+<blockquote><p><strong>注意</strong>：<code>randint(1, 6)</code> 是"含两头"的，能取到 1 和 6；而 <code>range(1, 6)</code> 取不到 6，别混了。</p></blockquote>
+<p><strong>第 5 步：掷 100 次骰子，统计频率</strong></p>
+<p>接着上面的代码写。用列表当计数器，骰子掷出几，就把哪一格加 1：</p>
+<pre><code class="language-python">random.seed(2026)
+counts = [0] * 7
+for _ in range(100):
+    counts[random.randint(1, 6)] += 1
+for face in range(1, 7):
+    print(f"{face} 点：{counts[face]} 次，频率 {counts[face] / 100:.0%}")
+print("合计：", sum(counts[1:]), "次")</code></pre>
+<p>看到什么：</p>
+<pre><code class="language-text">1 点：16 次，频率 16%
+2 点：8 次，频率 8%
+3 点：13 次，频率 13%
+4 点：22 次，频率 22%
+5 点：24 次，频率 24%
+6 点：17 次，频率 17%
+合计： 100 次</code></pre>
+<p>每个点数出现约 16～24 次，差不多一样多——这就是"概率均等"的样子。<code>counts</code> 有 7 格，第 0 格空着不用，这样点数 1 就直接对应 <code>counts[1]</code>，很好记。列表下标从 0 开始，这是新手最容易踩的坑。</p>
+<p><strong>第 6 步：猜数字小游戏</strong></p>
+<p>最后做个游戏。为了结果可核对，这次先把"答案"打印出来，再把每次猜测写进列表：</p>
+<pre><code class="language-python">random.seed(7)
+answer = random.randint(1, 100)
+print("（暗中设定的答案：", answer, "）")
+guesses = [50, 25, 38, 44, 41, 42]
+for g in guesses:
+    if g &lt; answer:
+        print(f"我猜 {g}：小了")
+    elif g &gt; answer:
+        print(f"我猜 {g}：大了")
+    else:
+        print(f"我猜 {g}：猜中了！")
+        break</code></pre>
+<p>看到什么：</p>
+<pre><code class="language-text">（暗中设定的答案： 42 ）
+我猜 50：大了
+我猜 25：小了
+我猜 38：小了
+我猜 44：大了
+我猜 41：小了
+我猜 42：猜中了！</code></pre>
+<p>每次猜完就砍掉一半范围，这叫"二分法"，6 次就能从 1～100 里揪出答案。真正的游戏里要把那行"答案"删掉，并换成 <code>int(input())</code> 让玩家自己输入。</p>
+<h2>四、动手练习</h2>
+<ul><li>【必做】把第 5 步的 <code>seed(2026)</code> 改成 <code>seed(2026)</code> 之外的一个数，重新运行，记录 6 点出现的次数。</li><li>【必做】手算 <code>round(4.5)</code> 和 <code>round(5.5)</code> 的结果，再用代码验证。</li><li>【选做】把第 6 步改成真正可玩的版本：用 <code>while</code> 循环加 <code>int(input())</code>，直到猜中才结束。</li><li>【选做】统计 100 次掷骰子中"掷出 6 点"的频率，和理论值 1/6 比一比。</li></ul>
+<h2>五、思考题</h2>
+<ol><li>为什么 <code>round(2.5)</code> 是 2 而不是 3？这种"凑偶"的规则在统计数据时有什么好处？</li><li>第 5 步里 <code>counts = [0] * 7</code> 为什么不用 6？如果把第 0 格也用上，代码要怎么改？</li><li>猜数字时先猜 50 而不是先猜 1，为什么更快？说清"每次能排除多少个数"。</li></ol>
+<h2>六、常见错误速查表</h2>
+<table><thead><tr><th>报错 / 现象</th><th>原因</th><th>解决方法</th></tr></thead><tbody><tr><td><code>ModuleNotFoundError: math</code></td><td>把模块名写错或没导入</td><td>在文件开头写 <code>import math</code></td></tr><tr><td><code>AttributeError: module 'random' has no attribute 'randint'</code></td><td>把函数拼成了 <code>randint</code> 以外的名字</td><td>正确写法是 <code>random.randint(1, 6)</code></td></tr><tr><td>每次运行结果都不同，没法对答案</td><td>没设随机种子</td><td>在生成随机数前加 <code>random.seed(某个整数)</code></td></tr><tr><td><code>round(2.5)</code> 得到 3 以为程序错了</td><td>按"四舍五入"想当然</td><td>记住 Python 用银行家舍入，结果是 2</td></tr><tr><td><code>TypeError: can't multiply sequence by non-int</code></td><td>把 <code>counts = [0] * 7</code> 写成了乘以小数</td><td>乘数必须是整数</td></tr></tbody></table>
+</div>
+</body>
+</html>

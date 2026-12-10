@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>实训 5-4　贪心与链表：排队接水和手工链表</title>
+<style>
+* { box-sizing: border-box; }
+body { margin:0; padding:0; background:#eef1f6;
+  font-family:-apple-system,"PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;
+  color:#1f2937; line-height:1.85; font-size:15px; }
+.page { max-width:900px; margin:0 auto; background:#fff; padding:56px 64px 72px;
+  box-shadow:0 2px 24px rgba(15,23,42,.08); }
+h1.title { font-size:26px; line-height:1.45; margin:0 0 22px; color:#10325e;
+  border-bottom:3px solid #2563eb; padding-bottom:16px; }
+h2 { font-size:20px; color:#14395f; margin:34px 0 14px; padding-left:12px;
+  border-left:5px solid #2563eb; line-height:1.5; }
+h3 { font-size:16.5px; color:#1d4ed8; margin:22px 0 10px; }
+h4 { font-size:15px; color:#334155; margin:18px 0 8px; }
+p { margin:9px 0; }
+strong { color:#0f2f57; }
+ul, ol { margin:9px 0 9px 4px; padding-left:26px; }
+li { margin:5px 0; }
+code { font-family:"JetBrains Mono",Consolas,Menlo,monospace; font-size:13px;
+  background:#eef2f8; color:#b02a37; padding:1.5px 5px; border-radius:4px; border:1px solid #e0e7f0; }
+pre { background:#f6f8fb; border:1px solid #dfe6ef; border-left:4px solid #2563eb;
+  border-radius:6px; padding:14px 16px; overflow-x:auto; margin:12px 0; }
+pre code { background:none; border:none; color:#1e293b; padding:0; font-size:13px; line-height:1.7; }
+kbd { font-family:Consolas,monospace; font-size:12px; background:#fff; border:1px solid #c3ccda;
+  border-bottom-width:2px; border-radius:4px; padding:1px 6px; color:#334155; }
+table { border-collapse:collapse; width:100%; margin:14px 0; font-size:14px; }
+th, td { border:1px solid #d7dee8; padding:9px 12px; text-align:left; vertical-align:top; }
+th { background:#eaf1fb; color:#14395f; font-weight:600; }
+tbody tr:nth-child(even) { background:#fafbfd; }
+blockquote { margin:12px 0; padding:12px 16px; background:#eef6ff; border-left:4px solid #38bdf8;
+  border-radius:0 6px 6px 0; color:#0c4a6e; }
+blockquote p { margin:3px 0; }
+blockquote p:first-child { margin-top:0; }
+blockquote p:last-child { margin-bottom:0; }
+hr { border:none; border-top:1px dashed #cbd5e1; margin:22px 0; }
+@media print { body{background:#fff;} .page{box-shadow:none; max-width:none; padding:0;} }
+@media (max-width:680px){ .page{padding:24px 18px;} h1.title{font-size:22px;} }
+</style>
+</head>
+<body>
+<div class="page">
+<h1 class="title">实训 5-4　贪心与链表：排队接水和手工链表</h1>
+<blockquote><p><strong>适用对象</strong>：14 岁左右初中生（GESP 一至八级备考，按级别递进）</p><p><strong>课程性质</strong>：青少年编程实训课（GESP 一至八级备考） · 实训课</p><p><strong>建议课时</strong>：1 课时（45 分钟）</p><p><strong>技术栈</strong>：Python 3.10+ · Thonny / IDLE / VS Code · Windows 10+ 或 macOS 12+</p><p><strong>教学理念</strong>：任务驱动，边做边学，做完能讲清</p><p><strong>对应教程</strong>：第 5 章 五级算法 · 项目任务 4（对应课件 U25 第 5 讲）</p><p><strong>更新时间</strong>：2026年12月10日</p><p><strong>编撰人</strong>：郑哲</p></blockquote>
+<hr>
+<h2>一、实训目标</h2>
+<ol><li>能用排序实现"接水时间短的先接"，并算清总等待时间；</li><li>能说出贪心的意思：每一步都选当前看起来最好的；</li><li>能用"列表存数据、下标当指针"模拟单链表的插入和删除；</li><li>能用一个反例说明 0-1 背包为什么不能直接用贪心。</li></ol>
+<h2>二、知识要点</h2>
+<table><thead><tr><th>概念 / 工具</th><th>要点说明</th></tr></thead><tbody><tr><td>贪心</td><td>每一步都挑眼下最划算的，不去想以后。排队接水按时间从短到长排，就是一个典型的贪心选择。</td></tr><tr><td>总等待时间</td><td>每个人"从排队到接完"的时间之和。时间短的排前面，后面的人等得少，总和就小。</td></tr><tr><td>单链表</td><td>一串"节点"，每个节点存两样东西：自己的数据和下一个节点的门牌号（下标）。</td></tr><tr><td>下标当指针</td><td>用两个平行的列表：<code>data[i]</code> 存第 i 个节点的值，<code>nxt[i]</code> 存下一个节点的下标，<code>-1</code> 表示结尾。</td></tr><tr><td>0-1 背包</td><td>每件物品只有拿或不拿两种选择，不能掰开。这时贪心常常失效，要枚举或动态规划。</td></tr></tbody></table>
+<blockquote><p><strong>小贴士</strong>：贪心和链表的下标模拟，这是 GESP 五级考点，贪心好不好用，关键看"眼前最优"能不能推出"全局最优"。</p></blockquote>
+<h2>三、实训步骤</h2>
+<p><strong>第 1 步：排队接水，短的先来</strong></p>
+<p>五个同学排队接水，括号里是各自的接水分钟数。按时间从短到长排序后依次接：</p>
+<pre><code class="language-python">people = [("小智", 5), ("小慧", 2), ("小宇", 7), ("小美", 1), ("小航", 4)]
+people.sort(key=lambda x: x[1])
+wait = 0
+total = 0
+for name, t in people:
+    wait += t
+    total += wait
+    print(f"{name}：接完水时刻 {wait} 分钟")
+print("总等待时间：", total)</code></pre>
+<p>看到什么：依次输出 <code>小美：接完水时刻 1 分钟</code>、<code>小慧：接完水时刻 3 分钟</code>、<code>小航：接完水时刻 7 分钟</code>、<code>小智：接完水时刻 12 分钟</code>、<code>小宇：接完水时刻 19 分钟</code>，最后 <code>总等待时间： 42</code>。</p>
+<blockquote><p><strong>注意</strong>：<code>key=lambda x: x[1]</code> 表示拿元组里第 1 项（接水时间）当排序依据。不写 <code>key</code>，Python 会按姓名排。</p></blockquote>
+<p><strong>第 2 步：和"随便排"比一比</strong></p>
+<p>把两种顺序的等待时间放进同一个函数算，差距更直观：</p>
+<pre><code class="language-python">people = [("小智", 5), ("小慧", 2), ("小宇", 7), ("小美", 1), ("小航", 4)]
+
+def total_wait(seq):
+    wait = 0
+    total = 0
+    for name, t in seq:
+        wait += t
+        total += wait
+    return total
+
+print("按时间升序：", total_wait(sorted(people, key=lambda x: x[1])))
+print("原来的顺序：", total_wait(people))</code></pre>
+<p>看到什么：<code>按时间升序： 42</code>、<code>原来的顺序： 60</code>。同样是 5 个人，换一下顺序就省了 18 分钟。</p>
+<p><strong>第 3 步：用列表和下标的搭一个单链表</strong></p>
+<p><code>data</code> 放值，<code>nxt</code> 放"下一个是谁的下标"，<code>head</code> 记住开头：</p>
+<pre><code class="language-python">def to_list(data, nxt, head):
+    out = []
+    p = head
+    while p != -1:
+        out.append(data[p])
+        p = nxt[p]
+    return out
+
+data = ["A", "B", "D"]
+nxt = [1, 2, -1]
+head = 0
+print(to_list(data, nxt, head))</code></pre>
+<p>看到什么：<code>['A', 'B', 'D']</code>。<code>nxt[0] = 1</code> 意思是 A 后面是下标 1 的 B，<code>-1</code> 表示 D 后面没人了。</p>
+<p><strong>第 4 步：在 B 后面插入 C</strong></p>
+<p>新节点先接上后面的 D，再让 B 改指向新节点，顺序不能颠倒：</p>
+<pre><code class="language-python">data = ["A", "B", "D"]
+nxt = [1, 2, -1]
+p = 1
+data.append("C")
+nxt.append(nxt[p])
+nxt[p] = len(data) - 1
+print(data)
+print(nxt)</code></pre>
+<p>看到什么：<code>['A', 'B', 'D', 'C']</code> 和 <code>[1, 3, -1, 2]</code>。新节点 C 的下标是 3，它的下一个是 2（也就是 D）。</p>
+<blockquote><p><strong>注意</strong>：必须先 <code>nxt.append(nxt[p])</code> 再改 <code>nxt[p]</code>。反过来写，C 就会指向自己，链表变成死循环。</p></blockquote>
+<p><strong>第 5 步：删除 D，再整体看一遍</strong></p>
+<p>D 的下标是 2，它前面是刚插入的 C（下标 3），把 C 的指针跨过 D 即可：</p>
+<pre><code class="language-python">def to_list(data, nxt, head):
+    out = []
+    p = head
+    while p != -1:
+        out.append(data[p])
+        p = nxt[p]
+    return out
+
+data = ["A", "B", "D"]
+nxt = [1, 2, -1]
+head = 0
+print(to_list(data, nxt, head))
+p = 1
+data.append("C")
+nxt.append(nxt[p])
+nxt[p] = len(data) - 1
+print(to_list(data, nxt, head))
+nxt[3] = nxt[2]
+print(to_list(data, nxt, head))</code></pre>
+<p>看到什么：<code>['A', 'B', 'D']</code>、<code>['A', 'B', 'C', 'D']</code>、<code>['A', 'B', 'C']</code>。插入和删除都成功了。</p>
+<p><strong>第 6 步：贪心翻车现场——0-1 背包</strong></p>
+<p>书包容量 50，三件物品分别是（重量 10、价值 60）、（20、100）、（30、120）。按"性价比"从高到低装：</p>
+<pre><code class="language-python">items = [("A", 10, 60), ("B", 20, 100), ("C", 30, 120)]
+W = 50
+by_ratio = sorted(items, key=lambda x: x[2] / x[1], reverse=True)
+used, val = 0, 0
+for name, w, v in by_ratio:
+    if used + w &lt;= W:
+        used += w
+        val += v
+print("贪心结果：", val, "装入重量", used)
+
+best = 0
+for i in range(2):
+    for j in range(2):
+        for k in range(2):
+            w = i * 10 + j * 20 + k * 30
+            v = i * 60 + j * 100 + k * 120
+            if w &lt;= W and v &gt; best:
+                best = v
+print("最优结果：", best)</code></pre>
+<p>看到什么：<code>贪心结果： 160 装入重量 30</code>、<code>最优结果： 220</code>。贪心选了 A 和 B，剩下 20 的容量装不下 C；而 B 加 C 正好装满 50，价值 220。</p>
+<h2>四、动手练习</h2>
+<ul><li>【必做】给排队程序再加一位接水 3 分钟的同学，重新计算总等待时间。</li><li>【必做】在第 5 步的链表末尾追加 <code>"E"</code>，打印出 <code>['A', 'B', 'C', 'E']</code>。</li><li>【选做】试着删除链表的头节点，想想 <code>head</code> 应该怎么改。</li><li>【选做】用 <code>itertools.combinations</code> 重写背包枚举，确认最优值还是 220。</li></ul>
+<h2>五、思考题</h2>
+<ol><li>为什么接水时间短的人排在前面，总等待时间就最小？</li><li>链表插入时，为什么必须先让新节点指向后继，再改前驱的指针？</li><li>0-1 背包为什么贪心会失效？它和排队接水有什么不一样？</li></ol>
+<h2>六、常见错误速查表</h2>
+<table><thead><tr><th>报错 / 现象</th><th>原因</th><th>解决方法</th></tr></thead><tbody><tr><td>排序后顺序没变</td><td>漏写 <code>key</code>，默认按姓名第一个字排</td><td>加上 <code>key=lambda x: x[1]</code></td></tr><tr><td>链表遍历停不下来</td><td>删除时没把前驱接好后继，形成环</td><td>确认 <code>nxt[prev] = nxt[p]</code> 写对</td></tr><tr><td><code>IndexError: list index out of range</code></td><td>把结尾标记 <code>-1</code> 当成下标去取值</td><td>遍历前先判断 <code>p != -1</code></td></tr><tr><td>插入后丢掉了 D</td><td>先改了前驱指针，旧后继找不到了</td><td>先接新节点的 <code>nxt</code>，再改前驱</td></tr><tr><td>背包算出 160 就以为是答案</td><td>贪心对 0-1 背包不成立</td><td>用枚举或动态规划求真正最优</td></tr></tbody></table>
+</div>
+</body>
+</html>

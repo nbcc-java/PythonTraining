@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>实训 7-2　二维 DP 走格子</title>
+<style>
+* { box-sizing: border-box; }
+body { margin:0; padding:0; background:#eef1f6;
+  font-family:-apple-system,"PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;
+  color:#1f2937; line-height:1.85; font-size:15px; }
+.page { max-width:900px; margin:0 auto; background:#fff; padding:56px 64px 72px;
+  box-shadow:0 2px 24px rgba(15,23,42,.08); }
+h1.title { font-size:26px; line-height:1.45; margin:0 0 22px; color:#10325e;
+  border-bottom:3px solid #2563eb; padding-bottom:16px; }
+h2 { font-size:20px; color:#14395f; margin:34px 0 14px; padding-left:12px;
+  border-left:5px solid #2563eb; line-height:1.5; }
+h3 { font-size:16.5px; color:#1d4ed8; margin:22px 0 10px; }
+h4 { font-size:15px; color:#334155; margin:18px 0 8px; }
+p { margin:9px 0; }
+strong { color:#0f2f57; }
+ul, ol { margin:9px 0 9px 4px; padding-left:26px; }
+li { margin:5px 0; }
+code { font-family:"JetBrains Mono",Consolas,Menlo,monospace; font-size:13px;
+  background:#eef2f8; color:#b02a37; padding:1.5px 5px; border-radius:4px; border:1px solid #e0e7f0; }
+pre { background:#f6f8fb; border:1px solid #dfe6ef; border-left:4px solid #2563eb;
+  border-radius:6px; padding:14px 16px; overflow-x:auto; margin:12px 0; }
+pre code { background:none; border:none; color:#1e293b; padding:0; font-size:13px; line-height:1.7; }
+kbd { font-family:Consolas,monospace; font-size:12px; background:#fff; border:1px solid #c3ccda;
+  border-bottom-width:2px; border-radius:4px; padding:1px 6px; color:#334155; }
+table { border-collapse:collapse; width:100%; margin:14px 0; font-size:14px; }
+th, td { border:1px solid #d7dee8; padding:9px 12px; text-align:left; vertical-align:top; }
+th { background:#eaf1fb; color:#14395f; font-weight:600; }
+tbody tr:nth-child(even) { background:#fafbfd; }
+blockquote { margin:12px 0; padding:12px 16px; background:#eef6ff; border-left:4px solid #38bdf8;
+  border-radius:0 6px 6px 0; color:#0c4a6e; }
+blockquote p { margin:3px 0; }
+blockquote p:first-child { margin-top:0; }
+blockquote p:last-child { margin-bottom:0; }
+hr { border:none; border-top:1px dashed #cbd5e1; margin:22px 0; }
+@media print { body{background:#fff;} .page{box-shadow:none; max-width:none; padding:0;} }
+@media (max-width:680px){ .page{padding:24px 18px;} h1.title{font-size:22px;} }
+</style>
+</head>
+<body>
+<div class="page">
+<h1 class="title">实训 7-2　二维 DP 走格子</h1>
+<blockquote><p><strong>适用对象</strong>：14 岁左右初中生（GESP 一至八级备考，按级别递进）</p><p><strong>课程性质</strong>：青少年编程实训课（GESP 一至八级备考） · 实训课</p><p><strong>建议课时</strong>：1 课时（45 分钟）</p><p><strong>技术栈</strong>：Python 3.10+ · Thonny / IDLE / VS Code · Windows 10+ 或 macOS 12+</p><p><strong>教学理念</strong>：任务驱动，边做边学，做完能讲清</p><p><strong>对应教程</strong>：第 7 章 七级图论与DP · 项目任务 2（对应课件 U32 第 2 讲）</p><p><strong>更新时间</strong>：2026年12月10日</p><p><strong>编撰人</strong>：郑哲</p></blockquote>
+<hr>
+<h2>一、实训目标</h2>
+<ol><li>能把 3×4 网格画成二维 <code>dp</code> 表，说清 <code>dp[i][j]</code> 表示走到该格的路线数；</li><li>能用"上方加左方"填表，算出机器人从左上到右下共有 10 条路；</li><li>能用自底向上的方法求数字三角形的最大路径和；</li><li>能把 <code>dp</code> 表按行打印出来，看着表把答案讲清楚。</li></ol>
+<h2>二、知识要点</h2>
+<table><thead><tr><th>概念 / 工具</th><th>要点说明</th></tr></thead><tbody><tr><td>二维 <code>dp</code> 表</td><td>一张"格子表格"，<code>dp[i][j]</code> 记住走到第 i 行第 j 列的答案，像在地图上每格贴一张便利贴。</td></tr><tr><td>路线数递推</td><td>只能向右或向下走，到某格的路数等于上面那格的路数加左边那格的路数。</td></tr><tr><td>边界初始化</td><td>第一行、第一列只能沿边一路直走，所以全是 1；起点 <code>dp[0][0]</code> 也是 1。</td></tr><tr><td>数字三角形</td><td>数字排成三角形，从顶走到底，每次只能往左下或右下，求经过数字之和最大。</td></tr><tr><td>自底向上</td><td>从最后一行往上算，每格取"下面两个孩子里较大的"加上自己，最后顶格就是答案。</td></tr><tr><td>二维列表</td><td>用 <code>[[0]*n for _ in range(m)]</code> 建 m 行 n 列的表，先全填 0 再逐格更新。</td></tr></tbody></table>
+<blockquote><p><strong>小贴士</strong>：这是 GESP 七级考点。二维 DP 的"填表"思路是七级编程题的高频题型，关键是把 <code>dp[i][j]</code> 的含义想清楚，再写出递推式。</p></blockquote>
+<h2>三、实训步骤</h2>
+<p><strong>第 1 步：建一张 3×4 的空表</strong></p>
+<p>新建 <code>grid_dp.py</code>。网格有 3 行 4 列，机器人从 <code>(0, 0)</code> 走到 <code>(2, 3)</code>，只能向右或向下。先建表、打印出来认认路。</p>
+<pre><code class="language-python">m, n = 3, 4
+dp = [[0] * n for _ in range(m)]
+for row in dp:
+    print(row)</code></pre>
+<p>看到什么：打印出 3 行 <code>[0, 0, 0, 0]</code>。等会儿每个格子都要被填成一个数字。</p>
+<blockquote><p><strong>注意</strong>：<code>[[0] * n for _ in range(m)]</code> 才是正确的建表写法。写成 <code>[[0] * n] * m</code> 会让各行"共享"同一行，改一格全跟着改。</p></blockquote>
+<p><strong>第 2 步：先填边界，再填中间</strong></p>
+<p>第一行、第一列只能沿边一路走，路径数都是 1。其它格子用"上＋左"算出来。</p>
+<pre><code class="language-python">for i in range(m):
+    for j in range(n):
+        if i == 0 and j == 0:
+            dp[i][j] = 1
+        elif i == 0:
+            dp[i][j] = dp[i][j - 1]
+        elif j == 0:
+            dp[i][j] = dp[i - 1][j]
+        else:
+            dp[i][j] = dp[i - 1][j] + dp[i][j - 1]
+for row in dp:
+    print(row)</code></pre>
+<p>看到什么：</p>
+<pre><code class="language-text">[1, 1, 1, 1]
+[1, 2, 3, 4]
+[1, 3, 6, 10]</code></pre>
+<p>右下角 <code>dp[2][3]</code> 是 10，也就是从左上到右下共有 10 条不同的路。</p>
+<p><strong>第 3 步：直接读出答案</strong></p>
+<p>右下角就是终点，把它的值打印出来就算完成任务了。</p>
+<pre><code class="language-python">print("3×4 网格路径数：", dp[m - 1][n - 1])</code></pre>
+<p>看到什么：<code>3×4 网格路径数： 10</code>。表格右下角那个 10，是所有合法走法的总数。</p>
+<blockquote><p><strong>注意</strong>：换成别的网格时，记得把 <code>m, n = 3, 4</code> 改掉，答案也会跟着变。</p></blockquote>
+<p><strong>第 4 步：数字三角形，自底向上求最大和</strong></p>
+<p>新建 <code>triangle.py</code>。从下往上算：每个格子取"下面两个孩子中较大的"加上自己。最后顶格就是最大路径和。</p>
+<pre><code class="language-python">tri = [
+    [7],
+    [3, 8],
+    [8, 1, 0],
+    [2, 7, 4, 4],
+]
+dt = [row[:] for row in tri]
+for i in range(len(dt) - 2, -1, -1):
+    for j in range(len(dt[i])):
+        dt[i][j] = tri[i][j] + max(dt[i + 1][j], dt[i + 1][j + 1])
+print("数字三角形最大和：", dt[0][0])</code></pre>
+<p>看到什么：<code>数字三角形最大和： 25</code>。对应的路线是 7→3→8→7，加起来正好 25。</p>
+<blockquote><p><strong>注意</strong>：循环要写 <code>range(len(dt) - 2, -1, -1)</code>，从倒数第二行一路走到第 0 行。写成正序会因为"孩子还没算出来"而得到错误答案。</p></blockquote>
+<p><strong>第 5 步：把 dp 表打印出来看看</strong></p>
+<p>把算好的 <code>dt</code> 表按行打印，能看清最大值是怎么一步步"冒泡"到顶点的。</p>
+<pre><code class="language-python">for row in dt:
+    print(row)</code></pre>
+<p>看到什么：</p>
+<pre><code class="language-text">[25]
+[18, 16]
+[15, 8, 4]
+[2, 7, 4, 4]</code></pre>
+<p>最后一行是原始数字，往上每个数都变成"自己加上下方较大的孩子"，顶端的 25 就是答案。</p>
+<h2>四、动手练习</h2>
+<ul><li>【必做】把网格改成 4×4，重跑第 2、3 步，算出路径数是多少（提示：20）。</li><li>【必做】给数字三角形添一行 <code>[4, 5, 2, 6, 5]</code>，重算最大和，看是不是 30。</li><li>【选做】在第 5 步的表里，从顶端 25 出发，每次跳到"贡献较大的孩子"，倒推出你选的那条路线。</li><li>【选做】把机器人改成"也可以斜着向右下走"，想一想递推式该怎么改。</li></ul>
+<h2>五、思考题</h2>
+<ol><li>为什么到某格的路线数等于"上面一格加左边一格"？用"最后一步一定来自上或左"解释一遍。</li><li>数字三角形为什么要自底向上，而不是自顶向下？两种方法的 <code>dp</code> 含义有什么不同？</li><li>如果某个格子是障碍不能走，<code>dp[i][j]</code> 应该填什么数来代表"到不了"？</li></ol>
+<h2>六、常见错误速查表</h2>
+<table><thead><tr><th>报错 / 现象</th><th>原因</th><th>解决方法</th></tr></thead><tbody><tr><td>改一格整行都跟着变</td><td>用 <code>[[0]*n]*m</code> 建表</td><td>改成 <code>[[0]*n for _ in range(m)]</code></td></tr><tr><td><code>IndexError</code> 数组越界</td><td>边界条件没单独处理</td><td>先判 <code>i==0</code> 和 <code>j==0</code>，再算中间</td></tr><tr><td>路径数算成 0 或偏小</td><td>忘了给起点 <code>dp[0][0]</code> 赋 1</td><td>起点初始化为 1</td></tr><tr><td>三角形答案偏小</td><td>循环写成了正序</td><td>用 <code>range(len(dt)-2, -1, -1)</code> 倒着走</td></tr><tr><td>打印出来只有一行</td><td>漏掉了逐行打印的循环</td><td>写 <code>for row in dt: print(row)</code></td></tr></tbody></table>
+</div>
+</body>
+</html>

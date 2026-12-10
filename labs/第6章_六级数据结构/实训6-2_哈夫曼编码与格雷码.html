@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>实训 6-2　哈夫曼编码与格雷码</title>
+<style>
+* { box-sizing: border-box; }
+body { margin:0; padding:0; background:#eef1f6;
+  font-family:-apple-system,"PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;
+  color:#1f2937; line-height:1.85; font-size:15px; }
+.page { max-width:900px; margin:0 auto; background:#fff; padding:56px 64px 72px;
+  box-shadow:0 2px 24px rgba(15,23,42,.08); }
+h1.title { font-size:26px; line-height:1.45; margin:0 0 22px; color:#10325e;
+  border-bottom:3px solid #2563eb; padding-bottom:16px; }
+h2 { font-size:20px; color:#14395f; margin:34px 0 14px; padding-left:12px;
+  border-left:5px solid #2563eb; line-height:1.5; }
+h3 { font-size:16.5px; color:#1d4ed8; margin:22px 0 10px; }
+h4 { font-size:15px; color:#334155; margin:18px 0 8px; }
+p { margin:9px 0; }
+strong { color:#0f2f57; }
+ul, ol { margin:9px 0 9px 4px; padding-left:26px; }
+li { margin:5px 0; }
+code { font-family:"JetBrains Mono",Consolas,Menlo,monospace; font-size:13px;
+  background:#eef2f8; color:#b02a37; padding:1.5px 5px; border-radius:4px; border:1px solid #e0e7f0; }
+pre { background:#f6f8fb; border:1px solid #dfe6ef; border-left:4px solid #2563eb;
+  border-radius:6px; padding:14px 16px; overflow-x:auto; margin:12px 0; }
+pre code { background:none; border:none; color:#1e293b; padding:0; font-size:13px; line-height:1.7; }
+kbd { font-family:Consolas,monospace; font-size:12px; background:#fff; border:1px solid #c3ccda;
+  border-bottom-width:2px; border-radius:4px; padding:1px 6px; color:#334155; }
+table { border-collapse:collapse; width:100%; margin:14px 0; font-size:14px; }
+th, td { border:1px solid #d7dee8; padding:9px 12px; text-align:left; vertical-align:top; }
+th { background:#eaf1fb; color:#14395f; font-weight:600; }
+tbody tr:nth-child(even) { background:#fafbfd; }
+blockquote { margin:12px 0; padding:12px 16px; background:#eef6ff; border-left:4px solid #38bdf8;
+  border-radius:0 6px 6px 0; color:#0c4a6e; }
+blockquote p { margin:3px 0; }
+blockquote p:first-child { margin-top:0; }
+blockquote p:last-child { margin-bottom:0; }
+hr { border:none; border-top:1px dashed #cbd5e1; margin:22px 0; }
+@media print { body{background:#fff;} .page{box-shadow:none; max-width:none; padding:0;} }
+@media (max-width:680px){ .page{padding:24px 18px;} h1.title{font-size:22px;} }
+</style>
+</head>
+<body>
+<div class="page">
+<h1 class="title">实训 6-2　哈夫曼编码与格雷码</h1>
+<blockquote><p><strong>适用对象</strong>：14 岁左右初中生（GESP 一至八级备考，按级别递进）</p><p><strong>课程性质</strong>：青少年编程实训课（GESP 一至八级备考） · 实训课</p><p><strong>建议课时</strong>：1 课时（45 分钟）</p><p><strong>技术栈</strong>：Python 3.10+ · Thonny / IDLE / VS Code · Windows 10+ 或 macOS 12+</p><p><strong>教学理念</strong>：任务驱动，边做边学，做完能讲清</p><p><strong>对应教程</strong>：第 6 章 六级数据结构 · 项目任务 2（对应课件 U27 第 2 讲）</p><p><strong>更新时间</strong>：2026年12月10日</p><p><strong>编撰人</strong>：郑哲</p></blockquote>
+<hr>
+<h2>一、实训目标</h2>
+<ol><li>能说出哈夫曼树"每次合并最轻的两棵"的贪心思路，并算出 WPL；</li><li>能给 4 个字符生成 0、1 编码，验证它是前缀码；</li><li>能用 <code>i ^ (i &gt;&gt; 1)</code> 生成前 8 个格雷码，说出相邻两码只差一位；</li><li>能把一条短短信压成 01 串，并算出省了多少位。</li></ol>
+<h2>二、知识要点</h2>
+<table><thead><tr><th>概念 / 工具</th><th>要点说明</th></tr></thead><tbody><tr><td>字符频次</td><td>一个字在短信里出现了几次。出现越多，越该给它短编码。</td></tr><tr><td>哈夫曼树</td><td>每次挑权值最小的两棵树合成一棵，反复到只剩一棵。这叫贪心。</td></tr><tr><td>WPL</td><td>带权路径长度。等于所有"合并出来的新权值"之和，越小越省空间。</td></tr><tr><td>前缀码</td><td>任何一个编码都不是另一个编码的开头，所以 01 串能唯一地拆回文字。</td></tr><tr><td>异或 <code>^</code></td><td>两位相同得 0、不同得 1。<code>i ^ (i &gt;&gt; 1)</code> 是格雷码的公式。</td></tr><tr><td>格雷码</td><td>相邻两个数只变一位的编码，转盘子、读角度时不容易出错。</td></tr></tbody></table>
+<blockquote><p><strong>小贴士</strong>：这是 GESP 六级考点。哈夫曼编码考"贪心加树"，格雷码考"位运算"，两件事都只要十几行代码。</p></blockquote>
+<h2>三、实训步骤</h2>
+<p><strong>第 1 步：合并最轻的两棵，算 WPL</strong></p>
+<p>新建 <code>code_lab.py</code>。把每个字符写成 <code>(权值, 字符, 左孩子, 右孩子)</code> 的四元组，放进列表。每轮按权值排序，抱走最轻的两棵合并。</p>
+<pre><code class="language-python">freq = {"我": 7, "你": 5, "好": 3, "呀": 1}
+nodes = [(w, ch, None, None) for ch, w in freq.items()]
+wpl = 0
+while len(nodes) &gt; 1:
+    nodes.sort(key=lambda t: t[0])
+    a = nodes.pop(0)
+    b = nodes.pop(0)
+    wpl += a[0] + b[0]
+    nodes.append((a[0] + b[0], None, a, b))
+print("每次合并的权值之和（WPL）：", wpl)</code></pre>
+<p>看到什么：<code>每次合并的权值之和（WPL）： 29</code>。三次合并是 1＋3＝4、4＋5＝9、7＋9＝16，加起来正好 29。</p>
+<blockquote><p><strong>注意</strong>：<code>pop(0)</code> 会改变列表顺序，所以每轮都要重新 <code>sort</code> 一次。</p></blockquote>
+<p><strong>第 2 步：从树里读出每个字符的编码</strong></p>
+<p>从根节点往下走：走左孩子记 0，走右孩子记 1，走到字符就停下来。</p>
+<pre><code class="language-python">codes = {}
+def walk(node, code):
+    w, ch, left, right = node
+    if ch is not None:
+        codes[ch] = code
+        return
+    walk(left, code + "0")
+    walk(right, code + "1")
+
+walk(nodes[0], "")
+for ch in ["我", "你", "好", "呀"]:
+    print(ch, "出现", freq[ch], "次，编码", codes[ch])</code></pre>
+<p>看到什么：<code>我 0</code>、<code>你 11</code>、<code>好 101</code>、<code>呀 100</code>。出现 7 次的"我"只占 1 位，出现 1 次的"呀"占 3 位——这就是压缩的关键。</p>
+<p><strong>第 3 步：验证前缀码，并压缩一条短信</strong></p>
+<p>检查任意一个编码是不是另一个编码的开头；再把短信拼成 01 串。</p>
+<pre><code class="language-python">vals = list(codes.values())
+ok = True
+for i, x in enumerate(vals):
+    for j, y in enumerate(vals):
+        if i != j and x.startswith(y):
+            ok = False
+print("是前缀码吗：", ok)
+
+msg = "我你好呀我你"
+bits = "".join(codes[ch] for ch in msg)
+print("压缩后：", bits, "共", len(bits), "位；原来要", len(msg) * 8, "位")</code></pre>
+<p>看到什么：<code>是前缀码吗： True</code>；<code>压缩后： 011101100011 共 12 位；原来要 48 位</code>。因为 0、11、101、100 互不当开头，解码时不会认错。</p>
+<p><strong>第 4 步：生成前 8 个格雷码</strong></p>
+<p>公式只有一句：<code>g = i ^ (i &gt;&gt; 1)</code>。<code>format(g, "03b")</code> 把结果显示成 3 位二进制。</p>
+<pre><code class="language-python">print("前 8 个格雷码：")
+for i in range(8):
+    g = i ^ (i &gt;&gt; 1)
+    print(format(g, "03b"), end=" ")
+print()</code></pre>
+<p>看到什么：<code>000 001 011 010 110 111 101 100</code>。从 001 到 011 只变了中间一位，相邻两码永远只差一位。</p>
+<h2>四、动手练习</h2>
+<ul><li>【必做】把频次改成"我 8、你 4、好 2、呀 1"，重跑第 1、2 步，写出新的 WPL 和四个编码。</li><li>【必做】不用循环，手算 <code>5 ^ (5 &gt;&gt; 1)</code> 的值，再和第 4 步输出的第 6 个格雷码对照。</li><li>【选做】用 <code>sum(freq[ch] * len(codes[ch]) for ch in freq)</code> 再算一次 WPL，看是不是也是 29。</li><li>【选做】把 <code>msg</code> 换成自己的一句 6 字短信，压缩后数一数比 48 位省了多少。</li></ul>
+<h2>五、思考题</h2>
+<ol><li>为什么出现次数多的字符要分短编码？如果反过来分，短信会变长还是变短？</li><li>如果有两个字符权值一样，交换它们的左右位置，WPL 会变吗？编码会变吗？</li><li>格雷码"相邻只差一位"的特点，在什么场合能帮上忙？</li></ol>
+<h2>六、常见错误速查表</h2>
+<table><thead><tr><th>报错 / 现象</th><th>原因</th><th>解决方法</th></tr></thead><tbody><tr><td><code>TypeError</code> 比较大小出错</td><td>四元组里直接比较了字符串孩子</td><td><code>sort</code> 时写 <code>key=lambda t: t[0]</code>，只按权值排</td></tr><tr><td>WPL 算成了 29 以外的值</td><td>忘记每轮重新排序</td><td>在 <code>while</code> 循环里每次先 <code>nodes.sort(...)</code></td></tr><tr><td>某个字符没有编码</td><td>递归出口写反了</td><td>先判断 <code>ch is not None</code> 再记编码</td></tr><tr><td>前缀码检查总是 False</td><td>拿自己和自己比了</td><td>加条件 <code>i != j</code>，跳过同一个编码</td></tr><tr><td>格雷码不是 3 位</td><td>用了默认二进制输出</td><td>用 <code>format(g, "03b")</code> 补齐前导零</td></tr></tbody></table>
+</div>
+</body>
+</html>

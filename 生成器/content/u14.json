@@ -1,0 +1,303 @@
+{
+ "id": "U14",
+ "level": 3,
+ "title": "列表、元组、字典与集合",
+ "kicker": "三级 · 第 4 单元 / 共 5 讲",
+ "subtitle": "四种容器各有用法：列表能改、元组封死、字典按名查、集合自动去重",
+ "minutes": 40,
+ "pills": ["append/pop", "列表推导式", "二维列表", "sort vs sorted", "get/items", "集合去重"],
+ "cover_code": "nums = [3, 1, 2, 1]\nnums.append(4)\nnums.sort()\nprint(nums, sum(nums))\nd = {\"a\": 1}\nprint(d.get(\"a\"), set(nums))",
+ "objectives": {
+  "knowledge": [
+   "说出列表、元组、字典、集合各自的特点与适用场景",
+   "区分 sort 原地排序与 sorted 返回新列表",
+   "记住元组不可变、集合无序且自动去重",
+   "知道字典的键必须唯一且不可变"
+  ],
+  "skill": [
+   "完成列表的增删改查与切片赋值",
+   "用列表推导式与二维列表处理表格数据",
+   "用 get/keys/values/items 操作字典并计数",
+   "用 & | - ^ 做集合运算，用 enumerate/zip 遍历"
+  ],
+  "literacy": [
+   "根据「要不要改、要不要去重、要不要按名查」选容器",
+   "写排序时先想清楚是要新列表还是原地改",
+   "遇到「多次调用结果串味」能想到默认参数的坑"
+  ]
+ },
+ "ideology": {
+  "title": "分类存放，做事才高效",
+  "sub": "从四种容器看「合适最重要」",
+  "quote": "图书馆把书按类上架，档案室按编号存放，班级花名册按姓名查找。整理信息的方式不同，取用的效率就不同。<strong>列表像排队名单，字典像查号台，集合像去重后的签到表。</strong>学会按需求挑容器，是在培养「先想清楚再动手」的做事习惯，这比记住十个方法名更重要。",
+  "topic": "讨论：如果要存全班 40 位同学的姓名和成绩，你会选列表还是字典？说出理由。"
+ },
+ "outline": [
+  "列表：增删改查、切片赋值、sort 与 sorted",
+  "列表推导式与二维列表：一行代码造表，两层循环遍历",
+  "元组与字典：不可变的盒子与按名查找的查号台",
+  "集合与内置函数：去重、交并差、enumerate 与 zip"
+ ],
+ "refs": [
+  {"t": "CCF GESP 编程能力等级认证官网", "u": "https://gesp.ccf.org.cn/"},
+  {"t": "Python 官方文档 · 列表与序列类型", "u": "https://docs.python.org/zh-cn/3/library/stdtypes.html"},
+  {"t": "Python 官方文档 · 字典与集合类型", "u": "https://docs.python.org/zh-cn/3/library/stdtypes.html"},
+  {"t": "菜鸟教程 · Python3 列表 / 字典 / 集合", "u": "https://www.runoob.com/python3/python3-tutorial.html"},
+  {"t": "Python 官方教程 · 数据结构", "u": "https://docs.python.org/zh-cn/3/tutorial/datastructures.html"}
+ ],
+ "slides": [
+  {
+   "kind": "section", "num": "1.1",
+   "title": "列表：能装能改的一列柜子",
+   "sub": "列表是可变的，随时能往里塞、往外拿、换掉其中一段。",
+   "tip": "考纲条目：列表的增删改查、切片赋值与排序"
+  },
+  {
+   "kind": "bullets", "kicker": "知识讲解",
+   "title": "列表增删改查，五个动作就够",
+   "sub": "生活类比：列表像一列带编号的储物柜，编号永远从 0 开始",
+   "items": [
+    "<strong>增</strong>：<code>a.append(x)</code> 尾部加一个；<code>a.insert(i, x)</code> 在第 i 位前插入。",
+    "<strong>删</strong>：<code>a.pop()</code> 删末尾并返回值；<code>a.pop(i)</code> 删指定位置。",
+    "<strong>按值删</strong>：<code>a.remove(x)</code> 删第一个 x；找不到会报 ValueError。",
+    "<strong>按下标删</strong>：<code>del a[i]</code>；<code>del a[i:j]</code> 一次删一段。",
+    "<strong>改</strong>：<code>a[i] = 新值</code>；切片赋值 <code>a[1:3] = [9]</code> 一次换掉多个。",
+    "<strong>查</strong>：<code>len(a)</code> 个数、<code>sum(a)</code> 求和、<code>max/min</code> 极值、<code>x in a</code> 存在性。"
+   ],
+   "hint": "<b>易错：</b>对空列表 <code>pop()</code> 报 IndexError；<code>max([])</code> 报 ValueError——空盒子别硬取东西。"
+  },
+  {
+   "kind": "table", "kicker": "操作速查",
+   "title": "六个列表操作，写法与结果一一对照",
+   "sub": "以 a = [1, 2] 为例，注意哪些有返回值、哪些没有",
+   "head": ["操作", "写法", "作用", "结果"],
+   "rows": [
+    ["尾部加", "a.append(4)", "追加一个", "[1, 2, 4]"],
+    ["指定插", "a.insert(0, 9)", "头部插入", "[9, 1, 2]"],
+    ["删末尾", "a.pop()", "返回被删值", "2"],
+    ["按值删", "a.remove(1)", "删第一个 1", "无返回"],
+    ["按下标删", "del a[0]", "删指定位", "无返回"],
+    ["切片赋值", "a[0:2]=[7,8]", "换掉两个", "[7, 8, 2]"]
+   ],
+   "note": "<code>append/insert/remove/del</code> <b>没有返回值</b>，写出来是 None；只有 <code>pop()</code> 会把删掉的值给你。"
+  },
+  {
+   "kind": "codebullets", "kicker": "语法讲解",
+   "title": "列表推导式与二维列表：两行变一行的魔法",
+   "sub": "推导式负责「造表」，二维列表负责「放表格」，两层 for 负责遍历",
+   "bullets": [
+    "推导式格式：<code>[表达式 for 变量 in 序列 if 条件]</code>，还能再接 if 过滤。",
+    "<code>[x*x for x in range(6) if x%2==0]</code> 得 <code>[0, 4, 16]</code>。",
+    "二维列表 <code>matrix = [[1,2],[3,4]]</code>，用 <code>matrix[行][列]</code> 取数。",
+    "外层循环取一行，内层循环取一格；<code>len(matrix)</code> 是行数。"
+   ],
+   "code": {"file": "list_demo.py", "text": "a = [x * x for x in range(6) if x % 2 == 0]\nprint(a)\nmatrix = [[1, 2, 3], [4, 5, 6]]\nprint(matrix[0][2], len(matrix), len(matrix[1]))\nfor row in matrix:\n    print(row)\nprint([sum(row) for row in matrix])"},
+   "hint": "<b>看输出：</b><code>[0, 4, 16]</code>、<code>3 2 3</code>、两行列表、<code>[6, 15]</code>。行列号都要从 0 数起。"
+  },
+  {
+   "kind": "codetrace", "kicker": "执行追踪",
+   "title": "sort 与 sorted：谁改了原列表",
+   "sub": "这是三级最常考的一组对照，逐行看清 a 和 b 的变化",
+   "code": "a = [3, 1, 2]\na.append(4)\nprint(a)\na.sort()\nprint(a)\nb = sorted(a, reverse=True)\nprint(a, b)\na[1:3] = [9]\nprint(a)",
+   "trace": [
+    {"line": 1, "out": ""},
+    {"line": 2, "out": ""},
+    {"line": 3, "out": "[3, 1, 2, 4]"},
+    {"line": 4, "out": ""},
+    {"line": 5, "out": "[1, 2, 3, 4]"},
+    {"line": 6, "out": ""},
+    {"line": 7, "out": "[1, 2, 3, 4] [4, 3, 2, 1]"},
+    {"line": 8, "out": ""},
+    {"line": 9, "out": "[1, 9, 4]"}
+   ],
+   "note": "<code>a.sort()</code> <b>原地改 a 且返回 None</b>；<code>sorted(a)</code> 不碰 a，返回排好的新列表。最后切片赋值把第 1、2 位换成了一个 9。"
+  },
+  {
+   "kind": "section", "num": "1.2",
+   "title": "元组与字典：封死的盒子与查号台",
+   "sub": "元组一旦建好不能改，字典按「名字」找值，各有各的脾气。",
+   "tip": "考纲条目：元组、字典的基本操作"
+  },
+  {
+   "kind": "bullets", "kicker": "知识讲解",
+   "title": "元组：贴了封条的快递盒",
+   "sub": "生活类比：封条贴上就不能换内容，但盒子外面贴的标签还能看",
+   "items": [
+    "元组写成 <code>t = (1, 2)</code>；<code>t[0]</code> 能读，<code>t[0] = 9</code> 报 TypeError。",
+    "<strong>单元素元组必须写 <code>(1,)</code></strong>，括号可以省，逗号不能省。",
+    "元组能当字典的键（因为不可变），列表不行——列表不能哈希。",
+    "<code>tuple([1,2])</code> 把列表转元组；<code>list(t)</code> 反过来。",
+    "元组支持 <code>len / max / min / in / 切片</code>，读法和列表几乎一样。",
+    "解包赋值 <code>a, b = (1, 2)</code> 得 a=1、b=2；两数交换就写 <code>a, b = b, a</code>。"
+   ],
+   "hint": "<b>一句话记住：</b>元组是「只读版列表」，看可以、改不行。"
+  },
+  {
+   "kind": "bullets", "kicker": "知识讲解",
+   "title": "字典：按名字查号的查号台",
+   "sub": "生活类比：不用记第几个，只要报出姓名，就能查到对应的值",
+   "items": [
+    "字典写成 <code>d = {\"语文\": 90}</code>，冒号左边是<strong>键</strong>，右边是<strong>值</strong>。",
+    "键必须唯一且不可变：字符串、数字、元组都行，列表不行。",
+    "<code>d[k]</code> 键不存在报 KeyError；<code>d.get(k, 0)</code> 返回默认值，更安全。",
+    "<code>d[k] = v</code> 键存在就覆盖，不存在就新增；<code>d.update(...)</code> 一次加多组。",
+    "<code>keys()</code> 拿所有键，<code>values()</code> 拿所有值，<code>items()</code> 拿键值对。",
+    "遍历字典常用 <code>for k, v in d.items():</code>，一行拆出两个变量。"
+   ],
+   "hint": "<b>计数套路：</b><code>d[w] = d.get(w, 0) + 1</code>——第一次出现从 0 起步，以后每次加 1。"
+  },
+  {
+   "kind": "table", "kicker": "操作速查",
+   "title": "字典六个操作，写法与返回值",
+   "sub": "以 d = {\"a\": 1, \"b\": 2} 为例",
+   "head": ["操作", "写法", "说明", "结果"],
+   "rows": [
+    ["增改", "d[\"b\"]=2", "键在则覆盖", "更新值"],
+    ["安全取", "d.get(\"c\",0)", "不在给默认值", "0"],
+    ["取键", "list(d.keys())", "拿到所有键", "['a', 'b']"],
+    ["取值", "list(d.values())", "拿到所有值", "[1, 2]"],
+    ["键值对", "list(d.items())", "可拆包遍历", "[('a',1),...]"],
+    ["批量更新", "d.update({\"c\":3})", "一次加多组", "新键 c"]
+   ],
+   "note": "Python 3.7 起字典<b>保持插入顺序</b>，所以遍历顺序和写入顺序一致，考试按这个判断输出。"
+  },
+  {
+   "kind": "compare", "kicker": "易错陷阱",
+   "title": "四种容器的四个常错点",
+   "sub": "左边一写就扣分，右边才是标准答案",
+   "a": {"h": "错误写法", "items": [
+    "写 b = a.sort() 以为 b 是排好的列表",
+    "元组写成 (1) 以为是元组",
+    "用 d[\"不存在\"] 取值，直接 KeyError",
+    "用 s[0] 取集合的第一个元素"
+   ]},
+   "b": {"h": "正确写法", "items": [
+    "原地排序 a.sort()；要新表用 sorted(a)",
+    "单元素元组写 (1,)，靠逗号区分",
+    "安全取值用 d.get(k, 0)",
+    "集合只能遍历和 in 判断，没有下标"
+   ]}
+  },
+  {
+   "kind": "codetrace", "kicker": "执行追踪",
+   "title": "进阶：字典、集合、enumerate 一起上",
+   "sub": "注意集合自动去重，enumerate 给的是「下标和值」的配对",
+   "code": "d = {\"a\": 2, \"b\": 1}\nprint(d.get(\"a\"), d.get(\"c\", 0))\nprint(list(d.keys()), list(d.values()))\ns = {1, 2, 2, 3}\nprint(sorted(s), len(s), 2 in s)\nprint(sorted({1, 2} & s))\nprint(list(enumerate(\"ab\")))",
+   "trace": [
+    {"line": 1, "out": ""},
+    {"line": 2, "out": "2 0"},
+    {"line": 3, "out": "['a', 'b'] [2, 1]"},
+    {"line": 4, "out": ""},
+    {"line": 5, "out": "[1, 2, 3] 3 True"},
+    {"line": 6, "out": "[1, 2]"},
+    {"line": 7, "out": "[(0, 'a'), (1, 'b')]"}
+   ],
+   "note": "<code>{1, 2, 2, 3}</code> 写进集合就变成 <code>{1, 2, 3}</code>；<code>&amp;</code> 求交集得 <code>{1, 2}</code>；enumerate 从 0 开始编号。"
+  },
+  {
+   "kind": "section", "num": "1.3",
+   "title": "集合、内置函数与一个隐藏坑",
+   "sub": "集合管去重，内置函数管统计；还有一个默认参数的坑要认得。",
+   "tip": "考纲条目：集合运算、内置函数、enumerate/zip"
+  },
+  {
+   "kind": "table", "kicker": "运算对照",
+   "title": "集合四则运算：交并差与对称差",
+   "sub": "交、并、差、对称差，看图一样好记：共同、全部、我有你无、各自独有",
+   "head": ["运算", "写法", "含义", "结果"],
+   "rows": [
+    ["交集", "A & B", "两边都有", "{2, 3}"],
+    ["并集", "A | B", "合在一起", "{1,2,3,4}"],
+    ["差集", "A - B", "A 里去掉 B", "{1}"],
+    ["对称差", "A ^ B", "各自独有的", "{1, 4}"],
+    ["去重", "set([1,1,2])", "重复只留一个", "{1, 2}"],
+    ["空集合", "set()", "不能写成 {}", "空集合"]
+   ],
+   "note": "<code>{}</code> 是<b>空字典</b>不是空集合；集合无序，打印顺序不保证，考试按「里面有哪些元素」判断。"
+  },
+  {
+   "kind": "bullets", "kicker": "知识讲解",
+   "title": "内置函数与一个隐藏坑",
+   "sub": "生活类比：内置函数是工具箱，enumerate 和 zip 是两把顺手的多功能钳",
+   "items": [
+    "<code>len / sum / max / min</code> 三种容器都能用；空序列求 max 报 ValueError。",
+    "<code>enumerate(a)</code> 给下标和值：如 <code>[(0,'a'),(1,'b')]</code>。",
+    "<code>zip(a, b)</code> 把两个序列配对，常用来同时遍历两个等长列表。",
+    "默认参数别写 <code>def f(x, L=[])</code>：多次调用会共用同一个列表，结果「串味」。",
+    "正确写法 <code>def f(x, L=None)</code>，函数里再写 <code>if L is None: L = []</code>。",
+    "这个坑点到为止：知道「默认参数放可变对象会出问题」就够了。"
+   ],
+   "hint": "<b>为什么串味：</b>默认参数在函数定义时只创建一次，不是每次调用都新建——所以第一次加的元素，第二次还在。"
+  },
+  {
+   "kind": "code", "kicker": "真题级示例",
+   "title": "词频统计加去重：一页看懂组合用法",
+   "sub": "先手算：Apple 和 apple 转小写后是同一个词",
+   "code": {"file": "container_app.py", "text": "# 统计一句话里不同单词的个数\nline = \"Apple banana apple pear\"\nwords = line.lower().split()\nunique = set(words)\nprint(\"不同单词：\", len(unique))\nprint(\"按字母序：\", sorted(unique))\n# 找出出现两次以上的单词\nrepeat = [w for w in unique if words.count(w) > 1]\nprint(\"重复的：\", sorted(repeat))"},
+   "note": "输出：不同单词 <b>3</b> 个，排序后 <code>['apple', 'banana', 'pear']</code>，重复的是 <code>apple</code>。"
+  },
+  {
+   "kind": "task", "kicker": "任务驱动",
+   "title": "任务 14-1｜成绩小助手",
+   "sub": "用列表存成绩，用字典数次数，用集合看去重",
+   "goal": "新建 <code>score_tool.py</code>，对 scores = [88, 92, 75, 92, 60] 输出最高、最低、平均分、升序结果、各分数出现次数与不同分数个数。",
+   "steps": [
+    "先写死 <code>scores = [88, 92, 75, 92, 60]</code>，跑通再改成 input。",
+    "用 <code>max / min / sum / len</code> 算出四个统计量。",
+    "用 <code>sorted(scores)</code> 得到新列表，<code>scores</code> 本身不变。",
+    "用字典套路 <code>d[s] = d.get(s, 0) + 1</code> 统计每个分数出现次数。",
+    "最后用 <code>len(set(scores))</code> 输出不同分数的个数。"
+   ],
+   "code": {"text": "scores = [88, 92, 75, 92, 60]\nprint(\"最高\", max(scores), \"最低\", min(scores))\nprint(\"平均\", sum(scores) / len(scores))\nprint(\"升序\", sorted(scores), \"原样\", scores)\nd = {}\nfor s in scores:\n    d[s] = d.get(s, 0) + 1\nprint(d)\nprint(\"不同分数\", len(set(scores)))"}
+  },
+  {
+   "kind": "ai", "kicker": "AI 前沿",
+   "title": "让 AI 选容器，你来问为什么",
+   "sub": "工具给方案，判断力在你手里",
+   "text": "把需求告诉 AI，它能立刻给出一段用字典或集合写的代码。但你得能回答：为什么这里不用列表？<strong>能追问「为什么这样选」的人，才是真正掌控工具的人。</strong>尤其是 sort 与 sorted 的差别，AI 有时会写反。",
+   "items": [
+    "让 AI 用四种容器各写一遍词频",
+    "自己比较四种写法的长短",
+    "故意让 AI 用 sort 接收返回值",
+    "把踩坑记录写成选择清单"
+   ]
+  },
+  {
+   "kind": "quiz", "kicker": "随堂检测",
+   "title": "随堂检测",
+   "sub": "5 题，覆盖容器选择、排序返回值与集合去重",
+   "items": [
+    {"type": "single", "q": "a = [3, 1, 2]，执行 <code>a.sort()</code> 后，下列说法正确的是（　　）。", "opts": ["a.sort() 返回排好的列表", "a.sort() 返回 None，a 本身被排序", "sorted(a) 会改变 a", "a 的顺序不变"], "answer": "B", "tip": "sort <b>原地排序</b>、返回 None；sorted 返回新列表、不改原列表。"},
+    {"type": "single", "q": "表达式 <code>(5,)</code> 的类型与值是（　　）。", "opts": ["int，5", "tuple，(5,)", "list，[5]", "语法错误"], "answer": "B", "tip": "逗号才是元组的标志；<code>(5)</code> 只是加了括号的整数 5。"},
+    {"type": "single", "q": "执行 <code>s = {1, 2, 2, 3}</code> 后，len(s) 是（　　）。", "opts": ["4", "3", "2", "报错"], "answer": "B", "tip": "集合<b>自动去重</b>，实际是 {1, 2, 3}，长度为 3。"},
+    {"type": "judge", "q": "字典的 get 方法在键不存在时一定会报错。（　　）", "answer": "B", "tip": "get 返回 None 或你给的默认值；用 <code>d[k]</code> 才会抛 KeyError。"},
+    {"type": "multi", "q": "关于列表推导式与二维列表，下列说法正确的有（　　）。", "opts": ["[x*x for x in range(3)] 得到 [0,1,4]", "列表推导式可以带 if 过滤", "m=[[1,2],[3,4]]，m[0][1] 是 2", "列表推导式返回的是元组"], "answer": "ABC", "tip": "推导式返回的<b>一定是列表</b>，不是元组。"}
+   ]
+  },
+  {
+   "kind": "summary", "kicker": "本讲小结",
+   "title": "五句话带走这一讲",
+   "sub": "合上课件能复述这五句，四种容器就分清了",
+   "items": [
+    "<strong>列表</strong>：append/insert 增，pop/remove/del 删，切片赋值能一次换掉多个。",
+    "<strong>排序</strong>：<code>a.sort()</code> 原地改、返回 None；<code>sorted(a)</code> 返回新列表。",
+    "<strong>元组与字典</strong>：元组不可变、单元素要写 (1,)；字典用 get 安全取值、items 遍历。",
+    "<strong>集合</strong>：自动去重、无序无下标；&amp; | - ^ 分别是交集、并集、差集、对称差。",
+    "<strong>助手</strong>：列表推导式一行造表，二维列表用 [行][列]，enumerate 给下标，zip 做配对。"
+   ]
+  },
+  {
+   "kind": "homework", "kicker": "课后作业",
+   "title": "课后作业",
+   "sub": "建议 25 分钟内完成，第 4 题是三级常考陷阱",
+   "items": [
+    "<strong>基础题：</strong>写出 <code>[x for x in range(10) if x % 3 == 0]</code> 的结果。",
+    "<strong>应用题：</strong>用字典统计字符串 <code>banana</code> 中每个字母出现的次数。",
+    "<strong>集合题：</strong>A={1,3,5}，B={2,3,4}，手算 A|B、A&B、A-B 各是什么。",
+    "<strong>陷阱题：</strong>解释 <code>b = a.sort()</code> 后 b 为什么是 None，并写出正确拿到排序结果的方法。",
+    "<strong>预习：</strong>想一想「枚举法」找答案为什么不会漏，下一讲讲三级冲刺。"
+   ]
+  }
+ ],
+ "end_note": "下一讲：枚举、模拟与三级冲刺——把前四讲的方法串成解题套路"
+}

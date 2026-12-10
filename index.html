@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python 编程 · GESP 一至八级课件 · 总目录</title>
+<style>
+:root{
+  --bg:#EEF3FB; --bg2:#F7FAFF; --surface:#fff; --ink:#0E1B2E; --muted:#5A6C85;
+  --brand:#2F6BFF; --brand-dk:#1D46B8; --brand2:#0FB5C9; --violet:#7C5CFF; --accent:#FF8A3D;
+  --ok:#12A150; --line:#E1E8F4; --code-bg:#0D1A2B; --code-ink:#DCE7F8;
+  --font:'PingFang SC','Microsoft YaHei','Hiragino Sans GB','Source Han Sans SC',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:Menlo,Monaco,'SF Mono','Courier New',Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+.slide{user-select:text;-webkit-user-select:text}
+.hud,.legend,.drawer,.kicker,.topbar{user-select:none;-webkit-user-select:none}
+::selection{background:rgba(47,107,255,.22)}
+html,body{height:100%}
+body{background:radial-gradient(1200px 800px at 12% 0%,#e6efff 0%,transparent 55%),
+             radial-gradient(1000px 700px at 100% 100%,#e9fbfd 0%,transparent 50%),var(--bg);
+     font-family:var(--font);color:var(--ink);overflow:hidden;-webkit-font-smoothing:antialiased}
+.wrap{height:100%;display:grid;place-items:center;padding:2.2vh 2.2vh}
+.stage{position:relative;width:100%;height:100%;max-width:calc(100vh * 16 / 9);max-height:calc(100vw * 9 / 16);
+       aspect-ratio:16/9;background:var(--bg2);border-radius:20px;overflow:hidden;
+       box-shadow:0 34px 80px -30px rgba(18,42,92,.42),0 0 0 1px rgba(255,255,255,.7) inset;
+       container-type:size}
+/* 背景装饰 */
+.bgfx{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.blob{position:absolute;border-radius:50%;filter:blur(46px);opacity:.5}
+.b1{width:38cqw;height:38cqw;left:-10cqw;top:-14cqw;background:linear-gradient(135deg,#bcd4ff,#8fb6ff);animation:float1 18s ease-in-out infinite}
+.b2{width:30cqw;height:30cqw;right:-8cqw;top:6cqw;background:linear-gradient(135deg,#b8f0f6,#7fe3ef);animation:float2 22s ease-in-out infinite}
+.b3{width:26cqw;height:26cqw;left:22cqw;bottom:-14cqw;background:linear-gradient(135deg,#d9ccff,#b9a6ff);animation:float3 26s ease-in-out infinite}
+@keyframes float1{50%{transform:translate(4cqw,3cqw) scale(1.06)}}
+@keyframes float2{50%{transform:translate(-4cqw,4cqw) scale(1.08)}}
+@keyframes float3{50%{transform:translate(3cqw,-4cqw) scale(1.05)}}
+.grid-lines{position:absolute;inset:0;background-image:linear-gradient(rgba(47,107,255,.05) 1px,transparent 1px),
+   linear-gradient(90deg,rgba(47,107,255,.05) 1px,transparent 1px);background-size:4cqw 4cqw;opacity:.7}
+
+/* 幻灯片 */
+.slide{position:absolute;inset:0;z-index:2;padding:4.4cqw 5cqw 4cqw;display:flex;flex-direction:column;gap:1.9cqw;
+  opacity:0;visibility:hidden;transform:translateY(1.4cqw) scale(.99);
+  transition:opacity .52s ease,transform .52s cubic-bezier(.2,.7,.2,1),visibility .52s}
+.slide.is-active{opacity:1;visibility:visible;transform:none}
+.slide.prev{transform:translateY(-1.4cqw) scale(.99)}
+.s-head{display:flex;justify-content:space-between;align-items:flex-start;gap:2cqw;flex:0 0 auto}
+.kicker{display:inline-block;font-size:1.16cqw;font-weight:700;letter-spacing:.16em;color:var(--brand);
+  background:linear-gradient(90deg,rgba(47,107,255,.12),rgba(15,181,201,.12));padding:.42cqw 1cqw;border-radius:999px;margin-bottom:.75cqw}
+.s-title{font-size:2.86cqw;font-weight:800;letter-spacing:.01em;line-height:1.2}
+.s-sub{margin-top:.6cqw;font-size:1.32cqw;color:var(--muted);line-height:1.55}
+.s-body{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:1.5cqw}
+.s-body.two{flex-direction:row;align-items:stretch;gap:2.2cqw}
+.s-body.two>*{flex:1;min-width:0}
+.s-body.col{justify-content:center}
+.col-l,.col-r{min-width:0;display:flex;flex-direction:column;justify-content:center;gap:1.2cqw}
+
+/* 入场动画 */
+.an{opacity:0}
+.is-active .an{animation:rise .66s cubic-bezier(.2,.75,.2,1) both;animation-delay:calc(var(--i,0)*95ms + 120ms)}
+@keyframes rise{from{opacity:0;transform:translateY(1.5cqw)}to{opacity:1;transform:none}}
+
+/* 封面 */
+.s-cover{flex-direction:row;align-items:center;gap:3cqw;padding:6cqw 6cqw}
+.cover-left{flex:1.15;min-width:0;z-index:2}
+.brandrow{display:flex;align-items:baseline;gap:.9cqw;margin-bottom:2.1cqw}
+.brandmark{font-size:1.7cqw;font-weight:800;color:var(--brand);letter-spacing:.08em}
+.brandsub{font-size:1.1cqw;font-weight:700;color:var(--brand2);letter-spacing:.2em}
+.cover-title{font-size:4.5cqw;font-weight:900;line-height:1.14;letter-spacing:-.01em;
+  background:linear-gradient(120deg,#12306f,#2f6bff 45%,#0fb5c9);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cover-sub{margin-top:1.2cqw;font-size:1.55cqw;color:var(--muted);line-height:1.7;max-width:34cqw}
+.pills{display:flex;flex-wrap:wrap;gap:.7cqw;margin-top:1.9cqw}
+.pill{font-size:1.03cqw;font-weight:700;color:var(--brand-dk);background:rgba(47,107,255,.1);
+  border:1px solid rgba(47,107,255,.2);padding:.4cqw 1cqw;border-radius:999px}
+.pill{opacity:0}
+.is-active .pill{animation:rise .6s both;animation-delay:calc(var(--i)*95ms + 120ms)}
+.cover-meta{margin-top:2.3cqw;display:flex;align-items:center;gap:.9cqw;flex-wrap:wrap;font-size:1.02cqw;color:var(--muted)}
+.cover-meta b{color:var(--brand);font-size:1.2cqw}
+.cover-meta .dot{width:.34cqw;height:.34cqw;border-radius:50%;background:#c3cfe2}
+.cover-art{flex:.85;position:relative;min-width:0;display:grid;place-items:center}
+.orb{position:absolute;border-radius:50%;filter:blur(10px);opacity:.75}
+.o1{width:15cqw;height:15cqw;right:-1cqw;top:2cqw;background:radial-gradient(circle at 30% 30%,#9dc2ff,#4f83ff)}
+.o2{width:8cqw;height:8cqw;right:12cqw;bottom:4cqw;background:radial-gradient(circle at 30% 30%,#a9f0f7,#1fc2d6)}
+.o3{width:5cqw;height:5cqw;right:3cqw;bottom:12cqw;background:radial-gradient(circle at 30% 30%,#d5c7ff,#8a63ff)}
+.orb{animation:orb 9s ease-in-out infinite}
+.o2{animation-duration:11s}.o3{animation-duration:13s}
+@keyframes orb{50%{transform:translateY(-1.6cqw) scale(1.06)}}
+.codewin{position:relative;z-index:2;width:100%;max-width:32cqw;background:var(--code-bg);border-radius:1.2cqw;
+  box-shadow:0 30px 60px -22px rgba(13,26,43,.7);overflow:hidden;transform:rotate(-1.5deg);
+  animation:rise .8s cubic-bezier(.2,.75,.2,1) .35s both}
+.cw-bar{display:flex;gap:.5cqw;padding:.85cqw 1.1cqw;background:rgba(255,255,255,.06)}
+.cw-bar i{width:.72cqw;height:.72cqw;border-radius:50%;background:#ff5f57}
+.cw-bar i:nth-child(2){background:#febc2e}.cw-bar i:nth-child(3){background:#28c840}
+.cw-body{padding:1.3cqw 1.5cqw;font-family:var(--mono);font-size:1.06cqw;line-height:1.85;color:var(--code-ink);white-space:pre;overflow:auto}
+
+/* 章节过渡 */
+.s-section{align-items:center;justify-content:center;text-align:center}
+.sec-inner{display:flex;flex-direction:column;align-items:center}
+.sec-num{font-size:7.6cqw;font-weight:900;line-height:1;
+  background:linear-gradient(120deg,#2f6bff,#0fb5c9);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:-.03em}
+.sec-title{margin-top:1.2cqw;font-size:3.1cqw;font-weight:800}
+.sec-line{width:0;height:.4cqw;border-radius:99px;background:linear-gradient(90deg,var(--brand),var(--brand2));margin:1.4cqw 0}
+.is-active .sec-line{animation:draw .8s ease .5s both}
+@keyframes draw{from{width:0}to{width:11cqw}}
+.sec-sub{font-size:1.4cqw;color:var(--muted);max-width:44cqw;line-height:1.7}
+
+/* 要点列表 */
+.blist{list-style:none;display:flex;flex-direction:column;gap:1.05cqw}
+.blist li{display:flex;gap:.95cqw;align-items:flex-start;font-size:1.42cqw;line-height:1.6;
+  background:var(--surface);border:1px solid var(--line);border-radius:.85cqw;padding:1.05cqw 1.3cqw;
+  box-shadow:0 8px 22px -16px rgba(20,40,90,.5);transition:transform .25s,box-shadow .25s}
+.blist li:hover{transform:translateX(.4cqw);box-shadow:0 12px 26px -16px rgba(47,107,255,.55)}
+.blist.small li{font-size:1.24cqw;padding:.85cqw 1.1cqw}
+.blist.dense{gap:.68cqw}
+.blist.dense li{font-size:1.18cqw;padding:.72cqw 1.1cqw;line-height:1.55}
+.outline.dense{gap:.62cqw}
+.outline.dense li{padding:.72cqw 1.15cqw}
+.outline.dense .ot{font-size:1.16cqw}
+.grid.dense{gap:.95cqw}
+.card.dense{padding:1.1cqw}
+.card.dense .card-t{font-size:1.26cqw;margin-bottom:.4cqw}
+.card.dense .card-d{font-size:1.03cqw;line-height:1.55}
+.bl-dot{flex:0 0 auto;width:.62cqw;height:.62cqw;border-radius:50%;margin-top:.62cqw;
+  background:linear-gradient(135deg,var(--brand),var(--brand2));box-shadow:0 0 0 .28cqw rgba(47,107,255,.12)}
+.blist b,.blist strong{color:var(--brand-dk)}
+.blist code{font-family:var(--mono);font-size:.92em;background:#eef3ff;color:#1d46b8;padding:.1em .42em;border-radius:.35em}
+.hw li{background:linear-gradient(180deg,#fbfcff,#f3f7ff)}
+
+/* 卡片 */
+.grid{display:grid;gap:1.3cqw}
+.grid.cols-2{grid-template-columns:repeat(2,1fr)}
+.grid.cols-3{grid-template-columns:repeat(3,1fr)}
+.grid.cols-4{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:1.1cqw;padding:1.5cqw;position:relative;overflow:hidden;
+  box-shadow:0 14px 32px -22px rgba(20,40,90,.55);transition:transform .28s,box-shadow .28s,border-color .28s}
+.card:hover{transform:translateY(-.5cqw);box-shadow:0 22px 40px -22px rgba(47,107,255,.5);border-color:rgba(47,107,255,.35)}
+.card::before{content:"";position:absolute;left:0;top:0;height:100%;width:.3cqw;background:linear-gradient(180deg,var(--brand),var(--brand2))}
+.card-ico{font-size:1.75cqw;margin-bottom:.6cqw}
+.card-t{font-size:1.42cqw;font-weight:800;margin-bottom:.55cqw}
+.card-d{font-size:1.14cqw;color:var(--muted);line-height:1.62}
+
+/* 表格 */
+.tbl-wrap{background:var(--surface);border:1px solid var(--line);border-radius:1.1cqw;overflow:hidden;
+  box-shadow:0 16px 36px -26px rgba(20,40,90,.6)}
+.tbl{width:100%;border-collapse:collapse;font-size:1.16cqw}
+.tbl th{background:linear-gradient(180deg,#eef4ff,#e4edff);color:var(--brand-dk);font-weight:800;text-align:left;
+  padding:.95cqw 1.2cqw;border-bottom:1px solid #d8e3f7;font-size:1.12cqw;letter-spacing:.02em}
+.tbl td{padding:.85cqw 1.2cqw;border-bottom:1px solid var(--line);line-height:1.55}
+.tbl tbody tr:last-child td{border-bottom:0}
+.tbl tbody tr:hover{background:#f7faff}
+.tbl code{font-family:var(--mono);font-size:.92em;background:#eef3ff;color:#1d46b8;padding:.08em .4em;border-radius:.35em}
+
+/* 对比 */
+.cmp-wrap{display:grid;grid-template-columns:1fr 1fr;gap:1.8cqw}
+.cmp{border-radius:1.1cqw;padding:1.4cqw;border:1px solid var(--line);background:var(--surface)}
+.cmp-h{font-size:1.4cqw;font-weight:800;margin-bottom:.9cqw;display:flex;align-items:center;gap:.6cqw}
+.cmp-a .cmp-h{color:var(--brand-dk)}
+.cmp-b .cmp-h{color:#b8730f}
+.cmp ul{list-style:none;display:flex;flex-direction:column;gap:.7cqw}
+.cmp li{font-size:1.16cqw;line-height:1.6;color:var(--muted);padding-left:1.3cqw;position:relative}
+.cmp li::before{content:"";position:absolute;left:0;top:.62cqw;width:.5cqw;height:.5cqw;border-radius:2px;background:var(--brand)}
+.cmp-b li::before{background:var(--accent)}
+.cmp-a{background:linear-gradient(180deg,#f6f9ff,#fff)}
+
+/* 步骤 */
+.steps{display:flex;flex-direction:column;gap:1cqw}
+.step{display:flex;gap:1.2cqw;align-items:flex-start;background:var(--surface);border:1px solid var(--line);
+  border-radius:.9cqw;padding:1cqw 1.25cqw}
+.step-n{flex:0 0 auto;width:2.3cqw;height:2.3cqw;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:1.15cqw;color:#fff;
+  background:linear-gradient(135deg,var(--brand),var(--brand2))}
+.step-t{font-size:1.3cqw;font-weight:800}
+.step-d{font-size:1.12cqw;color:var(--muted);line-height:1.6;margin-top:.25cqw}
+
+/* 流程图 */
+.flow{display:flex;align-items:stretch;justify-content:center;gap:0;flex-wrap:nowrap}
+.fl{flex:1;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:1cqw;padding:1.3cqw 1cqw;text-align:center;
+  box-shadow:0 12px 28px -22px rgba(20,40,90,.55)}
+.fl-ico{font-size:1.9cqw;margin-bottom:.5cqw}
+.fl-t{font-size:1.24cqw;font-weight:800;margin-bottom:.35cqw;color:var(--brand-dk)}
+.fl-d{font-size:1.02cqw;color:var(--muted);line-height:1.55}
+.fl-arrow{flex:0 0 auto;width:2.2cqw;position:relative;display:grid;place-items:center}
+.fl-arrow::after{content:"";width:1.4cqw;height:.22cqw;background:linear-gradient(90deg,var(--brand),var(--brand2));border-radius:99px;position:relative}
+.fl-arrow::before{content:"";position:absolute;right:.35cqw;width:.6cqw;height:.6cqw;border-top:.2cqw solid var(--brand2);border-right:.2cqw solid var(--brand2);transform:rotate(45deg)}
+.flow-note{margin-top:1.3cqw;font-size:1.1cqw;color:var(--muted);text-align:center;background:rgba(47,107,255,.06);border-radius:.8cqw;padding:.8cqw 1.2cqw}
+
+/* 代码 */
+.codebox{background:var(--code-bg);border-radius:1.1cqw;overflow:hidden;box-shadow:0 26px 54px -26px rgba(13,26,43,.75)}
+.cb-bar{display:flex;align-items:center;gap:.8cqw;padding:.8cqw 1.2cqw;background:rgba(255,255,255,.06);border-bottom:1px solid rgba(255,255,255,.07)}
+.cb-lang{font-family:var(--mono);font-size:.92cqw;font-weight:700;color:#7fd7e4;letter-spacing:.12em}
+.cb-file{font-family:var(--mono);font-size:.92cqw;color:#7f93ad}
+.cb-code{padding:1.25cqw 1.5cqw;font-family:var(--mono);font-size:1.06cqw;line-height:1.78;color:var(--code-ink);white-space:pre;overflow:auto;max-height:100%}
+.cb-code .pn{color:#7f93ad}.cb-code .tg{color:#6fd6ff}.cb-code .at{color:#ffcf7a}.cb-code .st{color:#a5e88a}
+.cb-code .c{color:#6b8099;font-style:italic}.cb-code .sel{color:#ffb3c8}.cb-code .cls{color:#ffd479}
+.cb-code .id{color:#9fe8ff}.cb-code .pc{color:#c8a2ff}.cb-code .prop{color:#8fd3ff}.cb-code .num{color:#f7c774}
+.cb-code .fn{color:#d0b0ff}.cb-code .imp{color:#ff8a8a}.cb-code .at-rules{color:#ff9f6b}
+.caption{margin-top:1cqw;font-size:1.08cqw;color:var(--muted);line-height:1.6}
+.caption b{color:var(--brand-dk)}
+
+/* 任务 */
+.task-goal{background:linear-gradient(180deg,#f4f8ff,#eef4ff);border:1px solid #dbe6fb;border-radius:.9cqw;padding:1.05cqw 1.25cqw;
+  font-size:1.22cqw;line-height:1.62}
+.tg-label{display:inline-block;font-weight:800;color:#fff;background:var(--brand);border-radius:.45cqw;
+  font-size:.98cqw;padding:.16cqw .6cqw;margin-right:.6cqw;vertical-align:.08cqw}
+.task-steps{list-style:none;counter-reset:ts;display:flex;flex-direction:column;gap:.75cqw}
+.task-steps li{counter-increment:ts;position:relative;padding-left:2.3cqw;font-size:1.14cqw;line-height:1.6}
+.task-steps li::before{content:counter(ts);position:absolute;left:0;top:.08cqw;width:1.55cqw;height:1.55cqw;border-radius:50%;
+  background:rgba(47,107,255,.12);color:var(--brand-dk);font-size:.92cqw;font-weight:800;display:grid;place-items:center}
+.task-code{background:var(--code-bg);border-radius:.9cqw;overflow:hidden;box-shadow:0 20px 44px -26px rgba(13,26,43,.7)}
+
+/* 演示 */
+.demo-right{display:flex;flex-direction:column;gap:1cqw;height:100%}
+.demo-frame{flex:1;width:100%;min-height:0;border:1px solid var(--line);border-radius:1cqw;background:#fff;
+  box-shadow:0 22px 46px -26px rgba(20,40,90,.6)}
+.demo-code{background:var(--code-bg);border-radius:.9cqw;overflow:hidden}
+.demo-code summary{cursor:pointer;color:#9fb6d4;font-size:1.02cqw;padding:.7cqw 1.1cqw;font-family:var(--mono);user-select:none}
+.demo-code .cb-code{padding:0 1.2cqw 1.1cqw;font-size:.96cqw}
+.hint{margin-top:1cqw;font-size:1.08cqw;color:var(--muted);background:rgba(255,138,61,.1);border-left:.3cqw solid var(--accent);
+  border-radius:.6cqw;padding:.8cqw 1.1cqw;line-height:1.6}
+.hint b{color:#c2601a}
+
+/* AI */
+.ai-card{background:linear-gradient(160deg,#171a3a,#2b2a5e 55%,#3a2a6a);border-radius:1.1cqw;padding:1.7cqw;color:#e8e6ff;
+  position:relative;overflow:hidden;box-shadow:0 24px 52px -26px rgba(40,30,90,.8)}
+.ai-card::after{content:"";position:absolute;right:-6cqw;top:-6cqw;width:14cqw;height:14cqw;border-radius:50%;
+  background:radial-gradient(circle,rgba(124,92,255,.6),transparent 65%);animation:float1 12s ease-in-out infinite}
+.ai-badge{display:inline-grid;place-items:center;width:2.6cqw;height:2.6cqw;border-radius:.7cqw;font-weight:900;font-size:1.1cqw;
+  background:linear-gradient(135deg,#7c5cff,#0fb5c9);color:#fff;margin-bottom:.9cqw;letter-spacing:.04em}
+.ai-card p{font-size:1.22cqw;line-height:1.72;position:relative;z-index:2}
+.ai-list li{border-color:rgba(124,92,255,.25);background:linear-gradient(180deg,#fbf9ff,#f5f2ff)}
+.ai-list .bl-dot{background:linear-gradient(135deg,#7c5cff,#0fb5c9)}
+
+/* 检测（可交互：点选 → 判分 → 显示解析） */
+.quiz-body{justify-content:flex-start;gap:1.1cqw}
+.quiz-top{display:flex;align-items:center;justify-content:space-between;gap:1.2cqw;flex:0 0 auto}
+.quiz-meta{font-size:1.02cqw;color:var(--muted)}
+.quiz-meta b{color:var(--brand);font-size:1.1cqw}
+.q-reveal{cursor:pointer;font-family:inherit;font-size:.98cqw;font-weight:700;color:var(--brand-dk);
+  background:#eef4ff;border:1px solid #d6e3fb;border-radius:.5cqw;padding:.4cqw .95cqw;transition:.18s}
+.q-reveal:hover{background:#e2ecff;border-color:var(--brand)}
+.quiz-acts{display:flex;align-items:center;gap:.6cqw;flex:0 0 auto}
+.q-reset-all{cursor:pointer;font-family:inherit;font-size:.98cqw;font-weight:700;color:var(--muted);
+  background:#fff;border:1px solid var(--line);border-radius:.5cqw;padding:.4cqw .9cqw;transition:.18s}
+.q-reset-all:hover{color:var(--accent);border-color:#ffd0a8;background:#fff8f2}
+.quiz{list-style:none;display:flex;flex-direction:column;gap:1cqw;overflow:auto;padding-right:.3cqw}
+.quiz.dense{gap:.55cqw}
+.quiz-body:has(.quiz.dense){gap:.7cqw}
+.quiz-item{background:var(--surface);border:1px solid var(--line);border-radius:.9cqw;padding:1cqw 1.2cqw;
+  transition:border-color .2s,box-shadow .2s}
+.quiz-item.ok{border-color:rgba(18,161,80,.45);box-shadow:0 10px 26px -20px rgba(18,161,80,.7)}
+.quiz-item.bad{border-color:rgba(214,83,79,.45);box-shadow:0 10px 26px -20px rgba(214,83,79,.6)}
+.quiz.dense .quiz-item{padding:.6cqw .95cqw}
+.quiz.dense .q{font-size:1.08cqw}
+.quiz.dense .opts{margin-top:.4cqw;gap:.45cqw}
+.quiz.dense .opt{font-size:.94cqw;padding:.22cqw .62cqw}
+.quiz.dense .q-foot{margin-top:.4cqw;min-height:1.15cqw}
+.quiz.dense .q-check{font-size:.88cqw;padding:.16cqw .6cqw}
+.quiz.dense .q-verdict{font-size:.9cqw}
+.quiz.dense .q-ans{margin-top:.4cqw;font-size:.92cqw;padding:.4cqw .7cqw}
+.q{display:flex;gap:.55cqw;align-items:baseline;font-size:1.22cqw;font-weight:700;line-height:1.5}
+.quiz.dense .q{font-size:1.12cqw}
+.q-no{font-family:var(--mono);font-size:.92cqw;font-weight:800;color:var(--brand);flex:0 0 auto}
+.q-tag{flex:0 0 auto;font-size:.8cqw;font-weight:700;color:#fff;background:var(--brand2);
+  border-radius:.32cqw;padding:.08cqw .42cqw;letter-spacing:.04em}
+.q-tag.multi{background:var(--violet)}
+.q-txt{flex:1;min-width:0}
+.opts{display:flex;flex-wrap:wrap;gap:.55cqw;margin-top:.62cqw}
+.opt{cursor:pointer;display:inline-flex;gap:.42cqw;align-items:center;font-family:inherit;text-align:left;
+  font-size:1.02cqw;line-height:1.45;color:#33456b;background:#f5f8ff;border:1px solid #e0e9fb;
+  border-radius:.55cqw;padding:.36cqw .8cqw;transition:background .16s,border-color .16s,box-shadow .16s}
+.quiz.dense .opt{font-size:.96cqw;padding:.28cqw .7cqw}
+.opt:hover{border-color:var(--brand);background:#eef4ff}
+.opt i{font-style:normal;font-family:var(--mono);font-weight:800;font-size:.88em;color:var(--brand)}
+.opt.sel{background:#e6efff;border-color:var(--brand);box-shadow:0 0 0 .16cqw rgba(47,107,255,.16)}
+.opt.right{background:rgba(18,161,80,.1);border-color:#12A150;color:#0b5f2f}
+.opt.right i{color:#0b5f2f}
+.q-foot{display:flex;align-items:center;gap:.8cqw;margin-top:.6cqw;min-height:1.5cqw}
+.q-check{cursor:pointer;font-family:inherit;font-size:.94cqw;font-weight:700;color:var(--brand);
+  background:#fff;border:1px solid #c9daff;border-radius:.45cqw;padding:.26cqw .75cqw;transition:.16s}
+.q-check:hover{background:#eef4ff}
+.q-reset{cursor:pointer;font-family:inherit;font-size:.94cqw;font-weight:700;color:var(--muted);
+  background:#fff;border:1px solid var(--line);border-radius:.45cqw;padding:.26cqw .7cqw;transition:.16s}
+.q-reset:hover{color:var(--accent);border-color:#ffd0a8;background:#fff8f2}
+.q-reset:disabled{opacity:.38;cursor:default}
+.q-reset:disabled:hover{color:var(--muted);border-color:var(--line);background:#fff}
+.quiz.dense .q-reset{font-size:.88cqw;padding:.16cqw .55cqw}
+.q-verdict{font-size:.96cqw;font-weight:700}
+.quiz-item.ok .q-verdict{color:var(--ok)}
+.quiz-item.bad .q-verdict{color:#d9534f}
+.q-ans{display:none;margin-top:.6cqw;font-size:.98cqw;line-height:1.6;color:#0f7a3d;
+  background:rgba(18,161,80,.08);border-radius:.5cqw;padding:.5cqw .8cqw}
+.quiz-item.revealed .q-ans{display:block;animation:rise .3s both}
+.q-ans b{color:#0b5f2f;margin-right:.45cqw}
+.ans-key{font-family:var(--mono);font-weight:800;margin-right:.6cqw}
+.ans-tip{color:var(--muted)}
+
+/* 目标 */
+.objs{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4cqw}
+.obj{border-radius:1.1cqw;padding:1.4cqw;border:1px solid var(--line);background:var(--surface)}
+.obj-h{font-size:1.3cqw;font-weight:800;margin-bottom:.85cqw;display:flex;align-items:center;gap:.55cqw}
+.obj-h::before{content:"";width:.55cqw;height:1.35cqw;border-radius:99px}
+.obj ul{list-style:none;display:flex;flex-direction:column;gap:.62cqw}
+.obj li{font-size:1.1cqw;line-height:1.58;color:var(--muted);padding-left:1.15cqw;position:relative}
+.obj li::before{content:"";position:absolute;left:0;top:.6cqw;width:.42cqw;height:.42cqw;border-radius:50%;background:#9db4d6}
+.obj-1 .obj-h::before{background:var(--brand)}.obj-2 .obj-h::before{background:var(--brand2)}.obj-3 .obj-h::before{background:var(--accent)}
+.obj-1 .obj-h{color:var(--brand-dk)}.obj-2 .obj-h{color:#0a7b87}.obj-3 .obj-h{color:#b8730f}
+
+/* 思政 */
+.s-ideo .s-body{justify-content:center}
+.ideo-wrap{display:flex;flex-direction:column;gap:1.3cqw}
+.ideo-quote{position:relative;background:linear-gradient(180deg,#fff8f0,#fffbf6);border:1px solid #ffe3c8;border-left:.42cqw solid var(--accent);
+  border-radius:.95cqw;padding:1.6cqw 1.8cqw 1.6cqw 2.2cqw;font-size:1.3cqw;line-height:1.85;color:#4a3a28}
+.ideo-quote strong{color:#a3510a}
+.ideo-topic{font-size:1.16cqw;color:var(--muted);background:rgba(47,107,255,.06);border-radius:.8cqw;padding:.9cqw 1.2cqw;line-height:1.6}
+.it-label{display:inline-block;font-weight:800;color:#fff;background:var(--brand);border-radius:.45cqw;font-size:.96cqw;padding:.16cqw .6cqw;margin-right:.6cqw}
+
+/* 大纲 */
+.outline{list-style:none;display:flex;flex-direction:column;gap:.95cqw;counter-reset:none}
+.outline li{display:flex;align-items:center;gap:1.2cqw;background:var(--surface);border:1px solid var(--line);border-radius:.9cqw;padding:1.05cqw 1.35cqw;
+  box-shadow:0 10px 26px -22px rgba(20,40,90,.55)}
+.oi{font-family:var(--mono);font-size:1.1cqw;font-weight:800;color:var(--brand);background:rgba(47,107,255,.1);border-radius:.5cqw;padding:.28cqw .7cqw}
+.ot{font-size:1.34cqw;font-weight:700}
+
+/* 参考 */
+.refs{list-style:none;display:flex;flex-direction:column;gap:.85cqw}
+.refs li{display:flex;align-items:baseline;gap:.9cqw;background:var(--surface);border:1px solid var(--line);border-radius:.8cqw;padding:.9cqw 1.15cqw}
+.ref-idx{font-family:var(--mono);font-size:1cqw;font-weight:800;color:var(--brand)}
+.ref-t{font-size:1.16cqw;font-weight:600}
+.ref-u{font-family:var(--mono);font-size:.92cqw;color:var(--muted);word-break:break-all}
+
+/* 结束 */
+.s-end{align-items:center;justify-content:center;text-align:center;background:linear-gradient(140deg,#12203b,#1d3a78 55%,#0e6f88);}
+.s-end .end-t{color:#fff}
+.end-mark{font-size:2.4cqw;color:#7fd7e4;margin-bottom:.6cqw}
+.end-t{font-size:3.4cqw;font-weight:900;letter-spacing:.02em}
+.end-s{margin-top:1.2cqw;font-size:1.35cqw;color:#a9c4e8}
+/* 结束页导航：下一讲 / 返回总目录 */
+.end-inner{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.9cqw;max-width:74%}
+.end-next{margin-top:2.6cqw;display:inline-flex;align-items:center;gap:1cqw;text-decoration:none;
+  background:rgba(255,255,255,.09);border:1px solid rgba(140,200,235,.42);border-radius:.9cqw;
+  padding:1cqw 1.5cqw;transition:.22s;backdrop-filter:blur(6px);max-width:100%}
+.end-next:hover{background:rgba(255,255,255,.16);border-color:#7fd7e4;transform:translateY(-2px);
+  box-shadow:0 18px 40px -26px rgba(0,0,0,.9)}
+.en-lab{flex:0 0 auto;font-size:.92cqw;font-weight:800;letter-spacing:.06em;color:#0c2036;
+  background:linear-gradient(135deg,#7fd7e4,#4fc3d9);border-radius:.4cqw;padding:.2cqw .62cqw}
+.en-t{color:#eaf4ff;font-size:1.18cqw;font-weight:700;line-height:1.5}
+.en-ar{color:#7fd7e4;font-size:1.3cqw;font-weight:800}
+.end-next.is-final{cursor:default;box-shadow:none}
+.end-next.is-final:hover{transform:none;background:rgba(255,255,255,.09);border-color:rgba(140,200,235,.42);box-shadow:none}
+.end-back{margin-top:.5cqw;display:inline-flex;align-items:center;gap:.35cqw;text-decoration:none;
+  font-size:1.02cqw;color:#9fbde0;border-bottom:1px dashed rgba(159,189,224,.45);padding-bottom:.12cqw;transition:.2s}
+.end-back:hover{color:#fff;border-bottom-color:#7fd7e4}
+
+/* 进度 & HUD */
+.topbar{position:absolute;left:0;top:0;height:.42cqw;width:100%;background:rgba(47,107,255,.1);z-index:6}
+.topbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brand),var(--brand2),var(--violet));
+  transition:width .45s cubic-bezier(.2,.7,.2,1)}
+.hud{position:absolute;right:2.2cqw;bottom:1.5cqw;z-index:6;display:flex;align-items:center;gap:1cqw;
+  font-size:1cqw;color:var(--muted);font-family:var(--mono)}
+.hud .btn{cursor:pointer;background:rgba(255,255,255,.82);border:1px solid var(--line);border-radius:.55cqw;padding:.32cqw .7cqw;
+  transition:.2s}
+.hud .btn:hover{border-color:var(--brand);color:var(--brand)}
+.hud .btn[data-on="0"]{color:#a8b6cc;background:rgba(255,255,255,.5);border-style:dashed}
+.hud .btn[data-on="0"]:hover{color:var(--accent);border-color:#ffd0a8;border-style:solid;background:#fff8f2}
+.hud .btn[data-on="1"]{color:#0a7b87;border-color:#bfe6ea;background:rgba(15,181,201,.09)}
+.hud .btn[data-on="1"]:hover{border-color:var(--brand2);background:rgba(15,181,201,.16)}
+.pageno b{color:var(--ink)}
+.legend{position:absolute;left:2.2cqw;bottom:1.5cqw;z-index:6;font-size:.96cqw;color:#9aabc4;font-family:var(--mono)}
+.flip-toast{position:absolute;left:50%;bottom:9%;z-index:9;transform:translate(-50%,10px);
+  background:rgba(16,29,50,.9);color:#fff;font-family:var(--mono);font-size:1.02cqw;letter-spacing:.02em;
+  padding:.62cqw 1.25cqw;border-radius:999px;opacity:0;pointer-events:none;white-space:nowrap;
+  transition:opacity .22s,transform .22s;box-shadow:0 18px 40px -22px rgba(0,0,0,.8)}
+.flip-toast.show{opacity:1;transform:translate(-50%,0)}
+/* 导航抽屉 */
+.drawer{position:absolute;inset:0;z-index:8;background:rgba(12,22,40,.55);backdrop-filter:blur(6px);display:none;padding:4cqw}
+.drawer.open{display:block}
+.drawer-panel{background:var(--surface);border-radius:1.2cqw;height:100%;padding:2cqw;overflow:auto;box-shadow:0 40px 80px -30px rgba(0,0,0,.5)}
+.drawer-h{font-size:1.5cqw;font-weight:800;margin-bottom:1.2cqw;display:flex;justify-content:space-between}
+.drawer-h span{cursor:pointer;color:var(--muted);font-weight:600;font-size:1.1cqw}
+.drawer ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:.55cqw}
+.drawer li{display:flex;gap:.7cqw;align-items:center;padding:.6cqw .8cqw;border-radius:.6cqw;cursor:pointer;border:1px solid transparent}
+.drawer li:hover{background:#f2f6ff;border-color:#dbe6fb}
+.drawer li.cur{background:#eaf1ff;border-color:#c9daff}
+.nv-idx{font-family:var(--mono);font-size:.92cqw;color:var(--brand);font-weight:800}
+.nv-t{font-size:1.06cqw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* ───────── 屏幕自适应 ─────────
+   1) 16:9 / 16:10 笔记本与投影：等比缩放（默认）
+   2) 4:3 老投影 / 上下更紧：压缩留白与圆角
+   3) 超宽屏：仍按高度定宽，不拉伸变形
+   4) 竖屏（手机、平板竖握）：改为纵向流式阅读，单列重排
+   5) 系统开启「减弱动效」时关闭所有动画
+*/
+@media (max-aspect-ratio: 4/3) and (orientation: landscape){
+  .wrap{padding:1.2vh}
+  .stage{border-radius:14px}
+  .slide{padding:3.4cqw 4.2cqw 3.2cqw;gap:1.5cqw}
+  .s-title{font-size:2.62cqw}
+  .blist{gap:.85cqw}
+  .blist li{font-size:1.32cqw;padding:.9cqw 1.15cqw}
+  .legend{display:none}
+}
+@media (min-aspect-ratio: 21/9){
+  .stage{max-width:calc(100vh * 16 / 9);max-height:calc(100vw * 9 / 16)}
+}
+@media (prefers-reduced-motion: reduce){
+  .an{opacity:1!important;animation:none!important}
+  .blob,.orb,.codewin{animation:none!important}
+  .slide{transition:none}
+}
+/* —— 竖屏：纵向流式阅读 —— */
+@media (orientation: portrait){
+  html,body{height:auto;overflow-x:hidden;overflow-y:auto}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{overflow:visible;background:var(--bg)}
+  .wrap{display:block;height:auto;padding:0}
+  .stage{width:100%;height:auto;max-width:none;max-height:none;aspect-ratio:auto;border-radius:0;
+    overflow:visible;box-shadow:none;container-type:inline-size;background:transparent}
+  .bgfx{display:none}
+  .slide{position:relative;inset:auto;opacity:1!important;visibility:visible!important;transform:none!important;
+    padding:8vw 6vw 9vw;gap:5vw;min-height:auto;background:var(--bg2);border-bottom:1px solid var(--line)}
+  .slide.prev{transform:none!important}
+  .an{opacity:1!important;animation:none!important;transform:none!important}
+  .s-head{flex-direction:column;gap:0}
+  .kicker{font-size:2.6vw;padding:1vw 2.6vw;margin-bottom:2.2vw;letter-spacing:.1em}
+  .s-title{font-size:6.4vw;line-height:1.3}
+  .s-sub{margin-top:2vw;font-size:3.4vw}
+  .s-body{gap:4vw;justify-content:flex-start}
+  .s-body.two{flex-direction:column;gap:4.4vw}
+  .col-l,.col-r{gap:3.4vw}
+  /* 封面 */
+  .s-cover{flex-direction:column;align-items:flex-start;gap:5vw;padding:12vw 6vw 10vw}
+  .cover-art{display:none}
+  .brandrow{margin-bottom:4vw;gap:2vw}
+  .brandmark{font-size:4.4vw}.brandsub{font-size:3vw}
+  .cover-title{font-size:9.6vw;line-height:1.22}
+  .cover-sub{font-size:3.8vw;max-width:none;margin-top:2.6vw}
+  .pills{gap:2vw;margin-top:4vw}
+  .pill{font-size:2.8vw;padding:1.2vw 2.8vw}
+  .cover-meta{font-size:2.9vw;gap:2vw;margin-top:4vw}
+  .cover-meta b{font-size:3.4vw}
+  /* 章节页 */
+  .sec-num{font-size:17vw}
+  .sec-title{font-size:7.2vw;margin-top:3vw}
+  .sec-sub{font-size:3.6vw;max-width:none;margin-top:3vw}
+  .is-active .sec-line{animation:none;width:26vw}
+  .sec-line{margin:4vw 0}
+  /* 列表 / 卡片 */
+  .blist{gap:2.6vw}
+  .blist li{font-size:3.7vw;padding:2.8vw 3.4vw;border-radius:2.4vw;gap:2.4vw;line-height:1.62}
+  .blist.small li{font-size:3.4vw;padding:2.4vw 3vw}
+  .blist.dense li{font-size:3.3vw;padding:2.2vw 3vw}
+  .bl-dot{width:1.8vw;height:1.8vw;margin-top:1.8vw;box-shadow:0 0 0 .8vw rgba(47,107,255,.12)}
+  .outline{gap:2.4vw}
+  .outline li{padding:2.8vw 3.4vw;border-radius:2.2vw;gap:3vw}
+  .oi{font-size:2.8vw;padding:.8vw 2vw}
+  .ot{font-size:3.9vw}
+  .grid{gap:3vw}
+  .grid.cols-2,.grid.cols-3,.grid.cols-4{grid-template-columns:1fr}
+  .card{padding:4.2vw;border-radius:2.6vw}
+  .card-t{font-size:4.1vw;margin-bottom:1.6vw}
+  .card-d{font-size:3.3vw}
+  .card-ico{font-size:5.6vw;margin-bottom:1.6vw}
+  .card::before{width:.8vw}
+  /* 表格 */
+  .tbl-wrap{overflow-x:auto;border-radius:2.4vw;-webkit-overflow-scrolling:touch}
+  .tbl{font-size:3.1vw;min-width:110vw}
+  .tbl th{font-size:3vw;padding:2.4vw 2.8vw;white-space:nowrap}
+  .tbl td{padding:2.2vw 2.8vw}
+  /* 对比 */
+  .cmp-wrap{grid-template-columns:1fr;gap:3.4vw}
+  .cmp{padding:3.6vw;border-radius:2.4vw}
+  .cmp-h{font-size:3.8vw;margin-bottom:2.4vw}
+  .cmp ul{gap:2vw}
+  .cmp li{font-size:3.2vw;padding-left:3.6vw}
+  .cmp li::before{width:1.4vw;height:1.4vw;top:1.7vw}
+  /* 步骤 / 流程 */
+  .steps{gap:2.6vw}
+  .step{padding:3vw 3.4vw;border-radius:2.2vw;gap:3vw}
+  .step-n{width:7.4vw;height:7.4vw;font-size:3.2vw}
+  .step-t{font-size:3.7vw}
+  .step-d{font-size:3.2vw;margin-top:.8vw}
+  .flow{flex-direction:column;gap:1.6vw}
+  .fl{padding:3.6vw;border-radius:2.4vw}
+  .fl-ico{font-size:6.4vw}
+  .fl-t{font-size:3.9vw}
+  .fl-d{font-size:3.1vw}
+  .fl-arrow{width:100%;height:6vw;transform:rotate(90deg)}
+  .flow-note{font-size:3.1vw;padding:2.4vw 3vw;border-radius:2vw;margin-top:2.6vw}
+  /* 代码 */
+  .codebox,.task-code{border-radius:2.4vw}
+  .cb-bar{padding:2.2vw 3vw;gap:2.4vw}
+  .cb-lang,.cb-file{font-size:2.7vw}
+  .cb-code{font-size:3.1vw;line-height:1.62;padding:3vw 3.4vw}
+  .caption{font-size:3vw;margin-top:2.4vw}
+  .demo-code summary{font-size:2.9vw;padding:2.2vw 3vw}
+  .demo-code .cb-code{font-size:2.9vw}
+  /* 任务 / 演示 */
+  .task-goal{font-size:3.4vw;padding:3.2vw;border-radius:2.2vw}
+  .tg-label{font-size:2.6vw;padding:.5vw 1.8vw;margin-right:1.6vw;border-radius:1.2vw}
+  .task-steps{gap:2.4vw}
+  .task-steps li{font-size:3.3vw;padding-left:6.4vw}
+  .task-steps li::before{width:4.6vw;height:4.6vw;font-size:2.8vw}
+  .demo-right{height:auto;gap:2.6vw}
+  .demo-frame{height:66vw;min-height:190px;border-radius:2.4vw}
+  .hint{font-size:3.1vw;padding:2.6vw 3vw;border-radius:2vw;margin-top:2.6vw}
+  /* AI */
+  .ai-card{padding:4.4vw;border-radius:2.6vw}
+  .ai-card p{font-size:3.5vw}
+  .ai-badge{width:8.4vw;height:8.4vw;font-size:3.2vw;border-radius:2vw;margin-bottom:2.4vw}
+  /* 检测（!important：压过横屏 dense 的 cqw 规则，否则竖屏字号塌缩） */
+  .quiz-body{gap:3.4vw}
+  .quiz-top{flex-direction:column;align-items:flex-start;gap:2.4vw}
+  .quiz-meta{font-size:3vw}
+  .quiz-meta b{font-size:3.4vw}
+  .quiz-acts{gap:2vw}
+  .q-reveal,.q-reset-all{font-size:3vw;padding:1.6vw 3.4vw;border-radius:2vw}
+  .quiz{gap:3vw;overflow:visible}
+  .quiz.dense{gap:2.6vw}
+  .quiz-item,.quiz.dense .quiz-item{padding:3.4vw 3.6vw;border-radius:2.4vw}
+  .quiz.dense .q{font-size:3.6vw;gap:1.6vw;line-height:1.55}
+  .q-no{font-size:2.9vw}
+  .q-tag{font-size:2.4vw;padding:.3vw 1.4vw;border-radius:1.2vw}
+  .opts,.quiz.dense .opts{gap:1.8vw;margin-top:2.2vw}
+  .opt,.quiz.dense .opt{font-size:3.2vw;padding:1.4vw 2.8vw;border-radius:2vw;gap:1.4vw}
+  .q-foot,.quiz.dense .q-foot{margin-top:2vw;gap:2.4vw;min-height:0}
+  .q-check,.quiz.dense .q-check{font-size:2.9vw;padding:1.2vw 2.8vw;border-radius:1.6vw}
+  .q-reset,.quiz.dense .q-reset{font-size:2.9vw;padding:1.2vw 2.6vw;border-radius:1.6vw}
+  .q-verdict,.quiz.dense .q-verdict{font-size:2.9vw}
+  .q-ans,.quiz.dense .q-ans{font-size:3vw;padding:2.2vw 3vw;border-radius:1.8vw;margin-top:2vw}
+  /* 目标 / 思政 */
+  .objs{grid-template-columns:1fr;gap:3vw}
+  .obj{padding:4vw;border-radius:2.4vw}
+  .obj-h{font-size:3.9vw;margin-bottom:2.4vw}
+  .obj-h::before{width:1.4vw;height:4vw}
+  .obj ul{gap:2vw}
+  .obj li{font-size:3.2vw;padding-left:3.4vw}
+  .obj li::before{width:1.2vw;height:1.2vw;top:1.6vw}
+  .ideo-wrap{gap:3.4vw}
+  .ideo-quote{font-size:3.6vw;padding:4vw 4.4vw;border-radius:2.4vw;line-height:1.8}
+  .ideo-topic{font-size:3.2vw;padding:2.8vw 3.2vw;border-radius:2.2vw}
+  .it-label{font-size:2.6vw;padding:.5vw 1.6vw;border-radius:1.2vw;margin-right:1.4vw}
+  /* 参考 / 结束 */
+  .refs{gap:2.2vw}
+  .refs li{padding:2.8vw 3.2vw;border-radius:2vw;gap:2.4vw}
+  .ref-idx{font-size:2.8vw}
+  .ref-t{font-size:3.3vw}
+  .ref-u{font-size:2.7vw}
+  .s-end{align-items:center;justify-content:center;min-height:60vh}
+  .end-t{font-size:8.4vw}
+  .end-s{font-size:3.6vw;margin-top:3vw}
+  .end-mark{font-size:6vw}
+  .end-inner{max-width:none;width:100%;gap:2vw}
+  .end-next{margin-top:5vw;gap:2.2vw;padding:3vw 3.6vw;border-radius:2.4vw;flex-wrap:wrap;justify-content:center}
+  .en-lab{font-size:2.6vw;padding:.8vw 2vw;border-radius:1.2vw}
+  .en-t{font-size:3.4vw}
+  .en-ar{font-size:3.6vw}
+  .end-back{font-size:3vw;margin-top:2.6vw}
+  /* HUD / 目录：固定悬浮 */
+  .topbar{position:fixed;height:1.2vw;z-index:20}
+  .hud{position:fixed;right:3vw;bottom:calc(3vw + env(safe-area-inset-bottom));z-index:20;
+    background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:999px;
+    padding:2.2vw 3.4vw;gap:3vw;font-size:3vw;box-shadow:0 10px 30px -12px rgba(16,34,74,.35)}
+  .hud .btn{font-size:2.9vw;padding:1vw 2.4vw;border-radius:1.6vw}
+  .flip-toast{position:fixed;bottom:calc(16vw + env(safe-area-inset-bottom));z-index:21;
+    font-size:3vw;padding:2.2vw 4vw;max-width:84vw;white-space:normal;text-align:center;line-height:1.5}
+  .legend{display:none}
+  .drawer{position:fixed;padding:4vw}
+  .drawer-panel{padding:5vw;border-radius:3vw}
+  .drawer-h{font-size:4.2vw;margin-bottom:3vw}
+  .drawer-h span{font-size:3.2vw}
+  .drawer ul{grid-template-columns:1fr;gap:1.6vw}
+  .drawer li{padding:2.4vw 3vw;border-radius:2vw;gap:2.4vw}
+  .nv-idx{font-size:2.8vw}
+  .nv-t{font-size:3.2vw;white-space:normal}
+}
+/* 打印 */
+@media print{
+  body{overflow:visible}
+  .wrap{padding:0;display:block}
+  .stage{width:100%;max-width:none;height:auto;aspect-ratio:auto;border-radius:0;box-shadow:none}
+  .slide{position:relative;opacity:1!important;visibility:visible!important;transform:none!important;
+    page-break-after:always;height:100vh;width:100%}
+  .an{opacity:1!important;animation:none!important}
+  .topbar,.hud,.legend,.drawer{display:none!important}
+}
+
+/* —— 总目录页 —— */
+body{overflow:auto;display:block}
+.page{max-width:1180px;margin:0 auto;padding:34px 26px 70px}
+.hero{position:relative;border-radius:26px;padding:38px 40px;overflow:hidden;
+  background:linear-gradient(120deg,#0f1e3d,#1d3a78 55%,#0e6f88);color:#fff;
+  box-shadow:0 34px 70px -34px rgba(16,34,74,.65)}
+.hero::after{content:"";position:absolute;right:-90px;top:-90px;width:320px;height:320px;border-radius:50%;
+  background:radial-gradient(circle,rgba(124,92,255,.55),transparent 65%)}
+.hero h1{font-size:38px;font-weight:900;letter-spacing:-.01em}
+.hero .sub{margin-top:10px;font-size:15px;color:#a9c4e8;line-height:1.8;max-width:760px}
+.hero .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.hero .tags span{font-size:12.5px;font-weight:700;color:#d6ecff;background:rgba(255,255,255,.1);
+  border:1px solid rgba(140,200,235,.35);border-radius:999px;padding:5px 12px}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:26px 0 8px}
+.chip{cursor:pointer;font-family:inherit;font-size:13px;font-weight:700;color:#33456b;background:#fff;
+  border:1px solid #e0e9fb;border-radius:999px;padding:8px 16px;transition:.18s}
+.chip:hover{border-color:#2f6bff;color:#1d46b8}
+.chip.on{background:linear-gradient(135deg,#2f6bff,#0fb5c9);color:#fff;border-color:transparent;
+  box-shadow:0 12px 26px -16px rgba(47,107,255,.8)}
+.search{flex:1;min-width:200px;font-family:inherit;font-size:13.5px;color:#0e1b2e;background:#fff;
+  border:1px solid #e0e9fb;border-radius:999px;padding:9px 16px;outline:none}
+.search:focus{border-color:#2f6bff;box-shadow:0 0 0 3px rgba(47,107,255,.12)}
+.resume{margin-left:auto;font-size:12.5px;color:#5a6c85}
+.resume a{color:#1d46b8;font-weight:700;text-decoration:none;border-bottom:1px dashed #9db9ff}
+.stage-head{display:flex;align-items:baseline;gap:12px;margin:40px 0 0;padding:13px 20px;border-radius:15px;
+  background:linear-gradient(135deg,#edf4ff,#f6faff);border:1px solid #dde9fb}
+.stage-head b{font-size:15.5px;font-weight:900;color:#1d46b8;letter-spacing:.02em}
+.stage-head span{font-size:12.5px;color:#5a6c85}
+.lv-head{display:flex;align-items:baseline;gap:12px;margin:34px 0 14px}
+.lv-head h2{font-size:21px;font-weight:900}
+.lv-head .d{font-size:12.5px;color:#5a6c85}
+.lv-pill{font-size:12px;font-weight:800;border-radius:999px;padding:4px 11px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.uc{display:block;text-decoration:none;color:inherit;background:#fff;border:1px solid #e1e8f4;border-radius:16px;
+  padding:20px 20px 18px;position:relative;overflow:hidden;transition:.22s;
+  box-shadow:0 14px 32px -24px rgba(20,40,90,.55)}
+.uc::before{content:"";position:absolute;left:0;top:0;width:4px;height:100%;background:linear-gradient(180deg,#2f6bff,#0fb5c9)}
+.uc:hover{transform:translateY(-4px);border-color:rgba(47,107,255,.4);box-shadow:0 24px 44px -24px rgba(47,107,255,.55)}
+.uc .id{font-family:ui-monospace,Menlo,monospace;font-size:11.5px;font-weight:800;color:#2f6bff;letter-spacing:.08em}
+.uc .t{font-size:17px;font-weight:800;margin-top:6px;line-height:1.45}
+.uc .s{font-size:12.5px;color:#5a6c85;line-height:1.65;margin-top:8px;min-height:42px}
+.uc .m{display:flex;gap:10px;align-items:center;margin-top:12px;font-size:11.5px;color:#8a99b1;
+  font-family:ui-monospace,Menlo,monospace}
+.uc .m b{color:#0e1b2e}
+.foot{margin-top:44px;font-size:12px;color:#8a99b1;line-height:1.9;text-align:center}
+@media (max-width:640px){
+  .page{padding:18px 14px 50px}.hero{padding:26px 22px;border-radius:20px}.hero h1{font-size:27px}
+  .hero .sub{font-size:13px}.cards{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="hero">
+    <h1>Python 编程 · GESP 一至八级课件</h1>
+    <p class="sub">40 个 40 分钟教学单元，逐条对齐 CCF GESP Python 认证标准一至八级考纲。每讲含：学习目标 → 知识讲解 → 代码执行追踪 → 动手任务 → 随堂检测 → 小结作业 → 权威出处。</p>
+    <div class="tags"><span>单选 15×2=30 分</span><span>判断 10×2=20 分</span><span>编程 2×25=50 分</span><span>60 分通过 · 90 分可跳级</span><span>一至四级 120 分钟 · 五至八级 180 分钟</span></div>
+    <div class="tags" style="margin-top:10px"><span>← → 翻页</span><span>C 点击翻页开关</span><span>O 目录</span><span>F 全屏</span><span>P 打印</span></div>
+  </div>
+  <div class="bar">
+    <button type="button" class="chip on" data-f="0">全部 40 讲</button>
+    <button type="button" class="chip" data-f="1">一级</button><button type="button" class="chip" data-f="2">二级</button><button type="button" class="chip" data-f="3">三级</button><button type="button" class="chip" data-f="4">四级</button><button type="button" class="chip" data-f="5">五级</button><button type="button" class="chip" data-f="6">六级</button><button type="button" class="chip" data-f="7">七级</button><button type="button" class="chip" data-f="8">八级</button>
+    <input class="search" id="q" placeholder="搜索知识点，如：排序、gcd、二分、DFS、背包、最短路…">
+    <span class="resume" id="resume"></span>
+  </div>
+  <div class="stage-head"><b>基础奠基</b><span>一至四级 · 从语法到模块化，打牢编程基本功</span></div><div class="lv-head" data-lv="1">
+      <span class="lv-pill" style="color:#12A150;background:rgba(18,161,80,.10);border:1px solid rgba(18,161,80,.30)">Python 1 级</span>
+      <h2>一级 · 5 讲</h2>
+      <span class="d">计算机基础与编程环境 · 变量与数据类型 · 三大结构 · 输入输出 · Turtle 绘图</span>
+    </div>
+    <div class="cards" data-lv="1"><a class="uc" data-lv="1" data-text="%E8%B5%B0%E8%BF%9B%20Python%EF%BC%9A%E7%8E%AF%E5%A2%83%E3%80%81%E7%AC%AC%E4%B8%80%E4%B8%AA%E7%A8%8B%E5%BA%8F%E4%B8%8E%E4%BB%A3%E7%A0%81%E8%A7%84%E8%8C%83%E5%85%88%E8%AE%A9%E7%A8%8B%E5%BA%8F%E5%BC%80%E5%8F%A3%E8%AF%B4%E4%B8%80%E5%8F%A5%E8%AF%9D%EF%BC%8C%E5%86%8D%E6%8A%8A%E8%AE%A1%E7%AE%97%E6%9C%BA%E3%80%81%E8%A7%A3%E9%87%8A%E5%99%A8%E3%80%81%E7%BC%A9%E8%BF%9B%E8%BF%99%E4%BA%9B%E3%80%8C%E5%9C%B0%E5%9F%BA%E3%80%8D%E8%AE%B2%E9%80%8F" href="decks/一级-基础语法/U01%20%E8%B5%B0%E8%BF%9B%20Python%EF%BC%9A%E7%8E%AF%E5%A2%83%E3%80%81%E7%AC%AC%E4%B8%80%E4%B8%AA%E7%A8%8B%E5%BA%8F%E4%B8%8E%E4%BB%A3%E7%A0%81%E8%A7%84%E8%8C%83.html">
+        <div class="id">U01 · Python 1 级</div>
+        <div class="t">走进 Python：环境、第一个程序与代码规范</div>
+        <div class="s">先让程序开口说一句话，再把计算机、解释器、缩进这些「地基」讲透</div>
+        <div class="m"><span><b>29</b> 页</span><span>·</span><span><b>40</b> 分钟</span><span>·</span><span><b>5</b> 道随堂题</span></div>
+      </a><a class="uc" data-lv="1" data-text="%E5%8F%98%E9%87%8F%E3%80%81%E6%95%B0%E6%8D%AE%E7%B1%BB%E5%9E%8B%E4%B8%8E%E8%BF%90%E7%AE%97%E8%AE%A9%E7%A8%8B%E5%BA%8F%E8%AE%B0%E4%BD%8F%E4%B8%80%E4%B8%AA%E5%80%BC%EF%BC%8C%E5%86%8D%E5%AD%A6%E4%BC%9A%E7%AE%97%E6%95%B0%E5%92%8C%E7%B1%BB%E5%9E%8B%E8%BD%AC%E6%8D%A2" href="decks/一级-基础语法/U02%20%E5%8F%98%E9%87%8F%E3%80%81%E6%95%B0%E6%8D%AE%E7%B1%BB%E5%9E%8B%E4%B8%8E%E8%BF%90%E7%AE%97.html">
+        <div class="id">U02 · Python 1 级</div>
+        <div class="t">变量、数据类型与运算</div>
+        <div class="s">让程序记住一个值，再学会算数和类型转换</div>
+        <div class="m"><span><b>24</b> 页</span><span>·</span><span><b>40</b> 分钟</span><span>·</span><span><b>5</b> 道随堂题</span></div>
+      </a><a class="uc" data-lv="1" data-text="%E5%AD%97%E7%AC%A6%E4%B8%B2%E4%B8%8E%E6%A0%BC%E5%BC%8F%E5%8C%96%E8%BE%93%E5%87%BA%E5%AD%A6%E4%BC%9A%E6%8B%86%E5%BC%80%E6%96%87%E5%AD%97%E3%80%81%E5%A4%84%E7%90%86%E6%96%87%E5%AD%97%EF%BC%8C%E5%86%8D%E6%8A%8A%E7%BB%93%E6%9E%9C%E6%8E%92%E5%BE%97%E6%BC%82%E6%BC%82%E4%BA%AE%E4%BA%AE" href="decks/一级-基础语法/U03%20%E5%AD%97%E7%AC%A6%E4%B8%B2%E4%B8%8E%E6%A0%BC%E5%BC%8F%E5%8C%96%E8%BE%93%E5%87%BA.html">
+        <div class="id">U03 · Python 1 级</div>
+        <div class="t">字符串与格式化输出</div>
+        <div class="s">学会拆开文字、处理文字，再把结果排得漂漂亮亮</div>
+        <div class="m"><span><b>24</b> 页</span><span>·</span><span><b>40</b> 分钟</span><span>·</span><span><b>5</b> 道随堂题</span></div>
+      </a><a class="uc" data-lv="1" data-text="%E5%88%86%E6%94%AF%E7%BB%93%E6%9E%84%EF%BC%9A%E8%AE%A9%E7%A8%8B%E5%BA%8F%E5%81%9A%E9%80%89%E6%8B%A9%E7%94%A8%20if%E3%80%81elif%E3%80%81else%20%E6%8A%8A%E3%80%8C%E5%A6%82%E6%9E%9C%E2%80%A6%E2%80%A6%E5%B0%B1%E2%80%A6%E2%80%A6%E3%80%8D%E5%86%99%E8%BF%9B%E7%A8%8B%E5%BA%8F" href="decks/一级-基础语法/U04%20%E5%88%86%E6%94%AF%E7%BB%93%E6%9E%84%EF%BC%9A%E8%AE%A9%E7%A8%8B%E5%BA%8F%E5%81%9A%E9%80%89%E6%8B%A9.html">
+        <div class="id">U04 · Python 1 级</div>
+        <div class="t">分支结构：让程序做选择</div>
+        <div class="s">用 if、elif、else 把「如果……就……」写进程序</div>
+        <div class="m"><span><b>24</b> 页</span><span>·</span><span><b>40</b> 分钟</span><span>·</span><span><b>5</b> 道随堂题</span></div>
+      </a><a class="uc" data-lv="1" data-text="%E5%BE%AA%E7%8E%AF%E7%BB%93%E6%9E%84%E4%B8%8E%20turtle%20%E7%BB%98%E5%9B%BE%E8%AE%A9%E7%A8%8B%E5%BA%8F%E9%87%8D%E5%A4%8D%E5%B9%B2%E6%B4%BB%EF%BC%8C%E5%86%8D%E7%94%A8%E5%BE%AA%E7%8E%AF%E6%8C%87%E6%8C%A5%E5%B0%8F%E6%B5%B7%E9%BE%9F%E7%94%BB%E5%9B%BE%E5%BD%A2" href="decks/一级-基础语法/U05%20%E5%BE%AA%E7%8E%AF%E7%BB%93%E6%9E%84%E4%B8%8E%20turtle%20%E7%BB%98%E5%9B%BE.html">
+        <div class="id">U05 · Python 1 级</div>
+        <div class="t">循环结构与 turtle 绘图</div>
+        <div class="s">让程序重复干活，再用循环指挥小海龟画图形</div>
+        <div class="m"><span><b>27</b> 页</span><span>·</span><span><b>40</b> 分钟</span><span>·</span><span><b>5</b> 道随堂题</span></div>
+      </a></div><div class="lv-head" data-lv="2">
+      <span class="lv-pill" style="color:#C2601A;background:rgba(255,138,61,.12);border:1px solid rgba(255,138,61,.34)">Python 2 级</span>
+      <h2>二级 · 5 讲</h2>
+      <span class="d">存储与网络 · 流程图 · ASCII 与类型转换 · 多层分支循环 · 数学函数与随机数</span>
+    </div>
+    <div class="cards" data-lv="2"><a class="uc" data-lv="2" data-text="%E8%AE%A1%E7%AE%97%E6%9C%BA%E5%B8%B8%E8%AF%86%E4%B8%8E%E6%B5%81%E7%A8%8B%E5%9B%BE%EF%BC%9A%E7%9C%8B%E6%87%82%E5%AD%98%E5%82%A8%E3%80%81%E7%BD%91%E7%BB%9C%E4%B8%8E%E7%A8%8B%E5%BA%8F%E8%AF%AD%E8%A8%80%E5%8F%AA%E8%80%83%E5%B8%B8%E8%AF%86%E8%AF%86%E5%88%AB%EF%BC%9A%E5%AD%98%E5%82%A8%E5%99%A8%E3%80%81%E7%BD%91%E7%BB%9C%E3%80%81%E8%AF%AD%E8%A8%80%E5%88%86%E7%B1%BB%E5%92%8C%E6%B5%81%E7%A8%8B%E5%9B%BE%E7%AC%A6%E5%8F%B7%EF%BC%8C%E4%B8%80%E6%AC%A1%E8%AE%B2%E6%B8%85%E4%B8%8D%E8%AE%B2%E6%B7%B1" href="decks/二级-结构与常识/U06%20%E8%AE%A1%E7%AE%97%E6%9C%BA%E5%B8%B8%E8%AF%86%E4%B8%8E%E6%B5%81%E7%A8%8B%E5%9B%BE%EF%BC%9A%E7%9C%8B%E6%87%82%E5%AD%98%E5%82%A8%E3%80%81%E7%BD%91%E7%BB%9C%E4%B8%8E%E7%A8%8B%E5%BA%8F%E8%AF%AD%E8%A8%80.html">
+        <div class="id">U06 · Python 2 级</div>
+        <div class="t">计算机常识与流程图：看懂存储、网络与程序语言</div>
+        <div class="s">只考常识识别：存储器、网络、语言分类和流程图符号，一次讲清不讲深</div>
+        <div class="m"><span><b>24</b> 页</span><span>·</span><span><b>40</b> 分钟</span><span>·</span><span><b>5</b> 道随堂题</span></div>
+      </a><a class="uc" data-lv="2" data-text="ASCII%20%E4%B8%8E%E7%B1%BB%E5%9E%8B%E8%BD%AC%E6%8D%A2%EF%BC%9A%E5%AD%97%E7%AC%A6%E8%83%8C%E5%90%8E%E7%9A%84%E6%95%B0%E5%AD%97%E8%AE%B0%E7%89%A2%2048/65/97%20%E4%B8%89%E4%B8%AA%E9%97%A8%E7%89%8C%E5%8F%B7%EF%BC%8C%E5%86%8D%E6%8A%8A%E5%AD%97%E7%AC%A6%E5%92%8C%E6%95%B0%E5%AD%97%E6%9D%A5%E5%9B%9E%E5%88%87" href="decks/二级-结构与常识/U07%20ASCII%20%E4%B8%8E%E7%B1%BB%E5%9E%8B%E8%BD%AC%E6%8D%A2%EF%BC%9A%E5%AD%97%E7%AC%A6%E8%83%8C%E5%90%8E%E7%9A%84%E6%95%B0%E5%AD%97.html">
+        <div class="id">U07 · Python 2 级</div>
+        <div class="t">ASCII 与类型转换：字符背后的数字</div>
+        <div class="s">记牢 48/65/97 三个门牌号，再把字符和数字来回切</div>
+        <div class="m"><span><b>24</b> 页</span><span>·</span><span><b>40</b> 分钟</span><span>·</span><span><b>5</b> 道随堂题</span></div>
+      </a><a class="uc" data-lv="2" data-text="%E5%A4%9A%E5%B1%82%E5%88%86%E6%94%AF%E4%B8%8E%E7%BB%BC%E5%90%88%E5%88%A4%E6%96%AD%EF%BC%9A%E6%8A%8A%E7%9C%9F%E5%AE%9E%E9%97%AE%E9%A2%98%E6%8B%86%E6%88%90%E5%88%86%E6%AE%B5elif%20%E5%85%88%E4%B8%A5%E5%90%8E%E6%9D%BE%EF%BC%8C%E8%BE%B9%E7%95%8C%E9%80%90%E4%B8%AA%E6%B5%8B%EF%BC%8C%E9%97%B0%E5%B9%B4%E3%80%81%E6%97%A5%E6%9C%9F%E3%80%81%E8%AE%A1%E8%B4%B9%E4%B8%80%E6%AC%A1%E8%AE%B2%E9%80%8F" href="decks/二级-结构与常识/U08%20%E5%A4%9A%E5%B1%82%E5%88%86%E6%94%AF%E4%B8%8E%E7%BB%BC%E5%90%88%E5%88%A4%E6%96%AD%EF%BC%9A%E6%8A%8A%E7%9C%9F%E5%AE%9E%E9%97%AE%E9%A2%98%E6%8B%86%E6%88%90%E5%88%86%E6%AE%B5.html">
+        <div class="id">U08 · Python 2 级</div>
+        <div class="t">多层分支与综合判断：把真实问题拆成分段</div>
+        <div class="s">elif 先严后松，边界逐个测，闰年、日期、计费一次讲透</div>
+        <div class="m"><span><b>24</b> 页</span><span>·</span><span><b>40</b> 分钟</span><span>·</span><span><b>5</b> 道随堂题</span></div>
+      </a><a class="uc" data-lv="2" data-text="%E5%A4%9A%E5%B1%82%E5%BE%AA%E7%8E%AF%E4%B8%8E%E5%9B%BE%E5%BD%A2%E6%89%93%E5%8D%B0%EF%BC%9A%E4%B8%A4%E5%B1%82%20for%20%E7%94%BB%E5%87%BA%E6%95%85%E4%BA%8B%E5%A4%96%E5%B1%82%E7%AE%A1%E8%A1%8C%E3%80%81%E5%86%85%E5%B1%82%E7%AE%A1%E5%88%97%EF%BC%8C%E4%B8%89%E8%A7%92%E5%BD%A2%E3%80%81%E8%8F%B1%E5%BD%A2%E3%80%81%E4%B9%98%E6%B3%95%E8%A1%A8%E4%B8%80%E6%AC%A1%E6%8B%BF%E4%B8%8B" href="decks/二级-结构与常识/U09%20%E5%A4%9A%E5%B1%82%E5%BE%AA%E7%8E%AF%E4%B8%8E%E5%9B%BE%E5%BD%A2%E6%89%93%E5%8D%B0%EF%BC%9A%E4%B8%A4%E5%B1%82%20for%20%E7%94%BB%E5%87%BA%E6%95%85%E4%BA%8B.html">
+        <div class="id">U09 · Python 2 级</div>
+        <div class="t">多层循环与图形打印：两层 for 画出故事</div>
+        <div class="s">外层管行、内层管列，三角形、菱形、乘法表一次拿下</div>
+        <div class="m"><span><b>27</b> 页</span><span>·</span><span><b>40</b> 分钟</span><span>·</span><span><b>5</b> 道随堂题</span></div>
+      </a><a class="uc" data-lv="2" data-text="%E6%95%B0%E5%AD%A6%E5%87%BD%E6%95%B0%E4%B8%8E%E9%9A%8F%E6%9C%BA%E6%95%B0%EF%BC%9A%E8%AE%A9%E7%A8%8B%E5%BA%8F%E4%BC%9A%E7%AE%97%E8%B4%A6%E3%80%81%E4%BC%9A%E6%8A%BD%E5%A5%96round%20%E7%9A%84%E9%93%B6%E8%A1%8C%E5%AE%B6%E8%88%8D%E5%85%A5%E8%AE%B2%E6%B8%85%E6%A5%9A%EF%BC%8Crandint%20%E7%9A%84%E4%B8%A4%E7%AB%AF%E9%83%BD%E5%8C%85%E5%90%AB%E8%AE%B0%E7%89%A2%E5%9B%BA" href="decks/二级-结构与常识/U10%20%E6%95%B0%E5%AD%A6%E5%87%BD%E6%95%B0%E4%B8%8E%E9%9A%8F%E6%9C%BA%E6%95%B0%EF%BC%9A%E8%AE%A9%E7%A8%8B%E5%BA%8F%E4%BC%9A%E7%AE%97%E8%B4%A6%E3%80%81%E4%BC%9A%E6%8A%BD%E5%A5%96.html">
+        <div class="id">U10 · Python 2 级</div>
+        <div class="t">数学函数与随机数：让程序会算账、会抽奖</div>
+        <div class="s">round 的银行家舍入讲清楚，randint 的两端都包含记牢固</div>
+        <div class="m"><span><b>26</b> 页</span><span>·</span><span><b>40</b> 分钟</span><span>·</span><span><b>5</b> 道随堂题</span></div>
+      </a></div><div class="lv-head" data-lv="3">
+      <span class="lv-pill" style="color:#6D4AE0;background:rgba(124,92,255,.12);border:1px solid rgba(124,92,255,.32)">Python 3 级</span>
+      <h2>三级 · 5 讲</h2>
+      <span class="d">数据编码与进制 · 位运算 · 字符串处理 · 列表元组字典集合 · 枚举与模拟</span>
+    </div>
+    <div class="cards" data-lv="3"><a class="uc" data-lv="3" data-text="%E6%95%B0%E6%8D%AE%E7%BC%96%E7%A0%81%E4%B8%8E%E8%BF%9B%E5%88%B6%EF%BC%9A%E4%BA%8C%E8%BF%9B%E5%88%B6%E3%80%81%E5%85%AB%E8%BF%9B%E5%88%B6%E3%80%81%E5%8D%81%E5%85%AD%E8%BF%9B%E5%88%B6%E8%AE%A1%E7%AE%97%E6%9C%BA%E5%8F%AA%E8%AE%A4%200%20%E5%92%8C%201%EF%BC%9B%E5%AD%A6%E4%BC%9A%208421%20%E4%B8%8E%E5%88%86%E7%BB%84%E6%B3%95%EF%BC%8C%E8%BF%9B%E5%88%B6%E9%A2%98%E5%B0%B1%E8%83%BD%E7%85%A7%E7%9D%80%E6%89%8B%E5%81%9A" href="decks/三级-编码与容器/U11%20%E6%95%B0%E6%8D%AE%E7%BC%96%E7%A0%81%E4%B8%8E%E8%BF%9B%E5%88%B6%EF%BC%9A%E4%BA%8C%E8%BF%9B%E5%88%B6%E3%80%81%E5%85%AB%E8%BF%9B%E5%88%B6%E3%80%81%E5%8D%81%E5%85%AD%E8%BF%9B%E5%88%B6.html">
+        <div class="id">U11 · Python 3 级</div>
+        <div class="t">数据编码与进制：二进制、八进制、十六进制</div>
+        <div class="s">计算机只认 0 和 1；学会 8421 与分组法，进制题就能照着手做</div>
+        <div class="m"><span><b>25</b> 页</span><span>·</span><span><b>40</b> 分钟</span><span>·</span><span><b>5</b> 道随堂题</span></div>
+      </a><a class="uc" data-lv="3" data-text="%E4%BD%8D%E8%BF%90%E7%AE%97%EF%BC%9A%E4%B8%8E%E3%80%81%E6%88%96%E3%80%81%E5%BC%82%E6%88%96%E3%80%81%E5%8F%96%E5%8F%8D%E4%B8%8E%E7%A7%BB%E4%BD%8D%E6%8A%8A%E4%BA%8C%E8%BF%9B%E5%88%B6%E7%9A%84%E6%AF%8F%E4%B8%80%E4%BD%8D%E7%9B%B4%E6%8E%A5%E6%8B%BF%E6%9D%A5%E7%AE%97%EF%BC%8C%E6%8E%8C%E6%8F%A1%E7%9C%9F%E5%80%BC%E8%A1%A8%E5%92%8C%E5%9B%9B%E4%B8%AA%E9%AB%98%E9%A2%91%E6%8A%80%E5%B7%A7" href="decks/三级-编码与容器/U12%20%E4%BD%8D%E8%BF%90%E7%AE%97%EF%BC%9A%E4%B8%8E%E3%80%81%E6%88%96%E3%80%81%E5%BC%82%E6%88%96%E3%80%81%E5%8F%96%E5%8F%8D%E4%B8%8E%E7%A7%BB%E4%BD%8D.html">
+        <div class="id">U12 · Python 3 级</div>
+        <div class="t">位运算：与、或、异或、取反与移位</div>
+        <div class="s">把二进制的每一位直接拿来算，掌握真值表和四个高频技巧</div>
+        <div class="m"><span><b>25</b> 页</span><span>·</span><span><b>40</b> 分钟</span><span>·</span><span><b>5</b> 道随堂题</span></div>
+      </a><a class="uc" data-lv="3" data-text="%E5%AD%97%E7%AC%A6%E4%B8%B2%E5%A4%84%E7%90%86%EF%BC%9A%E5%88%87%E7%89%87%E3%80%81%E6%96%B9%E6%B3%95%E4%B8%8E%E6%A0%BC%E5%BC%8F%E5%8C%96%E6%8A%8A%20%5B%3A%3A-1%5D%20%E4%B8%8E%20%5B1%3A3%5D%20%E5%90%AB%E5%A4%B4%E4%B8%8D%E5%90%AB%E5%B0%BE%E5%88%BB%E8%BF%9B%E8%84%91%E5%AD%90%EF%BC%8C%E5%AD%97%E7%AC%A6%E4%B8%B2%E9%A2%98%E5%B0%B1%E7%A8%B3%E4%BA%86" href="decks/三级-编码与容器/U13%20%E5%AD%97%E7%AC%A6%E4%B8%B2%E5%A4%84%E7%90%86%EF%BC%9A%E5%88%87%E7%89%87%E3%80%81%E6%96%B9%E6%B3%95%E4%B8%8E%E6%A0%BC%E5%BC%8F%E5%8C%96.html">
+        <div class="id">U13 · Python 3 级</div>
+        <div class="t">字符串处理：切片、方法与格式化</div>
+        <div class="s">把 [::-1] 与 [1:3] 含头不含尾刻进脑子，字符串题就稳了</div>
+        <div class="m"><span><b>25</b> 页</span><span>·</span><span><b>40</b> 分钟</span><span>·</span><span><b>5</b> 道随堂题</span></div>
+      </a><a class="uc" data-lv="3" data-text="%E5%88%97%E8%A1%A8%E3%80%81%E5%85%83%E7%BB%84%E3%80%81%E5%AD%97%E5%85%B8%E4%B8%8E%E9%9B%86%E5%90%88%E5%9B%9B%E7%A7%8D%E5%AE%B9%E5%99%A8%E5%90%84%E6%9C%89%E7%94%A8%E6%B3%95%EF%BC%9A%E5%88%97%E8%A1%A8%E8%83%BD%E6%94%B9%E3%80%81%E5%85%83%E7%BB%84%E5%B0%81%E6%AD%BB%E3%80%81%E5%AD%97%E5%85%B8%E6%8C%89%E5%90%8D%E6%9F%A5%E3%80%81%E9%9B%86%E5%90%88%E8%87%AA%E5%8A%A8%E5%8E%BB%E9%87%8D" href="decks/三级-编码与容器/U14%20%E5%88%97%E8%A1%A8%E3%80%81%E5%85%83%E7%BB%84%E3%80%81%E5%AD%97%E5%85%B8%E4%B8%8E%E9%9B%86%E5%90%88.html">
+        <div class="id">U14 · Python 3 级</div>
+        <div class="t">列表、元组、字典与集合</div>
+        <div class="s">四种容器各有用法：列表能改、元组封死、字典按名查、集合自动去重</div>
+        <div class="m"><span><b>26</b> 页</span><span>·</span><span><b>40</b> 分钟</span><span>·</span><span><b>5</b> 道随堂题</span></div>
+      </a><a class="uc" data-lv="3" data-text="%E6%9E%9A%E4%B8%BE%E3%80%81%E6%A8%A1%E6%8B%9F%E4%B8%8E%E4%B8%89%E7%BA%A7%E5%86%B2%E5%88%BA%E6%8A%8A%E5%89%8D%E5%9B%9B%E8%AE%B2%E4%B8%B2%E6%88%90%E8%A7%A3%E9%A2%98%E5%A5%97%E8%B7%AF%EF%BC%9A%E6%9E%9A%E4%B8%BE%E6%9C%89%E8%8C%83%E5%9B%B4%EF%BC%8C%E6%A8%A1%E6%8B%9F%E6%8C%89%E5%89%A7%E6%9C%AC%EF%BC%8C%E8%80%83%E8%AF%95%E7%A8%B3%E8%BF%87%E7%BA%BF" href="decks/三级-编码与容器/U15%20%E6%9E%9A%E4%B8%BE%E3%80%81%E6%A8%A1%E6%8B%9F%E4%B8%8E%E4%B8%89%E7%BA%A7%E5%86%B2%E5%88%BA.html">
+        <div class="id">U15 · Python 3 级</div>
+        <div class="t">枚举、模拟与三级冲刺</div>
+        <div class="s">把前四讲串成解题套路：枚举有范围，模拟按剧本，考试稳过线</div>
+        <div class="m"><span><b>26</b> 页</span><span>·</span><span><b>40</b> 分钟</span><span>·</span><span><b>5</b> 道随堂题</span></div>
+      </a></div><div class="lv-head" data-lv="4">
+      <span class="lv-pill" style="color:#1D6FD0;background:rgba(47,107,255,.10);border:1px solid rgba(47,107,255,.30)">Python 4 级</span>
+      <h2>四级 · 5 讲</h2>
+      <span class="d">函数与作用域 · 参数传递 · 复合类型嵌套 · 递推 · 三大排序 · 文件读写与异常</span>
+    </div>
+    <div class="cards" data-lv="4"><a class="uc" data-lv="4" data-text="%E5%87%BD%E6%95%B0%EF%BC%9A%E6%8A%8A%E4%B8%80%E6%AE%B5%E4%BB%A3%E7%A0%81%E6%89%93%E5%8C%85%E4%BB%8E%E3%80%8C%E5%A4%8D%E5%88%B6%E7%B2%98%E8%B4%B4%E3%80%8D%E5%8D%87%E7%BA%A7%E5%88%B0%E3%80%8C%E5%AE%9A%E4%B9%89%E4%B8%80%E6%AC%A1%E3%80%81%E5%88%B0%E5%A4%84%E8%B0%83%E7%94%A8%E3%80%8D%EF%BC%8C%E6%8A%8A%E5%87%BD%E6%95%B0%E7%9A%84%E6%AF%8F%E6%9D%A1%E8%A7%84%E5%88%99%E8%AE%B2%E6%B8%85%E6%A5%9A" href="decks/四级-函数与文件/U16%20%E5%87%BD%E6%95%B0%EF%BC%9A%E6%8A%8A%E4%B8%80%E6%AE%B5%E4%BB%A3%E7%A0%81%E6%89%93%E5%8C%85.html">
+        <div class="id">U16 · Python 4 级</div>
+        <div class="t">函数：把一段代码打包</div>
+        <div class="s">从「复制粘贴」升级到「定义一次、到处调用」，把函数的每条规则讲清楚</div>
+        <div class="m"><span><b>26</b> 页</span><span>·</span><span><b>40</b> 分钟</span><span>·</span><span><b>5</b> 道随堂题</span></div>
+      </a><a class="uc" data-lv="4" data-text="%E4%BD%9C%E7%94%A8%E5%9F%9F%E4%B8%8E%E5%8F%82%E6%95%B0%E4%BC%A0%E9%80%92%E4%B8%BA%E4%BB%80%E4%B9%88%E5%87%BD%E6%95%B0%E9%87%8C%E7%9A%84%E5%8F%98%E9%87%8F%E6%9C%89%E6%97%B6%E6%94%B9%E5%BE%97%E5%8A%A8%E3%80%81%E6%9C%89%E6%97%B6%E6%94%B9%E4%B8%8D%E5%8A%A8%EF%BC%9F%E6%8A%8A%E3%80%8C%E6%88%BF%E9%97%B4%E9%87%8C%E7%9A%84%E7%81%AF%E3%80%8D%E5%92%8C%E3%80%8C%E5%85%B1%E4%BA%AB%E6%9C%AC%E5%AD%90%E3%80%8D%E8%AE%B2%E9%80%8F" href="decks/四级-函数与文件/U17%20%E4%BD%9C%E7%94%A8%E5%9F%9F%E4%B8%8E%E5%8F%82%E6%95%B0%E4%BC%A0%E9%80%92.html">
+        <div class="id">U17 · Python 4 级</div>
+        <div class="t">作用域与参数传递</div>
+        <div class="s">为什么函数里的变量有时改得动、有时改不动？把「房间里的灯」和「共享本子」讲透</div>
+        <div class="m"><span><b>24</b> 页</span><span>·</span><span><b>40</b> 分钟</span><span>·</span><span><b>5</b> 道随堂题</span></div>
+      </a><a class="uc" data-lv="4" data-text="%E5%A4%8D%E5%90%88%E7%B1%BB%E5%9E%8B%E5%B5%8C%E5%A5%97%E4%B8%8E%E9%80%92%E6%8E%A8%E6%8A%8A%E5%88%97%E8%A1%A8%E5%92%8C%E5%AD%97%E5%85%B8%E6%90%AD%E6%88%90%E6%88%90%E7%BB%A9%E5%86%8C%EF%BC%8C%E5%86%8D%E7%94%A8%E5%A4%9A%E7%B1%B3%E8%AF%BA%E9%AA%A8%E7%89%8C%E5%BC%8F%E7%9A%84%E9%80%92%E6%8E%A8%E4%B8%80%E6%AD%A5%E6%AD%A5%E6%8E%A8%E5%87%BA%E7%AD%94%E6%A1%88" href="decks/四级-函数与文件/U18%20%E5%A4%8D%E5%90%88%E7%B1%BB%E5%9E%8B%E5%B5%8C%E5%A5%97%E4%B8%8E%E9%80%92%E6%8E%A8.html">
+        <div class="id">U18 · Python 4 级</div>
+        <div class="t">复合类型嵌套与递推</div>
+        <div class="s">把列表和字典搭成成绩册，再用多米诺骨牌式的递推一步步推出答案</div>
+        <div class="m"><span><b>28</b> 页</span><span>·</span><span><b>40</b> 分钟</span><span>·</span><span><b>5</b> 道随堂题</span></div>
+      </a><a class="uc" data-lv="4" data-text="%E4%B8%89%E5%A4%A7%E6%8E%92%E5%BA%8F%E4%B8%8E%E7%A8%B3%E5%AE%9A%E6%80%A7%E5%86%92%E6%B3%A1%E3%80%81%E9%80%89%E6%8B%A9%E3%80%81%E6%8F%92%E5%85%A5%E4%B8%89%E7%A7%8D%E6%8E%92%E5%BA%8F%E5%85%A8%E9%83%A8%E6%89%8B%E5%86%99%E4%B8%80%E9%81%8D%EF%BC%8C%E5%86%8D%E5%AD%A6%E4%BC%9A%E5%88%A4%E6%96%AD%E3%80%8C%E7%A8%B3%E5%AE%9A%E3%80%8D%E8%BF%99%E4%BB%B6%E5%B0%8F%E4%BA%8B" href="decks/四级-函数与文件/U19%20%E4%B8%89%E5%A4%A7%E6%8E%92%E5%BA%8F%E4%B8%8E%E7%A8%B3%E5%AE%9A%E6%80%A7.html">
+        <div class="id">U19 · Python 4 级</div>
+        <div class="t">三大排序与稳定性</div>
+        <div class="s">冒泡、选择、插入三种排序全部手写一遍，再学会判断「稳定」这件小事</div>
+        <div class="m"><span><b>29</b> 页</span><span>·</span><span><b>40</b> 分钟</span><span>·</span><span><b>5</b> 道随堂题</span></div>
+      </a><a class="uc" data-lv="4" data-text="%E6%96%87%E4%BB%B6%E8%AF%BB%E5%86%99%E3%80%81%E5%BC%82%E5%B8%B8%E4%B8%8E%E5%9B%9B%E7%BA%A7%E5%86%B2%E5%88%BA%E8%AE%A9%E7%A8%8B%E5%BA%8F%E6%8A%8A%E6%95%B0%E6%8D%AE%E5%AD%98%E4%B8%8B%E6%9D%A5%EF%BC%8C%E7%BB%99%E6%84%8F%E5%A4%96%E5%87%86%E5%A4%87%E5%A5%BD%E9%80%80%E8%B7%AF%EF%BC%8C%E5%86%8D%E7%94%A8%E4%B8%80%E5%BC%A0%E6%B8%85%E5%8D%95%E6%94%B6%E5%AE%98%E5%9B%9B%E7%BA%A7" href="decks/四级-函数与文件/U20%20%E6%96%87%E4%BB%B6%E8%AF%BB%E5%86%99%E3%80%81%E5%BC%82%E5%B8%B8%E4%B8%8E%E5%9B%9B%E7%BA%A7%E5%86%B2%E5%88%BA.html">
+        <div class="id">U20 · Python 4 级</div>
+        <div class="t">文件读写、异常与四级冲刺</div>
+        <div class="s">让程序把数据存下来，给意外准备好退路，再用一张清单收官四级</div>
+        <div class="m"><span><b>30</b> 页</span><span>·</span><span><b>40</b> 分钟</span><span>·</span><span><b>5</b> 道随堂题</span></div>
+      </a></div><div class="stage-head"><b>进阶跃升</b><span>五至八级 · 数论、数据结构、图论与效率优化</span></div><div class="lv-head" data-lv="5">
+      <span class="lv-pill" style="color:#0E8C86;background:rgba(15,181,201,.12);border:1px solid rgba(15,181,201,.32)">Python 5 级</span>
+      <h2>五级 · 5 讲</h2>
+      <span class="d">初等数论 · 辗转相除 · 素数筛与唯一分解 · 二分查找与二分答案 · 递归分治 · 贪心 · 链表</span>
+    </div>
+    <div class="cards" data-lv="5"><a class="uc" data-lv="5" data-text="%E5%88%9D%E7%AD%89%E6%95%B0%E8%AE%BA%EF%BC%9A%E6%95%B4%E9%99%A4%E4%B8%8E%E8%BE%97%E8%BD%AC%E7%9B%B8%E9%99%A4%E6%8A%8A%E4%B8%A4%E5%BC%A0%E7%BA%B8%E8%A3%81%E6%88%90%E5%90%8C%E6%A0%B7%E5%A4%A7%E7%9A%84%E6%AD%A3%E6%96%B9%E5%BD%A2%EF%BC%8C%E4%BB%8E%E6%95%B4%E9%99%A4%E4%B8%80%E8%B7%AF%E8%B5%B0%E5%88%B0%20gcd%20%E5%92%8C%20lcm" href="decks/五级-数论与算法/U21%20%E5%88%9D%E7%AD%89%E6%95%B0%E8%AE%BA%EF%BC%9A%E6%95%B4%E9%99%A4%E4%B8%8E%E8%BE%97%E8%BD%AC%E7%9B%B8%E9%99%A4.html">
+        <div class="id">U21 · Python 5 级</div>
+        <div class="t">初等数论：整除与辗转相除</div>
+        <div class="s">把两张纸裁成同样大的正方形，从整除一路走到 gcd 和 lcm</div>
+        <div class="m"><span><b>25</b> 页</span><span>·</span><span><b>40</b> 分钟</span><span>·</span><span><b>5</b> 道随堂题</span></div>
+      </a><a class="uc" data-lv="5" data-text="%E7%B4%A0%E6%95%B0%E7%AD%9B%E4%B8%8E%E5%94%AF%E4%B8%80%E5%88%86%E8%A7%A3%E5%AE%9A%E7%90%86%E7%94%A8%E7%AD%9B%E5%AD%90%E7%AD%9B%E8%B1%86%E5%AD%90%E6%89%BE%E5%87%BA%E4%B8%80%E6%AE%B5%E7%B4%A0%E6%95%B0%EF%BC%8C%E5%86%8D%E6%8A%8A%E6%95%B4%E6%95%B0%E6%8B%86%E6%88%90%E8%B4%A8%E6%95%B0%E8%BF%9E%E4%B9%98" href="decks/五级-数论与算法/U22%20%E7%B4%A0%E6%95%B0%E7%AD%9B%E4%B8%8E%E5%94%AF%E4%B8%80%E5%88%86%E8%A7%A3%E5%AE%9A%E7%90%86.html">
+        <div class="id">U22 · Python 5 级</div>
+        <div class="t">素数筛与唯一分解定理</div>
+        <div class="s">用筛子筛豆子找出一段素数，再把整数拆成质数连乘</div>
+        <div class="m"><span><b>26</b> 页</span><span>·</span><span><b>40</b> 分钟</span><span>·</span><span><b>5</b> 道随堂题</span></div>
+      </a><a class="uc" data-lv="5" data-text="%E4%BA%8C%E5%88%86%E6%9F%A5%E6%89%BE%E4%B8%8E%E4%BA%8C%E5%88%86%E7%AD%94%E6%A1%88%E4%BB%8E%E7%8C%9C%E6%95%B0%E5%AD%97%E5%AD%A6%E4%BC%9A%E6%8A%98%E5%8D%8A%E6%9F%A5%E6%89%BE%EF%BC%8C%E5%86%8D%E7%94%A8%E5%8D%95%E8%B0%83%E6%80%A7%E6%8A%8A%E7%AD%94%E6%A1%88%E4%B8%80%E6%AD%A5%E6%AD%A5%E9%80%BC%E5%87%BA%E6%9D%A5" href="decks/五级-数论与算法/U23%20%E4%BA%8C%E5%88%86%E6%9F%A5%E6%89%BE%E4%B8%8E%E4%BA%8C%E5%88%86%E7%AD%94%E6%A1%88.html">
+        <div class="id">U23 · Python 5 级</div>
+        <div class="t">二分查找与二分答案</div>
+        <div class="s">从猜数字学会折半查找，再用单调性把答案一步步逼出来</div>
+        <div class="m"><span><b>26</b> 页</span><span>·</span><span><b>40</b> 分钟</span><span>·</span><span><b>5</b> 道随堂题</span></div>
+      </a><a class="uc" data-lv="5" data-text="%E9%80%92%E5%BD%92%E4%B8%8E%E5%88%86%E6%B2%BB%E5%83%8F%E4%BF%84%E7%BD%97%E6%96%AF%E5%A5%97%E5%A8%83%E4%B8%80%E6%A0%B7%E5%B1%82%E5%B1%82%E8%B0%83%E7%94%A8%EF%BC%8C%E5%86%8D%E7%94%A8%E5%88%86%E6%B2%BB%E6%8A%8A%E5%A4%A7%E9%97%AE%E9%A2%98%E6%8B%86%E6%88%90%E5%B0%8F%E9%97%AE%E9%A2%98" href="decks/五级-数论与算法/U24%20%E9%80%92%E5%BD%92%E4%B8%8E%E5%88%86%E6%B2%BB.html">
+        <div class="id">U24 · Python 5 级</div>
+        <div class="t">递归与分治</div>
+        <div class="s">像俄罗斯套娃一样层层调用，再用分治把大问题拆成小问题</div>
+        <div class="m"><span><b>27</b> 页</span><span>·</span><span><b>40</b> 分钟</span><span>·</span><span><b>5</b> 道随堂题</span></div>
+      </a><a class="uc" data-lv="5" data-text="%E8%B4%AA%E5%BF%83%E3%80%81%E5%A4%8D%E6%9D%82%E5%BA%A6%E4%B8%8E%E9%93%BE%E8%A1%A8%E4%BB%8E%E5%8F%AA%E9%A1%BE%E7%9C%BC%E5%89%8D%E7%9A%84%E8%B4%AA%E5%BF%83%E5%87%BA%E5%8F%91%EF%BC%8C%E7%90%86%E6%B8%85%E5%A4%8D%E6%9D%82%E5%BA%A6%E4%B8%8E%E9%93%BE%E8%A1%A8%EF%BC%8C%E6%9C%80%E5%90%8E%E5%86%B2%E5%88%BA%E4%BA%94%E7%BA%A7" href="decks/五级-数论与算法/U25%20%E8%B4%AA%E5%BF%83%E3%80%81%E5%A4%8D%E6%9D%82%E5%BA%A6%E4%B8%8E%E9%93%BE%E8%A1%A8.html">
+        <div class="id">U25 · Python 5 级</div>
+        <div class="t">贪心、复杂度与链表</div>
+        <div class="s">从只顾眼前的贪心出发，理清复杂度与链表，最后冲刺五级</div>
+        <div class="m"><span><b>29</b> 页</span><span>·</span><span><b>40</b> 分钟</span><span>·</span><span><b>5</b> 道随堂题</span></div>
+      </a></div><div class="lv-head" data-lv="6">
+      <span class="lv-pill" style="color:#B0257A;background:rgba(216,64,148,.12);border:1px solid rgba(216,64,148,.30)">Python 6 级</span>
+      <h2>六级 · 5 讲</h2>
+      <span class="d">树与二叉树 · 哈夫曼编码 · DFS/BFS · 一维 DP 与 01 背包 · 栈队列 · 面向对象</span>
+    </div>
+    <div class="cards" data-lv="6"><a class="uc" data-lv="6" data-text="%E6%A0%91%E4%B8%8E%E4%BA%8C%E5%8F%89%E6%A0%91%E7%9A%84%E9%81%8D%E5%8E%86%E4%BB%8E%E5%AE%B6%E8%B0%B1%E7%9C%8B%E6%87%82%E6%A0%91%EF%BC%8C%E7%94%A8%E4%B8%8B%E6%A0%87%E5%AD%98%E4%BA%8C%E5%8F%89%E6%A0%91%EF%BC%8C%E5%86%8D%E6%8A%8A%E5%89%8D%E4%B8%AD%E5%90%8E%E5%BA%8F%E5%92%8C%E5%B1%82%E5%BA%8F%E4%B8%80%E6%AC%A1%E8%B5%B0%E6%98%8E%E7%99%BD" href="decks/六级-数据结构/U26%20%E6%A0%91%E4%B8%8E%E4%BA%8C%E5%8F%89%E6%A0%91%E7%9A%84%E9%81%8D%E5%8E%86.html">
+        <div class="id">U26 · Python 6 级</div>
+        <div class="t">树与二叉树的遍历</div>
+        <div class="s">从家谱看懂树，用下标存二叉树，再把前中后序和层序一次走明白</div>
+        <div class="m"><span><b>29</b> 页</span><span>·</span><span><b>40</b> 分钟</span><span>·</span><span><b>5</b> 道随堂题</span></div>
+      </a><a class="uc" data-lv="6" data-text="%E4%BA%8C%E5%8F%89%E6%8E%92%E5%BA%8F%E6%A0%91%E3%80%81%E5%93%88%E5%A4%AB%E6%9B%BC%E4%B8%8E%E6%A0%BC%E9%9B%B7%E7%BC%96%E7%A0%81%E8%AE%A9%E6%A0%91%E6%8E%92%E5%A5%BD%E9%98%9F%E3%80%81%E8%AE%A9%E7%BC%96%E7%A0%81%E4%B8%8D%E6%B5%AA%E8%B4%B9%E3%80%81%E8%AE%A9%E7%9B%B8%E9%82%BB%E6%95%B0%E5%AD%97%E5%8F%AA%E5%B7%AE%E4%B8%80%E4%BD%8D" href="decks/六级-数据结构/U27%20%E4%BA%8C%E5%8F%89%E6%8E%92%E5%BA%8F%E6%A0%91%E3%80%81%E5%93%88%E5%A4%AB%E6%9B%BC%E4%B8%8E%E6%A0%BC%E9%9B%B7%E7%BC%96%E7%A0%81.html">
+        <div class="id">U27 · Python 6 级</div>
+        <div class="t">二叉排序树、哈夫曼与格雷编码</div>
+        <div class="s">让树排好队、让编码不浪费、让相邻数字只差一位</div>
+        <div class="m"><span><b>28</b> 页</span><span>·</span><span><b>40</b> 分钟</span><span>·</span><span><b>5</b> 道随堂题</span></div>
+      </a><a class="uc" data-lv="6" data-text="DFS%E3%80%81BFS%20%E4%B8%8E%E6%A0%88%E9%98%9F%E5%88%97%E7%94%A8%E5%8F%A0%E7%9B%98%E5%AD%90%E5%92%8C%E6%8E%92%E9%98%9F%E4%B9%B0%E5%A5%B6%E8%8C%B6%E7%9A%84%E6%80%9D%E8%B7%AF%EF%BC%8C%E6%8A%8A%E8%BF%B7%E5%AE%AB%E6%9C%80%E7%9F%AD%E8%B7%AF%E5%92%8C%E8%BF%9E%E9%80%9A%E5%9D%97%E8%B5%B0%E6%98%8E%E7%99%BD" href="decks/六级-数据结构/U28%20DFS%E3%80%81BFS%20%E4%B8%8E%E6%A0%88%E9%98%9F%E5%88%97.html">
+        <div class="id">U28 · Python 6 级</div>
+        <div class="t">DFS、BFS 与栈队列</div>
+        <div class="s">用叠盘子和排队买奶茶的思路，把迷宫最短路和连通块走明白</div>
+        <div class="m"><span><b>29</b> 页</span><span>·</span><span><b>40</b> 分钟</span><span>·</span><span><b>5</b> 道随堂题</span></div>
+      </a><a class="uc" data-lv="6" data-text="%E4%B8%80%E7%BB%B4%20DP%20%E4%B8%8E%2001%20%E8%83%8C%E5%8C%85%E6%8A%8A%E7%AE%97%E8%BF%87%E7%9A%84%E7%AD%94%E6%A1%88%E8%AE%B0%E5%9C%A8%E8%B4%A6%E6%9C%AC%E4%B8%8A%EF%BC%8C%E7%88%AC%E6%A5%BC%E6%A2%AF%E3%80%81%E6%89%93%E5%AE%B6%E5%8A%AB%E8%88%8D%E3%80%8101%20%E8%83%8C%E5%8C%85%E4%B8%80%E9%80%9A%E7%99%BE%E9%80%9A" href="decks/六级-数据结构/U29%20%E4%B8%80%E7%BB%B4%20DP%20%E4%B8%8E%2001%20%E8%83%8C%E5%8C%85.html">
+        <div class="id">U29 · Python 6 级</div>
+        <div class="t">一维 DP 与 01 背包</div>
+        <div class="s">把算过的答案记在账本上，爬楼梯、打家劫舍、01 背包一通百通</div>
+        <div class="m"><span><b>28</b> 页</span><span>·</span><span><b>40</b> 分钟</span><span>·</span><span><b>5</b> 道随堂题</span></div>
+      </a><a class="uc" data-lv="6" data-text="%E9%9D%A2%E5%90%91%E5%AF%B9%E8%B1%A1%E4%B8%8E%E5%85%AD%E7%BA%A7%E5%86%B2%E5%88%BA%E7%94%A8%E6%A8%A1%E5%85%B7%E9%80%A0%E5%AF%B9%E8%B1%A1%EF%BC%8C%E6%8A%8A%E7%B1%BB%E3%80%81%E7%BB%A7%E6%89%BF%E3%80%81%E5%A4%9A%E6%80%81%E7%BB%83%E7%86%9F%EF%BC%8C%E5%86%8D%E5%B8%A6%E7%9D%80%E6%B8%85%E5%8D%95%E5%86%B2%E5%88%BA%E5%85%AD%E7%BA%A7" href="decks/六级-数据结构/U30%20%E9%9D%A2%E5%90%91%E5%AF%B9%E8%B1%A1%E4%B8%8E%E5%85%AD%E7%BA%A7%E5%86%B2%E5%88%BA.html">
+        <div class="id">U30 · Python 6 级</div>
+        <div class="t">面向对象与六级冲刺</div>
+        <div class="s">用模具造对象，把类、继承、多态练熟，再带着清单冲刺六级</div>
+        <div class="m"><span><b>29</b> 页</span><span>·</span><span><b>40</b> 分钟</span><span>·</span><span><b>5</b> 道随堂题</span></div>
+      </a></div><div class="lv-head" data-lv="7">
+      <span class="lv-pill" style="color:#8A6A00;background:rgba(191,124,0,.13);border:1px solid rgba(191,124,0,.32)">Python 7 级</span>
+      <h2>七级 · 5 讲</h2>
+      <span class="d">数学库函数 · 二维 DP 与最值优化 · LIS/LCS · 图的遍历与泛洪 · 哈希表</span>
+    </div>
+    <div class="cards" data-lv="7"><a class="uc" data-lv="7" data-text="%E6%95%B0%E5%AD%A6%E5%BA%93%E5%B8%B8%E7%94%A8%E5%87%BD%E6%95%B0%E6%8A%8A%E8%A7%92%E5%BA%A6%E6%8D%A2%E6%88%90%E5%BC%A7%E5%BA%A6%EF%BC%8C%E6%8A%8A%E5%AF%B9%E6%95%B0%E6%8C%87%E6%95%B0%E8%AE%A4%E6%B8%85%EF%BC%8C%E5%86%8D%E5%AD%A6%E4%BC%9A%E5%92%8C%E6%B5%AE%E7%82%B9%E8%AF%AF%E5%B7%AE%E7%9B%B8%E5%A4%84" href="decks/七级-图论与动态规划/U31%20%E6%95%B0%E5%AD%A6%E5%BA%93%E5%B8%B8%E7%94%A8%E5%87%BD%E6%95%B0.html">
+        <div class="id">U31 · Python 7 级</div>
+        <div class="t">数学库常用函数</div>
+        <div class="s">把角度换成弧度，把对数指数认清，再学会和浮点误差相处</div>
+        <div class="m"><span><b>25</b> 页</span><span>·</span><span><b>40</b> 分钟</span><span>·</span><span><b>5</b> 道随堂题</span></div>
+      </a><a class="uc" data-lv="7" data-text="%E4%BA%8C%E7%BB%B4%E5%8A%A8%E6%80%81%E8%A7%84%E5%88%92%E7%94%A8%E4%B8%80%E5%BC%A0%E4%BA%8C%E7%BB%B4%E8%A1%A8%E7%BB%9F%E8%AE%A1%E8%B5%B0%E6%A0%BC%E5%AD%90%E7%9A%84%E8%B7%AF%E7%BA%BF%EF%BC%8C%E5%86%8D%E5%A1%AB%E4%B8%89%E8%A7%92%E5%BD%A2%E5%92%8C%E5%9B%9E%E6%96%87%E4%B8%B2" href="decks/七级-图论与动态规划/U32%20%E4%BA%8C%E7%BB%B4%E5%8A%A8%E6%80%81%E8%A7%84%E5%88%92.html">
+        <div class="id">U32 · Python 7 级</div>
+        <div class="t">二维动态规划</div>
+        <div class="s">用一张二维表统计走格子的路线，再填三角形和回文串</div>
+        <div class="m"><span><b>25</b> 页</span><span>·</span><span><b>40</b> 分钟</span><span>·</span><span><b>5</b> 道随堂题</span></div>
+      </a><a class="uc" data-lv="7" data-text="LIS%E3%80%81LCS%20%E4%B8%8E%E6%BB%9A%E5%8A%A8%E6%95%B0%E7%BB%84%E4%BB%8E%E6%9C%80%E9%95%BF%E4%B8%8A%E5%8D%87%E5%AD%90%E5%BA%8F%E5%88%97%E5%88%B0%E6%9C%80%E9%95%BF%E5%85%AC%E5%85%B1%E5%AD%90%E5%BA%8F%E5%88%97%EF%BC%8C%E5%86%8D%E6%8A%8A%E4%BA%8C%E7%BB%B4%E8%A1%A8%E5%8E%8B%E6%88%90%E4%B8%80%E8%A1%8C" href="decks/七级-图论与动态规划/U33%20LIS%E3%80%81LCS%20%E4%B8%8E%E6%BB%9A%E5%8A%A8%E6%95%B0%E7%BB%84.html">
+        <div class="id">U33 · Python 7 级</div>
+        <div class="t">LIS、LCS 与滚动数组</div>
+        <div class="s">从最长上升子序列到最长公共子序列，再把二维表压成一行</div>
+        <div class="m"><span><b>26</b> 页</span><span>·</span><span><b>40</b> 分钟</span><span>·</span><span><b>5</b> 道随堂题</span></div>
+      </a><a class="uc" data-lv="7" data-text="%E5%9B%BE%E7%9A%84%E5%AE%9A%E4%B9%89%E3%80%81%E5%AD%98%E5%82%A8%E4%B8%8E%E9%81%8D%E5%8E%86%E6%8A%8A%E7%82%B9%E5%92%8C%E7%BA%BF%E7%94%BB%E6%88%90%E5%9B%BE%EF%BC%8C%E7%94%A8%E4%B8%A4%E7%A7%8D%E8%A1%A8%E5%AD%98%E4%B8%8B%E6%9D%A5%EF%BC%8C%E5%86%8D%E8%AE%A9%20DFS%20%E5%92%8C%20BFS%20%E8%B5%B0%E4%B8%80%E9%81%8D" href="decks/七级-图论与动态规划/U34%20%E5%9B%BE%E7%9A%84%E5%AE%9A%E4%B9%89%E3%80%81%E5%AD%98%E5%82%A8%E4%B8%8E%E9%81%8D%E5%8E%86.html">
+        <div class="id">U34 · Python 7 级</div>
+        <div class="t">图的定义、存储与遍历</div>
+        <div class="s">把点和线画成图，用两种表存下来，再让 DFS 和 BFS 走一遍</div>
+        <div class="m"><span><b>28</b> 页</span><span>·</span><span><b>40</b> 分钟</span><span>·</span><span><b>5</b> 道随堂题</span></div>
+      </a><a class="uc" data-lv="7" data-text="%E5%93%88%E5%B8%8C%E8%A1%A8%E4%B8%8E%E4%B8%83%E7%BA%A7%E5%86%B2%E5%88%BA%E5%83%8F%E6%8C%89%E7%BC%96%E5%8F%B7%E6%89%BE%E4%B9%A6%E6%9E%B6%E4%B8%80%E6%A0%B7%E6%9F%A5%E6%95%B0%E6%8D%AE%EF%BC%8C%E5%86%8D%E7%94%A8%E7%9C%9F%E9%A2%98%E5%92%8C%E6%B8%85%E5%8D%95%E5%86%B2%E5%88%BA%E4%B8%83%E7%BA%A7" href="decks/七级-图论与动态规划/U35%20%E5%93%88%E5%B8%8C%E8%A1%A8%E4%B8%8E%E4%B8%83%E7%BA%A7%E5%86%B2%E5%88%BA.html">
+        <div class="id">U35 · Python 7 级</div>
+        <div class="t">哈希表与七级冲刺</div>
+        <div class="s">像按编号找书架一样查数据，再用真题和清单冲刺七级</div>
+        <div class="m"><span><b>29</b> 页</span><span>·</span><span><b>40</b> 分钟</span><span>·</span><span><b>5</b> 道随堂题</span></div>
+      </a></div><div class="lv-head" data-lv="8">
+      <span class="lv-pill" style="color:#A32B2B;background:rgba(200,50,50,.11);border:1px solid rgba(200,50,50,.30)">Python 8 级</span>
+      <h2>八级 · 5 讲</h2>
+      <span class="d">计数原理与排列组合 · 杨辉三角 · 倍增法 · 平面几何 · 最小生成树 · 单源最短路 · 时空优化</span>
+    </div>
+    <div class="cards" data-lv="8"><a class="uc" data-lv="8" data-text="%E8%AE%A1%E6%95%B0%E5%8E%9F%E7%90%86%E4%B8%8E%E6%8E%92%E5%88%97%E7%BB%84%E5%90%88%E4%BB%8E%E7%BB%84%E9%98%9F%E4%B8%8E%E9%80%89%E4%BA%BA%E5%AD%A6%E8%AE%A1%E6%95%B0%EF%BC%8C%E5%86%8D%E7%94%A8%E5%AE%B9%E6%96%A5%E5%92%8C%E5%8F%96%E6%A8%A1%E6%90%9E%E5%AE%9A%E5%85%AB%E7%BA%A7%E7%BB%84%E5%90%88%E9%A2%98" href="decks/八级-综合算法/U36%20%E8%AE%A1%E6%95%B0%E5%8E%9F%E7%90%86%E4%B8%8E%E6%8E%92%E5%88%97%E7%BB%84%E5%90%88.html">
+        <div class="id">U36 · Python 8 级</div>
+        <div class="t">计数原理与排列组合</div>
+        <div class="s">从组队与选人学计数，再用容斥和取模搞定八级组合题</div>
+        <div class="m"><span><b>27</b> 页</span><span>·</span><span><b>40</b> 分钟</span><span>·</span><span><b>5</b> 道随堂题</span></div>
+      </a><a class="uc" data-lv="8" data-text="%E6%9D%A8%E8%BE%89%E4%B8%89%E8%A7%92%E4%B8%8E%E5%80%8D%E5%A2%9E%E6%B3%95%E4%B8%80%E8%A1%8C%E5%85%AC%E5%BC%8F%E9%95%BF%E5%87%BA%E6%95%B4%E5%BC%A0%E4%B8%89%E8%A7%92%EF%BC%8C%E5%86%8D%E7%94%A8%E4%BA%8C%E8%BF%9B%E5%88%B6%E6%8B%86%E5%88%86%E6%8A%8A%E6%8C%87%E6%95%B0%E7%AE%97%E5%BF%AB" href="decks/八级-综合算法/U37%20%E6%9D%A8%E8%BE%89%E4%B8%89%E8%A7%92%E4%B8%8E%E5%80%8D%E5%A2%9E%E6%B3%95.html">
+        <div class="id">U37 · Python 8 级</div>
+        <div class="t">杨辉三角与倍增法</div>
+        <div class="s">一行公式长出整张三角，再用二进制拆分把指数算快</div>
+        <div class="m"><span><b>27</b> 页</span><span>·</span><span><b>40</b> 分钟</span><span>·</span><span><b>5</b> 道随堂题</span></div>
+      </a><a class="uc" data-lv="8" data-text="%E4%BB%A3%E6%95%B0%E4%B8%8E%E5%B9%B3%E9%9D%A2%E5%87%A0%E4%BD%95%E7%94%A8%E6%96%B9%E7%A8%8B%E5%92%8C%E5%9D%90%E6%A0%87%E8%A1%A5%E9%BD%90%E5%85%AB%E7%BA%A7%E6%95%B0%E5%AD%A6%E5%B7%A5%E5%85%B7%EF%BC%8C%E9%A1%BA%E6%89%8B%E6%B2%BB%E5%A5%BD%E6%B5%AE%E7%82%B9%E6%AF%94%E8%BE%83%E7%9A%84%E8%80%81%E6%AF%9B%E7%97%85" href="decks/八级-综合算法/U38%20%E4%BB%A3%E6%95%B0%E4%B8%8E%E5%B9%B3%E9%9D%A2%E5%87%A0%E4%BD%95.html">
+        <div class="id">U38 · Python 8 级</div>
+        <div class="t">代数与平面几何</div>
+        <div class="s">用方程和坐标补齐八级数学工具，顺手治好浮点比较的老毛病</div>
+        <div class="m"><span><b>28</b> 页</span><span>·</span><span><b>40</b> 分钟</span><span>·</span><span><b>5</b> 道随堂题</span></div>
+      </a><a class="uc" data-lv="8" data-text="%E6%9C%80%E5%B0%8F%E7%94%9F%E6%88%90%E6%A0%91%E7%BB%99%E5%87%A0%E4%B8%AA%E6%9D%91%E4%BF%AE%E8%B7%AF%E8%8A%B1%E6%9C%80%E5%B0%91%E7%9A%84%E9%92%B1%EF%BC%8C%E5%AD%A6%E4%BC%9A%20Kruskal%20%E4%B8%8E%20Prim%20%E4%B8%A4%E7%A7%8D%E8%B4%AA%E5%BF%83" href="decks/八级-综合算法/U39%20%E6%9C%80%E5%B0%8F%E7%94%9F%E6%88%90%E6%A0%91.html">
+        <div class="id">U39 · Python 8 级</div>
+        <div class="t">最小生成树</div>
+        <div class="s">给几个村修路花最少的钱，学会 Kruskal 与 Prim 两种贪心</div>
+        <div class="m"><span><b>27</b> 页</span><span>·</span><span><b>40</b> 分钟</span><span>·</span><span><b>5</b> 道随堂题</span></div>
+      </a><a class="uc" data-lv="8" data-text="%E5%8D%95%E6%BA%90%E6%9C%80%E7%9F%AD%E8%B7%AF%E3%80%81%E6%95%88%E7%8E%87%E4%BC%98%E5%8C%96%E4%B8%8E%E5%85%AB%E7%BA%A7%E5%86%B2%E5%88%BA%E5%AF%BC%E8%88%AA%E6%80%8E%E4%B9%88%E6%89%BE%E6%9C%80%E5%BF%AB%E8%B7%AF%E7%BA%BF%EF%BC%8C%E5%86%8D%E7%94%A8%E7%9C%9F%E9%A2%98%E4%B8%8E%E7%AD%96%E7%95%A5%E4%B8%BA%E5%85%AB%E7%BA%A7%E6%94%B6%E5%AE%98" href="decks/八级-综合算法/U40%20%E5%8D%95%E6%BA%90%E6%9C%80%E7%9F%AD%E8%B7%AF%E3%80%81%E6%95%88%E7%8E%87%E4%BC%98%E5%8C%96%E4%B8%8E%E5%85%AB%E7%BA%A7%E5%86%B2%E5%88%BA.html">
+        <div class="id">U40 · Python 8 级</div>
+        <div class="t">单源最短路、效率优化与八级冲刺</div>
+        <div class="s">导航怎么找最快路线，再用真题与策略为八级收官</div>
+        <div class="m"><span><b>30</b> 页</span><span>·</span><span><b>40</b> 分钟</span><span>·</span><span><b>5</b> 道随堂题</span></div>
+      </a></div>
+  <p class="foot">考点口径：CCF《编程能力等级认证 C++&amp;Python 认证标准》一级～八级 | 语言参考：Python 官方文档 docs.python.org、菜鸟教程 runoob.com<br>
+  编撰：郑哲 · 2026 年 12 月 · 建议配合《Python 编程实训手册（GESP 一至八级）》边学边练</p>
+</div>
+<script>
+(function(){
+  var chips=[].slice.call(document.querySelectorAll('.chip'));
+  var q=document.getElementById('q');
+  var lvFilter=0;
+  function apply(){
+    var kw=(q.value||'').trim().toLowerCase();
+    document.querySelectorAll('.uc').forEach(function(c){
+      var lv=+c.dataset.lv;
+      var txt=decodeURIComponent(c.dataset.text||'').toLowerCase()+c.textContent.toLowerCase();
+      var ok=(!lvFilter||lv===lvFilter) && (!kw||txt.indexOf(kw)>=0);
+      c.style.display=ok?'':'none';
+    });
+    document.querySelectorAll('.lv-head').forEach(function(h){
+      var lv=+h.dataset.lv, any=false;
+      document.querySelectorAll('.uc[data-lv="'+lv+'"]').forEach(function(c){ if(c.style.display!=='none') any=true; });
+      h.style.display=any?'':'none';
+      var box=document.querySelector('.cards[data-lv="'+lv+'"]');
+      if(box) box.style.display=any?'':'none';
+    });
+  }
+  chips.forEach(function(b){ b.addEventListener('click',function(){
+    chips.forEach(function(x){x.classList.remove('on');}); b.classList.add('on');
+    lvFilter=+b.dataset.f; apply();
+  });});
+  q.addEventListener('input',apply);
+  var last=null; try{ last=localStorage.getItem('gesp_last'); }catch(e){}
+  function lvdir(name){ var m=(name||'').match(/^U(\d+)/); var n=m?+m[1]:1;
+    return LV[Math.min(8,Math.max(1,Math.ceil(n/5)))]; }
+  var LV={1:'一级-基础语法',2:'二级-结构与常识',3:'三级-编码与容器',4:'四级-函数与文件',5:'五级-数论与算法',6:'六级-数据结构',7:'七级-图论与动态规划',8:'八级-综合算法'};
+  if(last){ var p=last.split('|'); var el=document.getElementById('resume');
+    el.innerHTML='继续上次：<a href="decks/'+encodeURIComponent(lvdir(p[0]))+'/'+encodeURIComponent(p[0])+'">'+p[1]+'</a>'; }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,286 @@
+{
+ "id": "U13",
+ "level": 3,
+ "title": "字符串处理：切片、方法与格式化",
+ "kicker": "三级 · 第 3 单元 / 共 5 讲",
+ "subtitle": "把 [::-1] 与 [1:3] 含头不含尾刻进脑子，字符串题就稳了",
+ "minutes": 40,
+ "pills": ["索引", "切片", "[::-1]", "split/join", "find/count", "f-string"],
+ "cover_code": "s = \"Python\"\nprint(s[0], s[-1])\nprint(s[1:3], s[::-1], s[::2])\nprint(\"a,b,c\".split(\",\"))",
+ "objectives": {
+  "knowledge": [
+   "记住索引从 0 开始、负索引从 −1 开始",
+   "说清切片 [a:b] 含头不含尾、步长可正可负",
+   "区分 find 返回 −1 与 index 抛异常",
+   "知道字符串不可变，所有方法都返回新串"
+  ],
+  "skill": [
+   "用 [::-1] 反转字符串、[::2] 隔字取字",
+   "用 split/join、strip、replace 处理文本",
+   "用 startswith/endswith、isdigit 做判定",
+   "用 f-string 的宽度、对齐与百分比格式输出"
+  ],
+  "literacy": [
+   "养成「先把字符串写出来、标上柜号再切片」的习惯",
+   "遇到「找不到」先想 find 的 −1，不用异常硬扛",
+   "做回文、词频题先写小样例验证，再交卷"
+  ]
+ },
+ "ideology": {
+  "title": "一字之差，差之千里",
+  "sub": "从切片边界看严谨的价值",
+  "quote": "切片 [1:3] 只取第 1、2 两个字符，多拿一个就全错。工程师绘制图纸、医生写处方、程序员定接口，都要把边界写得毫不含糊。<strong>所谓专业，就是把「差一点」当成「差很多」来对待。</strong>把含头不含尾这五个字记牢，是给你未来的每一份代码上保险。",
+  "topic": "讨论：为什么字符串被设计成「不可变」？如果可以随手改一个字符，可能带来什么麻烦？"
+ },
+ "outline": [
+  "索引与切片：柜号、负索引、步长与反转",
+  "常用方法：切、拼、去空白、查找、替换",
+  "判定函数与格式化：is 系列、对齐、百分比",
+  "回文判定与词频统计：把方法组合起来用"
+ ],
+ "refs": [
+  {"t": "CCF GESP 编程能力等级认证官网", "u": "https://gesp.ccf.org.cn/"},
+  {"t": "Python 官方文档 · 字符串方法与切片", "u": "https://docs.python.org/zh-cn/3/library/stdtypes.html"},
+  {"t": "Python 官方文档 · 格式字符串语法", "u": "https://docs.python.org/zh-cn/3/library/string.html"},
+  {"t": "菜鸟教程 · Python3 字符串", "u": "https://www.runoob.com/python3/python3-string.html"},
+  {"t": "Python 官方教程 · 字符串索引与切片", "u": "https://docs.python.org/zh-cn/3/tutorial/introduction.html"}
+ ],
+ "slides": [
+  {
+   "kind": "section", "num": "1.1",
+   "title": "索引与切片：给每个字符编号",
+   "sub": "字符串像一排储物柜，柜号从 0 开始；切片一次搬走一整排。",
+   "tip": "考纲条目：字符串索引、切片与步长"
+  },
+  {
+   "kind": "bullets", "kicker": "知识讲解",
+   "title": "储物柜编号：正数从左，负数从右",
+   "sub": "生活类比：s = \"Python\"，每个字母就是一个贴了号的柜子",
+   "items": [
+    "<code>s[i]</code> 取第 i 个字符：<code>s[0]</code> 是第一个，<code>s[-1]</code> 是最后一个。",
+    "切片 <code>s[a:b]</code> <strong>含头不含尾</strong>：取 a 到 b−1，共 b−a 个字符。",
+    "省略一头：<code>s[:3]</code> 从开头取，<code>s[3:]</code> 一直取到结尾。",
+    "<code>s[::2]</code> 步长为 2，隔一个取一个；<code>s[::-1]</code> 步长为 −1，倒着取完就是反转。",
+    "索引越界 <code>s[100]</code> 报 IndexError；但切片越界不报错，返回能取到的部分。",
+    "字符串<strong>不可变</strong>：<code>s[0] = \"J\"</code> 报 TypeError，只能造新串。"
+   ],
+   "hint": "<b>一句话记住：</b>方括号里两个冒号：<code>起点:终点:步长</code>，终点永远取不到。"
+  },
+  {
+   "kind": "table", "kicker": "必背表格",
+   "title": "切片结果一览：拿 Python 开刀",
+   "sub": "重点看 [1:3] 和 [::-1]，这两行年年考",
+   "head": ["写法", "含义", "结果"],
+   "rows": [
+    ["s[0]", "第 0 个字符", "P"],
+    ["s[-1]", "最后一个字符", "n"],
+    ["s[1:3]", "含 1 不含 3", "yt"],
+    ["s[:3]", "从头到第 2 位", "Pyt"],
+    ["s[::2]", "每隔 2 个取", "Pto"],
+    ["s[::-1]", "倒着取一遍", "nohtyP"],
+    ["s[2:100]", "尾越界不报错", "thon"]
+   ],
+   "note": "<b>含头不含尾：</b><code>s[1:3]</code> 只拿 1、2 号柜，<b>不含 3 号</b>；想拿三个字符要写 <code>s[1:4]</code>。"
+  },
+  {
+   "kind": "bullets", "kicker": "知识讲解",
+   "title": "长度、拼接与 f-string 排版",
+   "sub": "字符串能加能乘，还能用 f-string 排成整齐的一列",
+   "items": [
+    "<code>len(s)</code> 数字符个数，一个汉字也算一个；<code>len(\"\")</code> 是 0。",
+    "<code>s + t</code> 是首尾相接，<code>s * 3</code> 是重复三遍，和数字的加法意思完全不同。",
+    "比较字符串按<strong>字典序</strong>逐位比：<code>\"a\" &lt; \"b\"</code>，大写字母排在小写前面。",
+    "<code>f\"{x:&gt;5}\"</code> 右对齐占 5 格；<code>&lt;</code> 左对齐、<code>^</code> 居中，不够补空格。",
+    "<code>f\"{x:.1%}\"</code> 把小数显示成百分比：0.856 显示为 85.6%。",
+    "<code>f\"{x:.2f}\"</code> 保留两位小数，输出成绩、均值时最常用。"
+   ],
+   "hint": "<b>易错：</b><code>\"7\" + \"8\"</code> 得 <code>\"78\"</code>，<code>7 + 8</code> 得 15。引号一加，意思就变了。"
+  },
+  {
+   "kind": "codebullets", "kicker": "语法讲解",
+   "title": "索引、切片与格式化一次看全",
+   "sub": "打印结果时留意：切片丢字符，格式化只改外观不改值",
+   "bullets": [
+    "<code>s[1:3]</code> 取 1、2 号位；<code>s[3:]</code> 从 3 号位取到结尾。",
+    "<code>s[::-1]</code> 是最短的反转写法，回文题直接暴击。",
+    "<code>f\"{'Hi':&gt;5}\"</code> 把 Hi 右对齐到 5 格，前面补 3 个空格。",
+    "字符串乘法 <code>s * 2</code> 得到新串，原来的 s 没有被改动。"
+   ],
+   "code": {"file": "slice_demo.py", "text": "s = \"Python\"\nprint(len(s), s[0], s[-1])\nprint(s[1:3], s[:3], s[3:])\nprint(s[::2], s[::-1])\nx = 0.856\nprint(f\"{'Hi':>5}|\", f\"{x:.1%}\")\nprint(s + \"!\", s * 2)"},
+   "hint": "<b>看输出：</b><code>yt Pyt hon</code>、<code>Pto nohtyP</code>、<code>   Hi| 85.6%</code>——切片动内容，格式化只动排版。"
+  },
+  {
+   "kind": "codetrace", "kicker": "执行追踪",
+   "title": "逐行切片：abcdef 会被切成什么",
+   "sub": "每行先自己在草稿上标柜号，再点运行核对",
+   "code": "s = \"abcdef\"\nprint(s[1:3])\nprint(s[-3:])\nprint(s[::2])\nprint(s[::-1])\nprint(len(s[:3]))",
+   "trace": [
+    {"line": 1, "out": ""},
+    {"line": 2, "out": "bc"},
+    {"line": 3, "out": "def"},
+    {"line": 4, "out": "ace"},
+    {"line": 5, "out": "fedcba"},
+    {"line": 6, "out": "3"}
+   ],
+   "note": "<code>s[-3:]</code> 从倒数第 3 个取到结尾；<code>s[:3]</code> 取 3 个字符，len 自然是 3。"
+  },
+  {
+   "kind": "section", "num": "1.2",
+   "title": "字符串方法：切、拼、查、改",
+   "sub": "方法名不用死背到拼写完美，用多了自然熟；关键是返回值。",
+   "tip": "考纲条目：字符串的常用操作"
+  },
+  {
+   "kind": "bullets", "kicker": "方法讲解",
+   "title": "把方法分成四组，记忆量立刻减半",
+   "sub": "生活类比：split 是把珠串剪断，join 是把它重新串回去",
+   "items": [
+    "<strong>切与拼</strong>：<code>s.split(\",\")</code> 得列表；<code>\",\".join(列表)</code> 得字符串。",
+    "<strong>去空白</strong>：<code>strip()</code> 去两头，<code>lstrip()</code> 去左，<code>rstrip()</code> 去右。",
+    "<strong>查找</strong>：<code>find</code> 找不到返回 −1，<code>index</code> 找不到直接 ValueError。",
+    "<strong>统计与替换</strong>：<code>count</code> 数次数，<code>replace(old, new)</code> 造新串。",
+    "<strong>首尾判定</strong>：<code>startswith</code>、<code>endswith</code> 返回 True/False。",
+    "这些方法<strong>都不改原串</strong>：想真正更新，必须写 <code>s = s.strip()</code>。"
+   ],
+   "hint": "<b>一句话记住：</b>字符串方法像「拍照」——给你一张新的，原来的照片不会变。"
+  },
+  {
+   "kind": "table", "kicker": "方法速查",
+   "title": "六个方法：写法、作用与结果",
+   "sub": "单元格里的结果就是返回值，直接拿来当客观题答案",
+   "head": ["方法", "作用", "例子", "结果"],
+   "rows": [
+    ["s.split(\",\")", "切成列表", "\"a,b\".split(\",\")", "['a', 'b']"],
+    ["\",\".join(L)", "拼成字符串", "\",\".join(['a','b'])", "a,b"],
+    ["s.strip()", "去两头空白", "\" hi \".strip()", "hi"],
+    ["s.find(\"z\")", "找不到给-1", "\"abc\".find(\"z\")", "-1"],
+    ["s.count(\"l\")", "数出现次数", "\"hello\".count(\"l\")", "2"],
+    ["s.replace(...)", "替换造新串", "\"hello\"→", "heLLo"]
+   ],
+   "note": "<code>\" hi \".split()</code> 不传参数时会按任意空白切分，还能自动吃掉多余空格。"
+  },
+  {
+   "kind": "compare", "kicker": "易错陷阱",
+   "title": "切片与方法的四个经典坑",
+   "sub": "考场上一看选项眼熟，往往就是这些坑在招手",
+   "a": {"h": "错误写法", "items": [
+    "s[1:3] 以为取 1、2、3 三个字符",
+    "以为 s.find(\"x\") 找不到会报错",
+    "写 s.strip() 就以为变量已去掉空白",
+    "用 s[0] = \"H\" 想改掉首字母"
+   ]},
+   "b": {"h": "正确写法", "items": [
+    "取三个字符写 s[1:4]，含头不含尾",
+    "find 返回 -1；index 才抛 ValueError",
+    "写 s = s.strip() 才真正更新变量",
+    "改首字母写 s = \"H\" + s[1:]"
+   ]}
+  },
+  {
+   "kind": "codetrace", "kicker": "执行追踪",
+   "title": "进阶：一行串方法组合拳",
+   "sub": "注意 split 的结果是列表，打印时会有方括号和引号",
+   "code": "s = \"  Hello,World  \"\nt = s.strip()\nprint(t.split(\",\"))\nprint(t.find(\"World\"))\nprint(t.count(\"l\"), t.replace(\"l\", \"L\"))\nprint(t.startswith(\"He\"), t.endswith(\"ld\"))",
+   "trace": [
+    {"line": 1, "out": ""},
+    {"line": 2, "out": ""},
+    {"line": 3, "out": "['Hello', 'World']"},
+    {"line": 4, "out": "6"},
+    {"line": 5, "out": "3 HeLLo,WorLd"},
+    {"line": 6, "out": "True True"}
+   ],
+   "note": "t 是 <code>Hello,World</code>；World 从第 6 号位开始；小写 l 一共 3 个，替换后变成 <code>HeLLo,WorLd</code>。"
+  },
+  {
+   "kind": "section", "num": "1.3",
+   "title": "判定、回文与词频",
+   "sub": "把方法组合起来，就能做出真题里最常见的两类应用题。",
+   "tip": "考纲条目：字符串的简单应用（回文、统计）"
+  },
+  {
+   "kind": "table", "kicker": "应用对照",
+   "title": "六个常见任务，各有自己的核心写法",
+   "sub": "看到题目先归类，再从这张表里取写法",
+   "head": ["任务", "核心写法", "关键点"],
+   "rows": [
+    ["回文判定", "s == s[::-1]", "反转后和原串一样"],
+    ["全是数字", "s.isdigit()", "空串返回 False"],
+    ["词频统计", "d.get(w,0)+1", "字典累加"],
+    ["大小写互换", "s.swapcase()", "大变小、小变大"],
+    ["右对齐", "f\"{s:>5}\"", "不够补空格"],
+    ["百分比", "f\"{x:.1%}\"", "0.856→85.6%"]
+   ],
+   "note": "<code>isalpha()</code> 判断全字母，<code>isupper()</code> 判断全大写；它们对空串都返回 False。"
+  },
+  {
+   "kind": "code", "kicker": "真题级示例",
+   "title": "回文判定加词频统计，两题合成一页",
+   "sub": "先想清楚每行的输出，再点运行对照",
+   "code": {"file": "str_app.py", "text": "# 回文判定\ns = \"Level\"\nprint(s.lower() == s.lower()[::-1])\n\n# 词频统计\ntext = \"apple banana apple\"\nd = {}\nfor w in text.split():\n    d[w] = d.get(w, 0) + 1\nprint(d)\nprint(\"apple 出现\", d[\"apple\"], \"次\")"},
+   "note": "Level 转小写后是 level，反转仍是 level，所以输出 True；apple 出现 2 次。"
+  },
+  {
+   "kind": "task", "kicker": "任务驱动",
+   "title": "任务 13-1｜一句话的字符串体检",
+   "sub": "输入一句话，做字符数、反转、回文、词频四项检查",
+   "goal": "新建 <code>str_check.py</code>，输入一句话后输出字符数、反转结果、是否回文、每个词出现的次数，并做一次对齐排版。",
+   "steps": [
+    "用 <code>s = input(\"...\")</code> 读入一句话。",
+    "打印 <code>len(s)</code> 和 <code>s[::-1]</code>。",
+    "用 <code>s == s[::-1]</code> 判断是否回文，输出 True/False。",
+    "用 <code>s.split()</code> 拆词，字典用 <code>get(w, 0) + 1</code> 累加。",
+    "最后用 <code>f\"{s[:8]:<10}|\"</code> 做一次左对齐排版输出。"
+   ],
+   "code": {"text": "s = input(\"请输入一句话：\")\nprint(\"字符数：\", len(s))\nprint(\"反转：\", s[::-1])\nprint(\"回文吗：\", s == s[::-1])\nd = {}\nfor w in s.split():\n    d[w] = d.get(w, 0) + 1\nprint(\"词频：\", d)\nprint(f\"前8字：{s[:8]:<10}|\")"}
+  },
+  {
+   "kind": "ai", "kicker": "AI 前沿",
+   "title": "让 AI 帮你造句子，自己写切片",
+   "sub": "AI 擅长生成文本，你负责精确处理文本",
+   "text": "让 AI 生成一段英文，再用自己写的切片和字典统计词频：这是一条很好的练习路径。<strong>工具负责「有没有」，你负责「对不对」。</strong>尤其是 <code>[1:3]</code> 这种边界，AI 写错过无数次，你得有能力一眼看出来。",
+   "items": [
+    "让 AI 生成含回文的练习句",
+    "自己写 [::-1] 验证回文",
+    "把 AI 的切片答案拿去跑一遍",
+    "整理「含头不含尾」错题"
+   ]
+  },
+  {
+   "kind": "quiz", "kicker": "随堂检测",
+   "title": "随堂检测",
+   "sub": "5 题，围绕切片边界与方法返回值出题",
+   "items": [
+    {"type": "single", "q": "已知 s = \"Python\"，s[1:3] 的结果是（　　）。", "opts": ["\"Py\"", "\"yt\"", "\"yth\"", "\"Pyth\""], "answer": "B", "tip": "切片<b>含头不含尾</b>，只取 1、2 号位，得 <code>yt</code>。"},
+    {"type": "single", "q": "表达式 \"abc\".find(\"z\") 的结果是（　　）。", "opts": ["报错", "-1", "0", "None"], "answer": "B", "tip": "find 找不到返回 <b>-1</b>；换成 index 才会抛 ValueError。"},
+    {"type": "single", "q": "想把字符串 s 反转，正确的写法是（　　）。", "opts": ["s.reverse()", "s[::-1]", "s.sort(reverse=True)", "s[0] = s[-1]"], "answer": "B", "tip": "字符串没有 reverse 方法，也不可变；切片 <code>[::-1]</code> 最简洁。"},
+    {"type": "judge", "q": "字符串是不可变的，所以 s[0] = \"H\" 这种写法会报错。（　　）", "answer": "A", "tip": "只能用拼接或切片生成新串，例如 <code>s = \"H\" + s[1:]</code>。"},
+    {"type": "multi", "q": "关于字符串方法，下列说法正确的有（　　）。", "opts": ["\"a,b,c\".split(\",\") 得到 ['a','b','c']", "\",\".join(['a','b']) 得到 \"a,b\"", "s.strip() 能去掉字符串两端空白", "s[::2] 表示从后往前取"], "answer": "ABC", "tip": "从后往前取是 <code>[::-1]</code>；<code>[::2]</code> 是隔一个取一个。"}
+   ]
+  },
+  {
+   "kind": "summary", "kicker": "本讲小结",
+   "title": "五句话带走这一讲",
+   "sub": "合上课件能复述这五句，字符串题就丢不了分",
+   "items": [
+    "<strong>索引</strong>：从 0 开始，−1 是最后一个；越界报 IndexError，切片越界不报错。",
+    "<strong>切片</strong>：<code>s[a:b]</code> 含头不含尾；<code>s[::2]</code> 隔字取，<code>s[::-1]</code> 反转。",
+    "<strong>四组方法</strong>：split/join、strip 系列、find/index/count、replace 与首尾判定。",
+    "<strong>不可变</strong>：所有方法返回新串，想更新必须写 <code>s = s.strip()</code> 这样的赋值。",
+    "<strong>组合技</strong>：回文用 <code>s == s[::-1]</code>，词频用字典 <code>get(w, 0)+1</code>。"
+   ]
+  },
+  {
+   "kind": "homework", "kicker": "课后作业",
+   "title": "课后作业",
+   "sub": "建议 25 分钟内完成，第 3 题是 GESP 高频题",
+   "items": [
+    "<strong>基础题：</strong>写出 <code>s = \"abcdef\"</code> 时 <code>s[2:5]</code>、<code>s[-2:]</code>、<code>s[::3]</code> 的结果。",
+    "<strong>陷阱题：</strong>说明 find 与 index 在「找不到」时的区别，各写一行代码演示。",
+    "<strong>编程题：</strong>输入一个字符串，判断它是不是回文（忽略大小写），输出 True 或 False。",
+    "<strong>应用题：</strong>输入一句话，用 split 和字典统计每个单词出现次数。",
+    "<strong>预习：</strong>想一想列表的 <code>append</code> 和字符串的 <code>+</code> 有什么不同，下一讲讲容器。"
+   ]
+  }
+ ],
+ "end_note": "下一讲：列表、元组、字典与集合——把一排数据装进四种不同的盒子"
+}

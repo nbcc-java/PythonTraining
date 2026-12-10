@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>实训 1-5　循环与 turtle：画一面螺旋彩虹</title>
+<style>
+* { box-sizing: border-box; }
+body { margin:0; padding:0; background:#eef1f6;
+  font-family:-apple-system,"PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;
+  color:#1f2937; line-height:1.85; font-size:15px; }
+.page { max-width:900px; margin:0 auto; background:#fff; padding:56px 64px 72px;
+  box-shadow:0 2px 24px rgba(15,23,42,.08); }
+h1.title { font-size:26px; line-height:1.45; margin:0 0 22px; color:#10325e;
+  border-bottom:3px solid #2563eb; padding-bottom:16px; }
+h2 { font-size:20px; color:#14395f; margin:34px 0 14px; padding-left:12px;
+  border-left:5px solid #2563eb; line-height:1.5; }
+h3 { font-size:16.5px; color:#1d4ed8; margin:22px 0 10px; }
+h4 { font-size:15px; color:#334155; margin:18px 0 8px; }
+p { margin:9px 0; }
+strong { color:#0f2f57; }
+ul, ol { margin:9px 0 9px 4px; padding-left:26px; }
+li { margin:5px 0; }
+code { font-family:"JetBrains Mono",Consolas,Menlo,monospace; font-size:13px;
+  background:#eef2f8; color:#b02a37; padding:1.5px 5px; border-radius:4px; border:1px solid #e0e7f0; }
+pre { background:#f6f8fb; border:1px solid #dfe6ef; border-left:4px solid #2563eb;
+  border-radius:6px; padding:14px 16px; overflow-x:auto; margin:12px 0; }
+pre code { background:none; border:none; color:#1e293b; padding:0; font-size:13px; line-height:1.7; }
+kbd { font-family:Consolas,monospace; font-size:12px; background:#fff; border:1px solid #c3ccda;
+  border-bottom-width:2px; border-radius:4px; padding:1px 6px; color:#334155; }
+table { border-collapse:collapse; width:100%; margin:14px 0; font-size:14px; }
+th, td { border:1px solid #d7dee8; padding:9px 12px; text-align:left; vertical-align:top; }
+th { background:#eaf1fb; color:#14395f; font-weight:600; }
+tbody tr:nth-child(even) { background:#fafbfd; }
+blockquote { margin:12px 0; padding:12px 16px; background:#eef6ff; border-left:4px solid #38bdf8;
+  border-radius:0 6px 6px 0; color:#0c4a6e; }
+blockquote p { margin:3px 0; }
+blockquote p:first-child { margin-top:0; }
+blockquote p:last-child { margin-bottom:0; }
+hr { border:none; border-top:1px dashed #cbd5e1; margin:22px 0; }
+@media print { body{background:#fff;} .page{box-shadow:none; max-width:none; padding:0;} }
+@media (max-width:680px){ .page{padding:24px 18px;} h1.title{font-size:22px;} }
+</style>
+</head>
+<body>
+<div class="page">
+<h1 class="title">实训 1-5　循环与 turtle：画一面螺旋彩虹</h1>
+<blockquote><p><strong>适用对象</strong>：14 岁左右初中生（GESP 一至八级备考，按级别递进）</p><p><strong>课程性质</strong>：青少年编程实训课（GESP 一至八级备考） · 实训课</p><p><strong>建议课时</strong>：1 课时（45 分钟）</p><p><strong>技术栈</strong>：Python 3.10+ · Thonny / IDLE / VS Code · Windows 10+ 或 macOS 12+</p><p><strong>教学理念</strong>：任务驱动，边做边学，做完能讲清</p><p><strong>对应教程</strong>：第 1 章 一级入门 · 项目任务 5（对应课件 U05 第 5 讲）</p><p><strong>更新时间</strong>：2026年12月10日</p><p><strong>编撰人</strong>：郑哲</p></blockquote>
+<hr>
+<h2>一、实训目标</h2>
+<ol><li>能用 <code>for i in range(n)</code> 让一段代码重复执行指定次数；</li><li>能用 <code>while True</code> 加 <code>break</code> 在合适的时候停下循环；</li><li>能用 turtle 的 <code>forward</code>、<code>left</code>、<code>pencolor</code>、<code>pensize</code>、<code>circle</code>、<code>done</code> 画出图形；</li><li>能用循环改颜色、改步长，画出一面渐变色螺旋彩虹。</li></ol>
+<h2>二、知识要点</h2>
+<table><thead><tr><th>概念 / 工具</th><th>要点说明</th></tr></thead><tbody><tr><td>循环</td><td>让同一段代码重复跑。就像体育老师喊"重复 10 次深蹲"，你不用喊 10 遍。</td></tr><tr><td><code>for i in range(n)</code></td><td><code>range(n)</code> 给出 0 到 n-1 这 n 个数，循环就跑 n 次。变量 <code>i</code> 每次自动变。</td></tr><tr><td><code>while</code> / <code>break</code></td><td><code>while</code> 只要条件成立就一直跑；<code>break</code> 是"紧急刹车"，立刻跳出循环。</td></tr><tr><td>turtle</td><td>Python 自带的画图工具。先 <code>import turtle</code>，再创建一支"笔" <code>pen = turtle.Turtle()</code>。</td></tr><tr><td>常用画笔命令</td><td><code>forward(x)</code> 前进 x 步，<code>left(d)</code> 左转 d 度，<code>circle(r)</code> 画半径 r 的圆，<code>pensize(n)</code> 设笔粗，<code>pencolor(c)</code> 换颜色，<code>done()</code> 保持窗口。</td></tr></tbody></table>
+<blockquote><p><strong>小贴士</strong>：这是 GESP 一级常考的循环应用。记住外角公式——画正 n 边形，每次转 <code>360 / n</code> 度，比如正方形转 90 度。</p></blockquote>
+<h2>三、实训步骤</h2>
+<p><strong>第 1 步：让代码重复五次</strong></p>
+<p>先不画图，认识循环。新建文件保存为 <code>rainbow.py</code>，输入：</p>
+<pre><code class="language-python">for i in range(5):
+    print("第", i + 1, "次：向前走")</code></pre>
+<p>看到什么：屏幕上依次出现 <code>第 1 次：向前走</code> 到 <code>第 5 次：向前走</code>，一共 5 行。<code>range(5)</code> 让循环跑 5 次，<code>i</code> 从 0 数到 4。</p>
+<blockquote><p><strong>注意</strong>：循环体必须缩进 4 个空格，否则 Python 不知道哪些代码要重复。</p></blockquote>
+<p><strong>第 2 步：用 while 和 break 控制次数</strong></p>
+<p>有时不知道要跑几次，就用 <code>while</code> 配 <code>break</code>：</p>
+<pre><code class="language-python">n = 0
+while True:
+    n += 1
+    print("当前步数：", n)
+    if n &gt;= 3:
+        break
+print("循环结束，一共走了", n, "步")</code></pre>
+<p>看到什么：先打印 <code>当前步数： 1</code>、<code>2</code>、<code>3</code>，接着 <code>循环结束，一共走了 3 步</code>。<code>break</code> 一执行，循环立刻停下。</p>
+<p><strong>第 3 步：让小海龟画一个正方形</strong></p>
+<p>现在正式画图。运行下面代码，会弹出一个绘图窗口：</p>
+<pre><code class="language-python">import turtle
+pen = turtle.Turtle()
+for i in range(4):
+    pen.forward(100)
+    pen.left(90)
+turtle.done()</code></pre>
+<p>看到什么：小海龟向前走 100 步、左转 90 度，重复 4 次，画出边长 100 的正方形。调用顺序是 <code>forward(100)</code>、<code>left(90)</code> 交替 4 回，最后 <code>done()</code> 让窗口留着不关。</p>
+<blockquote><p><strong>注意</strong>：<code>import turtle</code> 要写在最前面；<code>done()</code> 必须放最后，不然一闪而过看不到图。</p></blockquote>
+<p><strong>第 4 步：给画笔换粗、换色、画圆</strong></p>
+<p>试试另外三个命令：</p>
+<pre><code class="language-python">import turtle
+pen = turtle.Turtle()
+pen.pensize(4)
+pen.pencolor("skyblue")
+pen.circle(60)
+turtle.done()</code></pre>
+<p>看到什么：一笔粗细为 4 的天蓝色圆，半径 60。调用顺序是 <code>pensize(4)</code> → <code>pencolor("skyblue")</code> → <code>circle(60)</code> → <code>done()</code>。</p>
+<p><strong>第 5 步：画出渐变色螺旋彩虹</strong></p>
+<p>把循环和画笔合起来：每次换一种颜色，步长一点点变长，左转固定角度。</p>
+<pre><code class="language-python">import turtle
+pen = turtle.Turtle()
+pen.pensize(2)
+colors = ["red", "orange", "yellow", "green", "blue", "purple"]
+for i in range(90):
+    pen.pencolor(colors[i % 6])
+    pen.forward(4 + i * 0.6)
+    pen.left(22)
+turtle.done()</code></pre>
+<p>看到什么：画笔先设成 2 号粗细，然后循环 90 次。颜色按红、橙、黄、绿、蓝、紫轮流换（<code>% 6</code> 保证下标不越界），步长从 4 慢慢长到 57.4，每次左转 22 度，最后 <code>done()</code> 停住窗口。一幅越转越大的六色螺旋彩虹就出现了。</p>
+<blockquote><p><strong>注意</strong>：<code>4 + i * 0.6</code> 会算出小数，turtle 能直接接受；步长别设太大，否则一下就画到窗口外面去了。</p></blockquote>
+<h2>四、动手练习</h2>
+<ul><li>【必做】把第 3 步的正方形改成正三角形，提示：循环 3 次，每次转 <code>360 / 3</code> 度。</li><li>【必做】在第 5 步里把 <code>pen.left(22)</code> 改成 <code>pen.left(30)</code>，运行后说说螺旋变紧了还是变松了。</li><li>【选做】给彩虹加一行 <code>pen.pensize(1 + i % 5)</code>，让线条粗细也跟着变。</li><li>【选做】把颜色列表换成你喜欢的六种颜色，画一条属于你的彩虹。</li></ul>
+<h2>五、思考题</h2>
+<ol><li><code>range(6)</code> 会产生哪些数？如果循环体里用 <code>i</code> 当步长，第一次和最后一次分别是多少？</li><li><code>break</code> 和循环条件自然结束有什么区别？第 2 步如果删掉 <code>break</code> 会发生什么？</li><li>画正 n 边形时为什么每次转 <code>360 / n</code> 度？画正五边形应该转多少度？</li></ol>
+<h2>六、常见错误速查表</h2>
+<table><thead><tr><th>报错 / 现象</th><th>原因</th><th>解决方法</th></tr></thead><tbody><tr><td><code>NameError: name 'turtle' is not defined</code></td><td>忘了导入模块</td><td>在文件开头写 <code>import turtle</code></td></tr><tr><td><code>AttributeError: ... 'Turtle' object has no attribute 'pencolor'</code></td><td>方法名拼错，如 <code>pen.color</code></td><td>正确写法是 <code>pen.pencolor("red")</code></td></tr><tr><td>窗口一闪就没了</td><td>漏写 <code>turtle.done()</code></td><td>在代码最后加 <code>turtle.done()</code></td></tr><tr><td>图形画到窗口外面</td><td>步长太大或转向角度太小</td><td>减小 <code>forward()</code> 的数值，增大 <code>left()</code> 的角度</td></tr><tr><td><code>IndentationError</code></td><td>循环体没缩进</td><td>循环体内的语句统一缩进 4 个空格</td></tr></tbody></table>
+</div>
+</body>
+</html>

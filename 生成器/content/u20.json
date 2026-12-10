@@ -1,0 +1,354 @@
+{
+ "id": "U20",
+ "level": 4,
+ "title": "文件读写、异常与四级冲刺",
+ "kicker": "四级 · 第 5 单元 / 共 5 讲",
+ "subtitle": "让程序把数据存下来，给意外准备好退路，再用一张清单收官四级",
+ "minutes": 40,
+ "pills": ["open", "with", "read / write", "按行统计", "try/except", "四大异常", "真题精讲"],
+ "cover_code": "with open(\"scores.txt\", \"w\", encoding=\"utf-8\") as f:\n    f.write(\"小智 95\\n\")\nwith open(\"scores.txt\", \"r\", encoding=\"utf-8\") as f:\n    print(f.read().strip())",
+ "objectives": {
+  "knowledge": [
+   "说出 open 的 r/w/a 三种模式与 encoding 的作用",
+   "区分 read、readline、readlines、write 的返回值",
+   "记住 try/except/else/finally 的执行顺序与四类常见异常",
+   "了解输入输出重定向的概念"
+  ],
+  "skill": [
+   "用 with 安全地读写文本文件",
+   "逐行读取、统计并把结果写回文件",
+   "按类型捕获异常，让程序出错也不崩",
+   "完成四级风格的读程序题与编程题"
+  ],
+  "literacy": [
+   "处理文件先想清楚「读还是写」，别把原数据冲掉",
+   "给程序留好出错提示，是对使用者负责",
+   "考前整理自己的易错清单，比盲目刷题更有效"
+  ]
+ },
+ "ideology": {
+  "title": "给意外留一条退路",
+  "sub": "程序里的安全带与责任感",
+  "quote": "文件可能不在，输入可能写错，除数和下标都可能越界。<strong>try/except 不是让程序「假装没出错」，而是让它出错时还能好好说话、好好收尾。</strong>做事也一样：提前想好万一怎么办，不是胆小，是把事情做完整的态度。真正靠谱的人，既会把正常流程走顺，也会替意外准备好退路。",
+  "topic": "讨论：为什么程序出错时给出一句清楚的提示，比直接崩溃更友好？"
+ },
+ "outline": [
+  "文件读写：open 三模式、with 自动关闭、按行统计写回",
+  "异常处理：try/except/else/finally 与四类常见异常",
+  "重定向概念、四级真题精讲与高频易错清单"
+ ],
+ "refs": [
+  {"t": "Python 官方教程 · 文件读写与 with 语句", "u": "https://docs.python.org/zh-cn/3/tutorial/inputoutput.html"},
+  {"t": "Python 官方教程 · 异常与 try 语句", "u": "https://docs.python.org/zh-cn/3/tutorial/errors.html"},
+  {"t": "Python 官方标准库 · 内置异常类型列表", "u": "https://docs.python.org/zh-cn/3/library/exceptions.html"},
+  {"t": "菜鸟教程 · Python3 文件 I/O 与异常处理", "u": "https://www.runoob.com/python3/python3-file-io.html"},
+  {"t": "CCF GESP 编程能力等级认证官网（四级真题与认证标准）", "u": "https://gesp.ccf.org.cn/"}
+ ],
+ "slides": [
+  {
+   "kind": "section", "num": "1.1",
+   "title": "文件：让数据留下来",
+   "sub": "程序一关，变量就没了；写进文件，数据才留得住。",
+   "tip": "考纲条目：open、with、read/readline/readlines/write"
+  },
+  {
+   "kind": "bullets", "kicker": "知识讲解",
+   "title": "文件与 open 的三种模式",
+   "sub": "生活类比：open 像开门，模式决定你是进去看、重新装修还是往里加东西",
+   "items": [
+    "<code>open(路径, 模式, encoding=\"utf-8\")</code> 打开文件，返回一个文件对象。",
+    "<strong>\"r\"</strong> 只读：文件必须存在，否则 FileNotFoundError。",
+    "<strong>\"w\"</strong> 写入：文件不存在就新建，存在就<strong>清空重写</strong>，小心！",
+    "<strong>\"a\"</strong> 追加：在文件末尾接着写，原有内容保留。",
+    "<code>encoding=\"utf-8\"</code> 保证中文不乱码，考试和作业都写上。",
+    "操作完必须关闭文件；用 with 可以让 Python 自动关。"
+   ],
+   "hint": "<b>口诀：</b>r 看、w 重写、a 追加；中文加 utf-8，收尾用 with。"
+  },
+  {
+   "kind": "table", "kicker": "模式对照",
+   "title": "r、w、a：三种模式别选错",
+   "sub": "同一句 open，换个字母结果可能完全不同",
+   "head": ["模式", "能做什么", "文件不存在", "原内容"],
+   "rows": [
+    ["\"r\"", "只读", "报错", "保留"],
+    ["\"w\"", "只写", "自动新建", "被清空"],
+    ["\"a\"", "在末尾写", "自动新建", "保留"],
+    ["\"r+\"", "读写", "报错", "保留"]
+   ],
+   "note": "想「先读再改」别用 w，它会先清空文件；稳妥做法是读进来、算好，再用 w 一次性写回。"
+  },
+  {
+   "kind": "codebullets", "kicker": "语法讲解",
+   "title": "读文件的三种方法",
+   "sub": "运行后会在当前目录生成 scores.txt，里面有两位同学的成绩",
+   "bullets": [
+    "<code>f.read()</code>：把整个文件当<strong>一个字符串</strong>读回来。",
+    "<code>f.readline()</code>：每次读<strong>一行</strong>，行末通常带着 <code>\\n</code>。",
+    "<code>f.readlines()</code>：读回<strong>列表</strong>，每个元素是一行字符串。",
+    "<code>strip()</code> 去掉行末换行和空格，再 <code>int()</code> 转数字。"
+   ],
+   "code": {"file": "read_demo.py", "text": "with open(\"scores.txt\", \"w\", encoding=\"utf-8\") as f:\n    f.write(\"小智 95\\n小美 88\\n\")\nwith open(\"scores.txt\", \"r\", encoding=\"utf-8\") as f:\n    print(f.read().strip())\nwith open(\"scores.txt\", \"r\", encoding=\"utf-8\") as f:\n    print(f.readline().strip())\nwith open(\"scores.txt\", \"r\", encoding=\"utf-8\") as f:\n    print(f.readlines())"},
+   "hint": "<b>输出：</b>先打印两行「小智 95」「小美 88」，最后打印列表 ['小智 95\\n', '小美 88\\n']——注意每行还带着 \\n。"
+  },
+  {
+   "kind": "codetrace", "kicker": "执行追踪",
+   "title": "写入再读出：一行行看",
+   "sub": "运行后会在当前目录生成 scores.txt，注意每行的输出",
+   "code": "with open(\"scores.txt\", \"w\", encoding=\"utf-8\") as f:\n    f.write(\"小智 95\\n小美 88\\n\")\nwith open(\"scores.txt\", \"r\", encoding=\"utf-8\") as f:\n    print(f.readline().strip())\n    print(f.readline().strip())",
+   "trace": [
+    {"line": 1, "out": ""},
+    {"line": 2, "out": ""},
+    {"line": 3, "out": ""},
+    {"line": 4, "out": "小智 95"},
+    {"line": 5, "out": "小美 88"}
+   ],
+   "note": "第 1、2 行写入文件，屏幕没有输出；第 4、5 行用 readline 一次读一行。<code>strip()</code> 去掉行末换行，打印才不会多空一行。运行后当前目录会生成 scores.txt。"
+  },
+  {
+   "kind": "section", "num": "1.2",
+   "title": "with 与按行写回",
+   "sub": "让 Python 帮你关门，再把统计结果稳稳写回文件。",
+   "tip": "考纲条目：with 语句、按行统计与写入"
+  },
+  {
+   "kind": "bullets", "kicker": "知识讲解",
+   "title": "with 自动关门，编码别忘",
+   "sub": "生活类比：with 像感应门，人一走自动关，不会忘",
+   "items": [
+    "<code>with open(...) as f:</code> 退出代码块时自动关闭文件，哪怕中途出错。",
+    "不用 with 就得自己写 <code>f.close()</code>，忘了可能写不进去。",
+    "<code>for line in f:</code> 是逐行读取最省内存的写法，大文件也不怕。",
+    "写回时用 <code>f.write(str(x) + \"\\n\")</code>，数字要先转成字符串。",
+    "想保留两位小数：<code>f.write(\"%.2f\\n\" % avg)</code>。",
+    "路径写文件名即可，默认就在程序所在的当前目录。"
+   ],
+   "hint": "<b>套路：</b>读进来 → 逐行算 → 存变量 → 用 w 写回。别边读边用 w 改同一个文件。"
+  },
+  {
+   "kind": "code", "kicker": "完整程序",
+   "title": "按行统计并写回结果",
+   "sub": "运行后当前目录会生成 scores.txt 和 result.txt",
+   "code": {"file": "file_stats.py", "text": "scores = [95, 88, 76, 95]\nwith open(\"scores.txt\", \"w\", encoding=\"utf-8\") as f:\n    for s in scores:\n        f.write(str(s) + \"\\n\")\n\ntotal = 0\ncount = 0\nwith open(\"scores.txt\", \"r\", encoding=\"utf-8\") as f:\n    for line in f:\n        total += int(line.strip())\n        count += 1\n\navg = total / count\nwith open(\"result.txt\", \"w\", encoding=\"utf-8\") as f:\n    f.write(\"人数：%d\\n\" % count)\n    f.write(\"平均分：%.1f\\n\" % avg)\nprint(\"统计完成\")"},
+   "note": "屏幕只输出「统计完成」。打开当前目录生成的 result.txt，能看到「人数：4」和「平均分：88.5」。文件读写本身不往屏幕打印，这是常见疑问。"
+  },
+  {
+   "kind": "compare", "kicker": "易错对照",
+   "title": "文件操作四个高频错",
+   "sub": "模式选错、编码漏写、忘记关闭、类型没转",
+   "a": {"h": "错误写法", "items": [
+    "用 \"w\" 打开后又想读原来的内容",
+    "open(...) 不写 encoding，中文可能乱码",
+    "open 后忘了 close 或没用 with",
+    "f.write(95) 直接写数字"
+   ]},
+   "b": {"h": "正确写法", "items": [
+    "要追加用 \"a\"，要读用 \"r\"",
+    "统一写 encoding=\"utf-8\"",
+    "用 with 自动关闭，省心又安全",
+    "先 str(95) 再 write，或 f.write(f\"{95}\\n\")"
+   ]}
+  },
+  {
+   "kind": "section", "num": "1.3",
+   "title": "异常处理：给程序系安全带",
+   "sub": "出错不准崩，要给使用的人一句看得懂的话。",
+   "tip": "考纲条目：try/except/else/finally 与常见异常"
+  },
+  {
+   "kind": "bullets", "kicker": "知识讲解",
+   "title": "try/except/else/finally 怎么走",
+   "sub": "生活类比：try 是试做，except 是补救，else 是庆祝，finally 是收工",
+   "items": [
+    "<strong>try</strong>：放可能出错的代码，出错就跳到 except。",
+    "<strong>except 类型</strong>：只抓这一类错；写多个 except 分别处理。",
+    "<strong>else</strong>：try 里没出错才执行，放「成功后要做的事」。",
+    "<strong>finally</strong>：无论出没出错都执行，常用来关闭资源、收尾。",
+    "顺序固定：try → except → else → finally，不能颠倒。",
+    "别写空的 except：不写类型会连 KeyboardInterrupt 都吞掉。"
+   ],
+   "hint": "<b>口诀：</b>出错走 except，没错走 else，收工一定 finally。"
+  },
+  {
+   "kind": "table", "kicker": "异常对照",
+   "title": "四类常见异常，见一次记一次",
+   "sub": "出题人最爱在这四种上设陷阱",
+   "head": ["异常类型", "什么时候出现", "触发例子"],
+   "rows": [
+    ["ValueError", "类型转换失败", "int(\"abc\")"],
+    ["ZeroDivisionError", "除数为 0", "10 // 0"],
+    ["FileNotFoundError", "文件打不开", "open(\"没有.txt\")"],
+    ["IndexError", "下标越界", "a=[1]; a[3]"]
+   ],
+   "note": "try 里出错后，<strong>后面的代码不再执行</strong>，直接跳到匹配的 except。多个 except 按顺序匹配，匹配到一个就停。"
+  },
+  {
+   "kind": "codebullets", "kicker": "语法讲解",
+   "title": "一个 try，抓住两种错",
+   "sub": "运行后屏幕输出两行：一行错误提示，一行收尾提示",
+   "bullets": [
+    "先 <code>n = \"0\"</code> 模拟输入，避免程序卡在 input 等待。",
+    "<code>int(n)</code> 成功，但 <code>10 // x</code> 会触发 ZeroDivisionError。",
+    "两个 except 分别应对「不是整数」和「除以 0」。",
+    "这次出错，所以 else 不执行，finally 照常执行。"
+   ],
+   "code": {"file": "try_demo.py", "text": "n = \"0\"\ntry:\n    x = int(n)\n    print(10 // x)\nexcept ValueError:\n    print(\"不是整数\")\nexcept ZeroDivisionError:\n    print(\"不能除以 0\")\nelse:\n    print(\"计算成功\")\nfinally:\n    print(\"程序结束\")"},
+   "hint": "<b>输出：</b>不能除以 0 / 程序结束。把 n 改成 \"abc\" 再看，会输出 不是整数 / 程序结束。"
+  },
+  {
+   "kind": "codetrace", "kicker": "执行追踪",
+   "title": "异常来了，代码怎么跳",
+   "sub": "第 2 行出错，看看 else 和 finally 谁被执行",
+   "code": "try:\n    x = int(\"abc\")\n    print(\"不会到这\")\nexcept ValueError:\n    print(\"抓住 ValueError\")\nelse:\n    print(\"没出错才执行\")\nfinally:\n    print(\"一定会执行\")",
+   "trace": [
+    {"line": 1, "out": ""},
+    {"line": 2, "out": ""},
+    {"line": 4, "out": ""},
+    {"line": 5, "out": "抓住 ValueError"},
+    {"line": 9, "out": "一定会执行"}
+   ],
+   "note": "int(\"abc\") 在第 2 行抛 ValueError，第 3 行被跳过；第 5 行 except 接住并打印；else 块不执行，finally 里的第 9 行无论如何都会执行。"
+  },
+  {
+   "kind": "section", "num": "1.4",
+   "title": "重定向与四级冲刺",
+   "sub": "知道输入输出可以换通道，再用真题和易错清单收官。",
+   "tip": "考纲条目：重定向概念、真题精讲、四级易错清单"
+  },
+  {
+   "kind": "bullets", "kicker": "概念点到",
+   "title": "重定向：换个通道，不改逻辑",
+   "sub": "四级只要求知道概念，不要求写代码",
+   "items": [
+    "程序默认从键盘读（stdin）、往屏幕写（stdout）。",
+    "<strong>重定向</strong>：不改代码，把输入改成从文件来、把输出写到文件去。",
+    "命令行里 <code>python a.py &lt; in.txt</code> 表示从文件读入。",
+    "<code>python a.py &gt; out.txt</code> 表示把屏幕输出存进文件。",
+    "Python 里的 sys.stdin / sys.stdout 就代表这两个通道。"
+   ],
+   "hint": "<b>了解即可：</b>重定向是「换通道」，不是换程序逻辑；考试偶尔在客观题里问一句。"
+  },
+  {
+   "kind": "code", "kicker": "真题精讲 1",
+   "title": "读程序写结果：奇数求和",
+   "sub": "先自己在草稿上算，再对照输出，注意 f(6) 的陷阱",
+   "code": {"file": "gesp_read.py", "text": "def f(n):\n    s = 0\n    for i in range(1, n + 1):\n        if i % 2 == 1:\n            s += i\n    return s\n\nprint(f(5))\nprint(f(6))"},
+   "note": "输出是 9 和 9。f(5) 把 1、3、5 相加得 9；f(6) 多了一个偶数 6，<code>% 2 == 1</code> 不成立，所以还是 9。"
+  },
+  {
+   "kind": "code", "kicker": "真题精讲 2",
+   "title": "编程题思路：及格人数写回文件",
+   "sub": "四步：准备数据、逐行判断、累计人数、结果写回",
+   "code": {"file": "gesp_write.py", "text": "# 编程题：统计及格人数并写回文件\nlines = [\"95\", \"58\", \"88\", \"42\"]\npass_cnt = 0\nfor line in lines:\n    score = int(line.strip())\n    if score >= 60:\n        pass_cnt += 1\nwith open(\"result.txt\", \"w\", encoding=\"utf-8\") as f:\n    f.write(\"及格人数：%d\\n\" % pass_cnt)\nprint(\"及格人数：\", pass_cnt)"},
+   "note": "输出「及格人数： 2」，同时在当前目录生成 result.txt，内容是「及格人数：2」。注意 print 用逗号会在「：」后多一个空格。"
+  },
+  {
+   "kind": "table", "kicker": "冲刺清单",
+   "title": "四级高频易错清单",
+   "sub": "交卷前逐条扫一遍，每划掉一条少丢一分",
+   "head": ["易错点", "错误写法", "正确写法"],
+   "rows": [
+    ["return 后代码", "以为还会执行", "立刻结束函数"],
+    ["默认参数", "def f(a=[])", "用 None 占位"],
+    ["可变对象传参", "以为改不影响外部", "append 会改外部"],
+    ["排序稳定性", "以为选择稳定", "选择不稳定"],
+    ["文件模式", "用 \"w\" 想追加", "追加用 \"a\""],
+    ["异常捕获", "except 不写类型", "按类型分别捕获"]
+   ],
+   "note": "再加两条老朋友：切片含头不含尾、列表 += 会原地改。这张清单配合前四讲一起看，四级重点就齐了。"
+  },
+  {
+   "kind": "task", "kicker": "任务驱动",
+   "title": "任务 20-1｜统计并读回平均分",
+   "sub": "写文件、读文件、异常兜底，一次练齐",
+   "goal": "新建 <code>final_task.py</code>，先写入三行分数，再用 with 读回并求平均分；用 try 兜住读文件可能出的错。",
+   "steps": [
+    "用 \"w\" 写入 \"95\\n88\\n100\\n\" 到 scores.txt。",
+    "用 with 和 \"r\" 打开文件，用列表推导式转整数。",
+    "计算平均分并用 round(x, 1) 保留一位。",
+    "加 except FileNotFoundError 和 except ValueError 兜底。",
+    "finally 里打印「检查结束」，无论是否出错都执行。"
+   ],
+   "code": {"text": "with open(\"scores.txt\", \"w\", encoding=\"utf-8\") as f:\n    f.write(\"95\\n88\\n100\\n\")\ntry:\n    with open(\"scores.txt\", \"r\", encoding=\"utf-8\") as f:\n        nums = [int(line.strip()) for line in f]\n    print(\"平均分：\", round(sum(nums) / len(nums), 1))\nexcept FileNotFoundError:\n    print(\"找不到文件\")\nexcept ValueError:\n    print(\"有非数字行\")\nfinally:\n    print(\"检查结束\")"},
+   "note": "运行后当前目录会生成 scores.txt。屏幕输出「平均分： 94.3」和「检查结束」。把文件名改成不存在的文件名，就能看到 except 兜底的效果。"
+  },
+  {
+   "kind": "ai", "kicker": "AI 前沿",
+   "title": "AI 能写代码，异常要你自己接住",
+   "sub": "正常流程之外，还要为意外负责",
+   "text": "AI 生成的程序常假设「输入一定对、文件一定在」。真实世界会出错。<strong>try/except 是你给程序准备的安全带：出错时不崩，给出能看懂的提示。</strong>会写正常流程只是第一步，会处理意外才算会写程序。",
+   "items": [
+    "让 AI 写读文件的代码",
+    "故意删掉文件看它崩不崩",
+    "自己补上 except 分支",
+    "把 finally 的收尾写清楚"
+   ]
+  },
+  {
+   "kind": "quiz", "kicker": "随堂检测",
+   "title": "随堂检测",
+   "sub": "5 题：单选 3 道 + 判断 1 道 + 多选 1 道，四级冲刺风格",
+   "items": [
+    {
+     "type": "single",
+     "q": "关于 open(\"scores.txt\", \"w\", encoding=\"utf-8\")，说法正确的是（　　）。",
+     "opts": ["从文件读入内容", "打开文件用于写入，原内容会被清空", "在文件末尾追加内容", "文件不存在时一定报错"],
+     "answer": "B",
+     "tip": "\"w\" 是写入模式：文件不存在就新建，存在就<strong>清空重写</strong>；追加要用 \"a\"。"
+    },
+    {
+     "type": "single",
+     "q": "执行 try: x = int(\"abc\") 后接 except ValueError: print(\"错\")，输出是（　　）。",
+     "opts": ["程序崩溃报错", "错", "什么都不输出", "0"],
+     "answer": "B",
+     "tip": "int(\"abc\") 抛出 ValueError，被 except 接住，于是打印「错」，程序不崩。"
+    },
+    {
+     "type": "single",
+     "q": "能把文件所有行读成列表的方法是（　　）。",
+     "opts": ["f.read()", "f.readline()", "f.readlines()", "f.write()"],
+     "answer": "C",
+     "tip": "readlines() 返回由各行组成的列表，每行末尾仍带换行符。"
+    },
+    {
+     "type": "judge",
+     "q": "with open(...) as f 会在代码块结束后自动关闭文件，不必再写 f.close()。（　　）",
+     "answer": "A",
+     "tip": "with 在离开代码块时自动调用 close()，即使中途出错也会关闭文件。"
+    },
+    {
+     "type": "multi",
+     "q": "下列说法正确的有（　　）。",
+     "opts": ["除数为 0 会引发 ZeroDivisionError", "打开不存在的文件会引发 FileNotFoundError", "finally 里的代码无论如何都会执行", "选择排序是稳定排序"],
+     "answer": "ABC",
+     "tip": "选择排序<strong>不稳定</strong>；finally 无论是否出错都会执行。"
+    }
+   ]
+  },
+  {
+   "kind": "summary", "kicker": "本讲小结",
+   "title": "五句话带走四级",
+   "sub": "合上课件能复述这五句，四级五讲就收官了",
+   "items": [
+    "<strong>文件</strong>：open(路径, 模式, encoding=\"utf-8\")；r 读、w 清空写、a 追加。",
+    "<strong>with</strong>：自动关闭文件；read 全读、readline 读一行、readlines 得列表、write 写入。",
+    "<strong>按行统计</strong>：for line in f；strip() 去换行，int() 转数字，结果写回文件。",
+    "<strong>异常</strong>：try 放风险代码，except 按类型抓，else 无错才走，finally 一定走。",
+    "<strong>冲刺</strong>：默认值坑、传参可变性、三种排序稳定性、文件与异常，都是高频考点。"
+   ]
+  },
+  {
+   "kind": "homework", "kicker": "课后作业",
+   "title": "课后作业",
+   "sub": "四级收官作业：建议 30 分钟内完成，模拟一次考场",
+   "items": [
+    "<strong>基础题：</strong>写出用 with 打开 scores.txt 并追加一行 \"100\" 的代码。",
+    "<strong>辨析题：</strong>说明 read、readline、readlines 三者返回值的区别。",
+    "<strong>改错题：</strong>补全 try/except，捕获 int(\"abc\") 抛出的异常并打印提示。",
+    "<strong>编程题：</strong>读入 scores.txt 中的分数，统计及格人数并写入 result.txt。",
+    "<strong>冲刺：</strong>整理一张自己的四级易错清单，写出至少 5 条。"
+   ]
+  }
+ ],
+ "end_note": "四级五讲到此收官。带上这张易错清单上考场，稳稳拿分——郑老师等你凯旋"
+}

@@ -1,0 +1,318 @@
+{
+ "id": "U31",
+ "level": 7,
+ "title": "数学库常用函数",
+ "kicker": "七级 · 第 1 单元 / 共 5 讲",
+ "subtitle": "把角度换成弧度，把对数指数认清，再学会和浮点误差相处",
+ "minutes": 40,
+ "pills": ["import math", "弧度与度", "log / log10 / log2", "exp", "pi 与 e", "浮点误差"],
+ "cover_code": "import math\nprint(round(math.sin(math.radians(30)), 4))\nprint(math.log2(8), math.log10(1000))\nprint(round(math.exp(1), 4))",
+ "objectives": {
+  "knowledge": [
+   "知道 import math 的作用，会用 math. 前缀调用函数",
+   "分清角度与弧度，掌握 radians 与 degrees 的互换",
+   "记住 log、log10、log2、exp 各自的含义",
+   "认识 pi、e、sqrt、floor、ceil 与浮点误差"
+  ],
+  "skill": [
+   "把度换成弧度，正确计算 sin、cos、tan",
+   "用三角函数求正多边形面积与旋转后的坐标",
+   "用 abs(a-b) < 1e-9 比较两个浮点数是否相等",
+   "完成七级风格的数学库读程序题与编程题"
+  ],
+  "literacy": [
+   "遇到数学函数先想清楚参数的单位",
+   "算出来结果接近但不精确时，先想到浮点误差",
+   "用 round 或格式化控制输出位数，考试不丢格式分"
+  ]
+ },
+ "ideology": {
+  "title": "差一点，就是差很多",
+  "sub": "从浮点误差看科研里的严谨",
+  "quote": "0.1 加 0.2 算出来不是 0.3，sin(30 度) 也不是正好 0.5。<strong>计算机用二进制存小数，天生就有误差。</strong>真正的严谨，不是假装误差不存在，而是知道它在哪里、用什么尺度去比较。航天、测绘、医疗里的每一次计算，背后都是这种「差一点也不放过」的态度。今天你写的 <code>abs(a-b) &lt; 1e-9</code>，练的就是这份认真。",
+  "topic": "讨论：生活里有哪些事「差不多就行」，哪些事必须精确到小数？为什么？"
+ },
+ "outline": [
+  "import math：借一个工具箱，三角函数用弧度",
+  "对数与指数：log、log10、log2、exp 分清",
+  "常数与取整：pi、e、sqrt、floor、ceil",
+  "浮点误差与实战：面积、旋转、比较"
+ ],
+ "refs": [
+  {"t": "Python 标准库 · math（数学函数官方手册）", "u": "https://docs.python.org/zh-cn/3/library/math.html"},
+  {"t": "菜鸟教程 · Python3 math 模块", "u": "https://www.runoob.com/python3/python3-math.html"},
+  {"t": "Python 内置函数 · round 与 abs", "u": "https://docs.python.org/zh-cn/3/library/functions.html"},
+  {"t": "CCF GESP 编程能力等级认证官网（七级考纲与真题）", "u": "https://gesp.ccf.org.cn/"},
+  {"t": "Python 官方教程 · 标准库入门", "u": "https://docs.python.org/zh-cn/3/tutorial/stdlib.html"}
+ ],
+ "slides": [
+  {
+   "kind": "section", "num": "1.1",
+   "title": "数学库与三角函数",
+   "sub": "想用工具，先把工具箱搬进来；想算三角，先把度换成弧度。",
+   "tip": "考纲条目：import math、sin/cos/tan、radians、degrees"
+  },
+  {
+   "kind": "bullets", "kicker": "知识讲解",
+   "title": "import math：借一个工具箱",
+   "sub": "生活类比：math 是工具箱，函数是一件件工具",
+   "items": [
+    "Python 自带很多数学工具，都装在一个叫 <code>math</code> 的工具箱里。",
+    "用之前先写 <code>import math</code>，把工具箱搬到手边。",
+    "之后写 <code>math.函数名()</code>，就是从箱子里拿一件工具。",
+    "加上 math. 前缀不会和别的函数重名，这叫命名空间。",
+    "不 import 就直接写 math.sin，会报 NameError。",
+    "考试习惯：把 import math 写在文件最开头。"
+   ],
+   "hint": "<b>口诀：</b>先 import，再 math. 取工具；漏了 import，工具箱根本不在。"
+  },
+  {
+   "kind": "table", "kicker": "易错对照",
+   "title": "三角函数：先把度换成弧度",
+   "sub": "sin、cos、tan 的参数一律是弧度，不是度",
+   "head": ["写法", "含义", "结果 / 注意"],
+   "rows": [
+    ["math.sin(x)", "正弦", "x 是弧度"],
+    ["math.cos(x)", "余弦", "x 是弧度"],
+    ["math.tan(x)", "正切", "x 是弧度"],
+    ["radians(30)", "度 → 弧度", "30 度 = π/6"],
+    ["degrees(pi)", "弧度 → 度", "得到 180.0"],
+    ["sin(30)", "当成 30 弧度", "结果完全不对"],
+    ["sin(radians(30))", "先转再算", "约 0.4999999"]
+   ],
+   "note": "<b>最大的坑：</b>直接写 sin(30) 算的是 30 <b>弧度</b>，不是 30 度。"
+  },
+  {
+   "kind": "codebullets", "kicker": "语法讲解",
+   "title": "角度与弧度：两个转换函数",
+   "sub": "radians 把度变弧度，degrees 把弧度变回度",
+   "bullets": [
+    "<code>math.radians(30)</code> 把 30 度转成弧度。",
+    "<code>math.degrees(math.pi)</code> 把 π 转回 180 度。",
+    "三角函数的参数永远是弧度，算完可用 round 取 4 位。",
+    "sin30°=0.5，cos60°=0.5，tan45°=1.0。"
+   ],
+   "code": {"file": "trig.py", "text": "import math\nprint(round(math.sin(math.radians(30)), 4))\nprint(round(math.cos(math.radians(60)), 4))\nprint(round(math.tan(math.radians(45)), 4))\nprint(math.degrees(math.pi))"},
+   "hint": "<b>输出：</b>0.5 / 0.5 / 1.0 / 180.0。round(x, 4) 让结果干净好读。"
+  },
+  {
+   "kind": "codetrace", "kicker": "执行追踪",
+   "title": "一行一行看：几个数学函数的值",
+   "sub": "点运行，注意每一行的输出是怎么来的",
+   "code": "import math\nprint(round(math.sin(math.radians(30)), 4))\nprint(math.log2(8))\nprint(math.log10(1000))\nprint(round(math.exp(1), 4))\nprint(math.floor(3.7), math.ceil(3.2))",
+   "trace": [
+    {"line": 1, "out": ""},
+    {"line": 2, "out": "0.5"},
+    {"line": 3, "out": "3.0"},
+    {"line": 4, "out": "3.0"},
+    {"line": 5, "out": "2.7183"},
+    {"line": 6, "out": "3 4"}
+   ],
+   "note": "<b>输出：</b>0.5 / 3.0 / 3.0 / 2.7183 / 3 4。log2(8)=3 因为 2³=8；exp(1) 就是 e。"
+  },
+  {
+   "kind": "bullets", "kicker": "知识讲解",
+   "title": "对数：反问「几个一样的数相乘」",
+   "sub": "生活类比：log₂8 像在问，2 要乘几次才凑到 8",
+   "items": [
+    "<code>math.log2(8)</code> 问「2 的几次方是 8」，答案是 3。",
+    "<code>math.log10(1000)</code> 问「10 的几次方是 1000」，答案也是 3。",
+    "<code>math.log(x)</code> 是<b>自然对数</b>，以 e≈2.718 为底。",
+    "<code>math.exp(1)</code> 返回 e 的 1 次方，约等于 2.7183。",
+    "log 与 exp 是一对<b>反操作</b>，就像加法和减法。",
+    "考试常考：分不清 log 与 log10，把自然对数当常用对数。"
+   ],
+   "hint": "<b>口诀：</b>log2 数 2，log10 数 10，光写 log 数的是 e。"
+  },
+  {
+   "kind": "cards", "kicker": "函数卡片",
+   "title": "四个对数指数函数，各管一摊",
+   "sub": "记住底数是谁，就等于记住了它",
+   "cards": [
+    {"ico": "🔢", "t": "math.log(x)", "d": "自然对数，底数是 e。log(e) 等于 1.0。"},
+    {"ico": "🔟", "t": "math.log10(x)", "d": "常用对数，底数是 10。log10(1000)=3.0。"},
+    {"ico": "2️⃣", "t": "math.log2(x)", "d": "以 2 为底。log2(8)=3.0，算法题里最常用。"},
+    {"ico": "📈", "t": "math.exp(x)", "d": "返回 e 的 x 次方。exp(1)≈2.7183。"}
+   ],
+   "hint": "<b>记法：</b>函数名后面的数字就是底数；什么都不带，底数就是 e。"
+  },
+  {
+   "kind": "table", "kicker": "速查表",
+   "title": "常数与取整：math 里的常客",
+   "sub": "这些函数不用转换单位，拿来就用",
+   "head": ["写法", "含义", "例子结果"],
+   "rows": [
+    ["math.pi", "圆周率", "3.1415926…"],
+    ["math.e", "自然常数", "2.7182818…"],
+    ["math.sqrt(x)", "平方根", "sqrt(16)=4.0"],
+    ["math.floor(x)", "向下取整", "floor(3.7)=3"],
+    ["math.ceil(x)", "向上取整", "ceil(3.2)=4"],
+    ["round(x, 4)", "保留 4 位", "round(pi,4)=3.1416"]
+   ],
+   "note": "floor 像「往下踩一脚」，ceil 像「往上抬一头」；round 是四舍五入（注意银行家舍入）。"
+  },
+  {
+   "kind": "section", "num": "1.2",
+   "title": "精度与实战",
+   "sub": "算得对不够，还要知道结果为什么「差一点」。",
+   "tip": "考纲条目：浮点误差、abs 比较、三角函数应用"
+  },
+  {
+   "kind": "compare", "kicker": "易错对照",
+   "title": "易错对照：浮点误差四个坑",
+   "sub": "计算结果「几乎对」，却偏偏不相等",
+   "a": {"h": "常见错误", "items": [
+    "sin(30) 直接算，以为是 30 度",
+    "用 == 直接比较两个浮点数",
+    "忘了 import math 就写 math.pi",
+    "把 math.log 当成以 10 为底"
+   ]},
+   "b": {"h": "正确做法", "items": [
+    "先 radians(30) 再交给 sin",
+    "用 abs(a-b) < 1e-9 判断相等",
+    "文件开头先写 import math",
+    "log 底是 e，log10 底才是 10"
+   ]}
+  },
+  {
+   "kind": "codetrace", "kicker": "执行追踪",
+   "title": "浮点误差：为什么 0.1+0.2 不等于 0.3",
+   "sub": "用 abs(a-b) 小于一个极小值来判断「相等」",
+   "code": "a = 0.1 + 0.2\nprint(a)\nprint(a == 0.3)\nprint(abs(a - 0.3) < 1e-9)",
+   "trace": [
+    {"line": 1, "out": ""},
+    {"line": 2, "out": "0.30000000000000004"},
+    {"line": 3, "out": "False"},
+    {"line": 4, "out": "True"}
+   ],
+   "note": "<b>要点：</b>差值是 5.55e-17，非常小。比较浮点数不要写 ==，用 <code>abs(a-b) &lt; 1e-9</code>。"
+  },
+  {
+   "kind": "bullets", "kicker": "思路讲解",
+   "title": "坐标旋转：让点绕原点转个身",
+   "sub": "生活类比：把钟表指针拨一个角度，尖端点换了位置",
+   "items": [
+    "点 (x, y) 逆时针转 θ 度，先把 θ 换成弧度。",
+    "新横坐标 <code>x2 = x*cosθ - y*sinθ</code>。",
+    "新纵坐标 <code>y2 = x*sinθ + y*cosθ</code>。",
+    "把 (1, 0) 转 90 度，会得到 (0, 1)。",
+    "算出来可能是 0.0000000000000001，用 round 收尾。",
+    "这个公式在游戏、图形、机器人里到处都用。"
+   ],
+   "hint": "<b>记法：</b>横坐标里 cos 打头带减号，纵坐标里 sin 打头带加号。"
+  },
+  {
+   "kind": "code", "kicker": "完整程序",
+   "title": "完整程序：把一个点旋转 90 度",
+   "sub": "把三角函数用在一件具体的事上",
+   "code": {"file": "rotate.py", "text": "import math\nx, y = 1.0, 0.0\nangle = math.radians(90)\nx2 = x * math.cos(angle) - y * math.sin(angle)\ny2 = x * math.sin(angle) + y * math.cos(angle)\nprint(round(x2, 4), round(y2, 4))"},
+   "note": "<b>输出：</b>0.0 1.0。点 (1,0) 绕原点逆时针转 90 度，正好落到 (0,1)。"
+  },
+  {
+   "kind": "code", "kicker": "完整程序",
+   "title": "完整程序：正多边形面积与极坐标",
+   "sub": "把圆切成 n 个等腰三角形，面积就好算了",
+   "code": {"file": "poly.py", "text": "import math as m\ndef area(n, side):\n    return n * side * side / (4 * m.tan(m.pi / n))\nprint('正六边形面积(边长1)=%.4f' % area(6, 1))\nr = 5.0\nang = m.radians(30)\nprint('极坐标(5,30度)=(%.2f, %.2f)' % (r*m.cos(ang), r*m.sin(ang)))"},
+   "note": "<b>输出：</b>正六边形面积(边长1)=2.5981 / 极坐标(5,30度)=(4.33, 2.50)。"
+  },
+  {
+   "kind": "task", "kicker": "任务驱动",
+   "title": "任务 31-1｜算正 n 边形面积",
+   "sub": "输入边数和边长，套公式输出结果",
+   "goal": "新建 <code>poly_area.py</code>，读入整数 n 与边长 side，输出正 n 边形面积，保留 4 位小数。",
+   "steps": [
+    "先写 <code>import math</code>。",
+    "用 <code>int(input())</code> 读边数 n。",
+    "用 <code>float(input())</code> 读边长 side。",
+    "套公式 n*side*side/(4*math.tan(math.pi/n))。",
+    "用 print(round(ans, 4)) 输出结果。",
+    "用 n=6、side=1 验证，应输出 2.5981。"
+   ],
+   "code": {"text": "import math\nn = int(input())\nside = float(input())\nans = n * side * side / (4 * math.tan(math.pi / n))\nprint(round(ans, 4))"},
+   "note": "样例输入：6 和 1，输出 2.5981。别忘了先转 import，公式里的 pi 是弧度制用的。"
+  },
+  {
+   "kind": "ai", "kicker": "AI 前沿",
+   "title": "AI 算三角，先看单位是度还是弧度",
+   "sub": "代码能跑，不代表角度用对了",
+   "text": "让 AI 写一段求 sin30° 的代码，它有时直接写 <code>math.sin(30)</code>，结果完全不对。<strong>把 30 度换成 radians(30) 这一步，必须自己会看。</strong>AI 给的数值也要拿 log2(8)=3 这类已知答案去验。",
+   "items": [
+    "让 AI 给出数学函数代码",
+    "检查角度是否换成弧度",
+    "用已知值验证结果",
+    "确认输出位数是否合规"
+   ]
+  },
+  {
+   "kind": "quiz", "kicker": "随堂检测",
+   "title": "随堂检测",
+   "sub": "5 题：单选 3 道 + 判断 1 道 + 多选 1 道，七级数学库风格",
+   "items": [
+    {
+     "type": "single",
+     "q": "math.sin(x) 中参数 x 的单位是（　　）。",
+     "opts": ["度", "弧度", "角度分", "梯度"],
+     "answer": "B",
+     "tip": "sin、cos、tan 的参数都是<b>弧度</b>；30 度要先写 math.radians(30) 转换。"
+    },
+    {
+     "type": "single",
+     "q": "表达式 math.log2(8) 的值是（　　）。",
+     "opts": ["2", "3", "8", "1"],
+     "answer": "B",
+     "tip": "log2(8) 问「2 的几次方是 8」，因为 2³=8，所以结果是 3.0。"
+    },
+    {
+     "type": "single",
+     "q": "想把 3.7 向下取整得到 3，应使用（　　）。",
+     "opts": ["math.ceil(3.7)", "math.floor(3.7)", "round(3.7)", "math.sqrt(3.7)"],
+     "answer": "B",
+     "tip": "floor 是向下取整得 3；ceil 是向上取整得 4；round(3.7) 得 4。"
+    },
+    {
+     "type": "judge",
+     "q": "Python 中 math.log(x) 默认以 10 为底，也就是常用对数。（　　）",
+     "answer": "B",
+     "tip": "math.log(x) 是<b>自然对数</b>，以 e 为底；以 10 为底要写 math.log10(x)。"
+    },
+    {
+     "type": "multi",
+     "q": "关于浮点数与数学库，下列说法正确的有（　　）。",
+     "opts": [
+      "0.1 + 0.2 的结果可能不等于 0.3",
+      "可用 abs(a-b) < 1e-9 判断两数是否近似相等",
+      "计算机能精确表示所有小数",
+      "sin(radians(30)) 的结果可能不是精确的 0.5"
+     ],
+     "answer": "ABD",
+     "tip": "浮点数用二进制存储，<b>不能</b>精确表示所有小数，所以 C 错；其余三项正确。"
+    }
+   ]
+  },
+  {
+   "kind": "summary", "kicker": "本讲小结",
+   "title": "五句话带走这一讲",
+   "sub": "能复述这五句，七级数学库这一关就稳了",
+   "items": [
+    "先 import math，再用 math. 前缀取工具。",
+    "sin、cos、tan 的参数是弧度，30 度要写 radians(30)。",
+    "log 底是 e，log10 底是 10，log2 底是 2；exp 是 e 的次方。",
+    "pi、e、sqrt、floor、ceil 拿来就用；floor 向下，ceil 向上。",
+    "比较浮点数用 abs(a-b) < 1e-9，不用 ==；结果用 round 收尾。"
+   ]
+  },
+  {
+   "kind": "homework", "kicker": "课后作业",
+   "title": "课后作业",
+   "sub": "建议 25 分钟完成，第 4 题下次课检查",
+   "items": [
+    "基础题：写出 math.log2(16)、math.log10(100)、math.exp(0) 的值并上机验证。",
+    "辨析题：分别打印 sin(30) 与 sin(radians(30))，说明为什么结果不同。",
+    "编程题：输入角度 d，输出它的正弦值，保留 4 位小数。",
+    "综合题：写程序把点 (3, 4) 逆时针转 90 度，输出旋转后的坐标。",
+    "预习：想一想，走格子数路径能不能也用一张表一行行填出来？"
+   ]
+  }
+ ],
+ "end_note": "下一讲：二维动态规划——把一张表格一行行填满，路径、三角形、回文都能数"
+}

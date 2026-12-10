@@ -1,0 +1,466 @@
+{
+ "id": "U03",
+ "level": 1,
+ "title": "字符串与格式化输出",
+ "kicker": "一级 · 第 3 单元 / 共 5 讲",
+ "subtitle": "学会拆开文字、处理文字，再把结果排得漂漂亮亮",
+ "minutes": 40,
+ "pills": [
+  "索引与负索引",
+  "切片",
+  "len()",
+  "字符串方法",
+  "f-string",
+  "转义字符"
+ ],
+ "cover_code": "s = \"Python\"\nprint(s[0], s[-1])\nprint(s[1:4])\nname = \"小智\"\nprint(f\"你好，{name}！\")",
+ "objectives": {
+  "knowledge": [
+   "知道字符串下标从 0 开始，会用负索引取末尾字符",
+   "掌握切片 [a:b] 含头不含尾的规则",
+   "记住 upper/lower/strip/split/replace/find 六个常用方法",
+   "理解 f-string 插值与 :.2f 保留两位的写法"
+  ],
+  "skill": [
+   "能用索引和切片取出想要的字符或子串",
+   "能用 len() 与字符串方法完成简单文本处理",
+   "能用 f-string 输出整齐的一行文字",
+   "能用 \\n、\\t 控制输出格式"
+  ],
+  "literacy": [
+   "处理文字时先想清楚「第几个」，不靠猜",
+   "把复杂字符串拆成小步骤，一步一步验证",
+   "输出排版整齐，是对读代码的人的尊重"
+  ]
+ },
+ "ideology": {
+  "title": "每个字符都要放对位置",
+  "sub": "从古籍数字化看「较真」的价值",
+  "quote": "古籍数字化工程里，一个错字、一处多余的空格，都可能让检索结果面目全非。字符串处理教的正是这种较真：<strong>下标差一位，取到的字符就换了一个；切片多取一个，结果就变了。</strong>把每个字符放在该放的位置，是程序员对准确的尊重，也是「精益求精」在代码里的样子。",
+  "topic": "讨论：为什么处理文字数据时，多一个空格也可能让结果完全不对？"
+ },
+ "outline": [
+  "索引与负索引：从 0 开始数位置",
+  "切片与 len()：含头不含尾地取子串",
+  "六个常用方法：大写、小写、去空格、拆分、替换、查找",
+  "f-string、保留小数位与转义字符"
+ ],
+ "refs": [
+  {
+   "t": "Python 官方文档 · 字符串类型",
+   "u": "https://docs.python.org/zh-cn/3/library/stdtypes.html#text-sequence-type-str"
+  },
+  {
+   "t": "Python 官方教程 · 字符串",
+   "u": "https://docs.python.org/zh-cn/3/tutorial/introduction.html#strings"
+  },
+  {
+   "t": "菜鸟教程 · Python3 字符串",
+   "u": "https://www.runoob.com/python3/python3-string.html"
+  },
+  {
+   "t": "PEP 498 · f-string 格式化字符串字面量",
+   "u": "https://peps.python.org/pep-0498/"
+  },
+  {
+   "t": "CCF GESP 编程能力等级认证官网",
+   "u": "https://gesp.ccf.org.cn/"
+  }
+ ],
+ "slides": [
+  {
+   "kind": "section",
+   "num": "3.1",
+   "title": "字符串：一串字符排好队",
+   "sub": "文字在计算机里是一串字符，每个位置都有自己的编号。",
+   "tip": "考纲条目：字符串索引与切片"
+  },
+  {
+   "kind": "bullets",
+   "kicker": "知识讲解",
+   "title": "索引：从 0 开始编号",
+   "sub": "生活类比：一排座位，第一个是 0 号，不是 1 号",
+   "items": [
+    "<strong>生活类比：</strong>字符串像一排座位，s = \"Python\" 有 6 个座位。",
+    "<strong>从 0 数：</strong>s[0] 是 P，s[1] 是 y，s[2] 是 t。",
+    "<strong>最后一个：</strong>下标是 5，也就是 len(s) - 1，对应字母 n。",
+    "<strong>负索引：</strong>从后往前数，s[-1] 是 n，s[-2] 是 o。",
+    "<strong>越界会报错：</strong>s[6] 不存在，会报 IndexError。"
+   ],
+   "hint": "<b>数位置别数错：</b>编号从 0 开始，6 个字符的编号是 0 到 5，没有 6 号座位。"
+  },
+  {
+   "kind": "table",
+   "kicker": "对照表",
+   "title": "切片 [a:b]：含头不含尾",
+   "sub": "口诀：取到 b 前面那个，b 本身不取",
+   "head": [
+    "写法",
+    "取到内容",
+    "说明"
+   ],
+   "rows": [
+    [
+     "s[0:2]",
+     "\"Py\"",
+     "取位置 0、1"
+    ],
+    [
+     "s[1:4]",
+     "\"yth\"",
+     "取位置 1、2、3"
+    ],
+    [
+     "s[:3]",
+     "\"Pyt\"",
+     "从头取到 2"
+    ],
+    [
+     "s[3:]",
+     "\"hon\"",
+     "从 3 取到末尾"
+    ],
+    [
+     "s[-3:]",
+     "\"hon\"",
+     "最后三个字符"
+    ]
+   ],
+   "note": "省略开头默认从 0 开始；省略结尾默认一直取到最后。"
+  },
+  {
+   "kind": "bullets",
+   "kicker": "知识讲解",
+   "title": "len() 与字符串运算",
+   "sub": "文字也有长度，也能拼接和复印",
+   "items": [
+    "<strong>数长度：</strong>len(\"Python\") 得到 6。",
+    "<strong>拼接 +：</strong>\"Py\" + \"thon\" 得到 \"Python\"。",
+    "<strong>重复 *：</strong>\"ab\" * 3 得到 \"ababab\"。",
+    "<strong>空格也算：</strong>len(\"a b\") 得到 3。",
+    "<strong>空串：</strong>len(\"\") 得到 0，它里面一个字符也没有。"
+   ],
+   "hint": "<b>提醒：</b>加号两边都得是字符串；数字想和文字拼，先用 str() 转一下。"
+  },
+  {
+   "kind": "codebullets",
+   "kicker": "语法讲解",
+   "title": "索引与切片：动手取字符",
+   "sub": "把 P、y、t、h、o、n 六个字母各取一遍",
+   "bullets": [
+    "<strong>下标从 0 数：</strong>s[0] 是第一个字符。",
+    "<strong>负数从末尾数：</strong>s[-1] 是最后一个字符。",
+    "<strong>切片含头不含尾：</strong>s[2:5] 只取位置 2、3、4。",
+    "<strong>两头可省略：</strong>[:3] 从头开始，[3:] 取到最后。"
+   ],
+   "code": {
+    "file": "slice_demo.py",
+    "text": "s = \"Python\"\nprint(s[0], s[1], s[-1])\nprint(s[0:2])\nprint(s[2:5])\nprint(s[:3])\nprint(s[3:])\nprint(len(s))"
+   },
+   "hint": "<b>对照输出：</b>P y n / Py / tho / Pyt / hon / 6，一行一行对，别急着往下翻。"
+  },
+  {
+   "kind": "codetrace",
+   "kicker": "执行追踪",
+   "title": "逐行看：切片切出了什么",
+   "sub": "点运行，注意每一行新增的输出",
+   "code": "s = \"Python\"\nprint(s[0])\nprint(s[-1])\nprint(s[0:2])\nprint(s[2:5])\nprint(s[3:])\nprint(len(s))",
+   "trace": [
+    {
+     "line": 1,
+     "out": ""
+    },
+    {
+     "line": 2,
+     "out": "P"
+    },
+    {
+     "line": 3,
+     "out": "n"
+    },
+    {
+     "line": 4,
+     "out": "Py"
+    },
+    {
+     "line": 5,
+     "out": "tho"
+    },
+    {
+     "line": 6,
+     "out": "hon"
+    },
+    {
+     "line": 7,
+     "out": "6"
+    }
+   ],
+   "note": "<b>关键规则：</b>切片含头不含尾，s[2:5] 取的是位置 2、3、4，也就是 tho。"
+  },
+  {
+   "kind": "section",
+   "num": "3.2",
+   "title": "方法与格式化输出",
+   "sub": "字符串会「变形」，输出能排版，考试很爱考。",
+   "tip": "考纲条目：字符串处理、格式化输出"
+  },
+  {
+   "kind": "table",
+   "kicker": "方法速查",
+   "title": "六个常用方法：上、下、去、拆、换、找",
+   "sub": "方法名后面要加括号，千万别忘写",
+   "head": [
+    "方法",
+    "作用",
+    "例子结果"
+   ],
+   "rows": [
+    [
+     "upper()",
+     "全转大写",
+     "ab → AB"
+    ],
+    [
+     "lower()",
+     "全转小写",
+     "AB → ab"
+    ],
+    [
+     "strip()",
+     "去掉首尾空格",
+     "「 a 」→ a"
+    ],
+    [
+     "split()",
+     "按空格拆成列表",
+     "a b → ['a','b']"
+    ],
+    [
+     "replace()",
+     "替换指定内容",
+     "aab 换 a 为 x → xxb"
+    ],
+    [
+     "find()",
+     "找位置，没有返 -1",
+     "abc 找 b → 1"
+    ]
+   ],
+   "note": "这些方法都返回<strong>新字符串</strong>，不会改动原来的那个，想留住结果就要重新赋值。"
+  },
+  {
+   "kind": "bullets",
+   "kicker": "知识讲解",
+   "title": "转义字符：让文字里能换行",
+   "sub": "反斜杠开头，告诉 Python「这不是普通字符」",
+   "items": [
+    "<code>\\n</code>：换行，print(\"a\\nb\") 会分两行输出。",
+    "<code>\\t</code>：制表符，相当于按一次 Tab，常用来对齐。",
+    "<code>\\\\</code>：输出一个真正的反斜杠。",
+    "引号里想再用引号：写 <code>\\\"</code>，或干脆换另一种引号。",
+    "原样输出用 r\"...\"：r\"a\\nb\" 里的 \\n 不换行。"
+   ],
+   "hint": "<b>别搞混：</b>字符串里的 \\n 是两个字符组成的「换行暗号」，不是字母 n。"
+  },
+  {
+   "kind": "compare",
+   "kicker": "易错对照",
+   "title": "易错：下标与切片的两个坑",
+   "sub": "GESP 读程序题常在这里挖坑",
+   "a": {
+    "h": "错误写法",
+    "items": [
+     "s[6] 想取 \"Python\" 第 7 个 → 越界报错。",
+     "s[2:5] 以为取 2、3、4、5 → 其实不含 5。",
+     "s.upper 忘了括号，拿到的是方法本身。"
+    ]
+   },
+   "b": {
+    "h": "正确写法",
+    "items": [
+     "s[-1] 直接取最后一个，不用数长度。",
+     "s[2:5] 只取位置 2、3、4 三个字符。",
+     "s.upper() 加括号才会真正执行。"
+    ]
+   }
+  },
+  {
+   "kind": "bullets",
+   "kicker": "语法讲解",
+   "title": "f-string：把变量塞进字符串",
+   "sub": "引号前加 f，花括号里写变量，最省事的格式化",
+   "items": [
+    "<strong>基本写法：</strong>f\"你好，{name}\"，花括号里放变量。",
+    "<strong>能写算式：</strong>f\"明年{age + 1}岁\" 会先算再填。",
+    "<strong>保留两位：</strong>f\"{x:.2f}\"，3.14159 变成 3.14。",
+    "<strong>补零对齐：</strong>f\"{n:03d}\" 把 7 变成 007。",
+    "<strong>为什么常用：</strong>比加号拼接和 % 格式化都短，也更好读。"
+   ],
+   "hint": "<b>记牢：</b>引号前面那个 f 不能丢，丢了花括号就只是普通文字。"
+  },
+  {
+   "kind": "codetrace",
+   "kicker": "执行追踪",
+   "title": "格式化输出：保留两位小数",
+   "sub": "点运行，看变量是怎么「填」进字符串的",
+   "code": "name = \"小明\"\nscore = 95.5\npi = 3.14159\nprint(f\"{name}考了{score}分\")\nprint(f\"圆周率约{pi:.2f}\")\nprint(f\"编号{7:03d}\")",
+   "trace": [
+    {
+     "line": 1,
+     "out": ""
+    },
+    {
+     "line": 2,
+     "out": ""
+    },
+    {
+     "line": 3,
+     "out": ""
+    },
+    {
+     "line": 4,
+     "out": "小明考了95.5分"
+    },
+    {
+     "line": 5,
+     "out": "圆周率约3.14"
+    },
+    {
+     "line": 6,
+     "out": "编号007"
+    }
+   ],
+   "note": ":.2f 四舍五入保留两位小数；:03d 表示不够 3 位就在前面补 0。"
+  },
+  {
+   "kind": "code",
+   "kicker": "综合示例",
+   "title": "一句自我介绍大变身",
+   "sub": "把几个方法串起来用，看文字怎么一步步变样",
+   "code": {
+    "file": "text_transform.py",
+    "text": "s = \"  hello, python  \"\nprint(len(s))\nprint(s.strip())\nprint(s.strip().upper())\nprint(s.strip().replace(\"python\", \"GESP\"))\nparts = s.strip().split(\",\")\nprint(parts)"
+   },
+   "note": "先用 strip() 去掉两头空格，再做别的操作。顺序换一换，结果可能就不一样。"
+  },
+  {
+   "kind": "task",
+   "kicker": "任务驱动",
+   "title": "任务：做一张成绩条",
+   "sub": "输入姓名和分数，输出一张整齐的小纸条",
+   "goal": "输入姓名和分数，输出「XX 同学，得分 XX.XX」并附上两句鼓励",
+   "steps": [
+    "用 name = input(...) 读入姓名。",
+    "用 score = float(input(...)) 读入分数，注意要转换。",
+    "用 f-string 输出一行，分数位置写 {score:.2f}。",
+    "再用一个 print 配合 \\n 输出两行寄语。",
+    "换一个名字和分数再运行一次，检查排版是否整齐。"
+   ],
+   "code": {
+    "text": "name = input(\"姓名：\")\nscore = float(input(\"分数：\"))\nprint(f\"{name}同学，得分 {score:.2f}\")\nprint(\"加油！\\n下次更棒\")"
+   }
+  },
+  {
+   "kind": "ai",
+   "kicker": "AI 前沿",
+   "title": "让 AI 帮你处理长文本",
+   "sub": "方法记不住没关系，会提问、会验证就行",
+   "text": "面对一长串文字，AI 能很快给出 upper()、split() 这类写法。但「先去空格再拆分」的顺序、切片含头不含尾的细节，还得你来判断。把示例输入和想要的输出一起交给它，再逐行跑一遍，是最快的学习法。",
+   "items": [
+    "<b>给样例：</b>说清输入输出。",
+    "<b>问方法：</b>让它解释每步。",
+    "<b>跑代码：</b>核对边界情况。",
+    "<b>记坑点：</b>切片不含尾。"
+   ]
+  },
+  {
+   "kind": "quiz",
+   "kicker": "随堂检测",
+   "title": "随堂检测",
+   "sub": "5 题，对应 GESP 一级客观题风格",
+   "items": [
+    {
+     "type": "single",
+     "q": "\"Python\"[1] 的结果是（　　）。",
+     "opts": [
+      "\"P\"",
+      "\"y\"",
+      "\"t\"",
+      "\"h\""
+     ],
+     "answer": "B",
+     "tip": "下标从 0 开始，位置 1 是第二个字符 y。"
+    },
+    {
+     "type": "single",
+     "q": "执行 \"Python\"[1:4] 的结果是（　　）。",
+     "opts": [
+      "\"Pyt\"",
+      "\"yth\"",
+      "\"ytho\"",
+      "\"tho\""
+     ],
+     "answer": "B",
+     "tip": "切片含头不含尾，取位置 1、2、3，得到 yth。"
+    },
+    {
+     "type": "single",
+     "q": "执行 f\"{3.14159:.2f}\" 的结果是（　　）。",
+     "opts": [
+      "\"3.14\"",
+      "\"3.15\"",
+      "\"3.141\"",
+      "报错"
+     ],
+     "answer": "A",
+     "tip": ":.2f 表示四舍五入保留两位小数，3.14159 得 3.14。"
+    },
+    {
+     "type": "judge",
+     "q": "\"abc\".upper() 会把原字符串 \"abc\" 本身改成 \"ABC\"。",
+     "answer": "B",
+     "tip": "字符串方法返回新结果，原字符串不变；想留住结果要重新赋值。"
+    },
+    {
+     "type": "multi",
+     "q": "关于字符串，下列说法正确的有（　　）。",
+     "opts": [
+      "len(\"你好\") 的结果是 2",
+      "\"ab\" * 2 的结果是 \"abab\"",
+      "s[-1] 取最后一个字符",
+      "\"abc\".find(\"z\") 返回 0"
+     ],
+     "answer": "ABC",
+     "tip": "find 找不到时返回 -1，不是 0；其余三项都正确。"
+    }
+   ]
+  },
+  {
+   "kind": "summary",
+   "kicker": "本讲小结",
+   "title": "五句话带走这一讲",
+   "sub": "能复述这五句，字符串就入门了",
+   "items": [
+    "<strong>索引：</strong>从 0 开始数，s[-1] 是最后一个字符，越界会报 IndexError。",
+    "<strong>切片：</strong>[a:b] 含头不含尾，省略一头就默认从开头或到结尾。",
+    "<strong>六个方法：</strong>upper、lower、strip、split、replace、find，都要加括号。",
+    "<strong>转义：</strong>\\n 换行、\\t 对齐、\\\\ 是反斜杠，r\"...\" 原样输出。",
+    "<strong>格式化：</strong>f\"{x}\" 插值，f\"{x:.2f}\" 保留两位小数。"
+   ]
+  },
+  {
+   "kind": "homework",
+   "kicker": "课后作业",
+   "title": "课后作业",
+   "sub": "建议 25 分钟内完成，第 3 题下次课检查",
+   "items": [
+    "<strong>基础题：</strong>对 s = \"Python\"，写出 s[2]、s[-2]、s[1:4]、s[:2] 的结果。",
+    "<strong>辨析题：</strong>说明 \"ab\" * 3 与 \"ab\" + \"ab\" + \"ab\" 为什么结果一样。",
+    "<strong>操作题：</strong>输入一句话，统计长度，并把里面所有空格替换成「-」后输出。",
+    "<strong>格式化题：</strong>用 f-string 输出「圆周率约 3.14」，要求用 :.2f 实现。",
+    "<strong>预习：</strong>下一讲学分支结构，想想程序怎么根据分数判断及格不及格。"
+   ]
+  }
+ ],
+ "end_note": "下一讲：分支结构——让程序学会看条件做选择"
+}

@@ -1,0 +1,361 @@
+{
+ "id": "U35",
+ "level": 7,
+ "title": "哈希表与七级冲刺",
+ "kicker": "七级 · 第 5 单元 / 共 5 讲",
+ "subtitle": "像按编号找书架一样查数据，再用真题和清单冲刺七级",
+ "minutes": 40,
+ "pills": ["哈希表", "冲突与拉链", "dict / set", "两数之和", "字符频次", "七级冲刺"],
+ "cover_code": "nums = [2, 7, 11, 15]\nseen = {}\nfor i, x in enumerate(nums):\n    if 9 - x in seen:\n        print([seen[9 - x], i]); break\n    seen[x] = i",
+ "objectives": {
+  "knowledge": [
+   "理解哈希表中「键 → 桶」的映射与冲突处理",
+   "知道 dict 和 set 平均查找是 O(1)",
+   "掌握计数、去重、查重、两数之和的哈希做法",
+   "能根据场景在哈希与排序二分之间做选择"
+  ],
+  "skill": [
+   "用 dict.get 统计字符频次与计数",
+   "用 set 去重、查重并输出结果",
+   "用一次遍历写出两数之和",
+   "完成七级风格的读程序题、编程题与算法选择题"
+  ],
+  "literacy": [
+   "写代码前先想清楚「键是什么、值是什么」",
+   "交卷前按易错清单逐条检查",
+   "七级五讲收官，整理自己的知识地图"
+  ]
+ },
+ "ideology": {
+  "title": "给每本书一个编号",
+  "sub": "从图书馆看「有序」带来的效率",
+  "quote": "图书馆如果随便堆书，找一本要翻遍全场；给每本书编号、按号上架，几步就能找到。<strong>哈希表做的就是这件事：把键算成编号，直接跳到对应的桶。</strong>生活里的效率，往往来自事先定好的规则。今天你设计的每一个键，都是给数据编的一次号。",
+  "topic": "讨论：教室里还有什么东西是靠「编号 + 固定位置」提高效率的？如果没有编号会怎样？"
+ },
+ "outline": [
+  "哈希表：键 → 桶，冲突用拉链法解决",
+  "dict / set 为什么平均 O(1)",
+  "计数、去重、查重、两数之和、字符频次",
+  "哈希 vs 排序二分，七级真题与易错清单"
+ ],
+ "refs": [
+  {"t": "Python 官方教程 · 数据结构（字典与集合）", "u": "https://docs.python.org/zh-cn/3/tutorial/datastructures.html"},
+  {"t": "Python 标准库 · 集合与映射类型", "u": "https://docs.python.org/zh-cn/3/library/stdtypes.html"},
+  {"t": "菜鸟教程 · Python3 字典与集合", "u": "https://www.runoob.com/python3/python3-dict.html"},
+  {"t": "OI Wiki · 哈希（散列表）", "u": "https://oi-wiki.org/ds/hash/"},
+  {"t": "CCF GESP 编程能力等级认证官网（七级真题）", "u": "https://gesp.ccf.org.cn/"}
+ ],
+ "slides": [
+  {
+   "kind": "section", "num": "1.1",
+   "title": "哈希表是什么",
+   "sub": "给每个键算一个编号，直接跳到它该待的位置。",
+   "tip": "考纲条目：哈希表、冲突、拉链法、dict 与 set"
+  },
+  {
+   "kind": "bullets", "kicker": "知识讲解",
+   "title": "哈希表：像图书馆按编号找书架",
+   "sub": "生活类比：书名变编号，编号对应书架，几步就找到",
+   "items": [
+    "哈希表用一个函数把「键」变成「桶的编号」。",
+    "这个函数叫哈希函数，算出几个桶就存到几个桶。",
+    "查找时再算一次编号，直接去那个桶里找。",
+    "生活类比：字典按拼音查字，不用从第一页翻起。",
+    "Python 的 dict 和 set 底层就是哈希表。",
+    "键必须是不可变且可哈希的，比如整数、字符串、元组。"
+   ],
+   "hint": "<b>口诀：</b>键算编号，编号找桶；不翻全文，直接到位。"
+  },
+  {
+   "kind": "table", "kicker": "过程拆解",
+   "title": "一次查找是怎么完成的",
+   "sub": "以 d = {'Tom': 90} 查 d['Tom'] 为例",
+   "head": ["步骤", "发生了什么", "耗时"],
+   "rows": [
+    ["1 取键", "拿到字符串 'Tom'", "O(1)"],
+    ["2 算哈希", "算出桶编号", "O(1)"],
+    ["3 定位桶", "直接跳到该桶", "O(1)"],
+    ["4 比对键", "桶内找到 'Tom'", "通常很短"],
+    ["5 取值", "拿到 90", "O(1)"],
+    ["平均", "整体近似常数", "O(1)"]
+   ],
+   "note": "平均 O(1) 的意思是：数据从 100 个涨到 10 万个，单次查找基本不怎么变慢。"
+  },
+  {
+   "kind": "compare", "kicker": "易错对照",
+   "title": "冲突怎么办：拉链法",
+   "sub": "两个键算到同一个桶，就叫哈希冲突",
+   "a": {"h": "错误理解", "items": [
+    "以为哈希函数绝不会冲突",
+    "冲突时直接把旧值覆盖掉",
+    "以为键可以是列表",
+    "以为最坏情况还是 O(1)"
+   ]},
+   "b": {"h": "正确做法", "items": [
+    "冲突很常见，必须处理",
+    "拉链法：同一桶挂一条链",
+    "列表不可哈希，不能当键",
+    "全撞一起时最坏 O(n)"
+   ]},
+   "note": "<b>拉链法：</b>桶里放一个小列表，键相同的挂成一串，查找时在小串里逐个比对。"
+  },
+  {
+   "kind": "bullets", "kicker": "知识讲解",
+   "title": "dict 与 set：平均 O(1) 的两个工具",
+   "sub": "生活类比：dict 是带编号的登记本，set 是去重后的名单",
+   "items": [
+    "dict 存「键 → 值」，用 <code>d[key]</code> 取值。",
+    "<code>d.get(key, 0)</code> 找不到时返回默认值 0，不报错。",
+    "set 只存键，自动去重，用 <code>x in s</code> 判断在不在。",
+    "<code>len(d)</code> 和 <code>len(s)</code> 都能 O(1) 拿到元素个数。",
+    "统计次数用 dict 加 get，比列表 count 快得多。",
+    "去重、查重用 set，写起来只有一两行。"
+   ],
+   "hint": "<b>口诀：</b>要带数字用 dict，只要在不在用 set；get 给默认值，省掉 if。"
+  },
+  {
+   "kind": "table", "kicker": "方案对比",
+   "title": "哈希表 vs 排序后二分",
+   "sub": "没有绝对的好坏，看场景选",
+   "head": ["对比项", "哈希表", "排序 + 二分"],
+   "rows": [
+    ["单次查找", "平均 O(1)", "O(log n)"],
+    ["前期准备", "建表 O(n)", "排序 O(n log n)"],
+    ["多次查询", "更划算", "每次多 log n"],
+    ["要有序输出", "还要再排", "天然有序"],
+    ["最坏情况", "冲突严重时 O(n)", "稳定 O(log n)"],
+    ["额外空间", "O(n)", "可原地排"]
+   ],
+   "note": "<b>选择：</b>只查几次且要有序，排序二分更好；查很多次、只要在不在，哈希更快。"
+  },
+  {
+   "kind": "section", "num": "1.2",
+   "title": "哈希的四个常用招式",
+   "sub": "计数、去重、查重、两数之和，一套字典全搞定。",
+   "tip": "考纲条目：计数、去重、查重、两数之和、字符频次"
+  },
+  {
+   "kind": "codebullets", "kicker": "语法讲解",
+   "title": "计数与查重：两行就够",
+   "sub": "get 给默认值，in 判断有没有见过",
+   "bullets": [
+    "<code>cnt[ch] = cnt.get(ch, 0) + 1</code> 是计数的固定套路。",
+    "第一次出现时 get 返回 0，加 1 后就变成 1。",
+    "查重用 <code>if w in seen</code>，见过就记进重复集合。",
+    "把 seen 换成 set，就能顺便完成去重。"
+   ],
+   "code": {"file": "count.py", "text": "s = 'banana'\ncnt = {}\nfor ch in s:\n    cnt[ch] = cnt.get(ch, 0) + 1\nprint(cnt)\nprint(cnt.get('a', 0))"},
+   "hint": "<b>输出：</b>{'b': 1, 'a': 3, 'n': 2} 与 3。banana 里 a 出现 3 次。"
+  },
+  {
+   "kind": "codetrace", "kicker": "执行追踪",
+   "title": "两数之和：一遍扫描就找出下标",
+   "sub": "边走边查，看 seen 字典怎么长出来",
+   "code": "nums = [2, 7, 11, 15]\ntarget = 9\nseen = {}\nfor i, x in enumerate(nums):\n    if target - x in seen:\n        print([seen[target - x], i])\n        break\n    seen[x] = i",
+   "trace": [
+    {"line": 1, "out": ""},
+    {"line": 2, "out": ""},
+    {"line": 3, "out": ""},
+    {"line": 4, "out": ""},
+    {"line": 5, "out": ""},
+    {"line": 6, "out": "[0, 1]"},
+    {"line": 7, "out": ""}
+   ],
+   "note": "<b>输出：</b>[0, 1]。走到 7 时，9-7=2 已经在 seen 里，它的下标是 0。"
+  },
+  {
+   "kind": "code", "kicker": "完整程序",
+   "title": "完整程序：统计字符频次",
+   "sub": "dict 计数 + set 去重，答案一目了然",
+   "code": {"file": "freq.py", "text": "s = 'banana'\nfreq = {}\nfor ch in s:\n    freq[ch] = freq.get(ch, 0) + 1\nprint('字符频次 =', freq)\nprint('去重排序 =', sorted(set(s)))"},
+   "note": "<b>输出：</b>字符频次 = {'b': 1, 'a': 3, 'n': 2}；去重排序 = ['a', 'b', 'n']。"
+  },
+  {
+   "kind": "bullets", "kicker": "知识讲解",
+   "title": "去重与查重：set 的主场",
+   "sub": "生活类比：点名时同一个人只记一次",
+   "items": [
+    "<code>set(列表)</code> 直接去掉重复元素。",
+    "<code>x in set</code> 平均 O(1)，比在列表里扫快得多。",
+    "查重时准备两个集合：seen 存见过的，dup 存重复的。",
+    "遍历每个词：见过就进 dup，没见过就进 seen。",
+    "最后排序输出，结果稳定好看。",
+    "set 无序，要按大小输出记得 <code>sorted()</code>。"
+   ],
+   "hint": "<b>易错：</b>直接打印 set 顺序不一定稳定，考试要有序输出就套 sorted。"
+  },
+  {
+   "kind": "code", "kicker": "完整程序",
+   "title": "完整程序：找出重复的单词",
+   "sub": "一遍扫描，同时得到去重名单和重复名单",
+   "code": {"file": "dup.py", "text": "words = ['apple','banana','apple','pear','banana','apple']\nseen = set(); dup = set()\nfor w in words:\n    if w in seen:\n        dup.add(w)\n    seen.add(w)\nprint('去重 =', sorted(seen))\nprint('重复 =', sorted(dup))"},
+   "note": "<b>输出：</b>去重 = ['apple', 'banana', 'pear']；重复 = ['apple', 'banana']。"
+  },
+  {
+   "kind": "compare", "kicker": "易错对照",
+   "title": "易错对照：dict 与 set 四个坑",
+   "sub": "读程序题最爱在这些地方设陷阱",
+   "a": {"h": "常见错误", "items": [
+    "用列表当 dict 的键",
+    "直接 d[key] 取不存在的键",
+    "以为 set 输出顺序固定",
+    "以为哈希查找永远 O(1)"
+   ]},
+   "b": {"h": "正确做法", "items": [
+    "键要用可哈希的不可变类型",
+    "用 get 给默认值，避免 KeyError",
+    "要稳定输出就先 sorted",
+    "冲突严重时最坏会退化 O(n)"
+   ]}
+  },
+  {
+   "kind": "section", "num": "1.3",
+   "title": "七级冲刺",
+   "sub": "五讲收官，带着真题和清单上考场。",
+   "tip": "考纲条目：七级真题精讲、易错清单、考试策略"
+  },
+  {
+   "kind": "bullets", "kicker": "冲刺策略",
+   "title": "七级考场：180 分钟怎么安排",
+   "sub": "题型不变，难度集中在算法与读程序",
+   "items": [
+    "单选 15×2＝30 分，判断 10×2＝20 分，编程 2×25＝50 分。",
+    "满分 100，60 分通过，90 分可跳级。",
+    "客观题争取 40 分钟做完，卡住就先跳过。",
+    "编程题先写暴力拿部分分，再想优化。",
+    "读程序题把变量当盒子，逐行抄变化。",
+    "交卷前扫易错清单：弧度、边界、下标、访问标记。"
+   ],
+   "hint": "<b>节奏：</b>先稳客观题，再攻编程题；会做的先拿满，不会的也写暴力。"
+  },
+  {
+   "kind": "code", "kicker": "真题精讲 1",
+   "title": "读程序写结果：字典计数",
+   "sub": "先数每个字符几次，再查缺不缺",
+   "code": {"file": "exam1.py", "text": "s = 'abacc'\ncnt = {}\nfor ch in s:\n    cnt[ch] = cnt.get(ch, 0) + 1\nprint(cnt)\nprint(cnt.get('c', 0))\nprint(len(cnt))"},
+   "note": "<b>输出：</b>{'a': 2, 'b': 1, 'c': 2} / 2 / 3。len(cnt) 是不同字符的个数，不是字符串长度。"
+  },
+  {
+   "kind": "code", "kicker": "真题精讲 2",
+   "title": "编程题：两数之和返回下标",
+   "sub": "要求一遍扫描完成，不能直接双重循环",
+   "code": {"file": "exam2.py", "text": "nums = [2, 7, 11, 15]\ntarget = 9\nseen = {}\nfor i, x in enumerate(nums):\n    if target - x in seen:\n        print(seen[target - x], i)\n        break\n    seen[x] = i"},
+   "note": "<b>输出：</b>0 1。先存「值→下标」，再找补数；双重循环是 O(n²)，这里平均 O(n)。"
+  },
+  {
+   "kind": "table", "kicker": "易错清单",
+   "title": "七级高频易错清单",
+   "sub": "交卷前按这张表扫一遍",
+   "head": ["模块", "高频错误", "检查要点"],
+   "rows": [
+    ["数学库", "sin 直接传度", "先 radians 转换"],
+    ["数学库", "用 == 比浮点", "abs(a-b)<1e-9"],
+    ["二维 DP", "边界没填 1", "打印 dp 表看"],
+    ["区间 DP", "按端点乱枚举", "外层按长度"],
+    ["LIS/LCS", "滚动数组覆盖", "留 diag 或两行"],
+    ["图遍历", "漏 seen 标记", "有环会绕圈"],
+    ["岛屿", "方向写错", "看清四/八方向"]
+   ],
+   "note": "再加一条：dict 取不存在的键用 get，别直接 d[key]，否则 KeyError。"
+  },
+  {
+   "kind": "task", "kicker": "任务驱动",
+   "title": "任务 35-1｜字符频次统计",
+   "sub": "输入一个字符串，按字母顺序输出每个字符的次数",
+   "goal": "新建 <code>freq.py</code>，读入一行字符串，按字符升序输出「字符 次数」，每行一个。",
+   "steps": [
+    "用 <code>input().strip()</code> 读入字符串。",
+    "建空字典 freq。",
+    "逐个用 get 累加次数。",
+    "用 <code>sorted(freq)</code> 拿到有序键。",
+    "循环打印字符和次数。",
+    "输入 banana 验证，应输出 a 3、b 1、n 2。"
+   ],
+   "code": {"text": "s = input().strip()\nfreq = {}\nfor ch in s:\n    freq[ch] = freq.get(ch, 0) + 1\nfor ch in sorted(freq):\n    print(ch, freq[ch])"},
+   "note": "样例输入 banana，输出 a 3 / b 1 / n 2。sorted 保证顺序稳定。"
+  },
+  {
+   "kind": "ai", "kicker": "AI 前沿",
+   "title": "七级收官：让 AI 帮你复盘，不帮你考试",
+   "sub": "会验证，才敢用 AI",
+   "text": "把错题和自己的代码交给 AI，它能指出「这里该用 radians」或「滚动数组丢了旧值」。<strong>但它给的复杂度结论也要自己拿小数据试。</strong>七级五讲走完，math、DP、图、哈希这四张牌，要能自己打出，也要能看懂别人怎么打。",
+   "items": [
+    "把错题交给 AI 分析",
+    "让 AI 解释而不是代写",
+    "用小数据验证它的结论",
+    "整理成自己的易错清单"
+   ]
+  },
+  {
+   "kind": "quiz", "kicker": "随堂检测",
+   "title": "随堂检测",
+   "sub": "5 题：单选 3 道 + 判断 1 道 + 多选 1 道，七级冲刺风格",
+   "items": [
+    {
+     "type": "single",
+     "q": "Python 中 dict 和 set 的平均查找时间复杂度是（　　）。",
+     "opts": ["O(1)", "O(log n)", "O(n)", "O(n log n)"],
+     "answer": "A",
+     "tip": "哈希表平均 O(1)；但冲突严重时最坏会退化到 O(n)，不是绝对常数。"
+    },
+    {
+     "type": "single",
+     "q": "nums=[2,7,11,15]、target=9，用一遍扫描的两数之和得到的下标是（　　）。",
+     "opts": ["[0, 2]", "[0, 1]", "[1, 2]", "[2, 3]"],
+     "answer": "B",
+     "tip": "2+7=9，对应下标 0 和 1；走到 7 时补数 2 已在 seen 中。"
+    },
+    {
+     "type": "single",
+     "q": "字符串 'banana' 中字符 'a' 出现的次数是（　　）。",
+     "opts": ["1", "2", "3", "4"],
+     "answer": "C",
+     "tip": "用 cnt.get(ch,0)+1 计数，得到 {'b':1, 'a':3, 'n':2}，a 出现 3 次。"
+    },
+    {
+     "type": "judge",
+     "q": "Python 的 set 能自动去重，但判断一个数是否在里面必须逐个比较，是 O(n)。（　　）",
+     "answer": "B",
+     "tip": "set 底层是哈希表，x in s 平均 O(1)，不是 O(n)。"
+    },
+    {
+     "type": "multi",
+     "q": "关于哈希表，下列说法正确的有（　　）。",
+     "opts": [
+      "键必须是可哈希的不可变类型",
+      "dict.get(key, 0) 找不到时返回默认值",
+      "set 可以自动去掉重复元素",
+      "哈希查找在任何情况下都是 O(1)"
+     ],
+     "answer": "ABC",
+     "tip": "冲突严重时哈希查找最坏 O(n)，所以 D 错；其余三项正确。"
+    }
+   ]
+  },
+  {
+   "kind": "summary", "kicker": "本讲小结",
+   "title": "五句话带走七级",
+   "sub": "能复述这五句，七级五讲就收官了",
+   "items": [
+    "哈希表把键算成桶编号；冲突用拉链法挂成一条链。",
+    "dict 存键值，set 去重查重，平均都是 O(1)。",
+    "计数用 get 给默认值；两数之和边走边查补数。",
+    "查很多次用哈希，要有序输出用排序二分。",
+    "七级五讲：数学库、二维 DP、LIS/LCS、图、哈希，加清单冲刺。"
+   ]
+  },
+  {
+   "kind": "homework", "kicker": "课后作业",
+   "title": "课后作业",
+   "sub": "七级收官作业：建议 30 分钟，模拟一次考场",
+   "items": [
+    "基础题：用 dict 统计 'mississippi' 中每个字符的次数并输出。",
+    "辨析题：说明 dict 与 set 的区别，各写一个使用场景。",
+    "编程题：输入一串整数，用哈希找出出现次数最多的数。",
+    "综合题：把两数之和改成返回所有满足条件的下标对。",
+    "冲刺：整理七级易错清单，至少写 7 条，配一篇错题复盘。"
+   ]
+  }
+ ],
+ "end_note": "七级五讲到此收官。带着这份清单上考场，郑老师等你凯旋——下一站，八级组合数学与图论进阶"
+}

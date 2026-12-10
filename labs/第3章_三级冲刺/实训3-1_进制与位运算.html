@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>实训 3-1　进制与位运算：手写进制转换器</title>
+<style>
+* { box-sizing: border-box; }
+body { margin:0; padding:0; background:#eef1f6;
+  font-family:-apple-system,"PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;
+  color:#1f2937; line-height:1.85; font-size:15px; }
+.page { max-width:900px; margin:0 auto; background:#fff; padding:56px 64px 72px;
+  box-shadow:0 2px 24px rgba(15,23,42,.08); }
+h1.title { font-size:26px; line-height:1.45; margin:0 0 22px; color:#10325e;
+  border-bottom:3px solid #2563eb; padding-bottom:16px; }
+h2 { font-size:20px; color:#14395f; margin:34px 0 14px; padding-left:12px;
+  border-left:5px solid #2563eb; line-height:1.5; }
+h3 { font-size:16.5px; color:#1d4ed8; margin:22px 0 10px; }
+h4 { font-size:15px; color:#334155; margin:18px 0 8px; }
+p { margin:9px 0; }
+strong { color:#0f2f57; }
+ul, ol { margin:9px 0 9px 4px; padding-left:26px; }
+li { margin:5px 0; }
+code { font-family:"JetBrains Mono",Consolas,Menlo,monospace; font-size:13px;
+  background:#eef2f8; color:#b02a37; padding:1.5px 5px; border-radius:4px; border:1px solid #e0e7f0; }
+pre { background:#f6f8fb; border:1px solid #dfe6ef; border-left:4px solid #2563eb;
+  border-radius:6px; padding:14px 16px; overflow-x:auto; margin:12px 0; }
+pre code { background:none; border:none; color:#1e293b; padding:0; font-size:13px; line-height:1.7; }
+kbd { font-family:Consolas,monospace; font-size:12px; background:#fff; border:1px solid #c3ccda;
+  border-bottom-width:2px; border-radius:4px; padding:1px 6px; color:#334155; }
+table { border-collapse:collapse; width:100%; margin:14px 0; font-size:14px; }
+th, td { border:1px solid #d7dee8; padding:9px 12px; text-align:left; vertical-align:top; }
+th { background:#eaf1fb; color:#14395f; font-weight:600; }
+tbody tr:nth-child(even) { background:#fafbfd; }
+blockquote { margin:12px 0; padding:12px 16px; background:#eef6ff; border-left:4px solid #38bdf8;
+  border-radius:0 6px 6px 0; color:#0c4a6e; }
+blockquote p { margin:3px 0; }
+blockquote p:first-child { margin-top:0; }
+blockquote p:last-child { margin-bottom:0; }
+hr { border:none; border-top:1px dashed #cbd5e1; margin:22px 0; }
+@media print { body{background:#fff;} .page{box-shadow:none; max-width:none; padding:0;} }
+@media (max-width:680px){ .page{padding:24px 18px;} h1.title{font-size:22px;} }
+</style>
+</head>
+<body>
+<div class="page">
+<h1 class="title">实训 3-1　进制与位运算：手写进制转换器</h1>
+<blockquote><p><strong>适用对象</strong>：14 岁左右初中生（GESP 一至八级备考，按级别递进）</p><p><strong>课程性质</strong>：青少年编程实训课（GESP 一至八级备考） · 实训课</p><p><strong>建议课时</strong>：1 课时（45 分钟）</p><p><strong>技术栈</strong>：Python 3.10+ · Thonny / IDLE / VS Code · Windows 10+ 或 macOS 12+</p><p><strong>教学理念</strong>：任务驱动，边做边学，做完能讲清</p><p><strong>对应教程</strong>：第 3 章 三级冲刺 · 项目任务 1（对应课件 U11 第 1 讲、U12 第 2 讲）</p><p><strong>更新时间</strong>：2026年12月10日</p><p><strong>编撰人</strong>：郑哲</p></blockquote>
+<hr>
+<h2>一、实训目标</h2>
+<ol><li>能用 <code>bin()</code>、<code>oct()</code>、<code>hex()</code> 说出十进制数在二、八、十六进制下的写法，并用 8421 法手算简单二进制；</li><li>能用 <code>&amp;</code>、<code>|</code>、<code>^</code>、<code>~</code>、<code>&lt;&lt;</code>、<code>&gt;&gt;</code> 完成位运算，说清 <code>~5</code> 为什么等于 <code>-6</code>；</li><li>能用 <code>x &amp; 1</code> 判奇偶、<code>x &amp; (x-1)</code> 判 2 的幂；</li><li>能独立写出"十进制转三进制"的小工具并跑通样例。</li></ol>
+<h2>二、知识要点</h2>
+<table><thead><tr><th>概念 / 工具</th><th>要点说明</th></tr></thead><tbody><tr><td>进制</td><td>平时数数用十进制（满十进一）。电脑内部只用 0 和 1，也就是二进制（满二进一）。</td></tr><tr><td><code>bin/oct/hex</code></td><td>把十进制整数变成带 <code>0b</code>、<code>0o</code>、<code>0x</code> 前缀的字符串，如 <code>bin(10)</code> 得到 <code>0b1010</code>。</td></tr><tr><td><code>int(s, 2)</code></td><td>反方向：把二进制字符串变回十进制整数。<code>int("1010", 2)</code> 得到 <code>10</code>。</td></tr><tr><td>8421 法</td><td>二进制从右往左权值是 1、2、4、8。把 13 拆成 8+4+1，就写成 <code>0b1101</code>。</td></tr><tr><td>位运算</td><td>直接对二进制位操作：与（<code>&amp;</code>）、或、异或（<code>^</code>）、取反（<code>~</code>）、左右移（<code>&lt;&lt;</code> 与 <code>&gt;&gt;</code>）。</td></tr><tr><td>两个技巧</td><td><code>x &amp; 1</code> 为 1 就是奇数；<code>x &gt; 0</code> 且 <code>x &amp; (x-1) == 0</code> 说明 x 是 2 的幂。</td></tr></tbody></table>
+<blockquote><p><strong>小贴士</strong>：这是 GESP 三级高频考点。遇到 <code>~5</code> 这类手算题，先写成二进制再一位位算就不慌。</p></blockquote>
+<h2>三、实训步骤</h2>
+<p><strong>第 1 步：让 Python 帮你写进制</strong></p>
+<p>新建 <code>base.py</code>，输入代码，按 F5 运行：</p>
+<pre><code class="language-python">for n in (10, 255):
+    print(n, "-&gt;", bin(n), oct(n), hex(n))</code></pre>
+<p>看到什么：<code>10 -&gt; 0b1010 0o12 0xa</code>，<code>255 -&gt; 0b11111111 0o377 0xff</code>。三个前缀分别代表二、八、十六进制。</p>
+<blockquote><p><strong>注意</strong>：<code>bin(10)</code> 返回的是字符串，不是数字，不能直接拿去加减。</p></blockquote>
+<p><strong>第 2 步：反过来，把二进制串变回十进制</strong></p>
+<pre><code class="language-python">print(int("1010", 2))
+print(0b1101)</code></pre>
+<p>看到什么：<code>10</code>、<code>13</code>。<code>0b1101</code> 是二进制字面量，按 8421 法就是 8+4+1=13。</p>
+<p><strong>第 3 步：玩转六个位运算符</strong></p>
+<pre><code class="language-python">a, b = 12, 10
+print(a, "&amp;", b, "=", a &amp; b)
+print(a, "|", b, "=", a | b)
+print(a, "^", b, "=", a ^ b)
+print("~5 =", ~5)
+print("1 &lt;&lt; 3 =", 1 &lt;&lt; 3, " 16 &gt;&gt; 2 =", 16 &gt;&gt; 2)
+print("7&amp;1 =", 7 &amp; 1, " 8&amp;1 =", 8 &amp; 1)
+print("-5 &amp; 0b1111 =", -5 &amp; 0b1111)</code></pre>
+<p>看到什么：<code>12 &amp; 10 = 8</code>、<code>12 | 10 = 14</code>、<code>12 ^ 10 = 6</code>、<code>~5 = -6</code>、<code>1 &lt;&lt; 3 = 8</code>、<code>16 &gt;&gt; 2 = 4</code>、<code>7&amp;1 = 1</code>、<code>8&amp;1 = 0</code>、<code>-5 &amp; 0b1111 = 11</code>。</p>
+<blockquote><p><strong>注意</strong>：<code>~5</code> 是 <code>-6</code> 不是 <code>-5</code>：负数用补码表示，<code>~x == -(x+1)</code>。<code>-5 &amp; 0b1111</code> 保留低 4 位，得 <code>11</code>。</p></blockquote>
+<p><strong>第 4 步：两个判断小妙招</strong></p>
+<pre><code class="language-python">def is_power_of_two(x):
+    return x &gt; 0 and (x &amp; (x - 1)) == 0
+
+for x in (1, 8, 16, 18):
+    print(x, is_power_of_two(x))</code></pre>
+<p>看到什么：<code>True、True、True、False</code>。2 的幂只有一个 1，减 1 后变 0，<code>&amp;</code> 就归零。</p>
+<p><strong>第 5 步：手写进制转换器（十进制 → 三进制）</strong></p>
+<pre><code class="language-python">def to_base3(n):
+    if n == 0:
+        return "0"
+    s = ""
+    while n:
+        s = str(n % 3) + s
+        n //= 3
+    return s
+
+for n in (5, 10, 100):
+    print(n, "-&gt;", to_base3(n))</code></pre>
+<p>看到什么：<code>5 -&gt; 12</code>、<code>10 -&gt; 101</code>、<code>100 -&gt; 10201</code>。方法就是"除以 3 取余数，再倒着拼起来"。</p>
+<h2>四、动手练习</h2>
+<ul><li>【必做】用 <code>bin()</code> 查看 1 到 8 的二进制，找出"2 的幂"的共同点，写下你的发现。</li><li>【必做】给 <code>to_base3()</code> 增加 <code>base</code> 参数，让它能把 100 转成二进制和三进制。</li><li>【选做】用 <code>x &amp; 1</code> 判断 2026 是奇数还是偶数，并说出理由。</li><li>【选做】用 <code>int("ff", 16)</code> 验证 <code>0xff</code> 等于十进制多少。</li></ul>
+<h2>五、思考题</h2>
+<ol><li>为什么 <code>~5</code> 得到 <code>-6</code>，而不是 <code>-5</code>？</li><li><code>x &amp; (x-1) == 0</code> 为什么能判断 2 的幂？为什么要单独排除 0？</li><li>改成十进制转五进制，<code>to_base3()</code> 里要动哪两处？</li></ol>
+<h2>六、常见错误速查表</h2>
+<table><thead><tr><th>报错 / 现象</th><th>原因</th><th>解决方法</th></tr></thead><tbody><tr><td><code>TypeError</code> 说需要数字却给了字符串</td><td>拿 <code>bin(10)</code> 的结果直接运算</td><td>用 <code>int(bin(10), 2)</code> 转回整数</td></tr><tr><td><code>ValueError: invalid literal for int() with base 2: '102'</code></td><td>二进制串里出现了 2</td><td>二进制只能有 0 和 1</td></tr><tr><td><code>~5</code> 算成 <code>-5</code></td><td>不懂补码</td><td>记住 <code>~x == -(x+1)</code></td></tr><tr><td><code>x &amp; (x-1)</code> 把 0 也判成 2 的幂</td><td>0 没有"唯一的 1"</td><td>先判断 <code>x &gt; 0</code></td></tr><tr><td>三进制结果顺序反了</td><td>余数直接往后拼</td><td>每次把余数放最前面：<code>str(n%3)+s</code></td></tr></tbody></table>
+</div>
+</body>
+</html>

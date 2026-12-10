@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>实训 2-3　多层循环：九九乘法表与菱形</title>
+<style>
+* { box-sizing: border-box; }
+body { margin:0; padding:0; background:#eef1f6;
+  font-family:-apple-system,"PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;
+  color:#1f2937; line-height:1.85; font-size:15px; }
+.page { max-width:900px; margin:0 auto; background:#fff; padding:56px 64px 72px;
+  box-shadow:0 2px 24px rgba(15,23,42,.08); }
+h1.title { font-size:26px; line-height:1.45; margin:0 0 22px; color:#10325e;
+  border-bottom:3px solid #2563eb; padding-bottom:16px; }
+h2 { font-size:20px; color:#14395f; margin:34px 0 14px; padding-left:12px;
+  border-left:5px solid #2563eb; line-height:1.5; }
+h3 { font-size:16.5px; color:#1d4ed8; margin:22px 0 10px; }
+h4 { font-size:15px; color:#334155; margin:18px 0 8px; }
+p { margin:9px 0; }
+strong { color:#0f2f57; }
+ul, ol { margin:9px 0 9px 4px; padding-left:26px; }
+li { margin:5px 0; }
+code { font-family:"JetBrains Mono",Consolas,Menlo,monospace; font-size:13px;
+  background:#eef2f8; color:#b02a37; padding:1.5px 5px; border-radius:4px; border:1px solid #e0e7f0; }
+pre { background:#f6f8fb; border:1px solid #dfe6ef; border-left:4px solid #2563eb;
+  border-radius:6px; padding:14px 16px; overflow-x:auto; margin:12px 0; }
+pre code { background:none; border:none; color:#1e293b; padding:0; font-size:13px; line-height:1.7; }
+kbd { font-family:Consolas,monospace; font-size:12px; background:#fff; border:1px solid #c3ccda;
+  border-bottom-width:2px; border-radius:4px; padding:1px 6px; color:#334155; }
+table { border-collapse:collapse; width:100%; margin:14px 0; font-size:14px; }
+th, td { border:1px solid #d7dee8; padding:9px 12px; text-align:left; vertical-align:top; }
+th { background:#eaf1fb; color:#14395f; font-weight:600; }
+tbody tr:nth-child(even) { background:#fafbfd; }
+blockquote { margin:12px 0; padding:12px 16px; background:#eef6ff; border-left:4px solid #38bdf8;
+  border-radius:0 6px 6px 0; color:#0c4a6e; }
+blockquote p { margin:3px 0; }
+blockquote p:first-child { margin-top:0; }
+blockquote p:last-child { margin-bottom:0; }
+hr { border:none; border-top:1px dashed #cbd5e1; margin:22px 0; }
+@media print { body{background:#fff;} .page{box-shadow:none; max-width:none; padding:0;} }
+@media (max-width:680px){ .page{padding:24px 18px;} h1.title{font-size:22px;} }
+</style>
+</head>
+<body>
+<div class="page">
+<h1 class="title">实训 2-3　多层循环：九九乘法表与菱形</h1>
+<blockquote><p><strong>适用对象</strong>：14 岁左右初中生（GESP 一至八级备考，按级别递进）</p><p><strong>课程性质</strong>：青少年编程实训课（GESP 一至八级备考） · 实训课</p><p><strong>建议课时</strong>：1 课时（45 分钟）</p><p><strong>技术栈</strong>：Python 3.10+ · Thonny / IDLE / VS Code · Windows 10+ 或 macOS 12+</p><p><strong>教学理念</strong>：任务驱动，边做边学，做完能讲清</p><p><strong>对应教程</strong>：第 2 章 二级进阶 · 项目任务 3（对应课件 U09 第 4 讲）</p><p><strong>更新时间</strong>：2026年12月10日</p><p><strong>编撰人</strong>：郑哲</p></blockquote>
+<hr>
+<h2>一、实训目标</h2>
+<ol><li>能说出嵌套 <code>for</code> 的执行顺序——外层走一步，内层从头走到尾；</li><li>能写出内层次数依赖外层的循环，打印出完整的九九乘法表；</li><li>能用 <code>print(..., end="")</code> 控制不换行，用单独的 <code>print()</code> 换行；</li><li>能算准 <code>range</code> 的起止边界，打印出 7 行、居中对齐的星号菱形。</li></ol>
+<h2>二、知识要点</h2>
+<table><thead><tr><th>概念 / 工具</th><th>要点说明</th></tr></thead><tbody><tr><td>嵌套循环</td><td>循环里面再套循环。打个比方：外层是"第几行"，内层是"这一行的第几个"，外层每换一行，内层就重新数一遍。</td></tr><tr><td>内层依赖外层</td><td>内层循环的次数由外层变量决定，如 <code>range(1, i + 1)</code>。这是乘法表能变成三角形的关键。</td></tr><tr><td><code>end=""</code></td><td><code>print()</code> 默认打完就换行。加 <code>end=""</code> 改成打完什么都不做，下一行内容就能接在后面。</td></tr><tr><td><code>print()</code> 空调用</td><td>括号里什么都不写，就是只换一行。它常放在内层循环结束后，表示"这一行打完了"。</td></tr><tr><td><code>range</code> 边界</td><td><code>range(1, 10)</code> 能取到 1 到 9，取不到 10——"含头不含尾"。想取 1 到 i，写成 <code>range(1, i + 1)</code>。</td></tr><tr><td>居中对齐</td><td>用 <code>" " * 空格数</code> 在星号前面补空格。空格数 =（总宽度 − 星号数）÷ 2。</td></tr></tbody></table>
+<blockquote><p><strong>小贴士</strong>：这是 GESP 二级必考的循环组合。记住一句口诀：**外层管行，内层管列，换行靠空 <code>print()</code>**。</p></blockquote>
+<h2>三、实训步骤</h2>
+<p><strong>第 1 步：让星号排成一行</strong></p>
+<p>打开 Thonny，新建文件保存为 <code>pattern.py</code>。先试试不换行的打印：</p>
+<pre><code class="language-python">for _ in range(5):
+    print("*", end="")
+print()
+print("上面这一行有 5 颗星")</code></pre>
+<p>看到什么：<code>*****</code>，接着是<code>上面这一行有 5 颗星</code>。如果去掉 <code>end=""</code>，5 颗星会竖着排成 5 行。最后那句单独的 <code>print()</code> 把光标挪到下一行，否则第二句话会紧跟在星星后面。</p>
+<blockquote><p><strong>注意</strong>：变量 <code>_</code> 表示"这个数我用不上，只是要循环 5 次"。这是程序员的常见写法。</p></blockquote>
+<p>**第 2 步：嵌套 <code>for</code> 画一个矩形**</p>
+<p>外层管行数，内层管每行的列数：</p>
+<pre><code class="language-python">for i in range(3):
+    for j in range(5):
+        print("*", end="")
+    print()</code></pre>
+<p>看到什么：3 行，每行 5 颗星：</p>
+<pre><code class="language-text">*****
+*****
+*****</code></pre>
+<p>内层循环走完 5 次，才轮到外层的 <code>print()</code> 换一次行。把 <code>range(3)</code> 改成 <code>range(4)</code>，就变成 4 行。</p>
+<p><strong>第 3 步：内层依赖外层，打出九九乘法表</strong></p>
+<p>乘法表第 1 行只有 1 道式子，第 9 行有 9 道。所以内层次数要跟着外层 <code>i</code> 变：</p>
+<pre><code class="language-python">for i in range(1, 10):
+    for j in range(1, i + 1):
+        print(f"{j}×{i}={i*j}", end="\t")
+    print()</code></pre>
+<p>看到什么（每道式子之间用 <code>\t</code> 制表符对齐）：</p>
+<pre><code class="language-text">1×1=1
+1×2=2	2×2=4
+1×3=3	2×3=6	3×3=9
+1×4=4	2×4=8	3×4=12	4×4=16
+1×5=5	2×5=10	3×5=15	4×5=20	5×5=25
+1×6=6	2×6=12	3×6=18	4×6=24	5×6=30	6×6=36
+1×7=7	2×7=14	3×7=21	4×7=28	5×7=35	6×7=42	7×7=49
+1×8=8	2×8=16	3×8=24	4×8=32	5×8=40	6×8=48	7×8=56	8×8=64
+1×9=9	2×9=18	3×9=27	4×9=36	5×9=45	6×9=54	7×9=63	8×9=72	9×9=81</code></pre>
+<p><code>range(1, i + 1)</code> 是关键：<code>i</code> 是 4 时，内层 <code>j</code> 取 1、2、3、4，正好 4 道式子。外层从 1 数到 9，内层每次都从 1 重新开始，所以排出来是一个下三角。</p>
+<blockquote><p><strong>注意</strong>：如果把 <code>range(1, i + 1)</code> 写成 <code>range(1, 10)</code>，打出来的就是 9×9 的方阵，不是三角形了。</p></blockquote>
+<p><strong>第 4 步：先画菱形的上半截</strong></p>
+<p>菱形宽 7 颗星。上半截有 4 行，星数 1、3、5、7，空格 3、2、1、0：</p>
+<pre><code class="language-python">for i in range(1, 5):
+    spaces = 4 - i
+    stars = 2 * i - 1
+    print(" " * spaces + "*" * stars)</code></pre>
+<p>看到什么：</p>
+<pre><code class="language-text">   *
+  ***
+ *****
+*******</code></pre>
+<p><code>" " * 3</code> 就是 3 个空格，<code>"*" * 1</code> 就是 1 颗星，拼在一起就是第一行。星号中心都在第 4 个位置，所以看起来是居中的。</p>
+<p><strong>第 5 步：补全下半截，做成 7 行菱形</strong></p>
+<p>下半截是上半截的镜像。星数按 5、3、1 递减，用两个内层 <code>for</code> 一个一个打出来：</p>
+<pre><code class="language-python">n = 7
+for i in range(1, n + 1):
+    if i &lt;= (n + 1) // 2:
+        stars = 2 * i - 1
+    else:
+        stars = 2 * (n + 1 - i) - 1
+    spaces = (n - stars) // 2
+    for _ in range(spaces):
+        print(" ", end="")
+    for _ in range(stars):
+        print("*", end="")
+    print()</code></pre>
+<p>看到什么——正好 7 行，每行星号中心都在同一列：</p>
+<pre><code class="language-text">   *
+  ***
+ *****
+*******
+ *****
+  ***
+   *</code></pre>
+<p>星数序列是 <code>1、3、5、7、5、3、1</code>，前导空格是 <code>3、2、1、0、1、2、3</code>，所以菱形是居中的。把 <code>n = 7</code> 改成 <code>n = 9</code>，还能画出更大的菱形。</p>
+<h2>四、动手练习</h2>
+<ul><li>【必做】把第 3 步的乘法表改成打印 1～6 的乘法表（只改外层 <code>range</code>），数一数是不是 6 行。</li><li>【必做】在第 5 步之后加一行 <code>print("行数：", n)</code>，运行确认输出 <code>行数： 7</code>。</li><li>【选做】把第 5 步的菱形改成空心菱形（只在每行首尾打星号，中间打空格）。</li><li>【选做】用嵌套循环打印一个 7 行的等腰三角形，只要上半截。</li></ul>
+<h2>五、思考题</h2>
+<ol><li>第 2 步的双层循环一共打印了多少颗星？如果外层改成 <code>range(4)</code>、内层改成 <code>range(6)</code>，一共多少颗？</li><li>为什么乘法表的内层要写 <code>range(1, i + 1)</code> 而不是 <code>range(1, 10)</code>？说出"含头不含尾"在这里的作用。</li><li>第 5 步里 <code>spaces = (n - stars) // 2</code> 为什么用整除 <code>//</code>？如果直接用 <code>/</code> 会发生什么？</li></ol>
+<h2>六、常见错误速查表</h2>
+<table><thead><tr><th>报错 / 现象</th><th>原因</th><th>解决方法</th></tr></thead><tbody><tr><td>星号全挤在一行</td><td>内层循环结束后没写 <code>print()</code> 换行</td><td>在内层 <code>for</code> 的外面、外层 <code>for</code> 的里面加一行 <code>print()</code></td></tr><tr><td>乘法表打成了 9×9 方阵</td><td>内层写死了 <code>range(1, 10)</code></td><td>改成 <code>range(1, i + 1)</code>，让内层依赖外层</td></tr><tr><td><code>IndentationError</code></td><td>内层 <code>for</code> 没缩进，或 <code>print()</code> 缩进错</td><td>内层比外层多 4 格，换行的 <code>print()</code> 和内层 <code>for</code> 对齐</td></tr><tr><td>菱形歪向一边</td><td>空格数算错，或少打了空格</td><td>用 <code>(n - stars) // 2</code> 算空格，别漏掉 <code>end=""</code></td></tr><tr><td>菱形只有 4 行</td><td>只写了上半截，忘了下半截的 <code>else</code> 分支</td><td>检查 <code>if i &lt;= (n + 1) // 2</code> 是否有配对的 <code>else</code></td></tr></tbody></table>
+</div>
+</body>
+</html>

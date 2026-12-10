@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>实训 4-3　复合嵌套与递推：班级成绩册与爬楼梯</title>
+<style>
+* { box-sizing: border-box; }
+body { margin:0; padding:0; background:#eef1f6;
+  font-family:-apple-system,"PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;
+  color:#1f2937; line-height:1.85; font-size:15px; }
+.page { max-width:900px; margin:0 auto; background:#fff; padding:56px 64px 72px;
+  box-shadow:0 2px 24px rgba(15,23,42,.08); }
+h1.title { font-size:26px; line-height:1.45; margin:0 0 22px; color:#10325e;
+  border-bottom:3px solid #2563eb; padding-bottom:16px; }
+h2 { font-size:20px; color:#14395f; margin:34px 0 14px; padding-left:12px;
+  border-left:5px solid #2563eb; line-height:1.5; }
+h3 { font-size:16.5px; color:#1d4ed8; margin:22px 0 10px; }
+h4 { font-size:15px; color:#334155; margin:18px 0 8px; }
+p { margin:9px 0; }
+strong { color:#0f2f57; }
+ul, ol { margin:9px 0 9px 4px; padding-left:26px; }
+li { margin:5px 0; }
+code { font-family:"JetBrains Mono",Consolas,Menlo,monospace; font-size:13px;
+  background:#eef2f8; color:#b02a37; padding:1.5px 5px; border-radius:4px; border:1px solid #e0e7f0; }
+pre { background:#f6f8fb; border:1px solid #dfe6ef; border-left:4px solid #2563eb;
+  border-radius:6px; padding:14px 16px; overflow-x:auto; margin:12px 0; }
+pre code { background:none; border:none; color:#1e293b; padding:0; font-size:13px; line-height:1.7; }
+kbd { font-family:Consolas,monospace; font-size:12px; background:#fff; border:1px solid #c3ccda;
+  border-bottom-width:2px; border-radius:4px; padding:1px 6px; color:#334155; }
+table { border-collapse:collapse; width:100%; margin:14px 0; font-size:14px; }
+th, td { border:1px solid #d7dee8; padding:9px 12px; text-align:left; vertical-align:top; }
+th { background:#eaf1fb; color:#14395f; font-weight:600; }
+tbody tr:nth-child(even) { background:#fafbfd; }
+blockquote { margin:12px 0; padding:12px 16px; background:#eef6ff; border-left:4px solid #38bdf8;
+  border-radius:0 6px 6px 0; color:#0c4a6e; }
+blockquote p { margin:3px 0; }
+blockquote p:first-child { margin-top:0; }
+blockquote p:last-child { margin-bottom:0; }
+hr { border:none; border-top:1px dashed #cbd5e1; margin:22px 0; }
+@media print { body{background:#fff;} .page{box-shadow:none; max-width:none; padding:0;} }
+@media (max-width:680px){ .page{padding:24px 18px;} h1.title{font-size:22px;} }
+</style>
+</head>
+<body>
+<div class="page">
+<h1 class="title">实训 4-3　复合嵌套与递推：班级成绩册与爬楼梯</h1>
+<blockquote><p><strong>适用对象</strong>：14 岁左右初中生（GESP 一至八级备考，按级别递进）</p><p><strong>课程性质</strong>：青少年编程实训课（GESP 一至八级备考） · 实训课</p><p><strong>建议课时</strong>：1 课时（45 分钟）</p><p><strong>技术栈</strong>：Python 3.10+ · Thonny / IDLE / VS Code · Windows 10+ 或 macOS 12+</p><p><strong>教学理念</strong>：任务驱动，边做边学，做完能讲清</p><p><strong>对应教程</strong>：第 4 章 四级模块化 · 项目任务 3（对应课件 U18 第 3 讲）</p><p><strong>更新时间</strong>：2026年12月10日</p><p><strong>编撰人</strong>：郑哲</p></blockquote>
+<hr>
+<h2>一、实训目标</h2>
+<ol><li>能用"列表套字典"存放多名学生的姓名和成绩，并逐个打印出来；</li><li>能从嵌套数据里取出分数，算出人数、平均分、最高分和及格人数；</li><li>能说出递推的三要素——初始值、递推式、边界，并用它求斐波那契数列；</li><li>能用递推算出爬楼梯的方案数，并避开 <code>n</code> 太小时的越界错误。</li></ol>
+<h2>二、知识要点</h2>
+<table><thead><tr><th>概念 / 工具</th><th>要点说明</th></tr></thead><tbody><tr><td>列表套字典</td><td>列表里每个元素是一个字典，比如 <code>{"name": "小林", "score": 88}</code>，一个学生一格。</td></tr><tr><td>列表推导式</td><td><code>[s["score"] for s in students]</code> 一行取出所有分数，比写循环更短。</td></tr><tr><td>递推</td><td>用前面算出的结果推后面的结果。像爬楼梯：先站到第 1、2 阶，后面才走得动。</td></tr><tr><td>初始值</td><td>递推的"第一块砖"，比如斐波那契 <code>f(1)=1, f(2)=1</code>，爬楼梯 <code>f(1)=1, f(2)=2</code>。</td></tr><tr><td>递推式</td><td>从已知推未知的公式，如 <code>f(n)=f(n-1)+f(n-2)</code>，意思是最后一步跨 1 阶或 2 阶。</td></tr><tr><td>边界</td><td>输入很小或很大时要单独处理，比如 <code>n=1</code> 时根本没有 <code>dp[2]</code>。</td></tr></tbody></table>
+<blockquote><p><strong>小贴士</strong>：递推和列表套字典都是 <strong>GESP 四级考点</strong>。写递推先别急着写代码，拿张纸把初始值、递推式、边界三样写清楚，代码自然就顺了。</p></blockquote>
+<h2>三、实训步骤</h2>
+<p><strong>第 1 步：用列表套字典建成绩册</strong></p>
+<p>把 4 位同学的数学成绩装进一个列表，每个人是一个字典：</p>
+<pre><code class="language-python">print("=== 第1步：列表套字典 ===")
+students = [
+    {"name": "小林", "score": 88},
+    {"name": "小美", "score": 92},
+    {"name": "小宇", "score": 75},
+    {"name": "小航", "score": 96},
+]
+for s in students:
+    print(s["name"], "同学，数学", s["score"], "分")</code></pre>
+<p>看到什么：依次打印出 <code>小林 同学，数学 88 分</code> 等四行。<code>s</code> 每次取到的是一个字典，用 <code>s["name"]</code> 和 <code>s["score"]</code> 取内容。</p>
+<p><strong>第 2 步：从嵌套数据里做统计</strong></p>
+<pre><code class="language-python">print("=== 第2步：统计 ===")
+scores = [s["score"] for s in students]
+avg = sum(scores) / len(scores)
+best = max(scores)
+passed = sum(1 for s in scores if s &gt;= 60)
+print("人数：", len(scores))
+print("平均分：", round(avg, 1))
+print("最高分：", best)
+print("及格人数：", passed)</code></pre>
+<p>看到什么：</p>
+<pre><code class="language-text">人数： 4
+平均分： 87.8
+最高分： 96
+及格人数： 4</code></pre>
+<p><code>scores</code> 是一串分数 <code>[88, 92, 75, 96]</code>，后面统计就只跟这串数字打交道，简单多了。</p>
+<p><strong>第 3 步：用递推求斐波那契数列</strong></p>
+<p>斐波那契数列从 1、1 开始，后面每项等于前两项之和：</p>
+<pre><code class="language-python">print("=== 第3步：斐波那契 ===")
+n = 10
+fib = [0] * (n + 1)
+fib[1] = 1
+fib[2] = 1
+for i in range(3, n + 1):
+    fib[i] = fib[i - 1] + fib[i - 2]
+print(fib[1:])</code></pre>
+<p>看到什么：<code>[1, 1, 2, 3, 5, 8, 13, 21, 34, 55]</code>。这里 <code>fib[1]</code>、<code>fib[2]</code> 是初始值，<code>fib[i] = fib[i-1] + fib[i-2]</code> 是递推式，从第 3 项开始才用得上。</p>
+<p><strong>第 4 步：爬楼梯，换个初始值</strong></p>
+<p>每次只能跨 1 阶或 2 阶，走上 10 阶有多少种走法？</p>
+<pre><code class="language-python">print("=== 第4步：爬楼梯 ===")
+def climb(n):
+    if n &lt;= 2:
+        return n
+    dp = [0] * (n + 1)
+    dp[1] = 1
+    dp[2] = 2
+    for i in range(3, n + 1):
+        dp[i] = dp[i - 1] + dp[i - 2]
+    return dp[n]
+
+for k in [1, 2, 3, 5, 10]:
+    print(k, "阶楼梯有", climb(k), "种走法")</code></pre>
+<p>看到什么：</p>
+<pre><code class="language-text">1 阶楼梯有 1 种走法
+2 阶楼梯有 2 种走法
+3 阶楼梯有 3 种走法
+5 阶楼梯有 8 种走法
+10 阶楼梯有 89 种走法</code></pre>
+<p>递推式没变，只是初始值从 <code>1, 1</code> 变成 <code>1, 2</code>——因为 2 阶楼梯可以"一次跨 2 阶"或"两次各跨 1 阶"。</p>
+<blockquote><p><strong>注意</strong>：如果删掉 <code>if n &lt;= 2: return n</code>，算 <code>climb(1)</code> 时执行 <code>dp[2] = 2</code> 会报 <code>IndexError: list assignment index out of range</code>。这就是边界没处理的后果。</p></blockquote>
+<p><strong>第 5 步：给递推加上边界保护</strong></p>
+<pre><code class="language-python">print("=== 第5步：边界保护 ===")
+def climb_safe(n):
+    if n &lt;= 0:
+        return 0
+    if n &lt;= 2:
+        return n
+    a, b = 1, 2
+    for _ in range(3, n + 1):
+        a, b = b, a + b
+    return b
+
+print(climb_safe(0), climb_safe(1), climb_safe(2), climb_safe(10))</code></pre>
+<p>看到什么：<code>0 1 2 89</code>。<code>a</code>、<code>b</code> 始终记着前两项，每次往前推一步。传入 0 阶返回 0，这就是边界保护。</p>
+<h2>四、动手练习</h2>
+<ul><li>【必做】给成绩册再加一名学生，重新运行第 1、2 步，看看人数、平均分和最高分怎么变。</li><li>【必做】照着斐波那契的写法，输出前 12 项，并说出第 12 项是多少。</li><li>【选做】把 <code>climb</code> 改成用 <code>a, b</code> 滚动变量实现（参考第 5 步），对比结果是否一致。</li><li>【选做】写一个 <code>pascal(row)</code>，用递推思路输出杨辉三角第 <code>row</code> 行的数字列表。</li></ul>
+<h2>五、思考题</h2>
+<ol><li>斐波那契和爬楼梯用的是同一条递推式，为什么结果不一样？是哪个地方变了？</li><li>递推三要素是"初始值、递推式、边界"，你能分别指出 <code>climb_safe</code> 里对应的三行代码吗？</li><li>为什么第 4 步算 <code>climb(1)</code> 会越界？把 <code>n</code> 的可能取值范围想清楚再回答。</li></ol>
+<h2>六、常见错误速查表</h2>
+<table><thead><tr><th>报错 / 现象</th><th>原因</th><th>解决方法</th></tr></thead><tbody><tr><td><code>KeyError: 'score'</code></td><td>字典里没有 <code>score</code> 这个键，或键名拼错</td><td>检查字典的键名，统一写成 <code>score</code></td></tr><tr><td><code>IndexError: list assignment index out of range</code></td><td>递推数组太小，或没处理 n 等于 1 的边界</td><td>先判断 <code>n &lt;= 2</code> 直接返回，再建数组</td></tr><tr><td>斐波那契从第 0 项打印出一串 0</td><td>把 <code>fib[0]</code> 也切片进结果了</td><td>用 <code>fib[1:]</code> 从第一项开始取</td></tr><tr><td>平均分总是整数</td><td>用到了整除 <code>//</code></td><td>改成普通除法 <code>/</code>，再用 <code>round(值, 1)</code></td></tr><tr><td>爬楼梯 5 阶算成 5 种</td><td>把爬楼梯误当成斐波那契原数列</td><td>记住爬楼梯初始值是 <code>1, 2</code>，5 阶应为 8 种</td></tr></tbody></table>
+</div>
+</body>
+</html>

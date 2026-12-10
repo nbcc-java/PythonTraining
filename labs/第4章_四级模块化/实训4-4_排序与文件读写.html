@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>实训 4-4　排序与文件读写：成绩单排序并写入文件</title>
+<style>
+* { box-sizing: border-box; }
+body { margin:0; padding:0; background:#eef1f6;
+  font-family:-apple-system,"PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;
+  color:#1f2937; line-height:1.85; font-size:15px; }
+.page { max-width:900px; margin:0 auto; background:#fff; padding:56px 64px 72px;
+  box-shadow:0 2px 24px rgba(15,23,42,.08); }
+h1.title { font-size:26px; line-height:1.45; margin:0 0 22px; color:#10325e;
+  border-bottom:3px solid #2563eb; padding-bottom:16px; }
+h2 { font-size:20px; color:#14395f; margin:34px 0 14px; padding-left:12px;
+  border-left:5px solid #2563eb; line-height:1.5; }
+h3 { font-size:16.5px; color:#1d4ed8; margin:22px 0 10px; }
+h4 { font-size:15px; color:#334155; margin:18px 0 8px; }
+p { margin:9px 0; }
+strong { color:#0f2f57; }
+ul, ol { margin:9px 0 9px 4px; padding-left:26px; }
+li { margin:5px 0; }
+code { font-family:"JetBrains Mono",Consolas,Menlo,monospace; font-size:13px;
+  background:#eef2f8; color:#b02a37; padding:1.5px 5px; border-radius:4px; border:1px solid #e0e7f0; }
+pre { background:#f6f8fb; border:1px solid #dfe6ef; border-left:4px solid #2563eb;
+  border-radius:6px; padding:14px 16px; overflow-x:auto; margin:12px 0; }
+pre code { background:none; border:none; color:#1e293b; padding:0; font-size:13px; line-height:1.7; }
+kbd { font-family:Consolas,monospace; font-size:12px; background:#fff; border:1px solid #c3ccda;
+  border-bottom-width:2px; border-radius:4px; padding:1px 6px; color:#334155; }
+table { border-collapse:collapse; width:100%; margin:14px 0; font-size:14px; }
+th, td { border:1px solid #d7dee8; padding:9px 12px; text-align:left; vertical-align:top; }
+th { background:#eaf1fb; color:#14395f; font-weight:600; }
+tbody tr:nth-child(even) { background:#fafbfd; }
+blockquote { margin:12px 0; padding:12px 16px; background:#eef6ff; border-left:4px solid #38bdf8;
+  border-radius:0 6px 6px 0; color:#0c4a6e; }
+blockquote p { margin:3px 0; }
+blockquote p:first-child { margin-top:0; }
+blockquote p:last-child { margin-bottom:0; }
+hr { border:none; border-top:1px dashed #cbd5e1; margin:22px 0; }
+@media print { body{background:#fff;} .page{box-shadow:none; max-width:none; padding:0;} }
+@media (max-width:680px){ .page{padding:24px 18px;} h1.title{font-size:22px;} }
+</style>
+</head>
+<body>
+<div class="page">
+<h1 class="title">实训 4-4　排序与文件读写：成绩单排序并写入文件</h1>
+<blockquote><p><strong>适用对象</strong>：14 岁左右初中生（GESP 一至八级备考，按级别递进）</p><p><strong>课程性质</strong>：青少年编程实训课（GESP 一至八级备考） · 实训课</p><p><strong>建议课时</strong>：1 课时（45 分钟）</p><p><strong>技术栈</strong>：Python 3.10+ · Thonny / IDLE / VS Code · Windows 10+ 或 macOS 12+</p><p><strong>教学理念</strong>：任务驱动，边做边学，做完能讲清</p><p><strong>对应教程</strong>：第 4 章 四级模块化 · 项目任务 4（对应课件 U19 第 4 讲、U20 第 5 讲）</p><p><strong>更新时间</strong>：2026年12月10日</p><p><strong>编撰人</strong>：郑哲</p></blockquote>
+<hr>
+<h2>一、实训目标</h2>
+<ol><li>能手写冒泡排序把成绩从小到大排好，并打印出每一轮的结果；</li><li>能说出"稳定"是什么意思，并解释为什么比较时用 <code>&gt;</code> 而不用 <code>&gt;=</code>；</li><li>能把排好的成绩写入 <code>ranking.txt</code>，再从文件读回来统计人数和平均分；</li><li>能用 <code>try/except</code> 兜住 <code>int("abc")</code> 和文件不存在这两类错误。</li></ol>
+<h2>二、知识要点</h2>
+<table><thead><tr><th>概念 / 工具</th><th>要点说明</th></tr></thead><tbody><tr><td>冒泡排序</td><td>相邻两个数比较，大的往后挪，一轮下来最大的沉到最后，像水里的气泡往上冒。</td></tr><tr><td>稳定</td><td>两个相等的分数排完序后还保持原来的先后，就叫稳定，比如两名 92 分同学的顺序不变。</td></tr><tr><td><code>&gt;</code> 与 <code>&gt;=</code></td><td>相等时不交换才能稳定；写成 <code>&gt;=</code> 会把相等的元素换乱。</td></tr><tr><td><code>with open()</code></td><td>打开文件并在用完后自动关闭。写文件用模式 <code>"w"</code>，读文件用 <code>"r"</code>。</td></tr><tr><td><code>encoding="utf-8"</code></td><td>读写中文必须指定这个编码，否则可能变成乱码。</td></tr><tr><td><code>try/except</code></td><td>试着执行代码，一旦出错就跳到 <code>except</code> 里处理，程序不会直接崩掉。</td></tr></tbody></table>
+<blockquote><p><strong>小贴士</strong>：排序、文件读写和异常处理都是 <strong>GESP 四级考点</strong>。写文件时记得带上 <code>encoding="utf-8"</code>，这是最容易丢分的小细节。</p></blockquote>
+<h2>三、实训步骤</h2>
+<p><strong>第 1 步：手写冒泡排序，打印每一轮</strong></p>
+<p>把 5 个成绩从小到大排，每一轮都打印出来看：</p>
+<pre><code class="language-python">print("=== 第1步：冒泡排序 ===")
+scores = [78, 92, 65, 92, 85]
+n = len(scores)
+for i in range(n - 1):
+    for j in range(n - 1 - i):
+        if scores[j] &gt; scores[j + 1]:
+            scores[j], scores[j + 1] = scores[j + 1], scores[j]
+    print("第", i + 1, "轮：", scores)
+print("排好后：", scores)</code></pre>
+<p>看到什么：</p>
+<pre><code class="language-text">第 1 轮： [78, 65, 92, 85, 92]
+第 2 轮： [65, 78, 85, 92, 92]
+第 3 轮： [65, 78, 85, 92, 92]
+第 4 轮： [65, 78, 85, 92, 92]
+排好后： [65, 78, 85, 92, 92]</code></pre>
+<p>第 1 轮把最大的 92 挪到了最后。内层写 <code>range(n - 1 - i)</code> 是因为末尾已经排好，后面几轮不用再比。</p>
+<p><strong>第 2 步：给排序标上"稳定性"</strong></p>
+<p>两个 92 分同学，谁该排前面？带上名字再看一次：</p>
+<pre><code class="language-python">print("=== 第2步：稳定性 ===")
+students = [
+    {"name": "小美", "score": 92},
+    {"name": "小林", "score": 88},
+    {"name": "小航", "score": 92},
+    {"name": "小宇", "score": 75},
+]
+n = len(students)
+for i in range(n - 1):
+    for j in range(n - 1 - i):
+        if students[j]["score"] &gt; students[j + 1]["score"]:
+            students[j], students[j + 1] = students[j + 1], students[j]
+for s in students:
+    print(s["name"], s["score"])</code></pre>
+<p>看到什么：</p>
+<pre><code class="language-text">小宇 75
+小林 88
+小美 92
+小航 92</code></pre>
+<p>小美原来就在小航前面，排完还是她在前——这就是稳定。</p>
+<blockquote><p><strong>注意</strong>：比较用的是 <code>&gt;</code>，相等时不交换。如果改成 <code>&gt;=</code>，两个 92 分会被换顺序，稳定性就丢了。</p></blockquote>
+<p><strong>第 3 步：把结果写进 ranking.txt</strong></p>
+<pre><code class="language-python">print("=== 第3步：写入文件 ===")
+path = "/tmp/ranking.txt"
+lines = [f'{s["name"]},{s["score"]}' for s in students]
+with open(path, "w", encoding="utf-8") as f:
+    f.write("\n".join(lines))
+print("写入完成，共", len(lines), "行")</code></pre>
+<p>看到什么：<code>写入完成，共 4 行</code>。用文本编辑器打开 <code>/tmp/ranking.txt</code>，里面真的是这四行：</p>
+<pre><code class="language-text">小宇,75
+小林,88
+小美,92
+小航,92</code></pre>
+<p><code>"w"</code> 是写模式，会覆盖旧内容；<code>"\n".join(lines)</code> 把四行内容用换行连起来。</p>
+<p><strong>第 4 步：读回来做统计</strong></p>
+<pre><code class="language-python">print("=== 第4步：读回统计 ===")
+total = 0
+count = 0
+with open(path, "r", encoding="utf-8") as f:
+    for line in f:
+        name, score = line.strip().split(",")
+        total += int(score)
+        count += 1
+print("文件里共", count, "人，平均分", round(total / count, 1))</code></pre>
+<p>看到什么：<code>文件里共 4 人，平均分 86.8</code>。<code>split(",")</code> 把一行切成名字和分数，<code>strip()</code> 去掉行尾换行符，<code>int(score)</code> 把文字分数变成数字才能相加。</p>
+<p><strong>第 5 步：用 try/except 兜住两种错</strong></p>
+<pre><code class="language-python">print("=== 第5步：try/except ===")
+try:
+    x = int("abc")
+except ValueError:
+    print("转换失败：abc 不是数字")
+
+try:
+    with open("/tmp/这个文件不存在.txt", "r", encoding="utf-8") as f:
+        print(f.read())
+except FileNotFoundError:
+    print("文件不存在，请检查文件名")</code></pre>
+<p>看到什么：</p>
+<pre><code class="language-text">转换失败：abc 不是数字
+文件不存在，请检查文件名</code></pre>
+<p>第一段接住了 <code>ValueError</code>（文字转数字失败），第二段接住了 <code>FileNotFoundError</code>（找不到文件）。程序没有崩溃，还给出了友好的提示。</p>
+<h2>四、动手练习</h2>
+<ul><li>【必做】把第 1 步的比较改成 <code>&gt;=</code>，重新运行，观察 5 个数字的结果有没有变化，再说说稳定性差在哪。</li><li>【必做】把成绩写入 <code>/tmp/my_score.txt</code>，再读回来算出最高分和最低分。</li><li>【选做】给第 5 步再加一个 <code>try/except</code>，处理"文件存在但内容是空的"这种情况。</li><li>【选做】把冒泡排序改成从大到小排，让成绩最高的同学排在最前面。</li></ul>
+<h2>五、思考题</h2>
+<ol><li>冒泡排序每一轮结束，为什么说"末尾已经排好"？内层循环为什么要减掉 <code>i</code>？</li><li>两个 92 分的同学，用 <code>&gt;</code> 和用 <code>&gt;=</code> 排出来的结果有什么不同？哪种是稳定的？</li><li>第 5 步里如果不写 <code>try/except</code>，程序会怎样？写了对用户有什么好处？</li></ol>
+<h2>六、常见错误速查表</h2>
+<table><thead><tr><th>报错 / 现象</th><th>原因</th><th>解决方法</th></tr></thead><tbody><tr><td><code>ValueError: invalid literal for int()</code></td><td>把 <code>abc</code> 这类文字转成了数字</td><td>用 <code>try/except ValueError</code> 兜住</td></tr><tr><td><code>FileNotFoundError: No such file</code></td><td>文件名写错或文件还没创建</td><td>检查路径，或用 <code>try/except FileNotFoundError</code></td></tr><tr><td>写好的文件里中文是乱码</td><td>没指定编码</td><td><code>open()</code> 里加上 <code>encoding="utf-8"</code></td></tr><tr><td>排完序两个 92 分顺序反了</td><td>比较写成了 <code>&gt;=</code></td><td>改成 <code>&gt;</code>，相等时不交换</td></tr><tr><td><code>IndexError: list index out of range</code></td><td>冒泡内层访问了 <code>j + 1</code> 越界</td><td>内层范围写成 <code>range(n - 1 - i)</code></td></tr></tbody></table>
+</div>
+</body>
+</html>

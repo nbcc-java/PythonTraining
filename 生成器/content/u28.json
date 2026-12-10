@@ -1,0 +1,394 @@
+{
+ "id": "U28",
+ "level": 6,
+ "title": "DFS、BFS 与栈队列",
+ "kicker": "六级 · 第 3 单元 / 共 5 讲",
+ "subtitle": "用叠盘子和排队买奶茶的思路，把迷宫最短路和连通块走明白",
+ "minutes": 40,
+ "pills": ["栈 LIFO", "队列 FIFO", "循环队列", "DFS", "BFS", "迷宫最短路"],
+ "cover_code": "from collections import deque\nst = [1, 2]\nprint(st.pop())\nq = deque([1, 2])\nprint(q.popleft())",
+ "objectives": {
+  "knowledge": [
+   "说出栈 LIFO 与队列 FIFO 的区别及对应操作",
+   "理解循环队列用取模复用空间的方法",
+   "掌握 DFS 递归版与显式栈版的写法",
+   "知道 BFS 首次到达即最短，能统计连通块"
+  ],
+  "skill": [
+   "用 append/pop 实现栈、用 deque.popleft 实现队列",
+   "用取模写出循环队列的入队出队",
+   "写出 DFS 与 BFS 代码并标记已访问节点",
+   "用 BFS 求迷宫最短步数与网格连通块数量"
+  ],
+  "literacy": [
+   "解题前先判断该用栈还是队列",
+   "搜索时一定标记已访问，防止绕圈死循环",
+   "跑一遍小例子，别只信脑子里的推演"
+  ]
+ },
+ "ideology": {
+  "title": "先来后到与后来居上",
+  "sub": "两种秩序，各有各的用武之地",
+  "quote": "排队买奶茶讲先来后到，叠盘子讲后来居上。<strong>队列公平，栈高效。</strong>生活里两种秩序缺一不可：先到的先办是规矩，紧急的先办是应变。算法也一样，选对结构，事情就顺了。",
+  "topic": "讨论：食堂打饭要排队，但急救通道可以优先。这两种「秩序」分别在什么情况下才合理？"
+ },
+ "outline": [
+  "栈：后进先出，append/pop 搞定",
+  "队列：先进先出，deque.popleft 更快",
+  "循环队列：(tail+1) % 容量 让空间反复用",
+  "DFS 走到底、BFS 逐层走，迷宫最短路用 BFS"
+ ],
+ "refs": [
+  {"t": "CCF GESP 编程能力等级认证官网（六级真题与标准）", "u": "https://gesp.ccf.org.cn/"},
+  {"t": "Python 官方标准库 · collections（deque 双端队列）", "u": "https://docs.python.org/zh-cn/3/library/collections.html"},
+  {"t": "Python 官方教程 · 数据结构（列表当栈用）", "u": "https://docs.python.org/zh-cn/3/tutorial/datastructures.html"},
+  {"t": "菜鸟教程 · Python3 数据结构", "u": "https://www.runoob.com/python3/python3-data-structure.html"}
+ ],
+ "slides": [
+  {
+   "kind": "section", "num": "1.1",
+   "title": "栈与队列",
+   "sub": "两种最简单的「容器」，却是搜索的根基。",
+   "tip": "考纲条目：栈 LIFO、队列 FIFO、循环队列"
+  },
+  {
+   "kind": "bullets", "kicker": "知识讲解",
+   "title": "栈：像一摞盘子，只能从顶上拿",
+   "sub": "生活类比：叠盘子，最后放上去的最先拿下来",
+   "items": [
+    "栈的特点是<strong>后进先出</strong>，英文缩写 LIFO。",
+    "<code>append(x)</code> 把元素放到栈顶，叫压栈。",
+    "<code>pop()</code> 从栈顶取出元素，叫弹栈。",
+    "栈顶就是列表的<strong>末尾</strong>，栈底是开头。",
+    "空栈再 pop 会报 <code>IndexError</code>，先看看长度。",
+    "用途：撤销操作、括号匹配、DFS 的显式栈版。"
+   ],
+   "hint": "<b>口诀：</b>后放的先拿，先放的压在底下。一个出入口，就是栈。"
+  },
+  {
+   "kind": "codebullets", "kicker": "语法讲解",
+   "title": "栈的四个动作：压、看、弹、判空",
+   "sub": "生活类比：放盘子、看最上面、拿盘子、看还有没有",
+   "bullets": [
+    "<code>st = []</code> 建一个空栈，列表末尾就是栈顶。",
+    "<code>st.append(x)</code> 压栈，只能往末尾放。",
+    "<code>st.pop()</code> 弹栈，取走末尾那个元素。",
+    "<code>len(st) == 0</code> 判断是不是空栈。"
+   ],
+   "code": {"file": "stack_demo.py", "text": "st = []\nst.append(1)\nst.append(2)\nst.append(3)\nprint(st.pop(), st.pop())\nprint(st)"},
+   "hint": "<b>输出：</b>第一行 3 2（后进先出），第二行 [1]。最后放的 3 最先出来。"
+  },
+  {
+   "kind": "bullets", "kicker": "知识讲解",
+   "title": "队列：像排队买奶茶，先来先服务",
+   "sub": "生活类比：队伍头的人先点到奶茶，新来的站队尾",
+   "items": [
+    "队列的特点是<strong>先进先出</strong>，英文缩写 FIFO。",
+    "用 <code>collections.deque</code>，<code>append</code> 入队、<code>popleft</code> 出队。",
+    "别用列表的 <code>pop(0)</code>：它要搬动后面所有元素，很慢。",
+    "队首是左边，队尾是右边，方向别弄反。",
+    "用途：BFS 逐层搜索、打印任务、消息处理。",
+    "空队再 popleft 同样会报 <code>IndexError</code>。"
+   ],
+   "hint": "<b>口诀：</b>先进先出，一头进一头出。<code>deque</code> 两头都快。"
+  },
+  {
+   "kind": "codebullets", "kicker": "语法讲解",
+   "title": "队列：deque 一步入队、一步出队",
+   "sub": "生活类比：奶茶店的取餐号，先叫小号",
+   "bullets": [
+    "先写 <code>from collections import deque</code> 导入工具。",
+    "<code>q.append(x)</code> 把 x 放到队尾。",
+    "<code>q.popleft()</code> 从队首取走，正是「先来先服务」。",
+    "<code>list(q)</code> 可以看队列里还剩谁。"
+   ],
+   "code": {"file": "queue_demo.py", "text": "from collections import deque\nq = deque()\nq.append(1); q.append(2); q.append(3)\nprint(q.popleft(), q.popleft())\nprint(list(q))"},
+   "hint": "<b>输出：</b>第一行 1 2（先进先出），第二行 [3]。列表 pop(0) 也能做但更慢。"
+  },
+  {
+   "kind": "codetrace", "kicker": "执行追踪",
+   "title": "栈队列操作序列，实跑对照",
+   "sub": "同一串数字 1、2、3，出来顺序完全相反",
+   "code": "st = []\nst.append(1); st.append(2); st.append(3)\nprint(st.pop(), st.pop())\nfrom collections import deque\nq = deque()\nq.append(1); q.append(2); q.append(3)\nprint(q.popleft(), q.popleft())",
+   "trace": [
+    {"line": 1, "out": ""},
+    {"line": 2, "out": ""},
+    {"line": 3, "out": "3 2"},
+    {"line": 4, "out": ""},
+    {"line": 5, "out": ""},
+    {"line": 6, "out": ""},
+    {"line": 7, "out": "1 2"}
+   ],
+   "note": "<b>对照：</b>栈弹出 3、2（后进先出）；队列弹出 1、2（先进先出）。同样放 1、2、3，结果正好相反。"
+  },
+  {
+   "kind": "compare", "kicker": "易错对照",
+   "title": "易错对照：栈和队列别叫错方法",
+   "sub": "六级读程序题常在 pop 和 popleft 上设陷阱",
+   "a": {"h": "常见错误", "items": [
+    "队列用 list.pop(0) 慢慢搬",
+    "栈里用 popleft 取元素",
+    "把队首当成列表末尾",
+    "搜索时忘了标记已访问"
+   ]},
+   "b": {"h": "正确做法", "items": [
+    "队列用 deque.popleft()",
+    "栈用 append 和 pop 末尾",
+    "队首在左，队尾在右",
+    "访问前先标记，防止绕圈"
+   ]}
+  },
+  {
+   "kind": "bullets", "kicker": "知识讲解",
+   "title": "循环队列：像圆形跑道",
+   "sub": "生活类比：座位围成一圈，空位可以反复用",
+   "items": [
+    "普通数组队列出队后，前面空位就浪费了。",
+    "循环队列把数组首尾相接，<code>tail</code> 指下一个空位。",
+    "入队后 <code>tail = (tail + 1) % 容量</code>，到头就绕回 0。",
+    "出队后 <code>head = (head + 1) % 容量</code>，同样绕回。",
+    "判空：<code>head == tail</code>；判满：留一个空位不用。",
+    "好处：空间反复使用，不会越用越少。"
+   ],
+   "hint": "<b>关键：</b>取模 <code>%</code> 就是「绕圈」的秘密。下标到头自动回到开头。"
+  },
+  {
+   "kind": "codebullets", "kicker": "语法讲解",
+   "title": "循环队列：入队出队各三步",
+   "sub": "容量 4，放入 1、2、3，再取出两个",
+   "bullets": [
+    "先建 <code>cq = [0]*4</code>，头尾指针都从 0 开始。",
+    "入队：写值到 <code>cq[tail]</code>，再让 tail 取模加 1。",
+    "出队：读 <code>cq[head]</code>，再让 head 取模加 1。",
+    "放入三个后再放 4，数组就绕回开头了。"
+   ],
+   "code": {"file": "circle_queue.py", "text": "cap = 4\ncq = [0]*cap\nhead = tail = 0\nfor x in [1,2,3]:\n    cq[tail] = x\n    tail = (tail+1) % cap\nprint(cq[head])\nhead = (head+1) % cap\nprint(cq[head])\ncq[tail] = 4\ntail = (tail+1) % cap\nprint(cq)"},
+   "hint": "<b>输出：</b>1、2，最后 [1,2,3,4]。放入 4 时 tail 从 3 绕回 0，空间没浪费。"
+  },
+  {
+   "kind": "section", "num": "1.2",
+   "title": "DFS 与 BFS",
+   "sub": "一条路走到底，还是一圈一圈向外扩。",
+   "tip": "考纲条目：DFS、BFS、迷宫最短路、连通块"
+  },
+  {
+   "kind": "bullets", "kicker": "知识讲解",
+   "title": "DFS：走迷宫，一条路走到黑",
+   "sub": "生活类比：走迷宫先挑一条路到底，碰壁才退回来换路",
+   "items": [
+    "DFS 叫深度优先搜索：优先往深处走，走不通再回退。",
+    "递归版：访问当前点，再对每个邻点递归调用。",
+    "显式栈版：起点压栈，弹出访问，未访问邻点压栈。",
+    "两版顺序可能不同，倒着压栈才和递归版一致。",
+    "一定要用 <code>visited</code> 标记走过，否则会绕圈。",
+    "递归太深可能溢出，显式栈更稳。"
+   ],
+   "hint": "<b>口诀：</b>递归一路往下钻，栈版先进后出往上翻。"
+  },
+  {
+   "kind": "codebullets", "kicker": "语法讲解",
+   "title": "DFS 两种写法：递归与显式栈",
+   "sub": "同一张图，两种写法输出一样的遍历序列",
+   "bullets": [
+    "用字典 <code>adj</code> 存邻接表：键是点，值是邻点列表。",
+    "递归版三行：打印、循环邻点、递归。",
+    "显式栈版：弹出 u，把邻点<strong>倒序</strong>压回栈。",
+    "两版对下面这张图都输出 A B D E C。"
+   ],
+   "code": {"file": "dfs_demo.py", "text": "adj = {'A':['B','C'], 'B':['D','E'], 'C':[], 'D':[], 'E':[]}\ndef dfs(u):\n    print(u)\n    for v in adj[u]: dfs(v)\ndef dfs_stack(s):\n    st = [s]\n    while st:\n        u = st.pop(); print(u)\n        st.extend(reversed(adj[u]))\ndfs('A')"},
+   "hint": "<b>输出：</b>A B D E C 各占一行。显式栈把 dfs('A') 换成 dfs_stack('A') 结果相同。"
+  },
+  {
+   "kind": "codetrace", "kicker": "执行追踪",
+   "title": "DFS 递归版：一步步钻下去",
+   "sub": "看递归怎么先钻到 D、E，再回来看 C",
+   "code": "adj = {'A':['B','C'], 'B':['D','E'], 'C':[], 'D':[], 'E':[]}\ndef dfs(u):\n    print(u)\n    for v in adj[u]: dfs(v)\ndfs('A')",
+   "trace": [
+    {"line": 1, "out": ""},
+    {"line": 2, "out": ""},
+    {"line": 5, "out": ""},
+    {"line": 3, "out": "A"},
+    {"line": 4, "out": ""},
+    {"line": 3, "out": "B"},
+    {"line": 4, "out": ""},
+    {"line": 3, "out": "D"},
+    {"line": 4, "out": ""},
+    {"line": 3, "out": "E"},
+    {"line": 4, "out": ""},
+    {"line": 3, "out": "C"},
+    {"line": 4, "out": ""}
+   ],
+   "note": "<b>输出：</b>A、B、D、E、C 各一行。走到 B 先钻 D 再钻 E，最后才轮到 C——这就是「深度优先」。"
+  },
+  {
+   "kind": "bullets", "kicker": "知识讲解",
+   "title": "BFS：像水波一圈圈扩散",
+   "sub": "生活类比：往水里丢石子，先湿一圈，再湿下一圈",
+   "items": [
+    "BFS 叫广度优先搜索：先访问离起点<strong>最近</strong>的所有点。",
+    "用队列实现：出队一个点，把它的未访问邻点入队。",
+    "队列先进先出，所以天然按层扩展。",
+    "第一次到达某点，走过的层数就是它的<strong>最短距离</strong>。",
+    "无权图（每步代价相同）求最短路，一定用 BFS。",
+    "入队前就标记已访问，避免同一个点被塞进队列两次。"
+   ],
+   "hint": "<b>口诀：</b>队列一层层，先到就是最近；DFS 一条路，先到未必最短。"
+  },
+  {
+   "kind": "codebullets", "kicker": "语法讲解",
+   "title": "BFS：队列 + 访问标记",
+   "sub": "生活类比：广播通知，先通知一圈，再让这圈去通知下一圈",
+   "bullets": [
+    "<code>q = deque([('A',0)])</code> 起点带距离 0 入队。",
+    "<code>seen = {'A'}</code> 先把起点标记为已访问。",
+    "出队时打印点和距离，再遍历它的邻点。",
+    "邻点没访问过就标记并入队，距离加 1。"
+   ],
+   "code": {"file": "bfs_demo.py", "text": "from collections import deque\nadj = {'A':['B','C'], 'B':['D','E'], 'C':[], 'D':[], 'E':[]}\nq = deque([('A',0)]); seen = {'A'}\nwhile q:\n    u, d = q.popleft()\n    print(u, d)\n    for v in adj[u]:\n        if v not in seen:\n            seen.add(v); q.append((v, d+1))"},
+   "hint": "<b>输出：</b>A 0、B 1、C 1、D 2、E 2。B、C 同层，D、E 下一层。"
+  },
+  {
+   "kind": "codetrace", "kicker": "执行追踪",
+   "title": "BFS 追踪：距离一层层涨",
+   "sub": "看每个点出队时的距离，理解「首次到达即最短」",
+   "code": "from collections import deque\nadj = {'A':['B','C'], 'B':['D','E'], 'C':[], 'D':[], 'E':[]}\nq = deque([('A',0)]); seen = {'A'}\nwhile q:\n    u, d = q.popleft()\n    print(u, d)\n    for v in adj[u]:\n        if v not in seen:\n            seen.add(v); q.append((v, d+1))",
+   "trace": [
+    {"line": 1, "out": ""},
+    {"line": 2, "out": ""},
+    {"line": 3, "out": ""},
+    {"line": 4, "out": ""},
+    {"line": 5, "out": ""},
+    {"line": 6, "out": "A 0"},
+    {"line": 5, "out": ""},
+    {"line": 6, "out": "B 1"},
+    {"line": 5, "out": ""},
+    {"line": 6, "out": "C 1"},
+    {"line": 5, "out": ""},
+    {"line": 6, "out": "D 2"},
+    {"line": 5, "out": ""},
+    {"line": 6, "out": "E 2"},
+    {"line": 4, "out": ""}
+   ],
+   "note": "<b>输出：</b>A 0 / B 1 / C 1 / D 2 / E 2。B、C 距离都是 1，D、E 都是 2，正好一层层扩散。"
+  },
+  {
+   "kind": "code", "kicker": "完整程序",
+   "title": "完整程序：迷宫最短步数",
+   "sub": "0 是通路、1 是墙，求 (0,0) 到 (2,2) 的最短步数",
+   "code": {"file": "maze_bfs.py", "text": "from collections import deque\ng = [[0,0,0],[1,1,0],[0,0,0]]\nS, T = (0,0), (2,2)\ndirs = [(1,0),(-1,0),(0,1),(0,-1)]\nq = deque([(S[0], S[1], 0)])\nvis = {S}\nwhile q:\n    x, y, d = q.popleft()\n    if (x,y) == T:\n        print(\"最短步数\", d); break\n    for dx,dy in dirs:\n        nx,ny = x+dx, y+dy\n        if 0<=nx<3 and 0<=ny<3 and g[nx][ny]==0 and (nx,ny) not in vis:\n            vis.add((nx,ny)); q.append((nx,ny,d+1))"},
+   "note": "输出：最短步数 4。只能沿上排走到 (0,2)，再往下到 (2,2)。BFS 第一次到达 T，d 就是最短步数。"
+  },
+  {
+   "kind": "bullets", "kicker": "知识讲解",
+   "title": "连通块：数地图上有几座岛",
+   "sub": "生活类比：一张地图，数数有几块分开的陆地",
+   "items": [
+    "把网格里相邻的两个 1 看成连在一起。",
+    "只算<strong>上下左右</strong>四方向，斜着挨着不算。",
+    "从每个没访问过的 1 出发做一次 BFS 或 DFS。",
+    "这次搜索会把整块岛都标记掉。",
+    "每启动一次搜索，连通块数就加 1。",
+    "这是后面学「岛屿数量」题的标准套路。"
+   ],
+   "hint": "<b>关键：</b>搜索前先判断「这个 1 访问过没」，没访问过才启动新的一次搜索。"
+  },
+  {
+   "kind": "task", "kicker": "任务驱动",
+   "title": "任务 28-1｜数出连通块",
+   "sub": "3×4 网格，1 是陆地、0 是水，数有几座岛",
+   "goal": "新建 <code>islands.py</code>，用 BFS 统计网格中 1 的连通块个数，打印结果并核对。",
+   "steps": [
+    "准备 3×4 网格，写好四个方向。",
+    "用 seen 集合记录访问过的格子。",
+    "双重循环扫每个格子，是 1 且没访问过就启动 BFS。",
+    "BFS 里把连通的 1 全部标记。",
+    "每启动一次 cnt 加 1，最后打印。"
+   ],
+   "code": {"text": "from collections import deque\ng = [[1,1,0,0],[1,0,0,1],[0,0,1,1]]\nseen = set(); cnt = 0\ndirs = [(1,0),(-1,0),(0,1),(0,-1)]\nfor i in range(3):\n    for j in range(4):\n        if g[i][j] == 1 and (i,j) not in seen:\n            cnt += 1\n            q = deque([(i,j)]); seen.add((i,j))\n            while q:\n                x,y = q.popleft()\n                for dx,dy in dirs:\n                    nx,ny = x+dx,y+dy\n                    if 0<=nx<3 and 0<=ny<4 and g[nx][ny]==1 and (nx,ny) not in seen:\n                        seen.add((nx,ny)); q.append((nx,ny))\nprint(\"连通块\", cnt)"},
+   "note": "输出：连通块 2。左上角三个 1 连成一块，右下角两个 1 连成另一块。"
+  },
+  {
+   "kind": "ai", "kicker": "AI 前沿",
+   "title": "AI 写的 BFS，先查有没有标记",
+   "sub": "漏了 seen，程序可能根本停不下来",
+   "text": "AI 生成的搜索代码，最常见的错就是忘了标记已访问。<strong>一个点被反复入队，队列永远不空，程序就卡死了。</strong>跑之前先问一句：visited 在哪儿？机器写得快，人得盯着它别绕圈。",
+   "items": [
+    "让 AI 给出 BFS 代码",
+    "先找 seen 标记在哪",
+    "用小图跑一遍看输出",
+    "检查会不会重复入队"
+   ]
+  },
+  {
+   "kind": "quiz", "kicker": "随堂检测",
+   "title": "随堂检测",
+   "sub": "5 题：单选 3 道 + 判断 1 道 + 多选 1 道，六级真题风格",
+   "items": [
+    {
+     "type": "single",
+     "q": "队列先进先出，Python 中从队首取元素应调用（　　）。",
+     "opts": ["pop()", "popleft()", "append()", "remove()"],
+     "answer": "B",
+     "tip": "deque 的 popleft() 从左侧（队首）取；list 的 pop() 取的是末尾，那是栈的做法。"
+    },
+    {
+     "type": "single",
+     "q": "容量为 4 的循环队列，tail=3，入队一次后 tail 变为（　　）。",
+     "opts": ["4", "0", "3", "1"],
+     "answer": "B",
+     "tip": "tail = (tail+1) % 4 = (3+1) % 4 = 0。取模让下标到头自动绕回开头。"
+    },
+    {
+     "type": "single",
+     "q": "无权图求最短路径，第一次到达目标点就能确定最短，应选用（　　）。",
+     "opts": ["DFS", "BFS", "冒泡排序", "二分查找"],
+     "answer": "B",
+     "tip": "BFS 按层扩展，首次到达即最短；DFS 一条路走到底，先到不代表最短。"
+    },
+    {
+     "type": "judge",
+     "q": "用列表的 pop(0) 实现队列出队，和 deque.popleft() 一样快。（　　）",
+     "answer": "B",
+     "tip": "list.pop(0) 要搬动后面所有元素，是 O(n)；deque.popleft() 是 O(1)，快得多。"
+    },
+    {
+     "type": "multi",
+     "q": "关于 DFS 和 BFS，下列说法正确的有（　　）。",
+     "opts": [
+      "DFS 可以用递归实现",
+      "BFS 通常用队列实现",
+      "两者都要标记已访问节点",
+      "BFS 第一次到达即最短"
+     ],
+     "answer": "ABCD",
+     "tip": "DFS 可递归也可用显式栈；BFS 用队列按层走；不标记 visited 会绕圈；首次到达就是最短路。"
+    }
+   ]
+  },
+  {
+   "kind": "summary", "kicker": "本讲小结",
+   "title": "五句话带走这一讲",
+   "sub": "合上课件能复述这五句，搜索的地基就稳了",
+   "items": [
+    "栈后进先出：append 压栈、pop 弹栈，栈顶在末尾。",
+    "队列先进先出：deque.append 入队、popleft 出队。",
+    "循环队列：(tail+1) % 容量 让下标绕回开头。",
+    "DFS 一条路走到底，递归版和显式栈版都要标记 visited。",
+    "BFS 用队列逐层走，首次到达即最短，还能数连通块。"
+   ]
+  },
+  {
+   "kind": "homework", "kicker": "课后作业",
+   "title": "课后作业",
+   "sub": "建议 25 分钟，第 4 题下次课检查",
+   "items": [
+    "基础题：栈依次压入 1、2、3，连续 pop 两次得到什么？队列呢？",
+    "操作题：容量 4 的循环队列，tail=3 时入队，tail 变几？",
+    "编程题：把任务 28-1 的 BFS 换成显式栈 DFS，输出连通块数。",
+    "应用题：给一个 3×3 迷宫，自己设墙，用 BFS 求最短步数。",
+    "预习：想一下，爬楼梯时第 n 阶怎么从第 n-1、n-2 阶推出来？"
+   ]
+  }
+ ],
+ "end_note": "下一讲：一维 DP 与 01 背包——把算过的答案记在账本上，别重复算"
+}

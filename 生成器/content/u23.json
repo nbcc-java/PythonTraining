@@ -1,0 +1,343 @@
+{
+ "id": "U23",
+ "level": 5,
+ "title": "二分查找与二分答案",
+ "kicker": "五级 · 第 3 单元 / 共 5 讲",
+ "subtitle": "从猜数字学会折半查找，再用单调性把答案一步步逼出来",
+ "minutes": 40,
+ "pills": ["有序数组", "折半查找", "bisect", "二分答案", "单调性", "边界陷阱"],
+ "cover_code": "from bisect import bisect_left\n\na = [1, 3, 5, 7, 9, 11, 13]\nprint(bisect_left(a, 7))\nprint(bisect_left(a, 4))",
+ "objectives": {
+  "knowledge": [
+   "说出二分查找的前提：数组必须有序",
+   "掌握 left/right/mid 的更新方式，知道找不到返回 -1",
+   "知道 bisect_left 与 bisect_right 的插入位置含义",
+   "理解二分答案的单调性与「猜答案 + check」套路"
+  ],
+  "skill": [
+   "手写有序数组二分查找，正确更新左右边界",
+   "用 bisect 模块快速定位插入点",
+   "用二分答案解「最大值最小 / 最小值最大」两类问题",
+   "识别并避开死循环与边界错误"
+  ],
+  "literacy": [
+   "做题先问「有序吗、单调吗」，条件不对不用二分",
+   "写循环时心里想着「每轮区间一定变小」",
+   "把「猜数字」的生活经验迁移到算法，体会折半的力量"
+  ]
+ },
+ "ideology": {
+  "title": "每次砍掉一半",
+  "sub": "折半里的效率智慧",
+  "quote": "猜 1 到 100 的数字，最多七次就能猜中，因为每次都能排除一半。<strong>二分查找就是把「挨个找」变成「每次砍一半」，把 100 万次压缩到 20 次。</strong>做事也一样：先找到能一刀切掉一半的办法，比埋头一个个试要聪明得多。",
+  "topic": "讨论：为什么说「数组有序」是二分查找不能少的前提？如果没排序会出什么问题？"
+ },
+ "outline": [
+  "猜数字游戏：二分查找的思路与前提",
+  "手写二分：left <= right、mid 更新、返回 -1",
+  "bisect_left / bisect_right 与边界陷阱",
+  "二分答案：单调性、check(mid)、两类问法"
+ ],
+ "refs": [
+  {"t": "Python 官方标准库 · bisect 数组二分", "u": "https://docs.python.org/zh-cn/3/library/bisect.html"},
+  {"t": "Python 官方教程 · 数据结构（列表与切片）", "u": "https://docs.python.org/zh-cn/3/tutorial/datastructures.html"},
+  {"t": "Python 官方 HOWTO · 排序与查找技巧", "u": "https://docs.python.org/zh-cn/3/howto/sorting.html"},
+  {"t": "菜鸟教程 · Python3 列表操作", "u": "https://www.runoob.com/python3/python3-list.html"},
+  {"t": "CCF GESP 编程能力等级认证官网（五级真题）", "u": "https://gesp.ccf.org.cn/"}
+ ],
+ "slides": [
+  {
+   "kind": "section", "num": "1.1",
+   "title": "二分查找",
+   "sub": "从「猜数字」出发，学会每次砍掉一半。",
+   "tip": "考纲条目：有序数组二分、bisect_left/bisect_right、边界陷阱"
+  },
+  {
+   "kind": "bullets", "kicker": "知识讲解",
+   "title": "猜数字：为什么每次猜中间",
+   "sub": "生活类比：猜 1~100 的数，猜 50 一下就能排除一半",
+   "items": [
+    "二分查找的前提：<strong>数组必须有序</strong>，否则不能排除一半。",
+    "每轮取区间中点 mid，和 target 比较。",
+    "a[mid] 太小 → 答案在右半边；太大 → 在左半边。",
+    "每轮区间缩小一半，n 个数只需约 log₂n 次比较。",
+    "100 万个数最多 20 次，比挨个找快得多。",
+    "找不到时要返回 <code>-1</code>，这是最常见的考法。"
+   ],
+   "hint": "<b>口诀：</b>有序、取中、比大小、砍一半；区间空了还找不到，返回 -1。"
+  },
+  {
+   "kind": "codebullets", "kicker": "语法讲解",
+   "title": "二分查找的标准写法",
+   "sub": "注意 while 条件是 left <= right，边界更新要 ±1",
+   "bullets": [
+    "<code>left, right = 0, len(a)-1</code> 圈定闭区间。",
+    "<code>while left &lt;= right</code>：区间还没空就继续找。",
+    "<code>mid = (left + right) // 2</code> 取下中点。",
+    "小了 <code>left = mid+1</code>，大了 <code>right = mid-1</code>。"
+   ],
+   "code": {"file": "binary_search.py", "text": "def bsearch(a, target):\n    left, right = 0, len(a) - 1\n    while left <= right:\n        mid = (left + right) // 2\n        if a[mid] == target:\n            return mid\n        if a[mid] < target:\n            left = mid + 1\n        else:\n            right = mid - 1\n    return -1\n\nprint(bsearch([1,3,5,7,9], 7))\nprint(bsearch([1,3,5,7,9], 4))"},
+   "hint": "<b>输出：</b>3 和 -1。7 在下标 3；4 不在数组里，返回 -1。"
+  },
+  {
+   "kind": "codetrace", "kicker": "执行追踪",
+   "title": "一次命中：查找 7",
+   "sub": "区间 0~6，中点正好是 7，一轮就找到",
+   "code": "a = [1, 3, 5, 7, 9, 11, 13]\nt = 7\nl, r = 0, len(a) - 1\nwhile l <= r:\n    m = (l + r) // 2\n    print(l, r, m, a[m])\n    if a[m] == t:\n        print(\"找到\", m)\n        break\n    if a[m] < t: l = m + 1\n    else: r = m - 1",
+   "trace": [
+    {"line": 1, "out": ""},
+    {"line": 2, "out": ""},
+    {"line": 3, "out": ""},
+    {"line": 4, "out": ""},
+    {"line": 5, "out": ""},
+    {"line": 6, "out": "0 6 3 7"},
+    {"line": 7, "out": ""},
+    {"line": 8, "out": "找到 3"},
+    {"line": 9, "out": ""}
+   ],
+   "note": "中点下标 3 的值正好是 7，打印「找到 3」后 break。循环条件用 <code>l &lt;= r</code>，单点区间也会查到。"
+  },
+  {
+   "kind": "codetrace", "kicker": "执行追踪",
+   "title": "找不到：为什么返回 -1",
+   "sub": "查找 4，区间一步步缩到空，ans 保持 -1",
+   "code": "a = [1, 3, 5, 7, 9, 11, 13]\nt = 4\nl, r = 0, len(a) - 1\nans = -1\nwhile l <= r:\n    m = (l + r) // 2\n    print(l, r, m, a[m])\n    if a[m] == t:\n        ans = m; break\n    if a[m] < t: l = m + 1\n    else: r = m - 1\nprint(\"结果\", ans)",
+   "trace": [
+    {"line": 1, "out": ""},
+    {"line": 2, "out": ""},
+    {"line": 3, "out": ""},
+    {"line": 4, "out": ""},
+    {"line": 5, "out": ""},
+    {"line": 6, "out": ""},
+    {"line": 7, "out": "0 6 3 7"},
+    {"line": 8, "out": ""},
+    {"line": 10, "out": ""},
+    {"line": 11, "out": ""},
+    {"line": 5, "out": ""},
+    {"line": 6, "out": ""},
+    {"line": 7, "out": "0 2 1 3"},
+    {"line": 8, "out": ""},
+    {"line": 10, "out": ""},
+    {"line": 5, "out": ""},
+    {"line": 6, "out": ""},
+    {"line": 7, "out": "2 2 2 5"},
+    {"line": 8, "out": ""},
+    {"line": 10, "out": ""},
+    {"line": 11, "out": ""},
+    {"line": 5, "out": ""},
+    {"line": 12, "out": "结果 -1"}
+   ],
+   "note": "三轮区间：0~6 → 0~2 → 2~2，始终没相等。最后 l=2、r=1，区间空了退出循环，ans 仍是初始值 -1。"
+  },
+  {
+   "kind": "bullets", "kicker": "知识讲解",
+   "title": "bisect：别人写好的二分",
+   "sub": "生活类比：在书架找「该插在哪」，而不是找「有没有这本书」",
+   "items": [
+    "<code>from bisect import bisect_left, bisect_right</code> 导入即可用。",
+    "<code>bisect_left(a, x)</code> 返回 x 应插入的<strong>最左</strong>位置。",
+    "<code>bisect_right(a, x)</code> 返回 x 应插入的<strong>最右</strong>位置。",
+    "a=[1,3,5,7,9,11,13]：左插入点 3，右插入点 4。",
+    "找不到的 4：两个函数都返回 2，因为 4 该插在 3 和 5 之间。",
+    "两者之差 <code>bisect_right - bisect_left</code> 就是 x 出现的次数。"
+   ],
+   "hint": "<b>区别：</b> bisect_left 给左边插入点，bisect_right 给右边插入点；有重复元素时两者才不同。"
+  },
+  {
+   "kind": "code", "kicker": "完整程序",
+   "title": "bisect 小实验",
+   "sub": "看插入点、区间差，理解左右插入位置",
+   "code": {"file": "bisect_demo.py", "text": "from bisect import bisect_left, bisect_right\n\na = [1, 3, 5, 7, 9, 11, 13]\nfor x in [7, 4, 1, 13]:\n    l = bisect_left(a, x)\n    r = bisect_right(a, x)\n    print(x, l, r, r - l)\n\nb = [1, 2, 2, 2, 3]\nprint(\"2 出现\", bisect_right(b, 2) - bisect_left(b, 2), \"次\")"},
+   "note": "输出：7 3 4 1 / 4 2 2 0 / 1 0 1 1 / 13 6 7 1 / 2 出现 3 次。找不到的 4，左右插入点相同，差为 0。"
+  },
+  {
+   "kind": "compare", "kicker": "易错对照",
+   "title": "二分四个边界陷阱",
+   "sub": "有序前提、mid 更新、死循环、开闭区间",
+   "a": {"h": "错误写法", "items": [
+    "数组没排序就用二分",
+    "while 里写 left = mid（没 +1）",
+    "while lo < hi 时 mid=(lo+hi)//2 且 lo=mid",
+    "把 mid 更新写成 mid-1 后还用旧 mid"
+   ]},
+   "b": {"h": "正确写法", "items": [
+    "先 sort() 保证有序",
+    "left = mid + 1，right = mid - 1",
+    "用 (lo+hi+1)//2 让中点偏右",
+    "每轮都重新算 mid，确保区间变小"
+   ]}
+  },
+  {
+   "kind": "section", "num": "1.2",
+   "title": "二分答案",
+   "sub": "不找元素，而是猜一个答案，用单调性逼出最优解。",
+   "tip": "考纲条目：答案单调、check(mid)、最大值最小与最小值最大"
+  },
+  {
+   "kind": "bullets", "kicker": "知识讲解",
+   "title": "二分答案：把「找答案」变成「猜答案」",
+   "sub": "生活类比：猜数字时，每次猜完只问「大了还是小了」",
+   "items": [
+    "适用前提：答案具有<strong>单调性</strong>——mid 可行，更大的就更可行（或反之）。",
+    "第一步：确定答案范围 [lo, hi]。",
+    "第二步：写 <code>check(mid)</code>，判断 mid 这个答案行不行。",
+    "第三步：猜中点，若可行就收缩一半，不可行就收缩另一半。",
+    "循环到 lo == hi，区间只剩一个数，就是最优答案。",
+    "关键在 check 写得对；二分只负责「快速试答案」。"
+   ],
+   "hint": "<b>口诀：</b>定范围、写 check、猜中点、收缩半边；单调是入场券。"
+  },
+  {
+   "kind": "codebullets", "kicker": "语法讲解",
+   "title": "二分答案的通用模板",
+   "sub": "注意这是「找最大可行值」的写法，中点要偏右",
+   "bullets": [
+    "<code>while lo &lt; hi</code>：区间没缩到一点就继续。",
+    "<code>mid = (lo + hi + 1) // 2</code> 取偏右中点，防死循环。",
+    "check 为真：<code>lo = mid</code>（答案还可能更大）。",
+    "check 为假：<code>hi = mid - 1</code>（答案只可能更小）。"
+   ],
+   "code": {"file": "binary_answer.py", "text": "lo, hi = 1, 100\nwhile lo < hi:\n    mid = (lo + hi + 1) // 2\n    if check(mid):\n        lo = mid\n    else:\n        hi = mid - 1\nprint(lo)"},
+   "hint": "<b>为什么 +1：</b>若 lo=1、hi=2，不加 1 时 mid=1；check(1) 为真则 lo 还是 1，永远跳不出循环。"
+  },
+  {
+   "kind": "bullets", "kicker": "规律总结",
+   "title": "两类问法：最大值最小 / 最小值最大",
+   "sub": "看清题目要「最坏情况最好」还是「最好情况最大」",
+   "items": [
+    "<strong>最小值最大</strong>：切绳子求最长段、跳石头求最大最短距离。",
+    "问法像「让最小值尽量大」，check 常是「能切出至少 k 段吗」。",
+    "<strong>最大值最小</strong>：分段求最小最大和、选址求最远距离最短。",
+    "问法像「让最坏情况最好」，check 常是「用不超过 k 段能装下吗」。",
+    "两类都用同一个二分框架，只是 check 里的判断方向相反。"
+   ],
+   "hint": "<b>判断窍门：</b>题目出现「最长/最多」多属最小值最大，出现「最短/最小」多属最大值最小。"
+  },
+  {
+   "kind": "codetrace", "kicker": "执行追踪",
+   "title": "check(mid) 给出三个猜测",
+   "sub": "切绳子：长为 9、7、5 的三根，切 3 段",
+   "code": "L = [9, 7, 5]\nfor mid in [5, 7, 6]:\n    a, b, c = L\n    print(mid, a//mid + b//mid + c//mid)",
+   "trace": [
+    {"line": 1, "out": ""},
+    {"line": 2, "out": ""},
+    {"line": 3, "out": ""},
+    {"line": 4, "out": "5 3"},
+    {"line": 2, "out": ""},
+    {"line": 3, "out": ""},
+    {"line": 4, "out": "7 2"},
+    {"line": 2, "out": ""},
+    {"line": 3, "out": ""},
+    {"line": 4, "out": "6 2"}
+   ],
+   "note": "猜每段长 5 能切 3 段（够）；猜 7 只能切 2 段（不够）；猜 6 也不够。所以最长答案是 5。"
+  },
+  {
+   "kind": "code", "kicker": "完整程序",
+   "title": "完整程序：切绳子（最小值最大）",
+   "sub": "三根绳子切 3 段，求每段最长能有多少",
+   "code": {"file": "cut_rope.py", "text": "def can_cut(L, k, length):\n    cnt = sum(x // length for x in L)\n    return cnt >= k\n\nL = [9, 7, 5]\nk = 3\nlo, hi = 1, max(L)\nwhile lo < hi:\n    mid = (lo + hi + 1) // 2\n    if can_cut(L, k, mid):\n        lo = mid\n    else:\n        hi = mid - 1\nprint(\"每段最长\", lo)\nprint(\"验证：能切出\", sum(x // lo for x in L), \"段\")\nprint(\"分段方案：\", [x // lo for x in L])"},
+   "note": "输出：每段最长 5 / 验证：能切出 3 段 / 分段方案： [1, 1, 1]。猜 6 只能出 2 段，所以 5 是最长答案。"
+  },
+  {
+   "kind": "code", "kicker": "完整程序",
+   "title": "完整程序：分段（最大值最小）",
+   "sub": "把数组分成 3 段连续子数组，让最大段和最小",
+   "code": {"file": "min_max_sum.py", "text": "def segments(a, k):\n    lo, hi = max(a), sum(a)\n    while lo < hi:\n        mid = (lo + hi) // 2\n        cnt, cur = 1, 0\n        for x in a:\n            if cur + x <= mid:\n                cur += x\n            else:\n                cnt += 1\n                cur = x\n        if cnt <= k:\n            hi = mid\n        else:\n            lo = mid + 1\n    return lo\n\na = [2, 3, 1, 2, 4, 3]\nprint(\"最大段和最小是\", segments(a, 3))"},
+   "note": "输出：最大段和最小是 6。check(mid) 问「每段不超过 mid 时，能否用不超过 3 段装下」，能就往小处试。"
+  },
+  {
+   "kind": "task", "kicker": "任务驱动",
+   "title": "任务 23-1｜求最大最短距离",
+   "sub": "二分答案经典题，把「最小值最大」练熟",
+   "goal": "新建 <code>stone.py</code>：石头放在 [0, 2, 5, 9]（含起点 0 和终点 9），要移除 1 块石头，让剩下相邻石头的最小距离最大，求这个最大值。",
+   "steps": [
+    "答案范围是 1 到 9，写 while lo < hi。",
+    "猜 mid，遍历排序后的石头，数相邻距离小于 mid 的有几处。",
+    "若小于 mid 的处数不超过 1，说明 mid 可行，lo = mid。",
+    "否则 hi = mid - 1。",
+    "循环结束打印 lo，核对答案是 4。"
+   ],
+   "code": {"text": "stones = [0, 2, 5, 9]\nlo, hi = 1, 9\ndef check(d):\n    pre, removed = stones[0], 0\n    for x in stones[1:]:\n        if x - pre < d:\n            removed += 1\n        else:\n            pre = x\n    return removed <= 1\nwhile lo < hi:\n    mid = (lo + hi + 1) // 2\n    if check(mid):\n        lo = mid\n    else:\n        hi = mid - 1\nprint(\"最大最短距离\", lo)"},
+   "note": "输出：最大最短距离 4。移除石头 2 后剩 [0,5,9]，相邻距离是 5 和 4，最小值 4；这就是能得到的最大「最小值」。"
+  },
+  {
+   "kind": "ai", "kicker": "AI 前沿",
+   "title": "AI 写的二分，边界最容易错",
+   "sub": "死循环与 ±1，是 AI 生成代码的常见坑",
+   "text": "让 AI 写二分，它常写出 <code>lo=mid</code> 配 <code>mid=(lo+hi)//2</code>，遇到相邻区间就死循环。<strong>能看出「这轮区间没变小」，才算真懂二分。</strong>把 lo=1、hi=2 代进去试一次。",
+   "items": [
+    "让 AI 写出二分模板",
+    "代入 lo=1 hi=2 手工试",
+    "检查中点是否偏右",
+    "用边界数据跑一遍验证"
+   ]
+  },
+  {
+   "kind": "quiz", "kicker": "随堂检测",
+   "title": "随堂检测",
+   "sub": "5 题：单选 3 道 + 判断 1 道 + 多选 1 道，二分风格",
+   "items": [
+    {
+     "type": "single",
+     "q": "在有序数组 [1,3,5,7,9] 中二分查找 4，最终返回（　　）。",
+     "opts": ["1", "2", "-1", "3"],
+     "answer": "C",
+     "tip": "4 不在数组里，区间缩到空后返回 -1。注意二分查找要返回找不到时的约定值。"
+    },
+    {
+     "type": "single",
+     "q": "a = [1,3,5,7,9,11,13]，bisect_right(a, 7) 的值是（　　）。",
+     "opts": ["3", "4", "5", "-1"],
+     "answer": "B",
+     "tip": "bisect_right 返回右边插入点：7 在下标 3，右边插入位置是 4。"
+    },
+    {
+     "type": "single",
+     "q": "用二分答案求「每段最长」时，check(mid) 应该判断（　　）。",
+     "opts": ["mid 是否等于答案", "能否切出至少 k 段长度为 mid 的小段", "mid 是不是素数", "数组是否有序"],
+     "answer": "B",
+     "tip": "切绳子类问题：能切出至少 k 段长为 mid 的小段，说明 mid 可行，可以往更大处试。"
+    },
+    {
+     "type": "judge",
+     "q": "二分查找可以在任意数组上使用，数组是否有序并不影响结果。（　　）",
+     "answer": "B",
+     "tip": "二分查找<strong>必须有序</strong>。无序时无法根据 a[mid] 与 target 的大小排除一半，结果会错。"
+    },
+    {
+     "type": "multi",
+     "q": "关于二分答案，下列说法正确的有（　　）。",
+     "opts": ["答案要具有单调性", "check(mid) 判断 mid 是否可行", "猜中点后只收缩一半区间", "二分答案不需要考虑边界死循环"],
+     "answer": "ABC",
+     "tip": "二分答案同样要防死循环：<code>lo=mid</code> 时中点要偏右取 <code>(lo+hi+1)//2</code>。"
+    }
+   ]
+  },
+  {
+   "kind": "summary", "kicker": "本讲小结",
+   "title": "五句话带走二分",
+   "sub": "合上课件能复述这五句，二分就入门了",
+   "items": [
+    "二分查找前提是<b>有序</b>；每轮砍一半，约 log₂n 次。",
+    "手写二分：<code>left&lt;=right</code>、mid 更新 ±1、找不到返回 -1。",
+    "bisect_left 给左插入点，bisect_right 给右插入点，差值是出现次数。",
+    "二分答案靠<b>单调性</b>：猜 mid → check → 收缩半边。",
+    "找最大可行值时用 <code>(lo+hi+1)//2</code>，避免相邻区间死循环。"
+   ]
+  },
+  {
+   "kind": "homework", "kicker": "课后作业",
+   "title": "课后作业",
+   "sub": "建议 25 分钟完成，第 3 题下次课检查",
+   "items": [
+    "基础题：写出在 [2,4,6,8,10] 中二分查找 7 的过程，并给出返回值。",
+    "辨析题：说明 bisect_left 与 bisect_right 的区别。",
+    "编程题：手写二分查找，在有序数组中找 13，找到打印下标，找不到打印 -1。",
+    "编程题：用二分答案求「切绳子」中，[10,8,6] 切 4 段时每段最长能有多少。",
+    "预习：下一讲学递归与分治，先想想俄罗斯套娃和「自己调用自己」的关系。"
+   ]
+  }
+ ],
+ "end_note": "下一讲：递归与分治——像俄罗斯套娃一样层层调用，再用分治把大问题拆小"
+}

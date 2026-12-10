@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>实训 3-4　枚举与模拟：小卖部收银模拟</title>
+<style>
+* { box-sizing: border-box; }
+body { margin:0; padding:0; background:#eef1f6;
+  font-family:-apple-system,"PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;
+  color:#1f2937; line-height:1.85; font-size:15px; }
+.page { max-width:900px; margin:0 auto; background:#fff; padding:56px 64px 72px;
+  box-shadow:0 2px 24px rgba(15,23,42,.08); }
+h1.title { font-size:26px; line-height:1.45; margin:0 0 22px; color:#10325e;
+  border-bottom:3px solid #2563eb; padding-bottom:16px; }
+h2 { font-size:20px; color:#14395f; margin:34px 0 14px; padding-left:12px;
+  border-left:5px solid #2563eb; line-height:1.5; }
+h3 { font-size:16.5px; color:#1d4ed8; margin:22px 0 10px; }
+h4 { font-size:15px; color:#334155; margin:18px 0 8px; }
+p { margin:9px 0; }
+strong { color:#0f2f57; }
+ul, ol { margin:9px 0 9px 4px; padding-left:26px; }
+li { margin:5px 0; }
+code { font-family:"JetBrains Mono",Consolas,Menlo,monospace; font-size:13px;
+  background:#eef2f8; color:#b02a37; padding:1.5px 5px; border-radius:4px; border:1px solid #e0e7f0; }
+pre { background:#f6f8fb; border:1px solid #dfe6ef; border-left:4px solid #2563eb;
+  border-radius:6px; padding:14px 16px; overflow-x:auto; margin:12px 0; }
+pre code { background:none; border:none; color:#1e293b; padding:0; font-size:13px; line-height:1.7; }
+kbd { font-family:Consolas,monospace; font-size:12px; background:#fff; border:1px solid #c3ccda;
+  border-bottom-width:2px; border-radius:4px; padding:1px 6px; color:#334155; }
+table { border-collapse:collapse; width:100%; margin:14px 0; font-size:14px; }
+th, td { border:1px solid #d7dee8; padding:9px 12px; text-align:left; vertical-align:top; }
+th { background:#eaf1fb; color:#14395f; font-weight:600; }
+tbody tr:nth-child(even) { background:#fafbfd; }
+blockquote { margin:12px 0; padding:12px 16px; background:#eef6ff; border-left:4px solid #38bdf8;
+  border-radius:0 6px 6px 0; color:#0c4a6e; }
+blockquote p { margin:3px 0; }
+blockquote p:first-child { margin-top:0; }
+blockquote p:last-child { margin-bottom:0; }
+hr { border:none; border-top:1px dashed #cbd5e1; margin:22px 0; }
+@media print { body{background:#fff;} .page{box-shadow:none; max-width:none; padding:0;} }
+@media (max-width:680px){ .page{padding:24px 18px;} h1.title{font-size:22px;} }
+</style>
+</head>
+<body>
+<div class="page">
+<h1 class="title">实训 3-4　枚举与模拟：小卖部收银模拟</h1>
+<blockquote><p><strong>适用对象</strong>：14 岁左右初中生（GESP 一至八级备考，按级别递进）</p><p><strong>课程性质</strong>：青少年编程实训课（GESP 一至八级备考） · 实训课</p><p><strong>建议课时</strong>：1 课时（45 分钟）</p><p><strong>技术栈</strong>：Python 3.10+ · Thonny / IDLE / VS Code · Windows 10+ 或 macOS 12+</p><p><strong>教学理念</strong>：任务驱动，边做边学，做完能讲清</p><p><strong>对应教程</strong>：第 3 章 三级冲刺 · 项目任务 4（对应课件 U15 第 5 讲）</p><p><strong>更新时间</strong>：2026年12月10日</p><p><strong>编撰人</strong>：郑哲</p></blockquote>
+<hr>
+<h2>一、实训目标</h2>
+<ol><li>能说出枚举法的两步"穷举范围 + 条件筛选"，用双重循环找齐所有找零方案；</li><li>能说出模拟法"照着题目一步一步推"，按订单逐笔算出应收、收款、找零；</li><li>能用 <code>enumerate</code> 给交易编号，用 <code>break</code> 在条件满足时提前跳出循环；</li><li>能输出一张 20 笔交易的日结单，算出营业额与找零合计。</li></ol>
+<h2>二、知识要点</h2>
+<table><thead><tr><th>概念 / 工具</th><th>要点说明</th></tr></thead><tbody><tr><td>枚举法</td><td>俗称"穷举"：把可能的情况一个个试，符合条件的留下。范围是循环，条件是 <code>if</code>。</td></tr><tr><td>模拟法</td><td>把现实流程照搬进代码，比如"收钱 → 算价 → 找零 → 记账"，一步一步来。</td></tr><tr><td><code>enumerate</code></td><td>遍历列表时顺便拿到序号，写成 <code>for i, x in enumerate(列表, 1)</code> 表示从 1 开始编号。</td></tr><tr><td><code>break</code></td><td>立刻结束当前循环，常和 <code>if</code> 搭配，用来"找到就收工"。</td></tr><tr><td>随机数</td><td><code>random.seed(10)</code> 固定随机种子，让每次运行结果一样，方便核对。</td></tr><tr><td>日结单</td><td>一天结束时的汇总：营业总额、找零总额、每笔明细。</td></tr></tbody></table>
+<blockquote><p><strong>小贴士</strong>：这是 GESP 三级的大题常客。题目说"所有可能""共有几种"多半用枚举；说"按规则一步步变化"就用模拟。</p></blockquote>
+<h2>三、实训步骤</h2>
+<p><strong>第 1 步：用 enumerate 给交易编号</strong></p>
+<p>新建 <code>shop.py</code>，输入下面代码，按 F5 运行：</p>
+<pre><code class="language-python">goods = ["铅笔", "橡皮", "本子"]
+for i, g in enumerate(goods, 1):
+    print("第", i, "个商品:", g)</code></pre>
+<p>看到什么：<code>第 1 个商品: 铅笔</code>、<code>第 2 个商品: 橡皮</code>、<code>第 3 个商品: 本子</code>。<code>enumerate</code> 自带一个数，省得自己维护计数器。</p>
+<p><strong>第 2 步：枚举法找齐找零方案</strong></p>
+<p>小卖部要凑出 21 元，只有 5 元和 1 元两种零钱，共有几种凑法？</p>
+<pre><code class="language-python">plans = []
+for five in range(21 // 5 + 1):
+    for one in range(22):
+        if five * 5 + one == 21:
+            plans.append((five, one))
+print("方案数:", len(plans))
+print("前三种:", plans[:3])</code></pre>
+<p>看到什么：<code>方案数: 5</code>，<code>前三种: [(0, 21), (1, 16), (2, 11)]</code>。外层枚举 5 元张数（0~4），内层枚举 1 元张数。</p>
+<blockquote><p><strong>注意</strong>：<code>range(21 // 5 + 1)</code> 才包含 4 张 5 元的情况；写成 <code>range(21 // 5)</code> 会漏掉一种。</p></blockquote>
+<p><strong>第 3 步：break——找到就收工</strong></p>
+<pre><code class="language-python">for i in range(1, 100):
+    if i * i &gt; 50:
+        break
+print("break 时 i =", i, " i*i =", i * i)</code></pre>
+<p>看到什么：<code>break 时 i = 8  i*i = 64</code>。循环到 8 满足条件就跳出来，不再往后跑。</p>
+<p><strong>第 4 步：模拟法逐笔收银</strong></p>
+<pre><code class="language-python">import random
+random.seed(10)
+prices = {"铅笔": 2, "橡皮": 3, "本子": 5, "饮料": 4}
+items = list(prices)
+total = change_total = 0
+for i in range(1, 21):
+    good = random.choice(items)
+    qty = random.randint(1, 3)
+    cost = prices[good] * qty
+    paid = cost + random.choice([0, 1, 2, 5, 10])
+    change = paid - cost
+    total += cost
+    change_total += change
+    if i &lt;= 5 or i &gt;= 18:
+        print(f"第{i}笔 {good}x{qty} 应收{cost} 收{paid} 找零{change}")
+print("20笔营业额:", total, "找零合计:", change_total)</code></pre>
+<p>看到什么：前几行如 <code>第1笔 铅笔x2 应收4 收9 找零5</code>，最后 <code>第20笔 橡皮x2 应收6 收7 找零1</code>，<code>20笔营业额: 155 找零合计: 65</code>。</p>
+<p><strong>第 5 步：输出日结单</strong></p>
+<pre><code class="language-python">print("=" * 24)
+print("小卖部日结单")
+print("笔数: 20")
+print("营业额:", total, "元")
+print("找零合计:", change_total, "元")
+print("=" * 24)</code></pre>
+<p>看到什么：一张带边框的账单，营业额 155 元、找零合计 65 元。</p>
+<h2>四、动手练习</h2>
+<ul><li>【必做】把价格表加上"糖果 1 元"，重新运行，观察营业额怎么变。</li><li>【必做】把找零方案加上条件"5 元至少 1 张"，再数一遍方案数。</li><li>【选做】改成模拟 10 笔交易，并统计哪种商品卖得最多。</li><li>【选做】把 <code>break</code> 换成 <code>continue</code>，观察输出有什么不同。</li></ul>
+<h2>五、思考题</h2>
+<ol><li>枚举法为什么要先确定"范围"？范围定大了或定小了会怎样？</li><li><code>break</code> 和 <code>continue</code> 有什么区别？</li><li>模拟法里为什么要 <code>random.seed(10)</code>？不写会怎样？</li></ol>
+<h2>六、常见错误速查表</h2>
+<table><thead><tr><th>报错 / 现象</th><th>原因</th><th>解决方法</th></tr></thead><tbody><tr><td>方案数少一个</td><td><code>range</code> 上界少了 <code>+1</code></td><td>包含边界要用 <code>21 // 5 + 1</code></td></tr><tr><td><code>TypeError: 'int' object is not iterable</code></td><td><code>enumerate</code> 用错对象</td><td>传列表，不传数字</td></tr><tr><td><code>NameError: name 'i' is not defined</code></td><td>循环没执行却用了 i</td><td>确认 <code>range</code> 范围包含至少一次</td></tr><tr><td>每次运行结果不一样</td><td>没固定随机种子</td><td>加 <code>random.seed(10)</code></td></tr><tr><td>找零算成应收</td><td><code>paid - cost</code> 写反</td><td>找零 = 收款 - 应收</td></tr></tbody></table>
+<hr>
+<h2>三级冲刺自测</h2>
+<ol><li>用枚举法找出所有"三位数中各位数字之和等于 6"的数，共几个？</li><li>十进制 25 转成二进制是多少？用 <code>bin(25)</code> 和 8421 法各算一遍。</li><li>已知 <code>s = "Level"</code>，不使用 <code>reverse()</code>，写一行代码判断它是不是回文（忽略大小写）。</li></ol>
+</div>
+</body>
+</html>

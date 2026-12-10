@@ -1,0 +1,318 @@
+{
+ "id": "U16",
+ "level": 4,
+ "title": "函数：把一段代码打包",
+ "kicker": "四级 · 第 1 单元 / 共 5 讲",
+ "subtitle": "从「复制粘贴」升级到「定义一次、到处调用」，把函数的每条规则讲清楚",
+ "minutes": 40,
+ "pills": ["def 定义", "调用", "return", "形参与实参", "三种参数", "None", "docstring"],
+ "cover_code": "def greet(name):\n    \"\"\"向同学问好。\"\"\"\n    return \"你好，\" + name\n\nprint(greet(\"小智\"))\nprint(greet(\"GESP\"))",
+ "objectives": {
+  "knowledge": [
+   "说出函数定义、调用、返回三个动作分别做什么",
+   "区分形参与实参，记住位置/关键字/默认三种参数写法",
+   "知道无 return 时返回 None，return 后代码不再执行",
+   "理解一函数一职责与 docstring 的作用"
+  ],
+  "skill": [
+   "用 def 定义函数并用正确参数调用它",
+   "给参数设置默认值，并混用位置与关键字参数",
+   "用函数改写重复代码，写出带 docstring 的小函数",
+   "读懂含 return 的分支函数并预测输出"
+  ],
+  "literacy": [
+   "养成「先想清职责、再动手写函数」的习惯",
+   "遇到报错先区分是定义错还是调用错",
+   "给函数起能看懂用途的名字，方便别人复用"
+  ]
+ },
+ "ideology": {
+  "title": "把一件事做到底：函数与分工",
+  "sub": "一函数一职责，也是做事的态度",
+  "quote": "豆浆机只做豆浆，榨汁机只榨果汁，各司其职才高效。<strong>函数也一样：一个函数只做一件事，名字取得准，别人才敢用、也才改得动。</strong>从「两弹一星」里每个岗位各负其责，到今天团队中每个人把手上的事做扎实，分工与专注一直是把复杂事情做成的办法。写好每一个小函数，就是在练「认真把一件事做到底」的本事。",
+  "topic": "讨论：一个人又做饭又修车又写代码，为什么容易出错？函数的「一职责」给了你什么启发？"
+ },
+ "outline": [
+  "函数是什么：定义、调用、返回三件事",
+  "参数怎么传：位置、关键字、默认值",
+  "写好函数：一职责、docstring、消除重复"
+ ],
+ "refs": [
+  {"t": "Python 官方教程 · 函数（def、参数、return）", "u": "https://docs.python.org/zh-cn/3/tutorial/controlflow.html"},
+  {"t": "菜鸟教程 · Python3 函数", "u": "https://www.runoob.com/python3/python3-function.html"},
+  {"t": "Python 官方标准库 · 内置类型与 None", "u": "https://docs.python.org/zh-cn/3/library/stdtypes.html"},
+  {"t": "Python 官方教程 · 文档字符串与代码风格", "u": "https://docs.python.org/zh-cn/3/tutorial/controlflow.html#documentation-strings"},
+  {"t": "CCF GESP 编程能力等级认证官网（四级认证标准）", "u": "https://gesp.ccf.org.cn/"}
+ ],
+ "slides": [
+  {
+   "kind": "section", "num": "1.1",
+   "title": "函数：给代码起个名字",
+   "sub": "把常用的步骤打包，要用时喊一声名字就行。",
+   "tip": "考纲条目：函数的定义与调用、return 语句"
+  },
+  {
+   "kind": "bullets", "kicker": "知识讲解",
+   "title": "函数就是一台豆浆机",
+   "sub": "生活类比：投黄豆进去出豆浆；投参数进去出结果",
+   "items": [
+    "豆浆机把「泡豆→打磨→过滤」打包成一个按钮。<strong>函数</strong>把一段代码打包成一个名字。",
+    "用函数只要两步：先<strong>定义</strong>（造机器），再<strong>调用</strong>（按按钮）。",
+    "投进去的黄豆叫<strong>参数</strong>，流出来的豆浆叫<strong>返回值</strong>。",
+    "一台机器能做很多杯豆浆：函数定义一次，可以调用无数次。",
+    "改配方只改机器内部：函数里改一处，所有调用它的地方都受益。",
+    "没有函数时，同样的代码要抄好几遍，改一处就要改好几处。"
+   ],
+   "hint": "<b>一句话记住：</b>函数＝起名字的代码包。定义是造，调用是用，return 是交货。"
+  },
+  {
+   "kind": "cards", "kicker": "三个角色",
+   "title": "定义、调用、返回，各管一段",
+   "sub": "先把这三个词认熟，后面看代码就不慌",
+   "cards": [
+    {"ico": "🔧", "t": "定义 def", "d": "用 <code>def 名字():</code> 造一台机器，冒号后缩进写它要做的事。"},
+    {"ico": "▶️", "t": "调用 名字()", "d": "写 <code>名字()</code> 就是按按钮；括号里放这次用的材料，叫实参。"},
+    {"ico": "📤", "t": "返回 return", "d": "return 把结果交回调用处；没有 return 就交回 <code>None</code>。"}
+   ],
+   "hint": "<b>小提醒：</b>调用时括号不能少！写 greet 只是提到名字，greet() 才是真的运行。"
+  },
+  {
+   "kind": "compare", "kicker": "为什么要打包",
+   "title": "同一段代码，抄三遍和写一次",
+   "sub": "左边是「复制粘贴」，右边是「定义函数」",
+   "a": {"h": "没有函数：复制粘贴", "items": [
+    "三处要算长方形面积，就把 w*h 抄三遍",
+    "发现公式写错，三处都要改，容易漏",
+    "代码越抄越长，读起来像流水账",
+    "改一处漏两处，是 bug 的常见来源"
+   ]},
+   "b": {"h": "有函数：一次定义", "items": [
+    "写一个 area(w,h)，三处都调用它",
+    "公式要改，只改函数内部这一处",
+    "主程序只剩调用，一眼看清流程",
+    "函数有名字，别人一看就懂用途"
+   ]}
+  },
+  {
+   "kind": "codebullets", "kicker": "语法讲解",
+   "title": "def 三件套：名字、括号、冒号",
+   "sub": "缩进里的代码叫函数体，定义时不会执行",
+   "bullets": [
+    "<strong>def 开头</strong>：<code>def area(w, h):</code>，括号里是形参，行末要有冒号。",
+    "<strong>缩进写函数体</strong>：这些语句属于函数，只有调用时才执行。",
+    "<strong>return 交货</strong>：<code>return w * h</code> 送回结果，并立刻结束函数。",
+    "<strong>调用拿结果</strong>：<code>print(area(3, 4))</code> 输出 12。"
+   ],
+   "code": {"file": "func_demo.py", "text": "def area(w, h):\n    \"\"\"计算长方形面积。\"\"\"\n    return w * h\n\nprint(area(3, 4))\nprint(area(5, 6))"},
+   "hint": "<b>docstring：</b>紧跟 def 的下一行三引号字符串，说明函数干什么；它不执行，只给人看。"
+  },
+  {
+   "kind": "codetrace", "kicker": "执行追踪",
+   "title": "第一次调用：return 把值送回来",
+   "sub": "先猜每行输出什么，再点运行对照",
+   "code": "def greet(name): return \"你好，\" + name\nprint(greet(\"小智\"))\nprint(greet(\"GESP\"))",
+   "trace": [
+    {"line": 1, "out": ""},
+    {"line": 2, "out": "你好，小智"},
+    {"line": 3, "out": "你好，GESP"}
+   ],
+   "note": "第 1 行只是<strong>造机器</strong>，不输出；第 2、3 行才真正调用。实参「小智」「GESP」依次传给形参 name。"
+  },
+  {
+   "kind": "section", "num": "1.2",
+   "title": "参数：投进去的材料",
+   "sub": "形参是占位格子，实参是这次真正投进去的东西。",
+   "tip": "考纲条目：形式参数、实际参数、默认参数"
+  },
+  {
+   "kind": "bullets", "kicker": "知识讲解",
+   "title": "形参与实参：格子和豆子",
+   "sub": "生活类比：形参是豆浆机的进料口，实参是这次倒进去的黄豆",
+   "items": [
+    "<strong>形参</strong>写在 def 的括号里，是函数内部的临时变量，调用前没有值。",
+    "<strong>实参</strong>写在调用的括号里，是这一次传进去的具体数据。",
+    "调用时按顺序把实参「放」进形参：<code>area(3, 4)</code> 让 w=3、h=4。",
+    "形参只在函数内部有效，函数结束后就失效，外面看不见它。",
+    "实参可以是数字、字符串、列表，只要函数体里用得对就行。",
+    "实参个数必须与形参匹配，除非某个形参有默认值。"
+   ],
+   "hint": "<b>常考一句：</b>def 括号里的是形参，调用括号里的是实参；别把两个词说反了。"
+  },
+  {
+   "kind": "table", "kicker": "概念对照",
+   "title": "三种参数：位置、关键字、默认",
+   "sub": "以 def power(a, b=2) 为例，看三种调用方式",
+   "head": ["种类", "写法示例", "结果", "特点"],
+   "rows": [
+    ["位置参数", "power(3, 4)", "81", "按先后顺序对号入座"],
+    ["关键字参数", "power(b=3, a=2)", "8", "点名传，顺序可打乱"],
+    ["默认参数", "power(3)", "9", "b 不传就用 2"],
+    ["混合传参", "power(3, b=4)", "81", "位置在前，关键字在后"],
+    ["错误写法", "power(b=4, 3)", "报错", "位置参数不能放关键字后"]
+   ],
+   "note": "计算规则：<code>a ** b</code>。默认参数<b>必须写在普通参数后面</b>，否则定义时就会报错。"
+  },
+  {
+   "kind": "compare", "kicker": "易错对照",
+   "title": "四个高频坑：错误写法 vs 正确写法",
+   "sub": "这四条几乎每年都考，交卷前逐条扫一遍",
+   "a": {"h": "错误写法", "items": [
+    "写 greet 就以为调用了函数",
+    "把 return 后面的代码也算进输出",
+    "函数没有 return，以为返回空字符串",
+    "写 def f(a=1, b): 把默认参数放前面"
+   ]},
+   "b": {"h": "正确写法", "items": [
+    "调用必须写括号：greet()",
+    "return 一执行，函数立刻结束",
+    "没有 return 返回的是 None",
+    "默认参数放最后：def f(b, a=1)"
+   ]}
+  },
+  {
+   "kind": "codetrace", "kicker": "执行追踪",
+   "title": "默认参数与关键字参数一起用",
+   "sub": "先算 a 的 b 次方，再和屏幕输出对一对",
+   "code": "def power(a, b=2): return a ** b\nprint(power(3))\nprint(power(3, 3))\nprint(power(b=3, a=2))",
+   "trace": [
+    {"line": 1, "out": ""},
+    {"line": 2, "out": "9"},
+    {"line": 3, "out": "27"},
+    {"line": 4, "out": "8"}
+   ],
+   "note": "第 2 行 b 用默认值 2，得 9；第 4 行用关键字<strong>点名传参</strong>，a=2、b=3，得 8，顺序打乱也不影响。"
+  },
+  {
+   "kind": "section", "num": "1.3",
+   "title": "写好一个函数",
+   "sub": "会调用还不够，写得清楚的函数才经得起改。",
+   "tip": "考纲条目：一函数一职责、docstring、用函数消除重复"
+  },
+  {
+   "kind": "bullets", "kicker": "知识讲解",
+   "title": "一个函数只干一件事",
+   "sub": "生活类比：流水线上的工人，每人只负责一道工序",
+   "items": [
+    "<strong>一函数一职责</strong>：算面积的函数只算面积，别顺带打印、别顺带写文件。",
+    "判断「职责太多」的办法：描述里出现「并且」「顺便」，就该拆成两个函数。",
+    "<strong>docstring</strong>：紧跟 def 的三引号字符串，写清函数干什么、参数是什么。",
+    "用 <code>函数名.__doc__</code> 能看到 docstring；考试不考，工程里很重要。",
+    "名字倾向用动词或动宾：<code>get_area</code>、<code>is_pass</code>，一看就懂。",
+    "用函数消除重复：同样的逻辑只写一遍，改一处、处处生效。"
+   ],
+   "hint": "<b>小白陷阱：</b>docstring 必须是函数体<strong>第一句</strong>；挪到 return 后面，它就只是个普通字符串了。"
+  },
+  {
+   "kind": "codetrace", "kicker": "执行追踪",
+   "title": "return 一到，后面全不执行",
+   "sub": "注意第 1 行里的 print 永远不会出现",
+   "code": "def f(): return 1; print(\"看不见\")\nprint(f())\ndef no_return(): pass\nprint(no_return())",
+   "trace": [
+    {"line": 1, "out": ""},
+    {"line": 2, "out": "1"},
+    {"line": 3, "out": ""},
+    {"line": 4, "out": "None"}
+   ],
+   "note": "第 1 行 return 后面的 print <b>永远不执行</b>；第 3 行函数没有 return，调用后得到 <code>None</code>，打印出来就是 None。"
+  },
+  {
+   "kind": "code", "kicker": "完整程序",
+   "title": "成绩等级：一个函数管一种判断",
+   "sub": "带 docstring 的完整程序，可直接保存运行",
+   "code": {"file": "level_demo.py", "text": "def level(score):\n    \"\"\"把分数转成等级：>=90 A，>=80 B，>=60 C，其余 D。\"\"\"\n    if score >= 90:\n        return \"A\"\n    elif score >= 80:\n        return \"B\"\n    elif score >= 60:\n        return \"C\"\n    return \"D\"\n\nscores = [95, 82, 58, 73]\nfor s in scores:\n    print(s, \"分 →\", level(s), \"等\")"},
+   "note": "输出依次是 95 A、82 B、58 D、73 C。<strong>每个 return 都立即结束函数</strong>，所以判断要从最严的条件写起。"
+  },
+  {
+   "kind": "task", "kicker": "任务驱动",
+   "title": "任务 16-1｜自己的加法函数",
+   "sub": "写 add(a, b)，b 默认 0，再用三种方式调用",
+   "goal": "新建 <code>add_demo.py</code>，定义 <code>add(a, b=0)</code> 返回两数之和；分别用位置参数、关键字参数、只传一个参数各调用一次。",
+   "steps": [
+    "用 def 定义 <code>add(a, b=0)</code>，第一句写 docstring。",
+    "函数体只有一句：<code>return a + b</code>。",
+    "第一次调用 <code>add(3, 5)</code>，应输出 8。",
+    "第二次调用 <code>add(a=10, b=20)</code>，应输出 30。",
+    "第三次调用 <code>add(7)</code>，b 用默认值，应输出 7。"
+   ],
+   "code": {"text": "def add(a, b=0):\n    \"\"\"返回两个数的和，b 默认为 0。\"\"\"\n    return a + b\n\nprint(add(3, 5))\nprint(add(a=10, b=20))\nprint(add(7))"}
+  },
+  {
+   "kind": "ai", "kicker": "AI 前沿",
+   "title": "让 AI 帮你写函数，你来拆任务",
+   "sub": "AI 写代码很快，但「一个函数干一件事」要靠你判断",
+   "text": "让 AI 写一个成绩统计程序，它常把读入、计算、打印全塞进一个函数。<strong>你要会拆：读数据、算结果、输出，各写一个函数。</strong>会拆任务的人，才能让 AI 产出真正能用的代码。",
+   "items": [
+    "让 AI 写一个函数，你来审查",
+    "检查它是不是只做一件事",
+    "让 AI 补 docstring 再对照",
+    "自己改写一版，比较可读性"
+   ]
+  },
+  {
+   "kind": "quiz", "kicker": "随堂检测",
+   "title": "随堂检测",
+   "sub": "5 题：单选 3 道 + 判断 1 道 + 多选 1 道",
+   "items": [
+    {
+     "type": "single",
+     "q": "关于函数的 return，下列说法正确的是（　　）。",
+     "opts": ["函数没有 return 时返回空字符串", "return 执行后，它后面的代码不再执行", "一个函数里最多只能写一个 return", "return 后面的值必须是数字"],
+     "answer": "B",
+     "tip": "没有 return 返回 <code>None</code>；可以写多个 return，但只执行其中一个；return 能返回任何类型。"
+    },
+    {
+     "type": "single",
+     "q": "执行 def f(a, b=2): return a*b 后，f(3) 的结果是（　　）。",
+     "opts": ["3", "6", "报错", "9"],
+     "answer": "B",
+     "tip": "b 用默认值 2，所以 3×2=6；默认参数在不传值时才生效。"
+    },
+    {
+     "type": "single",
+     "q": "f(3) 与 f(b=3, a=2) 两种调用方式分别是（　　）。",
+     "opts": ["位置参数、关键字参数", "关键字参数、位置参数", "默认参数、关键字参数", "位置参数、默认参数"],
+     "answer": "A",
+     "tip": "按位置传的是位置参数；写 <code>b=3</code> 点名传的是关键字参数。"
+    },
+    {
+     "type": "judge",
+     "q": "return 语句后面的代码仍然会执行，只是结果被丢弃。（　　）",
+     "answer": "B",
+     "tip": "return 一执行，函数立刻结束，后面的代码根本不会运行。"
+    },
+    {
+     "type": "multi",
+     "q": "关于函数，下列说法正确的有（　　）。",
+     "opts": ["def 用来定义函数，括号里写形参", "函数能减少重复，改一处处处生效", "调用时关键字参数要写在位置参数前面", "docstring 是函数开头说明用途的三引号字符串"],
+     "answer": "ABD",
+     "tip": "调用时<strong>位置参数在前、关键字参数在后</strong>，所以 C 是错的。"
+    }
+   ]
+  },
+  {
+   "kind": "summary", "kicker": "本讲小结",
+   "title": "五句话带走这一讲",
+   "sub": "合上课件能复述这五句，函数的地基就稳了",
+   "items": [
+    "<strong>函数＝打包</strong>：def 定义、名字() 调用；投进去的是实参，交回来的是返回值。",
+    "<strong>三种参数</strong>：位置按顺序，关键字点名传，默认参数不传就用默认值。",
+    "<strong>return</strong>：立刻交货并结束函数；没有 return 得到 None。",
+    "<strong>写好函数</strong>：一函数一职责，docstring 写在函数体第一行，名字用动宾。",
+    "<strong>消除重复</strong>：同样的逻辑只写一遍，改一处，所有调用都跟着更新。"
+   ]
+  },
+  {
+   "kind": "homework", "kicker": "课后作业",
+   "title": "课后作业",
+   "sub": "建议 25 分钟内完成，第 4 题下次课检查",
+   "items": [
+    "<strong>基础题：</strong>写 <code>is_even(n)</code> 判断偶数，返回 True/False，并调用三次。",
+    "<strong>辨析题：</strong>写出 <code>def f(): return 5; print(9)</code> 调用后的输出，并说明理由。",
+    "<strong>改错题：</strong>修正 <code>def f(a=2, b): return a+b</code>，并说明错在哪里。",
+    "<strong>编程题：</strong>写 max3(a,b,c) 返回三个数中最大值，不用内置 max()，并调用验证。",
+    "<strong>预习：</strong>想一想：在函数里写 <code>x = x + 1</code>，函数外的 x 会不会变？"
+   ]
+  }
+ ],
+ "end_note": "下一讲：作用域与参数传递——为什么函数里的变量有时改得动、有时改不动"
+}

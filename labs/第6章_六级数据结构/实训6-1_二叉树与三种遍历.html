@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>实训 6-1　二叉树与三种遍历</title>
+<style>
+* { box-sizing: border-box; }
+body { margin:0; padding:0; background:#eef1f6;
+  font-family:-apple-system,"PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;
+  color:#1f2937; line-height:1.85; font-size:15px; }
+.page { max-width:900px; margin:0 auto; background:#fff; padding:56px 64px 72px;
+  box-shadow:0 2px 24px rgba(15,23,42,.08); }
+h1.title { font-size:26px; line-height:1.45; margin:0 0 22px; color:#10325e;
+  border-bottom:3px solid #2563eb; padding-bottom:16px; }
+h2 { font-size:20px; color:#14395f; margin:34px 0 14px; padding-left:12px;
+  border-left:5px solid #2563eb; line-height:1.5; }
+h3 { font-size:16.5px; color:#1d4ed8; margin:22px 0 10px; }
+h4 { font-size:15px; color:#334155; margin:18px 0 8px; }
+p { margin:9px 0; }
+strong { color:#0f2f57; }
+ul, ol { margin:9px 0 9px 4px; padding-left:26px; }
+li { margin:5px 0; }
+code { font-family:"JetBrains Mono",Consolas,Menlo,monospace; font-size:13px;
+  background:#eef2f8; color:#b02a37; padding:1.5px 5px; border-radius:4px; border:1px solid #e0e7f0; }
+pre { background:#f6f8fb; border:1px solid #dfe6ef; border-left:4px solid #2563eb;
+  border-radius:6px; padding:14px 16px; overflow-x:auto; margin:12px 0; }
+pre code { background:none; border:none; color:#1e293b; padding:0; font-size:13px; line-height:1.7; }
+kbd { font-family:Consolas,monospace; font-size:12px; background:#fff; border:1px solid #c3ccda;
+  border-bottom-width:2px; border-radius:4px; padding:1px 6px; color:#334155; }
+table { border-collapse:collapse; width:100%; margin:14px 0; font-size:14px; }
+th, td { border:1px solid #d7dee8; padding:9px 12px; text-align:left; vertical-align:top; }
+th { background:#eaf1fb; color:#14395f; font-weight:600; }
+tbody tr:nth-child(even) { background:#fafbfd; }
+blockquote { margin:12px 0; padding:12px 16px; background:#eef6ff; border-left:4px solid #38bdf8;
+  border-radius:0 6px 6px 0; color:#0c4a6e; }
+blockquote p { margin:3px 0; }
+blockquote p:first-child { margin-top:0; }
+blockquote p:last-child { margin-bottom:0; }
+hr { border:none; border-top:1px dashed #cbd5e1; margin:22px 0; }
+@media print { body{background:#fff;} .page{box-shadow:none; max-width:none; padding:0;} }
+@media (max-width:680px){ .page{padding:24px 18px;} h1.title{font-size:22px;} }
+</style>
+</head>
+<body>
+<div class="page">
+<h1 class="title">实训 6-1　二叉树与三种遍历</h1>
+<blockquote><p><strong>适用对象</strong>：14 岁左右初中生（GESP 一至八级备考，按级别递进）</p><p><strong>课程性质</strong>：青少年编程实训课（GESP 一至八级备考） · 实训课</p><p><strong>建议课时</strong>：1 课时（45 分钟）</p><p><strong>技术栈</strong>：Python 3.10+ · Thonny / IDLE / VS Code · Windows 10+ 或 macOS 12+</p><p><strong>教学理念</strong>：任务驱动，边做边学，做完能讲清</p><p><strong>对应教程</strong>：第 6 章 六级数据结构 · 项目任务 1（对应课件 U26 第 1 讲）</p><p><strong>更新时间</strong>：2026年12月10日</p><p><strong>编撰人</strong>：郑哲</p></blockquote>
+<hr>
+<h2>一、实训目标</h2>
+<ol><li>能用字典搭出一棵 7 个节点的家谱二叉树，说清根节点、左孩子、右孩子分别对应谁；</li><li>能写出前序、中序、后序三个递归函数，并说出三者访问顺序的差别；</li><li>能用 <code>deque</code> 写出层序遍历，按"一代一代"的顺序打印家人；</li><li>能对照输出检查四个序列，做到不漏人、不重复。</li></ol>
+<h2>二、知识要点</h2>
+<table><thead><tr><th>概念 / 工具</th><th>要点说明</th></tr></thead><tbody><tr><td>二叉树</td><td>每个节点最多有两个孩子。家谱里左边放爸爸、右边放妈妈，就是一棵树。</td></tr><tr><td>根节点</td><td>树最顶上那个没有上级的节点，本次是"爷爷"。</td></tr><tr><td>前序遍历</td><td>先看自己，再看左孩子，最后看右孩子。像点名先喊家长。</td></tr><tr><td>中序遍历</td><td>先看左孩子，再看自己，最后看右孩子。像按辈分从小到大排。</td></tr><tr><td>后序遍历</td><td>先看左孩子，再看右孩子，最后看自己。像先请晚辈入座再请长辈。</td></tr><tr><td><code>deque</code></td><td>双端队列，从队尾进、队首出。层序遍历靠它记住"下一层还有谁"。</td></tr></tbody></table>
+<blockquote><p><strong>小贴士</strong>：这是 GESP 六级考点。递归写树遍历只有三行核心代码，区别就在"自己"这一行放在开头、中间还是结尾。</p></blockquote>
+<h2>三、实训步骤</h2>
+<p><strong>第 1 步：用字典搭家谱树</strong></p>
+<p>在 IDLE 里新建 <code>family_tree.py</code>，<strong>先保存再写代码</strong>。用一个字典当"通讯录"：键是家人称呼，值是他的左右孩子。</p>
+<pre><code class="language-python">tree = {
+    "爷爷": {"left": "爸爸", "right": "叔叔"},
+    "爸爸": {"left": "我", "right": "妹妹"},
+    "叔叔": {"left": "堂弟", "right": "堂妹"},
+    "我": {"left": None, "right": None},
+    "妹妹": {"left": None, "right": None},
+    "堂弟": {"left": None, "right": None},
+    "堂妹": {"left": None, "right": None},
+}
+print("爷爷的左孩子是", tree["爷爷"]["left"])</code></pre>
+<p>看到什么：<code>爷爷的左孩子是 爸爸</code>。<code>None</code> 表示"这里没有人"。</p>
+<blockquote><p><strong>注意</strong>：字典的引号、冒号都用半角。中文称呼放在双引号里没问题。</p></blockquote>
+<p><strong>第 2 步：写前序遍历</strong></p>
+<p>递归做三件事：空了就停、先记自己、再分别去左右两边。</p>
+<pre><code class="language-python">def preorder(node, out):
+    if node is None:
+        return
+    out.append(node)
+    preorder(tree[node]["left"], out)
+    preorder(tree[node]["right"], out)
+
+a = []
+preorder("爷爷", a)
+print("前序：", " ".join(a))</code></pre>
+<p>看到什么：<code>前序： 爷爷 爸爸 我 妹妹 叔叔 堂弟 堂妹</code>。第一个一定是爷爷，因为"先看自己"。</p>
+<p><strong>第 3 步：中序和后序，只挪一行</strong></p>
+<p>把 <code>out.append(node)</code> 挪到两次递归中间就是中序；挪到最后就是后序。</p>
+<pre><code class="language-python">def inorder(node, out):
+    if node is None:
+        return
+    inorder(tree[node]["left"], out)
+    out.append(node)
+    inorder(tree[node]["right"], out)
+
+def postorder(node, out):
+    if node is None:
+        return
+    postorder(tree[node]["left"], out)
+    postorder(tree[node]["right"], out)
+    out.append(node)
+
+b, c = [], []
+inorder("爷爷", b)
+postorder("爷爷", c)
+print("中序：", " ".join(b))
+print("后序：", " ".join(c))</code></pre>
+<p>看到什么：<code>中序： 我 爸爸 妹妹 爷爷 堂弟 叔叔 堂妹</code> 和 <code>后序： 我 妹妹 爸爸 堂弟 堂妹 叔叔 爷爷</code>。中序里爷爷排第 4，说明左边 3 人已经看完了。</p>
+<p><strong>第 4 步：层序遍历用队列</strong></p>
+<p>递归是"一条路走到黑"，层序要"一代一代来"。用 <code>deque</code> 排队：谁先来谁先被访问，再把他的孩子排到队尾。</p>
+<pre><code class="language-python">from collections import deque
+
+def levelorder(root):
+    out, q = [], deque([root])
+    while q:
+        node = q.popleft()
+        if node is None:
+            continue
+        out.append(node)
+        q.append(tree[node]["left"])
+        q.append(tree[node]["right"])
+    return out
+
+print("层序：", " ".join(levelorder("爷爷")))</code></pre>
+<p>看到什么：<code>层序： 爷爷 爸爸 叔叔 我 妹妹 堂弟 堂妹</code>。先是爷爷，再是他的两个孩子，最后是四个孙子辈。</p>
+<h2>四、动手练习</h2>
+<ul><li>【必做】把"堂妹"改成"堂姐"，重跑四个函数，确认四个序列里都跟着变了。</li><li>【必做】给"我"加一个左孩子"小侄子"，也把它写进字典，跑出新的层序序列并抄下来。</li><li>【选做】写函数 <code>count_nodes(node)</code>，用递归数出树里一共有几个人，答案应是 7。</li><li>【选做】把三个遍历结果存成列表，用 <code>set()</code> 比一比是不是同一批人，验证没漏也没重。</li></ul>
+<h2>五、思考题</h2>
+<ol><li>前序第一个是爷爷，后序最后一个也是爷爷，这是巧合吗？为什么？</li><li>层序遍历为什么要先判断 <code>node is None</code> 才往队列里加孩子？直接把 <code>None</code> 加进去行不行？</li><li>如果某个人的名字写错了，字典会报什么错？你会怎么一眼找到它？</li></ol>
+<h2>六、常见错误速查表</h2>
+<table><thead><tr><th>报错 / 现象</th><th>原因</th><th>解决方法</th></tr></thead><tbody><tr><td><code>KeyError: '奶奶'</code></td><td>字典里没这个人，却去查他的孩子</td><td>把名字写进字典，或先判断 <code>node in tree</code></td></tr><tr><td><code>RecursionError</code></td><td>递归没写 <code>if node is None: return</code></td><td>补上出口，空节点立刻返回</td></tr><tr><td>输出顺序反了</td><td>递归调用和 <code>append</code> 的先后放错</td><td>前序在开头、中序在中间、后序在结尾</td></tr><tr><td>层序漏人</td><td>忘了把左右孩子放进队列</td><td>每访问一个节点，就把两个孩子加入队列</td></tr><tr><td>中文标点报错</td><td>代码里用了全角括号或冒号</td><td>全部改成半角，字符串里的中文不受影响</td></tr></tbody></table>
+</div>
+</body>
+</html>

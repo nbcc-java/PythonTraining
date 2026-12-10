@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>实训 2-2　多层分支：快递运费计算器</title>
+<style>
+* { box-sizing: border-box; }
+body { margin:0; padding:0; background:#eef1f6;
+  font-family:-apple-system,"PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;
+  color:#1f2937; line-height:1.85; font-size:15px; }
+.page { max-width:900px; margin:0 auto; background:#fff; padding:56px 64px 72px;
+  box-shadow:0 2px 24px rgba(15,23,42,.08); }
+h1.title { font-size:26px; line-height:1.45; margin:0 0 22px; color:#10325e;
+  border-bottom:3px solid #2563eb; padding-bottom:16px; }
+h2 { font-size:20px; color:#14395f; margin:34px 0 14px; padding-left:12px;
+  border-left:5px solid #2563eb; line-height:1.5; }
+h3 { font-size:16.5px; color:#1d4ed8; margin:22px 0 10px; }
+h4 { font-size:15px; color:#334155; margin:18px 0 8px; }
+p { margin:9px 0; }
+strong { color:#0f2f57; }
+ul, ol { margin:9px 0 9px 4px; padding-left:26px; }
+li { margin:5px 0; }
+code { font-family:"JetBrains Mono",Consolas,Menlo,monospace; font-size:13px;
+  background:#eef2f8; color:#b02a37; padding:1.5px 5px; border-radius:4px; border:1px solid #e0e7f0; }
+pre { background:#f6f8fb; border:1px solid #dfe6ef; border-left:4px solid #2563eb;
+  border-radius:6px; padding:14px 16px; overflow-x:auto; margin:12px 0; }
+pre code { background:none; border:none; color:#1e293b; padding:0; font-size:13px; line-height:1.7; }
+kbd { font-family:Consolas,monospace; font-size:12px; background:#fff; border:1px solid #c3ccda;
+  border-bottom-width:2px; border-radius:4px; padding:1px 6px; color:#334155; }
+table { border-collapse:collapse; width:100%; margin:14px 0; font-size:14px; }
+th, td { border:1px solid #d7dee8; padding:9px 12px; text-align:left; vertical-align:top; }
+th { background:#eaf1fb; color:#14395f; font-weight:600; }
+tbody tr:nth-child(even) { background:#fafbfd; }
+blockquote { margin:12px 0; padding:12px 16px; background:#eef6ff; border-left:4px solid #38bdf8;
+  border-radius:0 6px 6px 0; color:#0c4a6e; }
+blockquote p { margin:3px 0; }
+blockquote p:first-child { margin-top:0; }
+blockquote p:last-child { margin-bottom:0; }
+hr { border:none; border-top:1px dashed #cbd5e1; margin:22px 0; }
+@media print { body{background:#fff;} .page{box-shadow:none; max-width:none; padding:0;} }
+@media (max-width:680px){ .page{padding:24px 18px;} h1.title{font-size:22px;} }
+</style>
+</head>
+<body>
+<div class="page">
+<h1 class="title">实训 2-2　多层分支：快递运费计算器</h1>
+<blockquote><p><strong>适用对象</strong>：14 岁左右初中生（GESP 一至八级备考，按级别递进）</p><p><strong>课程性质</strong>：青少年编程实训课（GESP 一至八级备考） · 实训课</p><p><strong>建议课时</strong>：1 课时（45 分钟）</p><p><strong>技术栈</strong>：Python 3.10+ · Thonny / IDLE / VS Code · Windows 10+ 或 macOS 12+</p><p><strong>教学理念</strong>：任务驱动，边做边学，做完能讲清</p><p><strong>对应教程</strong>：第 2 章 二级进阶 · 项目任务 2（对应课件 U08 第 3 讲）</p><p><strong>更新时间</strong>：2026年12月10日</p><p><strong>编撰人</strong>：郑哲</p></blockquote>
+<hr>
+<h2>一、实训目标</h2>
+<ol><li>能用 <code>if/elif/else</code> 链把多个地区分情况处理，说清"链"里为什么只能命中一个分支；</li><li>能在一个分支里再嵌套 <code>if</code>，完成"先看地区、再看重量"的两层判断；</li><li>能用 <code>and</code> 把两个条件组合起来，处理"偏远且超重"这类特殊情况；</li><li>能找出 1 kg、5 kg 这样的边界值，验证分段计费不会算错。</li></ol>
+<h2>二、知识要点</h2>
+<table><thead><tr><th>概念 / 工具</th><th>要点说明</th></tr></thead><tbody><tr><td>分支</td><td>程序走到岔路口，条件成立走这边，不成立走那边。上一章学过 <code>if/else</code>，这次要学"岔路里还有岔路"。</td></tr><tr><td><code>elif</code> 链</td><td>一长串"否则如果"。Python 从上往下看，谁先成立就执行谁，后面的直接跳过。</td></tr><tr><td>嵌套 <code>if</code></td><td><code>if</code> 里面再写 <code>if</code>。外层管"地区"，内层管"重量"，像先选楼层再选房间。</td></tr><tr><td>多条件组合</td><td><code>and</code> 表示"两个都要满足"，<code>or</code> 表示"满足一个就行"。如 <code>weight &gt; 20 and area == "偏远"</code>。</td></tr><tr><td>边界值</td><td>分段的分界点，本题是 1 kg 和 5 kg。最容易算错的就是"正好等于"的那一下。</td></tr><tr><td>缩进</td><td>分支里的代码要缩进 4 个空格。缩进决定代码"归谁管"，写错缩进逻辑就全乱了。</td></tr></tbody></table>
+<blockquote><p><strong>小贴士</strong>：这是 GESP 二级的重点——给你一段计费规则，让你写嵌套分支。口诀是"先分大类，再分小类，最后单独处理特殊情况"。</p></blockquote>
+<h2>三、实训步骤</h2>
+<p>**第 1 步：从一个简单的 <code>if</code> 开始**</p>
+<p>打开 Thonny，新建文件并保存为 <code>freight.py</code>。先只判断"是否超重"：</p>
+<pre><code class="language-python">weight = 2
+area = "省内"
+if weight &lt;= 1:
+    print("运费 8 元")
+else:
+    print("超出首重，要加钱")</code></pre>
+<p>看到什么：<code>超出首重，要加钱</code>。因为 <code>weight</code> 是 2，不满足 <code>&lt;= 1</code>，所以走 <code>else</code>。</p>
+<p>**第 2 步：用 <code>elif</code> 链分地区**</p>
+<p>现在按地区定首重价。把第 1 步的代码替换成：</p>
+<pre><code class="language-python">area = "省外"
+if area == "省内":
+    first = 8
+elif area == "省外":
+    first = 12
+elif area == "偏远":
+    first = 20
+else:
+    first = 0
+print(f"首重价格：{first} 元")</code></pre>
+<p>看到什么：<code>首重价格：12 元</code>。<code>elif</code> 从上往下比，第二个成立，后面两个就不看了。最后的 <code>else</code> 兜底，防止填错地区时程序崩溃。</p>
+<blockquote><p><strong>注意</strong>：<code>elif</code> 不能写成 <code>else if</code>，也不能单独出现，它必须跟在 <code>if</code> 后面。</p></blockquote>
+<p>**第 3 步：嵌套 <code>if</code>，完成分段计费**</p>
+<p>真正的运费要看"地区 + 重量"。规则是：首重 1 kg 内按地区收；1～5 kg 每超 1 kg 加小价；超过 5 kg 的部分加价更高。写成函数：</p>
+<pre><code class="language-python">def calc(weight, area):
+    if area == "省内":
+        first, low, high = 8, 2, 3
+    elif area == "省外":
+        first, low, high = 12, 5, 7
+    elif area == "偏远":
+        first, low, high = 20, 8, 10
+    else:
+        return None
+    if weight &lt;= 1:
+        extra = 0
+    elif weight &lt;= 5:
+        extra = (weight - 1) * low
+    else:
+        extra = 4 * low + (weight - 5) * high
+    return first, extra, first + extra
+
+for w, a in [(1, "省内"), (3, "省外"), (8, "偏远")]:
+    r = calc(w, a)
+    print(f"{a} {w}kg：首重 {r[0]} 元，续重 {r[1]} 元，合计 {r[2]} 元")</code></pre>
+<p>看到什么：</p>
+<pre><code class="language-text">省内 1kg：首重 8 元，续重 0 元，合计 8 元
+省外 3kg：首重 12 元，续重 10 元，合计 22 元
+偏远 8kg：首重 20 元，续重 62 元，合计 82 元</code></pre>
+<p>外层 <code>if</code> 选地区，内层 <code>if</code> 选重量段。偏远 8 kg 的续重是 <code>4×8 + 3×10 = 62</code> 元，所以合计 82 元。</p>
+<p><strong>第 4 步：拿边界值"找茬"</strong></p>
+<p>程序写完别急着交，专挑分界点测试：</p>
+<pre><code class="language-python">for w in [1, 2, 5, 6]:
+    r = calc(w, "省内")
+    print(f"省内 {w}kg -&gt; {r[2]} 元")</code></pre>
+<p>看到什么：<code>省内 1kg -&gt; 8 元</code>、<code>省内 2kg -&gt; 10 元</code>、<code>省内 5kg -&gt; 16 元</code>、<code>省内 6kg -&gt; 19 元</code>。正好 5 kg 还是低价段，6 kg 才跳到高价段，这说明 <code>&lt;=</code> 写得对。</p>
+<blockquote><p><strong>注意</strong>：如果把 <code>&lt;= 5</code> 写成 <code>&lt; 5</code>，5 kg 就会被算成 19 元，多收 3 元。边界值测试就是专门抓这种错的。</p></blockquote>
+<p><strong>第 5 步：加一个特殊情况，输出运费明细</strong></p>
+<p>最后处理"偏远地区超过 20 kg 不接单"，并打印一张小票：</p>
+<pre><code class="language-python">weight = 8
+area = "偏远"
+r = calc(weight, area)
+if r is None:
+    print("不支持这个地区")
+elif weight &gt; 20 and area == "偏远":
+    print("偏远地区超过 20kg，请先联系客服")
+else:
+    first, extra, total = r
+    print("=" * 20)
+    print(f"地区：{area}  重量：{weight}kg")
+    print(f"首重 1kg：{first} 元")
+    print(f"续重：{extra} 元")
+    print(f"合计：{total} 元")
+    print("=" * 20)</code></pre>
+<p>看到什么：</p>
+<pre><code class="language-text">====================
+地区：偏远  重量：8kg
+首重 1kg：20 元
+续重：62 元
+合计：82 元
+====================</code></pre>
+<p><code>and</code> 把"重量大于 20"和"地区是偏远"绑在一起，两个都成立才提示联系客服。</p>
+<h2>四、动手练习</h2>
+<ul><li>【必做】把第 5 步的 <code>weight</code> 改成 25、<code>area</code> 改成"偏远"，运行验证是否提示联系客服。</li><li>【必做】给 <code>calc()</code> 增加一个地区"同城"，首重 5 元、续重每公斤 1 元，并测试 3 kg 的结果。</li><li>【选做】把 <code>else</code> 兜底改成 <code>raise ValueError("地区错误")</code>，观察报错效果。</li><li>【选做】把重量改成小数（如 2.5 kg），看看结果合不合理，想一想快递公司为什么要"向上取整"。</li></ul>
+<h2>五、思考题</h2>
+<ol><li>在 <code>elif</code> 链里，如果两个条件同时成立，Python 会执行哪一个？为什么顺序很重要？</li><li>第 3 步里 <code>extra = 4 * low + (weight - 5) * high</code> 为什么要写 <code>4 * low</code>？直接写 <code>(weight - 1) * high</code> 行不行？</li><li>如果要把"超过 20 kg 不接单"改成"超过 20 kg 打 9 折"，应该改哪一行的逻辑？</li></ol>
+<h2>六、常见错误速查表</h2>
+<table><thead><tr><th>报错 / 现象</th><th>原因</th><th>解决方法</th></tr></thead><tbody><tr><td><code>SyntaxError: invalid syntax</code> 在 <code>else if</code> 处</td><td>中文习惯写成 <code>else if</code></td><td>改成 <code>elif</code></td></tr><tr><td><code>IndentationError: expected an indented block</code></td><td><code>if</code> 下一行没缩进</td><td>统一缩进 4 个空格</td></tr><tr><td>5 kg 算成了 19 元</td><td>把 <code>&lt;= 5</code> 写成了 <code>&lt; 5</code></td><td>边界用 <code>&lt;=</code>，或用 5.1 再测一次</td></tr><tr><td>所有地区都算成 8 元</td><td>内层 <code>if</code> 没缩进到外层里面</td><td>检查缩进层级，内层要比外层多 4 格</td></tr><tr><td><code>TypeError: '&gt;' not supported</code></td><td>把 <code>input()</code> 的结果直接和 20 比较</td><td>用 <code>int(input())</code> 转成数字</td></tr></tbody></table>
+</div>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>实训 1-1　环境与第一个程序：打印我的名片</title>
+<style>
+* { box-sizing: border-box; }
+body { margin:0; padding:0; background:#eef1f6;
+  font-family:-apple-system,"PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;
+  color:#1f2937; line-height:1.85; font-size:15px; }
+.page { max-width:900px; margin:0 auto; background:#fff; padding:56px 64px 72px;
+  box-shadow:0 2px 24px rgba(15,23,42,.08); }
+h1.title { font-size:26px; line-height:1.45; margin:0 0 22px; color:#10325e;
+  border-bottom:3px solid #2563eb; padding-bottom:16px; }
+h2 { font-size:20px; color:#14395f; margin:34px 0 14px; padding-left:12px;
+  border-left:5px solid #2563eb; line-height:1.5; }
+h3 { font-size:16.5px; color:#1d4ed8; margin:22px 0 10px; }
+h4 { font-size:15px; color:#334155; margin:18px 0 8px; }
+p { margin:9px 0; }
+strong { color:#0f2f57; }
+ul, ol { margin:9px 0 9px 4px; padding-left:26px; }
+li { margin:5px 0; }
+code { font-family:"JetBrains Mono",Consolas,Menlo,monospace; font-size:13px;
+  background:#eef2f8; color:#b02a37; padding:1.5px 5px; border-radius:4px; border:1px solid #e0e7f0; }
+pre { background:#f6f8fb; border:1px solid #dfe6ef; border-left:4px solid #2563eb;
+  border-radius:6px; padding:14px 16px; overflow-x:auto; margin:12px 0; }
+pre code { background:none; border:none; color:#1e293b; padding:0; font-size:13px; line-height:1.7; }
+kbd { font-family:Consolas,monospace; font-size:12px; background:#fff; border:1px solid #c3ccda;
+  border-bottom-width:2px; border-radius:4px; padding:1px 6px; color:#334155; }
+table { border-collapse:collapse; width:100%; margin:14px 0; font-size:14px; }
+th, td { border:1px solid #d7dee8; padding:9px 12px; text-align:left; vertical-align:top; }
+th { background:#eaf1fb; color:#14395f; font-weight:600; }
+tbody tr:nth-child(even) { background:#fafbfd; }
+blockquote { margin:12px 0; padding:12px 16px; background:#eef6ff; border-left:4px solid #38bdf8;
+  border-radius:0 6px 6px 0; color:#0c4a6e; }
+blockquote p { margin:3px 0; }
+blockquote p:first-child { margin-top:0; }
+blockquote p:last-child { margin-bottom:0; }
+hr { border:none; border-top:1px dashed #cbd5e1; margin:22px 0; }
+@media print { body{background:#fff;} .page{box-shadow:none; max-width:none; padding:0;} }
+@media (max-width:680px){ .page{padding:24px 18px;} h1.title{font-size:22px;} }
+</style>
+</head>
+<body>
+<div class="page">
+<h1 class="title">实训 1-1　环境与第一个程序：打印我的名片</h1>
+<blockquote><p><strong>适用对象</strong>：14 岁左右初中生（GESP 一至八级备考，按级别递进）</p><p><strong>课程性质</strong>：青少年编程实训课（GESP 一至八级备考） · 实训课</p><p><strong>建议课时</strong>：1 课时（45 分钟）</p><p><strong>技术栈</strong>：Python 3.10+ · Thonny / IDLE / VS Code · Windows 10+ 或 macOS 12+</p><p><strong>教学理念</strong>：任务驱动，边做边学，做完能讲清</p><p><strong>对应教程</strong>：第 1 章 一级入门 · 项目任务 1（对应课件 U01 第 1 讲）</p><p><strong>更新时间</strong>：2026年12月10日</p><p><strong>编撰人</strong>：郑哲</p></blockquote>
+<hr>
+<h2>一、实训目标</h2>
+<ol><li>能独立安装并验证 Python 解释器，说清"解释器"和"编辑器"的分工；</li><li>能在 Thonny 或 IDLE 中新建、保存、运行一个 <code>.py</code> 文件；</li><li>能用 <code>print()</code> 输出字符串、表达式，并用 <code>sep</code>、<code>end</code> 控制输出格式；</li><li>能看懂并修正 <code>SyntaxError</code>、<code>IndentationError</code> 两类报错。</li></ol>
+<h2>二、知识要点</h2>
+<table><thead><tr><th>概念 / 工具</th><th>要点说明</th></tr></thead><tbody><tr><td>解释器</td><td>真正执行代码的程序。装好 Python 后，终端输入 <code>python --version</code> 能看到版本号。</td></tr><tr><td>IDLE / Thonny</td><td>写代码的"笔记本"。IDLE 随 Python 一起安装，Thonny 能单步执行、看变量。</td></tr><tr><td><code>.py</code> 文件</td><td>代码存成文件才能反复运行，也是考试提交的格式。先保存，再运行。</td></tr><tr><td><code>print()</code></td><td>把括号里的内容显示到屏幕上。逗号分隔多个值，默认用一个空格连接。</td></tr><tr><td><code>sep</code> / <code>end</code></td><td><code>sep</code> 改多个值之间的分隔符，<code>end</code> 改结尾（默认是换行）。</td></tr></tbody></table>
+<blockquote><p><strong>小贴士</strong>：报错不可怕，它是 Python 在告诉你"第几行、哪个词出了问题"。先看最后一行，再看行号。</p></blockquote>
+<h2>三、实训步骤</h2>
+<p><strong>第 1 步：装好并验证环境</strong></p>
+<p>打开 python.org 下载 3.10 以上版本。Windows 安装第一屏**务必勾选 <code>Add python.exe to PATH</code>**。装完打开终端（Windows 用 cmd），输入：</p>
+<pre><code class="language-bash">python --version</code></pre>
+<p>看到 <code>Python 3.12.4</code> 这样的输出就成功了。macOS 若提示找不到命令，改输入 <code>python3 --version</code>。</p>
+<p><strong>第 2 步：新建文件并立刻保存</strong></p>
+<p>打开 Thonny，点"文件 → 新建"，<strong>第一件事是保存</strong>为 <code>card.py</code>，放在桌面新建的 <code>python_lab</code> 文件夹里。</p>
+<blockquote><p><strong>注意</strong>：先写代码再保存，一旦断电或误关，代码就没了。养成"新建即保存"的习惯。</p></blockquote>
+<p><strong>第 3 步：写第一行输出</strong></p>
+<p>在文件里输入下面两行，按 F5 运行：</p>
+<pre><code class="language-python">print("=" * 24)
+print("姓名：小智")</code></pre>
+<p>第一行里的 <code>"=" * 24</code> 表示把等号重复 24 次，画出一条边框。</p>
+<p><strong>第 4 步：补齐名片内容</strong></p>
+<p>继续往下写，做出完整名片：</p>
+<pre><code class="language-python">print("=" * 24)
+print("姓名：小智")
+print("年龄：", 14, "岁")
+print("目标：", "GESP Python 一级")
+print("座右铭：先跑起来，再跑得漂亮")
+print("=" * 24)
+print()</code></pre>
+<p><code>print("年龄：", 14, "岁")</code> 会输出 <code>年龄： 14 岁</code>——逗号处自动补了空格。</p>
+<p><strong>第 5 步：用 sep 和 end 改造格式</strong></p>
+<p>把最后一行改成不换行，并给日期加上短横线分隔：</p>
+<pre><code class="language-python">print("2026", "12", "10", sep="-")
+print("名片生成完成", end="")
+print("，请核对信息")</code></pre>
+<p>运行后应看到 <code>2026-12-10</code>，以及 <code>名片生成完成，请核对信息</code> 连在一行。</p>
+<h2>四、动手练习</h2>
+<ul><li>【必做】把名片里的姓名、年龄改成自己的，再增加一行"班级"，运行后截图保存。</li><li>【必做】用一行 <code>print()</code>，借助 <code>sep</code> 输出 <code>Python-一级-加油</code> 三个词。</li><li>【选做】用 <code>"=" * 24</code> 和 <code>"-" * 24</code> 交替，做一个上下双边框、中间带分隔线的名片。</li><li>【选做】故意把某一行的引号改成中文引号 <code>“ ”</code>，运行并抄下报错信息，再改回来。</li></ul>
+<h2>五、思考题</h2>
+<ol><li>为什么 <code>print("3 + 4")</code> 输出 <code>3 + 4</code>，而 <code>print(3 + 4)</code> 输出 <code>7</code>？</li><li><code>print("年龄：", 14, "岁")</code> 中间的空格是哪里来的？怎样去掉它？</li><li>如果程序运行后什么都没显示，你会先检查哪三件事？</li></ol>
+<h2>六、常见错误速查表</h2>
+<table><thead><tr><th>报错 / 现象</th><th>原因</th><th>解决方法</th></tr></thead><tbody><tr><td><code>SyntaxError: invalid character '“'</code></td><td>用了中文引号或中文括号</td><td>全部改成半角 <code>"</code> <code>(</code> <code>)</code></td></tr><tr><td><code>IndentationError: unexpected indent</code></td><td>行首多了空格</td><td>删掉多余缩进，或统一改成 4 个空格</td></tr><tr><td><code>NameError: name 'prnt' is not defined</code></td><td>函数名拼错</td><td>检查拼写，正确写法是 <code>print</code></td></tr><tr><td>终端提示 <code>'python' 不是内部或外部命令</code></td><td>安装时没勾 PATH</td><td>重新安装并勾选 <code>Add python.exe to PATH</code></td></tr><tr><td>运行的是旧结果</td><td>改了代码没保存</td><td>先按 Ctrl+S 保存，再按 F5 运行</td></tr></tbody></table>
+</div>
+</body>
+</html>

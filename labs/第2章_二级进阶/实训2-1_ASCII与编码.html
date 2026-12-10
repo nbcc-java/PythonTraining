@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>实训 2-1　ASCII 与编码：制一张秘密纸条</title>
+<style>
+* { box-sizing: border-box; }
+body { margin:0; padding:0; background:#eef1f6;
+  font-family:-apple-system,"PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;
+  color:#1f2937; line-height:1.85; font-size:15px; }
+.page { max-width:900px; margin:0 auto; background:#fff; padding:56px 64px 72px;
+  box-shadow:0 2px 24px rgba(15,23,42,.08); }
+h1.title { font-size:26px; line-height:1.45; margin:0 0 22px; color:#10325e;
+  border-bottom:3px solid #2563eb; padding-bottom:16px; }
+h2 { font-size:20px; color:#14395f; margin:34px 0 14px; padding-left:12px;
+  border-left:5px solid #2563eb; line-height:1.5; }
+h3 { font-size:16.5px; color:#1d4ed8; margin:22px 0 10px; }
+h4 { font-size:15px; color:#334155; margin:18px 0 8px; }
+p { margin:9px 0; }
+strong { color:#0f2f57; }
+ul, ol { margin:9px 0 9px 4px; padding-left:26px; }
+li { margin:5px 0; }
+code { font-family:"JetBrains Mono",Consolas,Menlo,monospace; font-size:13px;
+  background:#eef2f8; color:#b02a37; padding:1.5px 5px; border-radius:4px; border:1px solid #e0e7f0; }
+pre { background:#f6f8fb; border:1px solid #dfe6ef; border-left:4px solid #2563eb;
+  border-radius:6px; padding:14px 16px; overflow-x:auto; margin:12px 0; }
+pre code { background:none; border:none; color:#1e293b; padding:0; font-size:13px; line-height:1.7; }
+kbd { font-family:Consolas,monospace; font-size:12px; background:#fff; border:1px solid #c3ccda;
+  border-bottom-width:2px; border-radius:4px; padding:1px 6px; color:#334155; }
+table { border-collapse:collapse; width:100%; margin:14px 0; font-size:14px; }
+th, td { border:1px solid #d7dee8; padding:9px 12px; text-align:left; vertical-align:top; }
+th { background:#eaf1fb; color:#14395f; font-weight:600; }
+tbody tr:nth-child(even) { background:#fafbfd; }
+blockquote { margin:12px 0; padding:12px 16px; background:#eef6ff; border-left:4px solid #38bdf8;
+  border-radius:0 6px 6px 0; color:#0c4a6e; }
+blockquote p { margin:3px 0; }
+blockquote p:first-child { margin-top:0; }
+blockquote p:last-child { margin-bottom:0; }
+hr { border:none; border-top:1px dashed #cbd5e1; margin:22px 0; }
+@media print { body{background:#fff;} .page{box-shadow:none; max-width:none; padding:0;} }
+@media (max-width:680px){ .page{padding:24px 18px;} h1.title{font-size:22px;} }
+</style>
+</head>
+<body>
+<div class="page">
+<h1 class="title">实训 2-1　ASCII 与编码：制一张秘密纸条</h1>
+<blockquote><p><strong>适用对象</strong>：14 岁左右初中生（GESP 一至八级备考，按级别递进）</p><p><strong>课程性质</strong>：青少年编程实训课（GESP 一至八级备考） · 实训课</p><p><strong>建议课时</strong>：1 课时（45 分钟）</p><p><strong>技术栈</strong>：Python 3.10+ · Thonny / IDLE / VS Code · Windows 10+ 或 macOS 12+</p><p><strong>教学理念</strong>：任务驱动，边做边学，做完能讲清</p><p><strong>对应教程</strong>：第 2 章 二级进阶 · 项目任务 1（对应课件 U07 第 2 讲）</p><p><strong>更新时间</strong>：2026年12月10日</p><p><strong>编撰人</strong>：郑哲</p></blockquote>
+<hr>
+<h2>一、实训目标</h2>
+<ol><li>能用 <code>ord()</code> 查出字符的编码、用 <code>chr()</code> 把编码变回字符，说清两者的方向；</li><li>能记住 48、65、97 三个基准值，推算出任意数字、大写字母、小写字母的编码；</li><li>能写出"加 3 加密、减 3 解密"的程序，把一句拼音变成别人看不懂的纸条；</li><li>能利用大小写编码相差 32 的规律完成大小写互换，并排查越界造成的乱码。</li></ol>
+<h2>二、知识要点</h2>
+<table><thead><tr><th>概念 / 工具</th><th>要点说明</th></tr></thead><tbody><tr><td>ASCII 编码</td><td>电脑不认字母，只认数字。它给每个英文字符发一个编号，这就是 ASCII 编码。比如大写 A 的编号是 65。</td></tr><tr><td><code>ord()</code></td><td>"字符 → 编号"。<code>ord("A")</code> 得到 65，括号里只能放一个字符。</td></tr><tr><td><code>chr()</code></td><td>"编号 → 字符"。<code>chr(97)</code> 得到 <code>"a"</code>，和 <code>ord()</code> 正好反过来。</td></tr><tr><td>三个基准值</td><td>数字 <code>0</code> 是 48，大写 <code>A</code> 是 65，小写 <code>a</code> 是 97。记住这三个，后面的字母按顺序加就行。</td></tr><tr><td>大小写差 32</td><td>同一个字母的小写编码比大写大 32。如 <code>ord("a") - ord("A")</code> 等于 32，所以减 32 就转大写。</td></tr><tr><td>位移加密</td><td>把每个字符的编码都加上同一个数（这里加 3），别人看不懂；收信人减回 3 就能还原。</td></tr></tbody></table>
+<blockquote><p><strong>小贴士</strong>：这是 GESP 二级的高频考点——给你一个字符和一个数字，问你加密后的结果。别死记整张表，抓住 48、65、97 三个"锚点"就够了。</p></blockquote>
+<h2>三、实训步骤</h2>
+<p><strong>第 1 步：让电脑告诉你字符的编号</strong></p>
+<p>打开 Thonny，点"文件 → 新建"，先保存为 <code>secret.py</code>。输入下面代码，按 F5 运行：</p>
+<pre><code class="language-python">print("A =", ord("A"))
+print("a =", ord("a"))
+print("0 =", ord("0"))
+print("chr(65) =", chr(65))
+print("chr(97) =", chr(97))
+print("chr(48) =", chr(48))</code></pre>
+<p>看到什么：<code>A = 65</code>、<code>a = 97</code>、<code>0 = 48</code>；下面三行又变回 <code>A</code>、<code>a</code>、<code>0</code>。前三个是 <code>ord()</code> 把字符变成数字，后三个是 <code>chr()</code> 把数字变回字符。</p>
+<blockquote><p><strong>注意</strong>：括号里必须是<strong>一个</strong>字符。写 <code>ord("ab")</code> 会报 <code>TypeError</code>，因为你一次给了两个。</p></blockquote>
+<p><strong>第 2 步：找规律，记住三个锚点</strong></p>
+<p>不用背 128 个编号，只要记住三个"锚点"，其他字符按顺序数出来：</p>
+<pre><code class="language-python">for ch in "0Az":
+    print(ch, "的编码是", ord(ch))
+print("48 -&gt;", chr(48), "; 65 -&gt;", chr(65), "; 97 -&gt;", chr(97))
+print("相邻关系：ord('a')-ord('A') =", ord("a") - ord("A"))</code></pre>
+<p>看到什么：<code>0 的编码是 48</code>、<code>A 的编码是 65</code>、<code>z 的编码是 122</code>；<code>48 -&gt; 0 ; 65 -&gt; A ; 97 -&gt; a</code>；最后一行是 <code>相邻关系：ord('a')-ord('A') = 32</code>。可见 <code>z</code> 是 122，就是 97 往后数 25 个。</p>
+<p><strong>第 3 步：把拼音加密，做一张秘密纸条</strong></p>
+<p>现在做正事。约定暗号是"每个字母往后挪 3 位"，先加密一个词试试：</p>
+<pre><code class="language-python">def encrypt(s, k=3):
+    out = ""
+    for ch in s:
+        out += chr(ord(ch) + k)
+    return out
+
+def decrypt(s, k=3):
+    return encrypt(s, -k)
+
+plain = "nihao"
+secret = encrypt(plain)
+print("原文：", plain)
+print("密文：", secret)
+print("解密：", decrypt(secret))</code></pre>
+<p>看到什么：</p>
+<pre><code class="language-text">原文： nihao
+密文： qlkdr
+解密： nihao</code></pre>
+<p><code>n</code> 往后挪 3 位是 <code>q</code>，<code>i</code> 变 <code>l</code>，<code>h</code> 变 <code>k</code>。收信人用 <code>decrypt()</code> 减回 3，就得到原来的 <code>nihao</code>。</p>
+<blockquote><p><strong>注意</strong>：如果挪过了头，比如 <code>z</code> 加 3 变成 <code>{|</code>，虽然程序不报错，但已经不是字母了。这叫"越界"，第 4 步和第 5 步会处理它。</p></blockquote>
+<p><strong>第 4 步：大小写互换，靠差 32 一眼看穿</strong></p>
+<p>同一个字母，小写比大写大 32。用这个规律写个大小写开关：</p>
+<pre><code class="language-python">for ch in "aZm":
+    code = ord(ch)
+    if 97 &lt;= code &lt;= 122:
+        print(ch, "-&gt;", chr(code - 32))
+    elif 65 &lt;= code &lt;= 90:
+        print(ch, "-&gt;", chr(code + 32))</code></pre>
+<p>看到什么：<code>a -&gt; A</code>、<code>Z -&gt; z</code>、<code>m -&gt; M</code>。小写减 32 变大写的 <code>A</code>，大写 <code>Z</code>（编码 90）加 32 变小写 <code>z</code>（编码 122）。这正是 GESP 二级常考的"字符大小写转换"。</p>
+<p><strong>第 5 步：连空格的句子也能保密</strong></p>
+<p>真正的纸条里有空格。空格不能加密，否则会变成奇怪的符号，所以遇到空格就原样保留：</p>
+<pre><code class="language-python">def make_secret(text, k=3):
+    out = ""
+    for ch in text:
+        if ch == " ":
+            out += ch
+        else:
+            out += chr(ord(ch) + k)
+    return out
+
+note = "wo ai gesp"
+paper = make_secret(note)
+print("秘密纸条：", paper)
+print("还原回来：", make_secret(paper, -3))</code></pre>
+<p>看到什么：<code>秘密纸条： zr dl jhvs</code>，<code>还原回来： wo ai gesp</code>。把纸条 <code>zr dl jhvs</code> 抄给同桌，他只要知道"减 3"这把钥匙，就能读出"wo ai gesp"。</p>
+<h2>四、动手练习</h2>
+<ul><li>【必做】把第 5 步的 <code>note</code> 改成你自己的一句拼音（如 <code>wo xi huan python</code>），运行后抄下密文，让同桌用 <code>decrypt()</code> 还原。</li><li>【必做】不运行程序，手算 <code>ord("C")</code> 和 <code>chr(100)</code> 的结果，再用代码验证。</li><li>【选做】把 <code>encrypt()</code> 的 <code>k</code> 改成 5，观察密文变化，说说为什么"钥匙"要提前约好。</li><li>【选做】给 <code>make_secret()</code> 加一个判断，让越界的字母绕回 <code>a</code> 开头（提示：超过 122 就减 26）。</li></ul>
+<h2>五、思考题</h2>
+<ol><li>为什么 <code>ord("a") - ord("A")</code> 正好是 32？如果换成数字 <code>0</code> 和 <code>1</code>，它们的编码相差多少？</li><li><code>chr(ord("x") + 3)</code> 会得到什么？如果结果不再是小写字母，你会怎么改进？</li><li>如果别人拿到了你的纸条却不知道 <code>k</code> 是多少，他能靠反复尝试猜出来吗？说说你的理由。</li></ol>
+<h2>六、常见错误速查表</h2>
+<table><thead><tr><th>报错 / 现象</th><th>原因</th><th>解决方法</th></tr></thead><tbody><tr><td><code>TypeError: ord() expected a character</code></td><td><code>ord()</code> 里放了多个字符或空字符串</td><td>只放一个字符，如 <code>ord("A")</code></td></tr><tr><td><code>TypeError: chr() arg not in range(0x110000)</code></td><td>给 <code>chr()</code> 传了负数或超大数字</td><td>检查减法有没有减过头，用 <code>max(0, 编码)</code> 兜底</td></tr><tr><td>加密后 <code>z</code> 变成花括号加竖线</td><td>编码越过小写字母边界 122</td><td>超过 122 时减 26，让它绕回 <code>a</code></td></tr><tr><td>中文加密出来是一串乱码数字</td><td>中文不是单字节 ASCII，编码远大于 127</td><td>本实训只加密拼音；中文请用 UTF-8 另一种方法</td></tr><tr><td>解密结果和原文对不上</td><td>加密用的 <code>k</code> 和解密用的 <code>k</code> 不一样</td><td>两边约定同一个 <code>k</code>，如都用 3</td></tr></tbody></table>
+</div>
+</body>
+</html>

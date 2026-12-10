@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>实训 5-1　约分器与素数表：分数化简小助手</title>
+<style>
+* { box-sizing: border-box; }
+body { margin:0; padding:0; background:#eef1f6;
+  font-family:-apple-system,"PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;
+  color:#1f2937; line-height:1.85; font-size:15px; }
+.page { max-width:900px; margin:0 auto; background:#fff; padding:56px 64px 72px;
+  box-shadow:0 2px 24px rgba(15,23,42,.08); }
+h1.title { font-size:26px; line-height:1.45; margin:0 0 22px; color:#10325e;
+  border-bottom:3px solid #2563eb; padding-bottom:16px; }
+h2 { font-size:20px; color:#14395f; margin:34px 0 14px; padding-left:12px;
+  border-left:5px solid #2563eb; line-height:1.5; }
+h3 { font-size:16.5px; color:#1d4ed8; margin:22px 0 10px; }
+h4 { font-size:15px; color:#334155; margin:18px 0 8px; }
+p { margin:9px 0; }
+strong { color:#0f2f57; }
+ul, ol { margin:9px 0 9px 4px; padding-left:26px; }
+li { margin:5px 0; }
+code { font-family:"JetBrains Mono",Consolas,Menlo,monospace; font-size:13px;
+  background:#eef2f8; color:#b02a37; padding:1.5px 5px; border-radius:4px; border:1px solid #e0e7f0; }
+pre { background:#f6f8fb; border:1px solid #dfe6ef; border-left:4px solid #2563eb;
+  border-radius:6px; padding:14px 16px; overflow-x:auto; margin:12px 0; }
+pre code { background:none; border:none; color:#1e293b; padding:0; font-size:13px; line-height:1.7; }
+kbd { font-family:Consolas,monospace; font-size:12px; background:#fff; border:1px solid #c3ccda;
+  border-bottom-width:2px; border-radius:4px; padding:1px 6px; color:#334155; }
+table { border-collapse:collapse; width:100%; margin:14px 0; font-size:14px; }
+th, td { border:1px solid #d7dee8; padding:9px 12px; text-align:left; vertical-align:top; }
+th { background:#eaf1fb; color:#14395f; font-weight:600; }
+tbody tr:nth-child(even) { background:#fafbfd; }
+blockquote { margin:12px 0; padding:12px 16px; background:#eef6ff; border-left:4px solid #38bdf8;
+  border-radius:0 6px 6px 0; color:#0c4a6e; }
+blockquote p { margin:3px 0; }
+blockquote p:first-child { margin-top:0; }
+blockquote p:last-child { margin-bottom:0; }
+hr { border:none; border-top:1px dashed #cbd5e1; margin:22px 0; }
+@media print { body{background:#fff;} .page{box-shadow:none; max-width:none; padding:0;} }
+@media (max-width:680px){ .page{padding:24px 18px;} h1.title{font-size:22px;} }
+</style>
+</head>
+<body>
+<div class="page">
+<h1 class="title">实训 5-1　约分器与素数表：分数化简小助手</h1>
+<blockquote><p><strong>适用对象</strong>：14 岁左右初中生（GESP 一至八级备考，按级别递进）</p><p><strong>课程性质</strong>：青少年编程实训课（GESP 一至八级备考） · 实训课</p><p><strong>建议课时</strong>：1 课时（45 分钟）</p><p><strong>技术栈</strong>：Python 3.10+ · Thonny / IDLE / VS Code · Windows 10+ 或 macOS 12+</p><p><strong>教学理念</strong>：任务驱动，边做边学，做完能讲清</p><p><strong>对应教程</strong>：第 5 章 五级算法 · 项目任务 1（对应课件 U21 第 1 讲、U22 第 2 讲）</p><p><strong>更新时间</strong>：2026年12月10日</p><p><strong>编撰人</strong>：郑哲</p></blockquote>
+<hr>
+<h2>一、实训目标</h2>
+<ol><li>能用辗转相除法写出 <code>gcd</code>，说清"余数变被除数"的过程；</li><li>能写出递归版 <code>gcd</code>，并验证它和迭代版结果一致；</li><li>能用 <code>gcd</code> 与 <code>lcm</code> 完成分数约分，并用埃氏筛列出 100 以内全部素数；</li><li>能用唯一分解定理求一个数的约数个数，跑通整套程序。</li></ol>
+<h2>二、知识要点</h2>
+<table><thead><tr><th>概念 / 工具</th><th>要点说明</th></tr></thead><tbody><tr><td>最大公约数（gcd）</td><td>两个数公共因数里最大的那个。辗转相除法反复做"旧除数变新被除数，余数变新除数"，直到余数为 0。</td></tr><tr><td>递归</td><td>函数自己调用自己。必须有一句"到这儿就停"的出口，比如 <code>if b == 0: return a</code>。</td></tr><tr><td>最小公倍数（lcm）</td><td>用 <code>a // gcd(a, b) * b</code> 算。先除再乘，数字再大也不容易算错。</td></tr><tr><td>埃氏筛</td><td>像用筛子筛沙子：从 2 起，把每个素数的倍数划掉，剩下的就是素数。</td></tr><tr><td>唯一分解定理</td><td>每个合数都能唯一写成素数相乘。约数个数等于各素因子"指数加一"后连乘。</td></tr></tbody></table>
+<blockquote><p><strong>小贴士</strong>：辗转相除法、递归和埃氏筛，这是 GESP 五级考点，考级常让你写完整函数，不只是填空。</p></blockquote>
+<h2>三、实训步骤</h2>
+<p><strong>第 1 步：用辗转相除法求 gcd（迭代版）</strong></p>
+<p>新建 <code>gcd_lab.py</code>。先别想复杂，把两个数一直做除法取余数：</p>
+<pre><code class="language-python">def gcd_iter(a, b):
+    while b != 0:
+        a, b = b, a % b
+    return a
+
+print(gcd_iter(48, 18))</code></pre>
+<p>看到什么：屏幕输出 <code>6</code>。过程是这样的：48 除以 18 余 12，18 除以 12 余 6，12 除以 6 余 0，此时 <code>a</code> 正好是 6。</p>
+<blockquote><p><strong>注意</strong>：<code>a, b = b, a % b</code> 是同时赋值，右边的两个值先算完再一起交给左边。拆成两行写会算错。</p></blockquote>
+<p><strong>第 2 步：改成递归版，两版对答案</strong></p>
+<p>"反复做同一件事"正适合递归。出口是余数为 0：</p>
+<pre><code class="language-python">def gcd_rec(a, b):
+    if b == 0:
+        return a
+    return gcd_rec(b, a % b)
+
+print(gcd_rec(48, 18))
+print(gcd_rec(18, 48))</code></pre>
+<p>看到什么：两行都输出 <code>6</code>，和迭代版一致。第二个调用把大小顺序反过来了，结果仍然正确，说明函数很结实。</p>
+<p><strong>第 3 步：约分并求最小公倍数</strong></p>
+<p>分子分母同除以最大公约数就是约分；两个公式共用一个 <code>gcd</code>：</p>
+<pre><code class="language-python">def gcd(a, b):
+    while b:
+        a, b = b, a % b
+    return a
+
+def lcm(a, b):
+    return a // gcd(a, b) * b
+
+a, b = 48, 18
+g = gcd(a, b)
+print(f"{a} 和 {b} 的最大公约数是 {g}")
+print(f"最小公倍数是 {lcm(a, b)}")
+print(f"约分结果：{a // g}/{b // g}")</code></pre>
+<p>看到什么：依次输出 <code>48 和 18 的最大公约数是 6</code>、<code>最小公倍数是 144</code>、<code>约分结果：8/3</code>。48 和 18 同除以 6，得到最简分数 8/3。</p>
+<p><strong>第 4 步：埃氏筛列出 100 以内素数</strong></p>
+<p>用一个布尔列表当"筛子"，<code>True</code> 表示还可能是素数：</p>
+<pre><code class="language-python">n = 100
+is_prime = [True] * (n + 1)
+is_prime[0] = is_prime[1] = False
+p = 2
+while p * p &lt;= n:
+    if is_prime[p]:
+        for m in range(p * p, n + 1, p):
+            is_prime[m] = False
+    p += 1
+primes = [i for i in range(2, n + 1) if is_prime[i]]
+print(len(primes))
+print(primes)</code></pre>
+<p>看到什么：第一行 <code>25</code>，第二行 <code>[2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97]</code>。正好 25 个素数。</p>
+<blockquote><p><strong>注意</strong>：从 <code>p * p</code> 开始划倍数就够了，更小的倍数早被前面的素数划掉；<code>p * p &lt;= n</code> 时就可以停手。</p></blockquote>
+<p><strong>第 5 步：用唯一分解定理数约数</strong></p>
+<p>把 <code>n</code> 里的素因子一个一个"剥"出来，数出指数：</p>
+<pre><code class="language-python">def divisor_count(n):
+    ans = 1
+    p = 2
+    while p * p &lt;= n:
+        if n % p == 0:
+            cnt = 0
+            while n % p == 0:
+                n //= p
+                cnt += 1
+            ans *= cnt + 1
+        p += 1
+    if n &gt; 1:
+        ans *= 2
+    return ans
+
+for x in (12, 60, 100):
+    print(x, divisor_count(x))</code></pre>
+<p>看到什么：<code>12 6</code>、<code>60 12</code>、<code>100 9</code>。因为 12 = 2² × 3，约数个数是 (2+1) × (1+1) = 6。</p>
+<h2>四、动手练习</h2>
+<ul><li>【必做】把约分程序改成用 <code>input()</code> 读入分子和分母，输出化简后的分数。</li><li>【必做】换 3 组数字，分别调用 <code>gcd_iter</code> 和 <code>gcd_rec</code>，确认两版输出完全一样。</li><li>【选做】把埃氏筛的 <code>100</code> 改成 <code>200</code>，看看 200 以内有多少个素数。</li><li>【选做】想想 <code>lcm</code> 里如果先乘后除，结果会不会变，为什么教材建议先除。</li></ul>
+<h2>五、思考题</h2>
+<ol><li>递归版 <code>gcd</code> 为什么一定要写 <code>if b == 0</code>？去掉会发生什么？</li><li>埃氏筛为什么从 <code>p * p</code> 开始划，从 <code>2 * p</code> 开始不行吗？</li><li>360 = 2³ × 3² × 5，不写程序，你能说出它有多少个约数吗？</li></ol>
+<h2>六、常见错误速查表</h2>
+<table><thead><tr><th>报错 / 现象</th><th>原因</th><th>解决方法</th></tr></thead><tbody><tr><td><code>ZeroDivisionError: integer modulo by zero</code></td><td>在 <code>b</code> 为 0 时还去算 <code>a % b</code></td><td>先判断 <code>b == 0</code> 再取余，顺序不能反</td></tr><tr><td><code>RecursionError</code></td><td>递归出口写错或永远到不了</td><td>检查 <code>if b == 0: return a</code> 是否写对</td></tr><tr><td><code>NameError: name 'gcd' is not defined</code></td><td>函数名拼错，或调用写在定义前</td><td>统一函数名，先定义再调用</td></tr><tr><td>素数表漏掉了 2</td><td>起点写成 1，或把 0、1 一起划掉</td><td>只把 <code>is_prime[0]</code>、<code>is_prime[1]</code> 设为 False</td></tr><tr><td>约数个数偏小</td><td>忘了最后 <code>if n &gt; 1: ans *= 2</code></td><td>补上剩下的那个大素因子</td></tr></tbody></table>
+</div>
+</body>
+</html>

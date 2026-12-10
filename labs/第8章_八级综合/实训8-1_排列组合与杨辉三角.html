@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>实训 8-1　排列组合与杨辉三角</title>
+<style>
+* { box-sizing: border-box; }
+body { margin:0; padding:0; background:#eef1f6;
+  font-family:-apple-system,"PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;
+  color:#1f2937; line-height:1.85; font-size:15px; }
+.page { max-width:900px; margin:0 auto; background:#fff; padding:56px 64px 72px;
+  box-shadow:0 2px 24px rgba(15,23,42,.08); }
+h1.title { font-size:26px; line-height:1.45; margin:0 0 22px; color:#10325e;
+  border-bottom:3px solid #2563eb; padding-bottom:16px; }
+h2 { font-size:20px; color:#14395f; margin:34px 0 14px; padding-left:12px;
+  border-left:5px solid #2563eb; line-height:1.5; }
+h3 { font-size:16.5px; color:#1d4ed8; margin:22px 0 10px; }
+h4 { font-size:15px; color:#334155; margin:18px 0 8px; }
+p { margin:9px 0; }
+strong { color:#0f2f57; }
+ul, ol { margin:9px 0 9px 4px; padding-left:26px; }
+li { margin:5px 0; }
+code { font-family:"JetBrains Mono",Consolas,Menlo,monospace; font-size:13px;
+  background:#eef2f8; color:#b02a37; padding:1.5px 5px; border-radius:4px; border:1px solid #e0e7f0; }
+pre { background:#f6f8fb; border:1px solid #dfe6ef; border-left:4px solid #2563eb;
+  border-radius:6px; padding:14px 16px; overflow-x:auto; margin:12px 0; }
+pre code { background:none; border:none; color:#1e293b; padding:0; font-size:13px; line-height:1.7; }
+kbd { font-family:Consolas,monospace; font-size:12px; background:#fff; border:1px solid #c3ccda;
+  border-bottom-width:2px; border-radius:4px; padding:1px 6px; color:#334155; }
+table { border-collapse:collapse; width:100%; margin:14px 0; font-size:14px; }
+th, td { border:1px solid #d7dee8; padding:9px 12px; text-align:left; vertical-align:top; }
+th { background:#eaf1fb; color:#14395f; font-weight:600; }
+tbody tr:nth-child(even) { background:#fafbfd; }
+blockquote { margin:12px 0; padding:12px 16px; background:#eef6ff; border-left:4px solid #38bdf8;
+  border-radius:0 6px 6px 0; color:#0c4a6e; }
+blockquote p { margin:3px 0; }
+blockquote p:first-child { margin-top:0; }
+blockquote p:last-child { margin-bottom:0; }
+hr { border:none; border-top:1px dashed #cbd5e1; margin:22px 0; }
+@media print { body{background:#fff;} .page{box-shadow:none; max-width:none; padding:0;} }
+@media (max-width:680px){ .page{padding:24px 18px;} h1.title{font-size:22px;} }
+</style>
+</head>
+<body>
+<div class="page">
+<h1 class="title">实训 8-1　排列组合与杨辉三角</h1>
+<blockquote><p><strong>适用对象</strong>：14 岁左右初中生（GESP 一至八级备考，按级别递进）</p><p><strong>课程性质</strong>：青少年编程实训课（GESP 一至八级备考） · 实训课</p><p><strong>建议课时</strong>：1 课时（45 分钟）</p><p><strong>技术栈</strong>：Python 3.10+ · Thonny / IDLE / VS Code · Windows 10+ 或 macOS 12+</p><p><strong>教学理念</strong>：任务驱动，边做边学，做完能讲清</p><p><strong>对应教程</strong>：第 8 章 八级综合 · 项目任务 1（对应课件 U36 第 1 讲、U37 第 2 讲）</p><p><strong>更新时间</strong>：2026年12月10日</p><p><strong>编撰人</strong>：郑哲</p></blockquote>
+<hr>
+<h2>一、实训目标</h2>
+<ol><li>能说清"组合不管先后、排列要管先后"，并算出 <code>C(5,2)</code> 与 <code>A(5,2)</code>；</li><li>能用递推表手写算出组合数，再用 <code>math.comb</code> 和 <code>math.perm</code> 核对结果；</li><li>能打印杨辉三角前 6 行，说出第 5 行第 3 个数和 <code>C(4,2)</code> 的关系；</li><li>能用"正难则反"的思路算出"至少一人"的组队方案数。</li></ol>
+<h2>二、知识要点</h2>
+<table><thead><tr><th>概念 / 工具</th><th>要点说明</th></tr></thead><tbody><tr><td>组合</td><td>从一群人里挑几个，不管先后。5 人挑 2 人组队，选出小明和小红算同一种。</td></tr><tr><td>排列</td><td>挑出来还要排位置，比如选队长和副队长。同两个人交换位置，算两种。</td></tr><tr><td>递推</td><td>用算好的小答案拼出大答案：<code>C(n,k) = C(n-1,k-1) + C(n-1,k)</code>。</td></tr><tr><td>杨辉三角</td><td>把组合数排成三角形。两端都是 1，中间每个数等于它肩上两个数之和。</td></tr><tr><td><code>math</code> 库</td><td>Python 自带的数学工具箱。<code>math.comb(n,k)</code> 算组合，<code>math.perm(n,k)</code> 算排列。</td></tr><tr><td>容斥（正难则反）</td><td>"至少一人"不好直接数，就用总数减掉"一人都没有"的情况。</td></tr></tbody></table>
+<blockquote><p><strong>小贴士</strong>：这是 GESP 八级考点。组合计数和杨辉三角常出现在填空题里，八级还要求你能自己写出递推，而不是只会调库。</p></blockquote>
+<h2>三、实训步骤</h2>
+<p><strong>第 1 步：组队问题，手写递推算组合数</strong></p>
+<p>新建 <code>comb.py</code>。班里有 5 名同学，要选 2 人组队参加比赛，问有多少种选法。我们先不用库，自己造一张表：第 <code>i</code> 行第 <code>j</code> 列表示 <code>C(i,j)</code>，每个数等于"左上角加上上方"。</p>
+<pre><code class="language-python">def comb_table(n, k):
+    c = [[0] * (k + 1) for _ in range(n + 1)]
+    for i in range(n + 1):
+        c[i][0] = 1
+        if i &lt;= k:
+            c[i][i] = 1
+        for j in range(1, min(i, k) + 1):
+            c[i][j] = c[i-1][j-1] + c[i-1][j]
+    return c[n][k]
+
+print("手写递推 C(5,2) =", comb_table(5, 2))</code></pre>
+<p>看到什么：<code>手写递推 C(5,2) = 10</code>。也就是 5 人里挑 2 人，有 10 种组队方式。</p>
+<blockquote><p><strong>注意</strong>：递推表每一行只算到 <code>k</code> 列就够了。如果写成 <code>c[i][i] = 1</code> 却不加 <code>if i &lt;= k</code>，当 <code>i</code> 大于 <code>k</code> 时会越界报错。</p></blockquote>
+<p><strong>第 2 步：调库核对，再算排列</strong></p>
+<p>Python 的 <code>math</code> 库把这两个公式都做好了。我们顺便看看"选队长和副队长"有多少种安排。</p>
+<pre><code class="language-python">import math
+
+def perm_loop(n, k):
+    ans = 1
+    for i in range(n - k + 1, n + 1):
+        ans *= i
+    return ans
+
+print("math.comb(5,2) =", math.comb(5, 2))
+print("手写循环 A(5,2) =", perm_loop(5, 2))
+print("math.perm(5,2) =", math.perm(5, 2))</code></pre>
+<p>看到什么：<code>math.comb(5,2) = 10</code>、<code>手写循环 A(5,2) = 20</code>、<code>math.perm(5,2) = 20</code>。同样是 5 选 2，排列正好是组合的 2 倍，因为每一对可以交换前后两个位置。排列比组合多算了一个顺序，写题时先看题目要不要分先后。</p>
+<p><strong>第 3 步：打印杨辉三角，取第 5 行第 3 个数</strong></p>
+<p>把刚才的递推整张表打印出来，就是杨辉三角。第 <code>i</code> 行有 <code>i + 1</code> 个数，我们用列表的列表来存。</p>
+<pre><code class="language-python">tri = []
+for i in range(6):
+    row = [1] * (i + 1)
+    for j in range(1, i):
+        row[j] = tri[i-1][j-1] + tri[i-1][j]
+    tri.append(row)
+
+for i, row in enumerate(tri, start=1):
+    print("第", i, "行：", row)
+print("第 5 行第 3 个数：", tri[4][2])</code></pre>
+<p>看到什么：依次打印出 <code>[1]</code>、<code>[1, 1]</code>、<code>[1, 2, 1]</code>、<code>[1, 3, 3, 1]</code>、<code>[1, 4, 6, 4, 1]</code>、<code>[1, 5, 10, 10, 5, 1]</code>，最后一行是 <code>第 5 行第 3 个数： 6</code>。这个 6 正好等于 <code>C(4,2)</code>——杨辉三角里第 <code>r</code> 行第 <code>c</code> 个数，就是组合数 <code>C(r-1,c-1)</code>。</p>
+<blockquote><p><strong>注意</strong>：代码里的 <code>tri[4][2]</code> 是"从 0 开始数"的下标，对应我们口头说的"第 5 行第 3 个数"。写 <code>tri[5][3]</code> 会取到第 6 行第 4 个数 10。</p></blockquote>
+<p><strong>第 4 步：容斥小例，算"至少一名男生"</strong></p>
+<p>5 人里有 3 名男生、2 名女生。还是选 2 人组队，要求至少有 1 名男生。直接数很容易漏，改成"总数减去不合格的"：不合格就是 2 人全是女生。</p>
+<pre><code class="language-python">import math
+
+total = math.comb(5, 2)      # 随便选 2 人
+bad = math.comb(2, 2)        # 2 名女生都被选中
+print("至少 1 名男生的选法：", total - bad)</code></pre>
+<p>看到什么：<code>至少 1 名男生的选法： 9</code>。全部 10 种选法里，只有"两名女生一组"这 1 种不合格，剩下 9 种都满足要求。把 3 名男生记作男甲、男乙、男丙，2 名女生记作女甲、女乙，自己列一遍也能数出 9 种，和程序结果一致。</p>
+<h2>四、动手练习</h2>
+<ul><li>【必做】把第 1 步的 <code>comb_table(5, 2)</code> 改成 <code>comb_table(6, 3)</code>，先猜答案，再运行核对。</li><li>【必做】把第 4 步改成"至少 1 名女生"，写出算式并运行，看看结果是不是 10 减 <code>C(3,2)</code>。</li><li>【选做】用第 3 步的 <code>tri</code>，验证第 6 行每个数都等于 <code>math.comb(5, j)</code>，其中 j 从 0 到 5。</li><li>【选做】4 人排队合影，用 <code>math.perm(4,4)</code> 算一算共有多少种站法。</li></ul>
+<h2>五、思考题</h2>
+<ol><li>为什么 <code>A(5,2)</code> 恰好是 <code>C(5,2)</code> 的 2 倍？换成 <code>A(5,3)</code> 和 <code>C(5,3)</code> 还是 2 倍吗？</li><li>杨辉三角里"肩上两数相加"和组合递推公式为什么是同一回事？</li><li>算"至少一人"时，为什么用总数减掉"一人都没有"比直接分类数更不容易出错？</li></ol>
+<h2>六、常见错误速查表</h2>
+<table><thead><tr><th>报错 / 现象</th><th>原因</th><th>解决方法</th></tr></thead><tbody><tr><td><code>IndexError: list index out of range</code></td><td>递推表写 <code>c[i][i]</code> 时 <code>i</code> 超过了 <code>k</code></td><td>加 <code>if i &lt;= k</code> 判断，或把列数开成 <code>n + 1</code></td></tr><tr><td>组合结果比正确值大</td><td>把组合当成排列，多算了顺序</td><td>用 <code>math.comb</code>，不要用 <code>math.perm</code></td></tr><tr><td>取杨辉三角的数取错行</td><td>把下标 4 当成"第 4 行"</td><td>记住下标从 0 开始，<code>tri[4]</code> 是第 5 行</td></tr><tr><td><code>NameError: name 'comb' is not defined</code></td><td>只写了 <code>comb(...)</code>，忘了导入库</td><td>先写 <code>import math</code>，再用 <code>math.comb(...)</code></td></tr><tr><td>"至少一人"算成了 <code>C(5,2)</code></td><td>没有排除全不符合的情况</td><td>用总数减去 <code>bad</code>，即 <code>total - bad</code></td></tr></tbody></table>
+</div>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>实训 5-3　递归与归并排序：汉诺塔和分而治之</title>
+<style>
+* { box-sizing: border-box; }
+body { margin:0; padding:0; background:#eef1f6;
+  font-family:-apple-system,"PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;
+  color:#1f2937; line-height:1.85; font-size:15px; }
+.page { max-width:900px; margin:0 auto; background:#fff; padding:56px 64px 72px;
+  box-shadow:0 2px 24px rgba(15,23,42,.08); }
+h1.title { font-size:26px; line-height:1.45; margin:0 0 22px; color:#10325e;
+  border-bottom:3px solid #2563eb; padding-bottom:16px; }
+h2 { font-size:20px; color:#14395f; margin:34px 0 14px; padding-left:12px;
+  border-left:5px solid #2563eb; line-height:1.5; }
+h3 { font-size:16.5px; color:#1d4ed8; margin:22px 0 10px; }
+h4 { font-size:15px; color:#334155; margin:18px 0 8px; }
+p { margin:9px 0; }
+strong { color:#0f2f57; }
+ul, ol { margin:9px 0 9px 4px; padding-left:26px; }
+li { margin:5px 0; }
+code { font-family:"JetBrains Mono",Consolas,Menlo,monospace; font-size:13px;
+  background:#eef2f8; color:#b02a37; padding:1.5px 5px; border-radius:4px; border:1px solid #e0e7f0; }
+pre { background:#f6f8fb; border:1px solid #dfe6ef; border-left:4px solid #2563eb;
+  border-radius:6px; padding:14px 16px; overflow-x:auto; margin:12px 0; }
+pre code { background:none; border:none; color:#1e293b; padding:0; font-size:13px; line-height:1.7; }
+kbd { font-family:Consolas,monospace; font-size:12px; background:#fff; border:1px solid #c3ccda;
+  border-bottom-width:2px; border-radius:4px; padding:1px 6px; color:#334155; }
+table { border-collapse:collapse; width:100%; margin:14px 0; font-size:14px; }
+th, td { border:1px solid #d7dee8; padding:9px 12px; text-align:left; vertical-align:top; }
+th { background:#eaf1fb; color:#14395f; font-weight:600; }
+tbody tr:nth-child(even) { background:#fafbfd; }
+blockquote { margin:12px 0; padding:12px 16px; background:#eef6ff; border-left:4px solid #38bdf8;
+  border-radius:0 6px 6px 0; color:#0c4a6e; }
+blockquote p { margin:3px 0; }
+blockquote p:first-child { margin-top:0; }
+blockquote p:last-child { margin-bottom:0; }
+hr { border:none; border-top:1px dashed #cbd5e1; margin:22px 0; }
+@media print { body{background:#fff;} .page{box-shadow:none; max-width:none; padding:0;} }
+@media (max-width:680px){ .page{padding:24px 18px;} h1.title{font-size:22px;} }
+</style>
+</head>
+<body>
+<div class="page">
+<h1 class="title">实训 5-3　递归与归并排序：汉诺塔和分而治之</h1>
+<blockquote><p><strong>适用对象</strong>：14 岁左右初中生（GESP 一至八级备考，按级别递进）</p><p><strong>课程性质</strong>：青少年编程实训课（GESP 一至八级备考） · 实训课</p><p><strong>建议课时</strong>：1 课时（45 分钟）</p><p><strong>技术栈</strong>：Python 3.10+ · Thonny / IDLE / VS Code · Windows 10+ 或 macOS 12+</p><p><strong>教学理念</strong>：任务驱动，边做边学，做完能讲清</p><p><strong>对应教程</strong>：第 5 章 五级算法 · 项目任务 3（对应课件 U24 第 4 讲）</p><p><strong>更新时间</strong>：2026年12月10日</p><p><strong>编撰人</strong>：郑哲</p></blockquote>
+<hr>
+<h2>一、实训目标</h2>
+<ol><li>能说清递归的两个部分：向自己求助和停止求助的出口；</li><li>能写出 <code>hanoi(n, a, b, c)</code>，打印 <code>hanoi(3)</code> 的每一步并数出总步数；</li><li>能手写归并排序，把数组不断对半分再合并回有序；</li><li>能用 <code>b == sorted(a)</code> 验证自己的排序结果是否正确。</li></ol>
+<h2>二、知识要点</h2>
+<table><thead><tr><th>概念 / 工具</th><th>要点说明</th></tr></thead><tbody><tr><td>递归</td><td>函数自己调用自己，就像照镜子里还有镜子。必须有"不再照"的出口，否则永远停不下来。</td></tr><tr><td>出口（基线条件）</td><td>最简单、不用再分的情况。倒数里是 <code>n == 0</code>，汉诺塔里是 <code>n == 0</code>，归并里是数组长度不超过 1。</td></tr><tr><td>汉诺塔</td><td>三根柱子 A、B、C，要把盘子从 A 搬到 C。三步走：上面 n−1 个搬到 B，最大的搬到 C，再把 n−1 个从 B 搬到 C。</td></tr><tr><td>归并排序</td><td>分治法：先把数组对半拆到只剩一个元素，再把两个有序小表"拉拉链"合并成一个大表。</td></tr><tr><td><code>sorted()</code></td><td>Python 自带排序，返回新列表，不改原列表。拿它当标准答案来核对最合适。</td></tr></tbody></table>
+<blockquote><p><strong>小贴士</strong>：递归和分治，这是 GESP 五级考点，写递归先写出口，再写"缩小一号的自己"，顺序想清楚就不容易错。</p></blockquote>
+<h2>三、实训步骤</h2>
+<p><strong>第 1 步：倒数游戏，找到递归的感觉</strong></p>
+<p>新建 <code>recursion_lab.py</code>，写一个从 3 数到发射的函数：</p>
+<pre><code class="language-python">def countdown(n):
+    if n == 0:
+        print("发射！")
+        return
+    print(n)
+    countdown(n - 1)
+
+countdown(3)</code></pre>
+<p>看到什么：依次输出 <code>3</code>、<code>2</code>、<code>1</code>、<code>发射！</code>。前面的 <code>print</code> 在"递"下去时执行，<code>发射！</code> 在"归"回来时执行。</p>
+<blockquote><p><strong>注意</strong>：<code>return</code> 这一行不能省。虽然这里它不返回值，但它让递归停下来。</p></blockquote>
+<p><strong>第 2 步：汉诺塔三步法，打印 hanoi(3) 每一步</strong></p>
+<p>三个盘子从 A 搬到 C，B 当临时柱子。每次搬运都打印一行：</p>
+<pre><code class="language-python">def hanoi(n, a, b, c):
+    if n == 0:
+        return 0
+    steps = hanoi(n - 1, a, c, b)
+    print(f"{a} -&gt; {c}")
+    steps += 1
+    steps += hanoi(n - 1, b, a, c)
+    return steps
+
+total = hanoi(3, "A", "B", "C")
+print("共", total, "步")</code></pre>
+<p>看到什么：依次输出 <code>A -&gt; C</code>、<code>A -&gt; B</code>、<code>C -&gt; B</code>、<code>A -&gt; C</code>、<code>B -&gt; A</code>、<code>B -&gt; C</code>、<code>A -&gt; C</code>，最后 <code>共 7 步</code>。每一步都符合"大盘不能压小盘"。</p>
+<blockquote><p><strong>注意</strong>：<code>hanoi(n-1, a, c, b)</code> 里第二个参数是临时柱、第三个是目标柱。三个字母写错顺序，搬运步骤就乱了。</p></blockquote>
+<p><strong>第 3 步：只数步数，发现规律</strong></p>
+<p>不打印搬运过程，只算步数，看看 n 和步数的关系：</p>
+<pre><code class="language-python">def hanoi_steps(n):
+    if n == 1:
+        return 1
+    return 2 * hanoi_steps(n - 1) + 1
+
+for n in range(1, 6):
+    print(n, hanoi_steps(n))</code></pre>
+<p>看到什么：<code>1 1</code>、<code>2 3</code>、<code>3 7</code>、<code>4 15</code>、<code>5 31</code>。规律是 2ⁿ − 1，和第 2 步的 7 步对上了。</p>
+<p><strong>第 4 步：手写归并排序</strong></p>
+<p>先把数组对半拆，再把两个有序小表合并。关键是比较 <code>left[i]</code> 和 <code>right[j]</code> 谁小：</p>
+<pre><code class="language-python">def merge_sort(a):
+    if len(a) &lt;= 1:
+        return a
+    mid = len(a) // 2
+    left = merge_sort(a[:mid])
+    right = merge_sort(a[mid:])
+    i = j = 0
+    res = []
+    while i &lt; len(left) and j &lt; len(right):
+        if left[i] &lt;= right[j]:
+            res.append(left[i])
+            i += 1
+        else:
+            res.append(right[j])
+            j += 1
+    res += left[i:]
+    res += right[j:]
+    return res
+
+a = [38, 27, 43, 3, 9, 82, 10, 55]
+print(merge_sort(a))</code></pre>
+<p>看到什么：<code>[3, 9, 10, 27, 38, 43, 55, 82]</code>，从小到大整整齐齐。</p>
+<p><strong>第 5 步：和 Python 自带 sorted() 对答案</strong></p>
+<p>接着第 4 步继续写，让两份结果直接比较：</p>
+<pre><code class="language-python">b = merge_sort(a)
+print(b)
+print(b == sorted(a))</code></pre>
+<p>看到什么：第一行还是 <code>[3, 9, 10, 27, 38, 43, 55, 82]</code>，第二行是 <code>True</code>。说明自己写的排序完全正确。</p>
+<h2>四、动手练习</h2>
+<ul><li>【必做】运行 <code>hanoi(4, "A", "B", "C")</code>，数一数是不是 15 步，并圈出最大的盘子移动的那一步。</li><li>【必做】给 <code>merge_sort</code> 传入有重复数字的表，比如 <code>[5, 3, 5, 1, 3]</code>，确认结果仍然有序。</li><li>【选做】用递归写 <code>sum_to(n)</code>，求 1 + 2 + … + n，注意写好出口。</li><li>【选做】把归并里的 <code>&lt;=</code> 改成 <code>&gt;=</code>，看看能不能得到从大到小的排序。</li></ul>
+<h2>五、思考题</h2>
+<ol><li>递归函数为什么一定要有出口？没有出口程序会怎样？</li><li><code>hanoi(3)</code> 的 7 步里，最大的盘子为什么只动 1 次？</li><li>归并时 <code>left[i] &lt;= right[j]</code> 如果改成 <code>&lt;</code>，结果会出错吗？为什么？</li></ol>
+<h2>六、常见错误速查表</h2>
+<table><thead><tr><th>报错 / 现象</th><th>原因</th><th>解决方法</th></tr></thead><tbody><tr><td><code>RecursionError</code></td><td>出口条件写错，递归停不下来</td><td>先确认 <code>if n == 0</code> 或 <code>if len(a) &lt;= 1</code> 写对</td></tr><tr><td>汉诺塔步骤不合法</td><td><code>hanoi</code> 的柱子参数顺序写反</td><td>记住第 2 个是临时柱、第 3 个是目标柱</td></tr><tr><td>合并结果少了几个数</td><td>忘了把剩下的 <code>left[i:]</code>、<code>right[j:]</code> 加回去</td><td>补上两行 <code>res += ...</code></td></tr><tr><td><code>IndexError: list index out of range</code></td><td>比较时没判断 <code>i</code>、<code>j</code> 是否越界</td><td>while 条件写成 <code>i &lt; len(left) and j &lt; len(right)</code></td></tr><tr><td><code>b == sorted(a)</code> 显示 False</td><td>排序函数改动了原数组，或比较对象弄混</td><td>返回新列表 <code>res</code>，不要原地修改 <code>a</code></td></tr></tbody></table>
+</div>
+</body>
+</html>

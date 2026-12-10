@@ -1,0 +1,474 @@
+{
+ "id": "U10",
+ "level": 2,
+ "title": "数学函数与随机数：让程序会算账、会抽奖",
+ "kicker": "二级 · 第 10 单元 / 共 5 讲",
+ "subtitle": "round 的银行家舍入讲清楚，randint 的两端都包含记牢固",
+ "minutes": 40,
+ "pills": [
+  "abs/pow/max/min",
+  "round银行家舍入",
+  "math.sqrt/floor/ceil",
+  "random/randint",
+  "choice/uniform/seed",
+  "二级真题"
+ ],
+ "cover_code": "import math\nimport random\nrandom.seed(1)\nprint(round(2.5), random.randint(1, 6))\nprint(math.sqrt(16))",
+ "objectives": {
+  "knowledge": [
+   "说出 abs、pow、round、max、min 的作用",
+   "理解 round 的银行家舍入，知道 round(2.5)==2",
+   "掌握 math.sqrt、floor、ceil、pi 的用法",
+   "知道 randint 含两端、random 不含 1"
+  ],
+  "skill": [
+   "能用 math 与 random 完成数值计算与模拟",
+   "能用 seed 固定随机结果以便调试和验证",
+   "能写出掷骰子、抽奖、猜数字小程序",
+   "能读懂二级真题中的函数组合并算出结果"
+  ],
+  "literacy": [
+   "养成用固定种子验证随机程序的习惯",
+   "理解「公平」在算法里的具体含义",
+   "面对真题先逐行推演再对照输出"
+  ]
+ },
+ "ideology": {
+  "title": "公平，是可以被算出来的",
+  "sub": "从银行结账到随机抽奖，规则设计影响每个人",
+  "quote": "银行每天要处理成千上万笔账，如果每笔零头都向上进位，日积月累就会多算客户的钱。<strong>银行家舍入「五成双」的设计，让舍与入的机会大致抵消，体现的是对公平的精确追求。</strong>随机数也一样：randint 两端都包含，才让每一张奖券都有同等机会。规则写得细，是因为背后站着一个个具体的人。",
+  "topic": "讨论：如果抽奖程序漏掉了一个号码，对参与者意味着什么？"
+ },
+ "outline": [
+  "内置函数：abs、pow、max、min",
+  "round 的银行家舍入：round(2.5)==2",
+  "math 模块：sqrt、floor、ceil、pi",
+  "random 模块与二级真题精讲"
+ ],
+ "refs": [
+  {
+   "t": "CCF GESP 编程能力等级认证官网（考纲、真题、报名）",
+   "u": "https://gesp.ccf.org.cn/"
+  },
+  {
+   "t": "Python 官方文档 · round() 与整数除法说明",
+   "u": "https://docs.python.org/zh-cn/3/library/functions.html"
+  },
+  {
+   "t": "Python 官方文档 · math 数学函数",
+   "u": "https://docs.python.org/zh-cn/3/library/math.html"
+  },
+  {
+   "t": "Python 官方文档 · random 随机模块",
+   "u": "https://docs.python.org/zh-cn/3/library/random.html"
+  },
+  {
+   "t": "菜鸟教程 · Python3 数学函数与随机数",
+   "u": "https://www.runoob.com/python3/python3-number.html"
+  }
+ ],
+ "slides": [
+  {
+   "kind": "section",
+   "num": "10.1",
+   "title": "内置数学函数",
+   "sub": "Python 自带一批小工具，不用安装，import 一下就能用。",
+   "tip": "考纲条目：常用内置函数与数值运算"
+  },
+  {
+   "kind": "bullets",
+   "kicker": "知识讲解",
+   "title": "四个内置函数：abs、pow、max、min",
+   "sub": "都是单个函数直接调用，不需要 import",
+   "items": [
+    "<strong>abs(x)</strong>：取绝对值，abs(-5) 得 5，abs(3) 还是 3。",
+    "<strong>pow(a, b)</strong>：乘方，pow(2, 3) 得 8，等价于 2 ** 3。",
+    "<strong>max(...)</strong>：取最大值，max(3, 9, 2) 得 9。",
+    "<strong>min(...)</strong>：取最小值，min(3, 9, 2) 得 2。",
+    "<strong>注意</strong>：这几个函数不会改变原来的变量，只是返回一个新值。"
+   ],
+   "hint": "<b>记法：</b>abs 去符号，pow 做乘方，max 挑最大，min 挑最小——名字就是英文原词。"
+  },
+  {
+   "kind": "bullets",
+   "kicker": "重点讲解",
+   "title": "round 的银行家舍入：round(2.5)==2",
+   "sub": "和数学课的四舍五入不一样，这是二级高频陷阱",
+   "items": [
+    "<strong>普通情况</strong>：不是正好 .5 时，照常四舍五入，round(2.6) 得 3。",
+    "<strong>正好 .5</strong>：看保留位的最后一位，是偶数就舍、奇数就进。",
+    "<strong>口诀</strong>：四舍六入五成双——最终的那一位要变成偶数。",
+    "<strong>例子</strong>：round(2.5) 得 2（2 偶），round(3.5) 得 4（3 奇进 4）。",
+    "<strong>为什么</strong>：如果逢 5 必进，长期结算会整体偏大；成双能让舍入大致抵消。"
+   ],
+   "hint": "<b>必背：</b>round(2.5)==2、round(3.5)==4、round(0.5)==0、round(4.5)==4。"
+  },
+  {
+   "kind": "table",
+   "kicker": "结果对照",
+   "title": "六个 round 例子：看奇偶就懂",
+   "sub": "考试给代码问结果，照着这张表推即可",
+   "head": [
+    "表达式",
+    "结果",
+    "原因"
+   ],
+   "rows": [
+    [
+     "round(2.5)",
+     "2",
+     "2 是偶数，舍掉 .5"
+    ],
+    [
+     "round(3.5)",
+     "4",
+     "3 是奇数，进到偶数 4"
+    ],
+    [
+     "round(1.5)",
+     "2",
+     "1 奇数，进到偶数 2"
+    ],
+    [
+     "round(0.5)",
+     "0",
+     "0 是偶数，舍掉"
+    ],
+    [
+     "round(4.5)",
+     "4",
+     "4 是偶数，舍掉"
+    ],
+    [
+     "round(2.6)",
+     "3",
+     "不是 .5，正常四舍五入"
+    ]
+   ],
+   "note": "<b>考点：</b>round(2.5)==2 是二级最常考的一个结果，千万别按数学课答成 3。"
+  },
+  {
+   "kind": "codebullets",
+   "kicker": "语法讲解",
+   "title": "内置函数一起用：写法与结果",
+   "sub": "不需要 import，直接写函数名加括号",
+   "bullets": [
+    "<strong>参数个数</strong>：abs、pow 用 1~2 个；max、min 可以接任意多个。",
+    "<strong>返回值</strong>：所有函数都返回新值，要打印或用变量接住。",
+    "<strong>round 两参数</strong>：<code>round(math.pi, 2)</code> 表示保留两位小数。",
+    "<strong>组合计算</strong>：<code>abs(-7) + pow(2, 4) + round(2.5)</code> 得 25。"
+   ],
+   "code": {
+    "file": "builtins.py",
+    "text": "print(abs(-5))\nprint(pow(2, 3))\nprint(max(3, 9, 2), min(3, 9, 2))\nprint(round(2.5), round(3.5))\nprint(round(2.6))"
+   },
+   "hint": "<b>实跑输出：</b>5 / 8 / 9 2 / 2 4 / 3。注意 round(2.5) 是 2 不是 3。"
+  },
+  {
+   "kind": "codetrace",
+   "kicker": "执行追踪",
+   "title": "四行 round：奇偶决定舍还是进",
+   "sub": "逐行核对银行家舍入的结果",
+   "code": "print(round(2.5))\nprint(round(3.5))\nprint(round(1.5))\nprint(round(0.5))",
+   "trace": [
+    {
+     "line": 1,
+     "out": "2"
+    },
+    {
+     "line": 2,
+     "out": "4"
+    },
+    {
+     "line": 3,
+     "out": "2"
+    },
+    {
+     "line": 4,
+     "out": "0"
+    }
+   ],
+   "note": "<b>看奇偶：</b>2、0 是偶数所以舍掉 .5；3、1 是奇数所以进到相邻偶数。这就是「五成双」。"
+  },
+  {
+   "kind": "section",
+   "num": "10.2",
+   "title": "math 与 random",
+   "sub": "一个负责算，一个负责随机，都是标准库直接 import。",
+   "tip": "考纲条目：math 与 random 标准库"
+  },
+  {
+   "kind": "bullets",
+   "kicker": "数学模块",
+   "title": "math 模块：开方、取整与圆周率",
+   "sub": "先用 import math 导入，再用 math.函数名调用",
+   "items": [
+    "<strong>导入</strong>：<code>import math</code>，之后写 <code>math.sqrt(...)</code>。",
+    "<strong>sqrt(x)</strong>：平方根，math.sqrt(16) 得 4.0，是浮点数。",
+    "<strong>floor(x)</strong>：向下取整，math.floor(3.9) 得 3。",
+    "<strong>ceil(x)</strong>：向上取整，math.ceil(3.1) 得 4。",
+    "<strong>pi</strong>：圆周率常量，round(math.pi, 2) 得 3.14。"
+   ],
+   "hint": "<b>区分：</b>floor 像「往下踩」，ceil 像「往上顶」；别和 int() 的截断混为一谈。"
+  },
+  {
+   "kind": "bullets",
+   "kicker": "随机模块",
+   "title": "random 模块：randint 两端都包含",
+   "sub": "掷骰子、抽奖、猜数字，全靠这几个函数",
+   "items": [
+    "<strong>random()</strong>：产生 [0, 1) 之间的小数，<strong>取不到 1</strong>。",
+    "<strong>randint(a, b)</strong>：a 到 b 的整数，<strong>两端都包含</strong>。",
+    "<strong>choice(序列)</strong>：从列表里随机挑一个，适合抽奖。",
+    "<strong>uniform(a, b)</strong>：产生 [a, b] 之间的小数，两端都含。",
+    "<strong>seed(n)</strong>：固定随机种子，结果可复现，方便调试与考试。"
+   ],
+   "hint": "<b>必考对比：</b>randint(1,6) 能掷出 1 和 6；range(1,6) 却取不到 6。"
+  },
+  {
+   "kind": "table",
+   "kicker": "函数对照",
+   "title": "random 五个函数：范围与用途",
+   "sub": "范围写错一个端点，答案就错",
+   "head": [
+    "函数",
+    "结果范围",
+    "典型用途"
+   ],
+   "rows": [
+    [
+     "random()",
+     "0 ≤ x < 1",
+     "随机小数"
+    ],
+    [
+     "randint(1,6)",
+     "1~6 的整数",
+     "掷骰子"
+    ],
+    [
+     "choice(列表)",
+     "列表中的一项",
+     "抽奖"
+    ],
+    [
+     "uniform(1,5)",
+     "1~5 的小数",
+     "随机金额"
+    ],
+    [
+     "seed(1)",
+     "无返回值",
+     "固定结果"
+    ]
+   ],
+   "note": "<b>记忆：</b>rand 系列里，randint 和 uniform 含两端，random 不含 1。"
+  },
+  {
+   "kind": "code",
+   "kicker": "综合示例",
+   "title": "数学计算 + 抽奖模拟一起跑",
+   "sub": "用 seed 固定结果，方便你逐字核对输出",
+   "code": {
+    "file": "math_random.py",
+    "text": "import math\nimport random\nprint(abs(-5), pow(2, 3), max(3, 9, 2), min(3, 9, 2))\nprint(math.sqrt(25), math.floor(2.9), math.ceil(2.1))\nrandom.seed(5)\nprizes = [\"一等奖\", \"二等奖\", \"三等奖\", \"谢谢参与\"]\nfor i in range(5):\n    print(random.choice(prizes))"
+   },
+   "note": "实跑前两行是 <code>5 8 9 2</code>、<code>5.0 2 3</code>；抽奖五行依次是 三等奖、三等奖、一等奖、谢谢参与、二等奖。"
+  },
+  {
+   "kind": "compare",
+   "kicker": "易错对照",
+   "title": "易错对照：四个高频混淆点",
+   "sub": "把错误答案和正确答案摆在一起，考场上不再犹豫",
+   "a": {
+    "h": "错误理解",
+    "items": [
+     "round(2.5) 等于 3",
+     "int(3.9) 等于 4",
+     "randint(1,6) 取不到 6",
+     "math.floor(3.9) 等于 4"
+    ]
+   },
+   "b": {
+    "h": "正确结果",
+    "items": [
+     "round(2.5) 等于 2（五成双）",
+     "int(3.9) 截断成 3",
+     "randint(1,6) 含 1 和 6",
+     "math.floor(3.9) 向下取整得 3"
+    ]
+   }
+  },
+  {
+   "kind": "codetrace",
+   "kicker": "执行追踪",
+   "title": "掷骰子：固定种子后结果可预测",
+   "sub": "seed(1) 让每次运行都得到同样的点数",
+   "code": "import random\nrandom.seed(1)\na = random.randint(1, 6)\nb = random.randint(1, 6)\nprint(a, b)\nprint(random.choice([\"红\", \"黄\", \"蓝\"]))",
+   "trace": [
+    {
+     "line": 1,
+     "out": ""
+    },
+    {
+     "line": 2,
+     "out": ""
+    },
+    {
+     "line": 3,
+     "out": ""
+    },
+    {
+     "line": 4,
+     "out": ""
+    },
+    {
+     "line": 5,
+     "out": "2 5"
+    },
+    {
+     "line": 6,
+     "out": "红"
+    }
+   ],
+   "note": "在 seed(1) 下，两次 randint(1,6) 得到 2 和 5，choice 得到「红」。<b>改了种子，结果就变</b>；考试若给出种子，照实跑即可。"
+  },
+  {
+   "kind": "section",
+   "num": "10.3",
+   "title": "二级真题精讲",
+   "sub": "一道读程序、一道编程，把这一级的常考组合过一遍。",
+   "tip": "考纲条目：二级综合真题"
+  },
+  {
+   "kind": "code",
+   "kicker": "真题一 · 读程序",
+   "title": "给代码问输出：先逐行算再对答案",
+   "sub": "这道题把 abs、pow 和银行家舍入放在了一起",
+   "code": {
+    "file": "exam_read.py",
+    "text": "import math\na = abs(-7)\nb = pow(2, 4)\nc = round(2.5)\nprint(a + b + c)"
+   },
+   "note": "实跑输出 <code>25</code>：a=7，b=16，c=2（不是 3），7+16+2=25。陷阱就在 round(2.5)。"
+  },
+  {
+   "kind": "task",
+   "kicker": "真题二 · 编程",
+   "title": "任务 10-1｜写一个猜数字游戏",
+   "sub": "系统随机出 1~10 的数，玩家输入后给出提示",
+   "goal": "用 random 产生 1~10 的神秘数，读入玩家的猜测，输出「猜中了」「小了」或「大了」，最后公布答案。",
+   "steps": [
+    "先写 import random 和 random.seed(3)，让答案固定便于验证。",
+    "用 secret = random.randint(1, 10) 产生神秘数。",
+    "用 int(input()) 读入玩家的猜测 guess。",
+    "用 if / elif / else 比较 guess 与 secret，输出对应提示。",
+    "分别输入 4 和 6 测试，检查提示与公布的答案是否正确。"
+   ],
+   "code": {
+    "text": "import random\nrandom.seed(3)\nsecret = random.randint(1, 10)\nguess = int(input(\"猜一个数(1-10)：\"))\nif guess == secret:\n    print(\"猜中了！\")\nelif guess < secret:\n    print(\"小了\")\nelse:\n    print(\"大了\")\nprint(\"答案是\", secret)"
+   }
+  },
+  {
+   "kind": "ai",
+   "kicker": "AI 前沿",
+   "title": "随机不好猜，函数更不该猜",
+   "sub": "能验证的代码，才是可信的代码",
+   "text": "AI 写随机程序时常把 randint 写成 range 的写法，漏掉端点；round 也常按四舍五入答成 3。把 seed 固定、把输出跑出来，就能用事实核对，而不是靠感觉判断。",
+   "items": [
+    "<b>先固定</b>：用 seed 让结果可复现。",
+    "<b>再实跑</b>：拿着输出逐项核对。",
+    "<b>查端点</b>：专门测最小值和最大值。",
+    "<b>留证据</b>：把测试结果写进注释。"
+   ]
+  },
+  {
+   "kind": "quiz",
+   "kicker": "随堂检测",
+   "title": "随堂检测",
+   "sub": "5 题，单选 3 道 + 判断 1 道 + 多选 1 道，对应 GESP 二级客观题风格",
+   "items": [
+    {
+     "type": "single",
+     "q": "表达式 round(2.5) 的结果是（　　）。",
+     "opts": [
+      "2",
+      "3",
+      "2.5",
+      "报错"
+     ],
+     "answer": "A",
+     "tip": "Python 采用银行家舍入：正好 .5 时看保留位奇偶，2 是偶数所以舍掉，结果是 2。"
+    },
+    {
+     "type": "single",
+     "q": "执行 random.randint(1, 10)，不可能得到（　　）。",
+     "opts": [
+      "1",
+      "10",
+      "5",
+      "0"
+     ],
+     "answer": "D",
+     "tip": "randint(a, b) 两端都包含，能得到 1~10 的整数；0 不在范围内。"
+    },
+    {
+     "type": "single",
+     "q": "math.floor(3.9) 的结果是（　　）。",
+     "opts": [
+      "3",
+      "4",
+      "3.9",
+      "报错"
+     ],
+     "answer": "A",
+     "tip": "floor 是向下取整，得 3；ceil 才是向上取整得 4；int(3.9) 截断也得 3。"
+    },
+    {
+     "type": "judge",
+     "q": "round(3.5) 的结果是 4。",
+     "answer": "A",
+     "tip": "正确。3.5 的保留位 3 是奇数，按「五成双」进位到偶数 4。"
+    },
+    {
+     "type": "multi",
+     "q": "关于内置函数与随机数，下列说法正确的有（　　）。",
+     "opts": [
+      "abs(-5) 的结果是 5",
+      "pow(2, 3) 的结果是 8",
+      "random.random() 可能返回 1",
+      "max(3, 9, 2) 的结果是 9"
+     ],
+     "answer": "ABD",
+     "tip": "C 错：random() 的范围是 [0, 1)，永远取不到 1。其余三项都正确。"
+    }
+   ]
+  },
+  {
+   "kind": "summary",
+   "kicker": "本讲小结",
+   "title": "五句话带走这一讲",
+   "sub": "合上课件，能复述这五句，二级数学函数就稳了",
+   "items": [
+    "<strong>内置函数</strong>：abs 取绝对值、pow 乘方、max/min 取最值。",
+    "<strong>银行家舍入</strong>：逢 5 看奇偶，round(2.5)=2、round(3.5)=4。",
+    "<strong>math</strong>：sqrt 开方、floor 向下、ceil 向上、pi 是圆周率。",
+    "<strong>random</strong>：randint 含两端、random 不含 1、choice 抽奖、seed 固定结果。",
+    "<strong>真题</strong>：读程序先逐行算，编程题先固定种子再验证输出。"
+   ]
+  },
+  {
+   "kind": "homework",
+   "kicker": "课后作业",
+   "title": "课后作业",
+   "sub": "建议 25 分钟内完成，第 3 题下次课检查",
+   "items": [
+    "<strong>基础题：</strong>写出 round(0.5)、round(1.5)、round(2.5)、round(4.5) 的结果。",
+    "<strong>辨析题：</strong>比较 int(3.9)、round(3.9)、math.floor(3.9)、math.ceil(3.9) 的结果。",
+    "<strong>操作题：</strong>改造猜数字程序，让种子改为 seed(7)，先跑出答案再测试。",
+    "<strong>读程序：</strong>说出 random.seed(1) 后两次 randint(1,6) 的输出。",
+    "<strong>总结：</strong>把二级五讲的高频陷阱各写一条，整理成一张考前清单。"
+   ]
+  }
+ ],
+ "end_note": "二级五讲到此收官，下一阶段进入三级：进制、位运算与更复杂的数据结构"
+}

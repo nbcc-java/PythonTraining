@@ -1,0 +1,400 @@
+{
+ "id": "U26",
+ "level": 6,
+ "title": "树与二叉树的遍历",
+ "kicker": "六级 · 第 1 单元 / 共 5 讲",
+ "subtitle": "从家谱看懂树，用下标存二叉树，再把前中后序和层序一次走明白",
+ "minutes": 40,
+ "pills": ["树", "二叉树", "完全二叉树", "前中后序", "层序遍历", "还原树"],
+ "cover_code": "tree = {'A':['B','C'], 'B':[None,None], 'C':[None,None]}\ndef pre(u):\n    if u is None: return\n    print(u, end='')\n    pre(tree[u][0]); pre(tree[u][1])\npre('A')",
+ "objectives": {
+  "knowledge": [
+   "说出根、叶子、父节点、子节点、深度、高度、度的含义",
+   "理解二叉树与完全二叉树，记住下标 2i、2i+1、i//2 的规律",
+   "掌握前序、中序、后序、层序四种遍历的顺序",
+   "知道前序加中序可以唯一还原一棵二叉树"
+  ],
+  "skill": [
+   "用列表加下标存储一棵完全二叉树并算出亲属节点",
+   "写出递归版前序、中序、后序遍历代码",
+   "用队列写层序遍历并逐层输出",
+   "由两种遍历序列还原二叉树并验证结果"
+  ],
+  "literacy": [
+   "遇到树先画图，别在脑子里空想",
+   "遍历前先确认「根放在哪」，防止序别混",
+   "递归题先找出口，再谈规模缩小"
+  ]
+ },
+ "ideology": {
+  "title": "家谱里的秩序",
+  "sub": "一棵树，把一代代人的关系记得清清楚楚",
+  "quote": "家谱从一位祖先出发，分出枝干，再分出枝叶。<strong>每个人只有一个来处，却可以有多个去处。</strong>树结构就是把这种「一对多」的关系搬进计算机：根是起点，父子是传承，叶子是延续。读懂一棵树，先要尊重它本来的次序。",
+  "topic": "讨论：家谱为什么只从祖先往下画，不从某个人往上乱连？这跟树的「根」有什么关系？"
+ },
+ "outline": [
+  "树术语：根、叶子、父子、深度、高度、度",
+  "完全二叉树用数组存：左 2i、右 2i+1、父 i//2",
+  "四种遍历：前序、中序、后序、层序",
+  "由遍历序列还原树，六级读程序题常考"
+ ],
+ "refs": [
+  {"t": "CCF GESP 编程能力等级认证官网（六级考纲与真题）", "u": "https://gesp.ccf.org.cn/"},
+  {"t": "Python 官方教程 · 数据结构（列表当数组用）", "u": "https://docs.python.org/zh-cn/3/tutorial/datastructures.html"},
+  {"t": "Python 官方标准库 · collections（deque 队列）", "u": "https://docs.python.org/zh-cn/3/library/collections.html"},
+  {"t": "菜鸟教程 · Python3 数据结构", "u": "https://www.runoob.com/python3/python3-data-structure.html"}
+ ],
+ "slides": [
+  {
+   "kind": "section", "num": "1.1",
+   "title": "树：从家谱说起",
+   "sub": "把家谱倒过来画，就是一棵树。",
+   "tip": "考纲条目：树术语、二叉树、完全二叉树数组存储"
+  },
+  {
+   "kind": "bullets", "kicker": "知识讲解",
+   "title": "树是什么：一张倒过来的家谱",
+   "sub": "生活类比：祖先在最上面，往下分出儿女，再分出孙辈",
+   "items": [
+    "树由<strong>节点</strong>和<strong>边</strong>组成，边就是连接两点的线。",
+    "最上面那个节点叫<strong>根</strong>，它没有父节点，家谱里就是最早的祖先。",
+    "一个节点往下的节点叫<strong>子节点</strong>，往上的叫<strong>父节点</strong>。",
+    "没有子节点的节点叫<strong>叶子</strong>，家谱里就是还没有后代的人。",
+    "节点的<strong>度</strong>＝它有几个子节点；树的度取最大的那个数。",
+    "树里没有环：从根出发往下走，永远不会绕回自己。"
+   ],
+   "hint": "<b>一句话：</b>一个根，往下分叉，不分叉到头就是叶子。"
+  },
+  {
+   "kind": "table", "kicker": "概念对照",
+   "title": "六个术语，对照家谱一眼懂",
+   "sub": "GESP 客观题常考「哪个是根」「谁是叶子」",
+   "head": ["术语", "意思", "家谱里的谁"],
+   "rows": [
+    ["根", "没有父节点", "最早的祖先"],
+    ["父节点", "指向下层的节点", "爸爸或妈妈"],
+    ["子节点", "被指着的下层节点", "儿子或女儿"],
+    ["叶子", "没有子节点", "还没后代的人"],
+    ["度", "子节点个数", "有几个孩子"],
+    ["深度", "从根数到第几层", "辈分排第几"]
+   ],
+   "note": "注意：<b>高度从下往上数，深度从上往下数</b>，根的深度是 1，单独的根高度是 1。"
+  },
+  {
+   "kind": "bullets", "kicker": "知识讲解",
+   "title": "二叉树与完全二叉树",
+   "sub": "生活类比：二叉树像每户最多两个孩子的人家",
+   "items": [
+    "<strong>二叉树</strong>：每个节点最多两个子节点，分左孩子和右孩子。",
+    "左孩子和右孩子<strong>不能调换</strong>，顺序是有意义的。",
+    "<strong>满二叉树</strong>：每一层都排满，一个不少。",
+    "<strong>完全二叉树</strong>：从上到下、从左到右挨个排，最后一层可以不满。",
+    "完全二叉树适合用<strong>数组</strong>存，不浪费下标。",
+    "排序时若每户只留一个空位，就成了「退化成一条链」。"
+   ],
+   "hint": "<b>判断口诀：</b>从左往右填，中间不能空，就是完全二叉树。"
+  },
+  {
+   "kind": "table", "kicker": "核心规律",
+   "title": "完全二叉树的下标规律",
+   "sub": "下标从 1 开始，0 号位置空着不用",
+   "head": ["关系", "公式", "i=3 时"],
+   "rows": [
+    ["根节点", "下标 1", "下标 1"],
+    ["左孩子", "2 × i", "下标 6"],
+    ["右孩子", "2 × i + 1", "下标 7"],
+    ["父节点", "i // 2", "下标 1"],
+    ["所在层", "看 i 的范围", "第 3 层"]
+   ],
+   "note": "第 k 层的下标范围是 2^(k-1) 到 2^k - 1。下标 1、2~3、4~7 正好是前三层的门牌号。"
+  },
+  {
+   "kind": "codebullets", "kicker": "语法讲解",
+   "title": "用下标算亲人，不用存指针",
+   "sub": "生活类比：门牌号能直接算出邻居，不用挨家问",
+   "bullets": [
+    "用列表 <code>t</code> 存节点，<code>t[0]</code> 空着，从 <code>t[1]</code> 开始放。",
+    "设当前下标 <code>i</code>，左孩子就是 <code>t[2*i]</code>。",
+    "右孩子就是 <code>t[2*i+1]</code>，父节点是 <code>t[i//2]</code>。",
+    "选 <code>i=3</code>：左 6、右 7、父 1，正好对上第 3 层。"
+   ],
+   "code": {"file": "array_tree.py", "text": "t = [0, 10, 20, 30, 40, 50, 60, 70]\ni = 3\nprint(\"节点\", t[i])\nprint(\"左孩子\", t[2*i])\nprint(\"右孩子\", t[2*i+1])\nprint(\"父节点\", t[i//2])"},
+   "hint": "<b>输出：</b>节点 30 / 左孩子 60 / 右孩子 70 / 父节点 10。"
+  },
+  {
+   "kind": "codetrace", "kicker": "执行追踪",
+   "title": "下标算亲人：一步步看",
+   "sub": "点运行，看 2*i 和 i//2 怎么算出门牌号",
+   "code": "t = [0, 10, 20, 30, 40, 50, 60, 70]\ni = 3\nprint(\"节点\", t[i])\nprint(\"左孩子\", t[2*i])\nprint(\"右孩子\", t[2*i+1])\nprint(\"父节点\", t[i//2])",
+   "trace": [
+    {"line": 1, "out": ""},
+    {"line": 2, "out": ""},
+    {"line": 3, "out": "节点 30"},
+    {"line": 4, "out": "左孩子 60"},
+    {"line": 5, "out": "右孩子 70"},
+    {"line": 6, "out": "父节点 10"}
+   ],
+   "note": "<b>要点：</b>下标 3 的值是 30。2×3=6 得 60，2×3+1=7 得 70，3//2=1 得 10。"
+  },
+  {
+   "kind": "section", "num": "1.2",
+   "title": "遍历：把树走一遍",
+   "sub": "四种走法，区别只在根放在哪。",
+   "tip": "考纲条目：前序、中序、后序、层序遍历；由序列还原树"
+  },
+  {
+   "kind": "bullets", "kicker": "知识讲解",
+   "title": "遍历是什么：根在哪，就叫啥序",
+   "sub": "生活类比：参观一棵家谱树，先 visiting 谁，顺序就不同",
+   "items": [
+    "<strong>遍历</strong>＝按某种规矩，把每个节点恰好访问一次。",
+    "二叉树有三个位置：根、左子树、右子树。",
+    "三个位置谁先走，就决定了遍历的名字。",
+    "<strong>根在最前</strong>叫前序，<strong>根在中间</strong>叫中序。",
+    "<strong>根在最后</strong>叫后序，这三种都靠递归。",
+    "层序不一样：从上到下、每层从左到右，用队列。"
+   ],
+   "hint": "<b>口诀：</b>根在前是前序，根在中是中序，根在后是后序。左永远在右前面。"
+  },
+  {
+   "kind": "table", "kicker": "核心对照",
+   "title": "三种遍历，一眼看清顺序",
+   "sub": "用这棵树：A 为根，左孩子 B，右孩子 C",
+   "head": ["遍历", "访问顺序", "根的位置", "结果"],
+   "rows": [
+    ["前序", "根 → 左 → 右", "最前面", "A B C"],
+    ["中序", "左 → 根 → 右", "正中间", "B A C"],
+    ["后序", "左 → 右 → 根", "最后面", "B C A"]
+   ],
+   "note": "左子树总在右子树前面，这一点三种遍历都不变。变的只有<b>根</b>站哪儿。"
+  },
+  {
+   "kind": "codebullets", "kicker": "语法讲解",
+   "title": "三种遍历的代码骨架",
+   "sub": "生活类比：三句话的差别，就是换个站立位置",
+   "bullets": [
+    "树用字典存：<code>{'A':['B','C'],...}</code>，值是 [左, 右]。",
+    "出口都一样：<code>if u is None: return</code>，空节点直接回。",
+    "前序：先 <code>print(u)</code>，再递归左、递归右。",
+    "中序：先递归左，再 <code>print(u)</code>，最后递归右。"
+   ],
+   "code": {"file": "traversal.py", "text": "tree = {'A':['B','C'], 'B':[None,None], 'C':[None,None]}\ndef pre(u):\n    if u is None: return\n    print(u, end='')\n    pre(tree[u][0]); pre(tree[u][1])\ndef mid(u):\n    if u is None: return\n    mid(tree[u][0]); print(u, end=''); mid(tree[u][1])"},
+   "hint": "<b>提醒：</b>后序只要把 print(u) 挪到最后一行即可，出口千万别漏。"
+  },
+  {
+   "kind": "codetrace", "kicker": "执行追踪",
+   "title": "前序：根→左→右，实跑追踪",
+   "sub": "3 个节点，逐行看递归怎么一层层下去",
+   "code": "tree = {'A':['B','C'], 'B':[None,None], 'C':[None,None]}\ndef pre(u):\n    if u is None: return\n    print(u)\n    pre(tree[u][0])\n    pre(tree[u][1])\npre('A')",
+   "trace": [
+    {"line": 1, "out": ""},
+    {"line": 2, "out": ""},
+    {"line": 7, "out": ""},
+    {"line": 3, "out": ""},
+    {"line": 4, "out": "A"},
+    {"line": 5, "out": ""},
+    {"line": 3, "out": ""},
+    {"line": 4, "out": "B"},
+    {"line": 5, "out": ""},
+    {"line": 3, "out": ""},
+    {"line": 6, "out": ""},
+    {"line": 3, "out": ""},
+    {"line": 6, "out": ""},
+    {"line": 3, "out": ""},
+    {"line": 4, "out": "C"},
+    {"line": 5, "out": ""},
+    {"line": 3, "out": ""},
+    {"line": 6, "out": ""},
+    {"line": 3, "out": ""}
+   ],
+   "note": "<b>输出：</b>A、B、C 各占一行，连起来就是前序 <code>ABC</code>。空节点那几步直接 return，不输出。"
+  },
+  {
+   "kind": "compare", "kicker": "易错对照",
+   "title": "易错对照：三种序别混",
+   "sub": "读程序题最爱在这里挖坑，先找根的位置",
+   "a": {"h": "常见错误", "items": [
+    "把中序写成 根→左→右",
+    "以为后序是 左→根→右",
+    "漏掉 if u is None 出口",
+    "把右子树写到左子树前面"
+   ]},
+   "b": {"h": "正确写法", "items": [
+    "前序 根→左→右，根先打印",
+    "中序 左→根→右，根夹中间",
+    "后序 左→右→根，根最后",
+    "先递归左，再递归右"
+   ]}
+  },
+  {
+   "kind": "bullets", "kicker": "知识讲解",
+   "title": "层序遍历：像排队报数",
+   "sub": "生活类比：一层一层点名，点完这层才喊下一层",
+   "items": [
+    "层序按<strong>深度</strong>从小到大访问，同层从左到右。",
+    "用一个<strong>队列</strong>：先进先出，正好符合「先来的先点名」。",
+    "队首弹出一个节点就访问它，再把它的左右孩子放进队尾。",
+    "空节点不进队，否则队列会一直空转。",
+    "对刚才那棵树，层序结果是 <code>A B C</code>。",
+    "层序是后面学 BFS 求最短路的基础，务必练熟。"
+   ],
+   "hint": "<b>口诀：</b>出队一个，输出一个；左先入队，右后入队。"
+  },
+  {
+   "kind": "codetrace", "kicker": "执行追踪",
+   "title": "层序遍历：队列逐层出队",
+   "sub": "看队首弹出、孩子入队，顺序怎么形成",
+   "code": "from collections import deque\ntree = {'A':['B','C'], 'B':[None,None], 'C':[None,None]}\nq = deque(['A'])\nwhile q:\n    u = q.popleft()\n    print(u)\n    for c in tree[u]:\n        if c: q.append(c)",
+   "trace": [
+    {"line": 1, "out": ""},
+    {"line": 2, "out": ""},
+    {"line": 3, "out": ""},
+    {"line": 4, "out": ""},
+    {"line": 5, "out": "A"},
+    {"line": 6, "out": ""},
+    {"line": 7, "out": ""},
+    {"line": 4, "out": ""},
+    {"line": 5, "out": "B"},
+    {"line": 6, "out": ""},
+    {"line": 4, "out": ""},
+    {"line": 5, "out": "C"},
+    {"line": 6, "out": ""},
+    {"line": 4, "out": ""}
+   ],
+   "note": "<b>输出：</b>A、B、C 各一行。A 出队时把 B、C 入队，所以 B 在 C 前面。"
+  },
+  {
+   "kind": "code", "kicker": "完整程序",
+   "title": "完整程序：四种遍历一次跑完",
+   "sub": "同一棵树，四个函数，输出四行序列",
+   "code": {"file": "all_travel.py", "text": "tree = {'A':['B','C'], 'B':['D','E'], 'C':[None,'F'],\n        'D':[None,None], 'E':[None,None], 'F':[None,None]}\ndef pre(u):\n    if u is None: return\n    print(u, end=' ')\n    pre(tree[u][0]); pre(tree[u][1])\ndef mid(u):\n    if u is None: return\n    mid(tree[u][0]); print(u, end=' '); mid(tree[u][1])\ndef post(u):\n    if u is None: return\n    post(tree[u][0]); post(tree[u][1]); print(u, end=' ')\nprint(\"前序\", end=' '); pre('A'); print()\nprint(\"中序\", end=' '); mid('A'); print()\nprint(\"后序\", end=' '); post('A'); print()"},
+   "note": "输出：前序 A B D E C F / 中序 D B E A C F / 后序 D E B F C A。层序是 A B C D E F。"
+  },
+  {
+   "kind": "bullets", "kicker": "知识讲解",
+   "title": "由遍历序列还原树",
+   "sub": "生活类比：凭两张名单，拼回一棵家谱",
+   "items": [
+    "<strong>前序</strong>告诉我们根是谁：第一个就是根。",
+    "<strong>中序</strong>告诉我们左右怎么分：根左边全是左子树。",
+    "只有前序或只有中序，<strong>不能</strong>唯一确定一棵树。",
+    "<strong>前序 + 中序</strong>可以唯一还原一棵二叉树。",
+    "<strong>后序 + 中序</strong>也可以，根是后序的最后一个。",
+    "前序 + 后序一般不行，左右分不清。"
+   ],
+   "hint": "<b>口诀：</b>前序找根，中序分家；两序合体，树就回家。"
+  },
+  {
+   "kind": "table", "kicker": "手算演示",
+   "title": "还原树：前序加中序",
+   "sub": "前序 ABC，中序 BAC，一步步拼回去",
+   "head": ["步骤", "看哪里", "得到什么"],
+   "rows": [
+    ["1", "前序首字母 A", "根是 A"],
+    ["2", "中序里 A 左边 B", "B 是左孩子"],
+    ["3", "中序里 A 右边 C", "C 是右孩子"],
+    ["4", "画出来", "A 在上，B、C 在下"],
+    ["5", "回代前序", "ABC，完全吻合"]
+   ],
+   "note": "前序 <code>ABC</code> 中序 <code>BAC</code> 还原出的树，前中后序分别是 ABC、BAC、BCA。"
+  },
+  {
+   "kind": "task", "kicker": "任务驱动",
+   "title": "任务 26-1｜还原并验证小树",
+   "sub": "给前序 ABC、中序 BAC，写出代码验证还原结果",
+   "goal": "新建 <code>restore.py</code>，用字典写出还原后的树，再打印它的前序、中序、后序，核对是否与原序列一致。",
+   "steps": [
+    "由前序首字母确定根是 A。",
+    "由中序 BAC 确定 B 在左、C 在右。",
+    "用字典写 tree = {'A':['B','C'], ...}。",
+    "写 pre、mid、post 三个递归函数。",
+    "运行并核对输出 ABC、BAC、BCA。"
+   ],
+   "code": {"text": "tree = {'A':['B','C'], 'B':[None,None], 'C':[None,None]}\ndef pre(u):\n    if u is None: return\n    print(u, end=' ')\n    pre(tree[u][0]); pre(tree[u][1])\ndef mid(u):\n    if u is None: return\n    mid(tree[u][0]); print(u, end=' '); mid(tree[u][1])\ndef post(u):\n    if u is None: return\n    post(tree[u][0]); post(tree[u][1]); print(u, end=' ')\npre('A'); print()\nmid('A'); print()\npost('A')"},
+   "note": "输出：A B C / B A C / B C A。与题目给的序列一致，说明还原正确。"
+  },
+  {
+   "kind": "ai", "kicker": "AI 前沿",
+   "title": "AI 写的遍历，也要自己跑一遍",
+   "sub": "AI 常把中序和前序写反，输出看起来很像",
+   "text": "让 AI 写三种遍历，它可能把 print 的位置放错。<strong>只要跑一遍，看根是不是出现在该在的位置，错误立刻现形。</strong>机器生成代码，人负责验证——这是六级机考最看重的本领。",
+   "items": [
+    "让 AI 给出三种遍历代码",
+    "自己在草稿上画出树",
+    "手推一遍预期输出",
+    "实跑对比，不符就改"
+   ]
+  },
+  {
+   "kind": "quiz", "kicker": "随堂检测",
+   "title": "随堂检测",
+   "sub": "5 题：单选 3 道 + 判断 1 道 + 多选 1 道，六级真题风格",
+   "items": [
+    {
+     "type": "single",
+     "q": "一棵二叉树的中序序列是 BAC，前序序列是 ABC，它的根节点是（　　）。",
+     "opts": ["A", "B", "C", "无法确定"],
+     "answer": "A",
+     "tip": "前序第一个就是根，所以根是 A；中序里 A 左边 B 是左孩子，右边 C 是右孩子。"
+    },
+    {
+     "type": "single",
+     "q": "完全二叉树从 1 开始编号，下标 i=4 的节点，其左孩子下标是（　　）。",
+     "opts": ["2", "5", "8", "9"],
+     "answer": "C",
+     "tip": "左孩子是 2×i = 8；右孩子是 2×i+1 = 9；父节点才是 i//2 = 2。"
+    },
+    {
+     "type": "single",
+     "q": "对根 A、左孩子 B、右孩子 C 的二叉树，后序遍历结果是（　　）。",
+     "opts": ["ABC", "BAC", "BCA", "CBA"],
+     "answer": "C",
+     "tip": "后序是左→右→根，先 B 再 C 最后 A，所以是 BCA。左永远在右前面。"
+    },
+    {
+     "type": "judge",
+     "q": "只给出一棵二叉树的前序序列，就能唯一确定这棵树。（　　）",
+     "answer": "B",
+     "tip": "只有前序不够。必须前序加中序，或后序加中序，才能唯一还原。"
+    },
+    {
+     "type": "multi",
+     "q": "关于二叉树的遍历，下列说法正确的有（　　）。",
+     "opts": [
+      "前序是根→左→右",
+      "中序是左→根→右",
+      "层序用队列实现",
+      "后序的根在最前面"
+     ],
+     "answer": "ABC",
+     "tip": "后序是左→右→根，根在<b>最后</b>，不是最前面。层序靠队列先进先出。"
+    }
+   ]
+  },
+  {
+   "kind": "summary", "kicker": "本讲小结",
+   "title": "五句话带走这一讲",
+   "sub": "合上课件能复述这五句，树的地基就稳了",
+   "items": [
+    "树术语：根在最上，叶子没孩子，度是孩子数，深度从上数。",
+    "完全二叉树从 1 编号：左 2i，右 2i+1，父 i//2。",
+    "前序根在前，中序根在中，后序根在后，左总在右前。",
+    "层序用队列：出队一个输出一个，左右孩子依次入队。",
+    "前序加中序能还原树：前序找根，中序分左右。"
+   ]
+  },
+  {
+   "kind": "homework", "kicker": "课后作业",
+   "title": "课后作业",
+   "sub": "建议 25 分钟，第 4 题下次课检查",
+   "items": [
+    "基础题：一棵树根为 1，左孩子 2、右孩子 3，写出前序、中序、后序。",
+    "计算题：完全二叉树下标 5 的左右孩子和父节点各是几？",
+    "编程题：写中序遍历代码，在刚才那棵 3 节点树上验证输出 BAC。",
+    "还原题：后序 BCA、中序 BAC，画出这棵树并写出前序。",
+    "预习：想一下，中序遍历一棵「左小右大」的树会得到什么序列？"
+   ]
+  }
+ ],
+ "end_note": "下一讲：二叉排序树、哈夫曼与格雷编码——让树「排好队」，再学会压缩"
+}

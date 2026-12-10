@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>实训 3-2　字符串处理：文章体检报告</title>
+<style>
+* { box-sizing: border-box; }
+body { margin:0; padding:0; background:#eef1f6;
+  font-family:-apple-system,"PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;
+  color:#1f2937; line-height:1.85; font-size:15px; }
+.page { max-width:900px; margin:0 auto; background:#fff; padding:56px 64px 72px;
+  box-shadow:0 2px 24px rgba(15,23,42,.08); }
+h1.title { font-size:26px; line-height:1.45; margin:0 0 22px; color:#10325e;
+  border-bottom:3px solid #2563eb; padding-bottom:16px; }
+h2 { font-size:20px; color:#14395f; margin:34px 0 14px; padding-left:12px;
+  border-left:5px solid #2563eb; line-height:1.5; }
+h3 { font-size:16.5px; color:#1d4ed8; margin:22px 0 10px; }
+h4 { font-size:15px; color:#334155; margin:18px 0 8px; }
+p { margin:9px 0; }
+strong { color:#0f2f57; }
+ul, ol { margin:9px 0 9px 4px; padding-left:26px; }
+li { margin:5px 0; }
+code { font-family:"JetBrains Mono",Consolas,Menlo,monospace; font-size:13px;
+  background:#eef2f8; color:#b02a37; padding:1.5px 5px; border-radius:4px; border:1px solid #e0e7f0; }
+pre { background:#f6f8fb; border:1px solid #dfe6ef; border-left:4px solid #2563eb;
+  border-radius:6px; padding:14px 16px; overflow-x:auto; margin:12px 0; }
+pre code { background:none; border:none; color:#1e293b; padding:0; font-size:13px; line-height:1.7; }
+kbd { font-family:Consolas,monospace; font-size:12px; background:#fff; border:1px solid #c3ccda;
+  border-bottom-width:2px; border-radius:4px; padding:1px 6px; color:#334155; }
+table { border-collapse:collapse; width:100%; margin:14px 0; font-size:14px; }
+th, td { border:1px solid #d7dee8; padding:9px 12px; text-align:left; vertical-align:top; }
+th { background:#eaf1fb; color:#14395f; font-weight:600; }
+tbody tr:nth-child(even) { background:#fafbfd; }
+blockquote { margin:12px 0; padding:12px 16px; background:#eef6ff; border-left:4px solid #38bdf8;
+  border-radius:0 6px 6px 0; color:#0c4a6e; }
+blockquote p { margin:3px 0; }
+blockquote p:first-child { margin-top:0; }
+blockquote p:last-child { margin-bottom:0; }
+hr { border:none; border-top:1px dashed #cbd5e1; margin:22px 0; }
+@media print { body{background:#fff;} .page{box-shadow:none; max-width:none; padding:0;} }
+@media (max-width:680px){ .page{padding:24px 18px;} h1.title{font-size:22px;} }
+</style>
+</head>
+<body>
+<div class="page">
+<h1 class="title">实训 3-2　字符串处理：文章体检报告</h1>
+<blockquote><p><strong>适用对象</strong>：14 岁左右初中生（GESP 一至八级备考，按级别递进）</p><p><strong>课程性质</strong>：青少年编程实训课（GESP 一至八级备考） · 实训课</p><p><strong>建议课时</strong>：1 课时（45 分钟）</p><p><strong>技术栈</strong>：Python 3.10+ · Thonny / IDLE / VS Code · Windows 10+ 或 macOS 12+</p><p><strong>教学理念</strong>：任务驱动，边做边学，做完能讲清</p><p><strong>对应教程</strong>：第 3 章 三级冲刺 · 项目任务 2（对应课件 U13 第 3 讲）</p><p><strong>更新时间</strong>：2026年12月10日</p><p><strong>编撰人</strong>：郑哲</p></blockquote>
+<hr>
+<h2>一、实训目标</h2>
+<ol><li>能用索引和切片取出字符串中的指定字符，并用 <code>[::-1]</code> 把整句话倒过来；</li><li>能用 <code>len</code>、<code>count</code>、<code>find</code>、<code>replace</code>、<code>split</code>、<code>join</code>、<code>strip</code> 统计并加工一段文字；</li><li>能用 <code>isalpha</code>、<code>isdigit</code> 分辨字母和数字，写出回文判定程序；</li><li>能独立生成一份"文章体检报告"，算出字符数、单词数、元音数。</li></ol>
+<h2>二、知识要点</h2>
+<table><thead><tr><th>概念 / 工具</th><th>要点说明</th></tr></thead><tbody><tr><td>索引</td><td>字符串像一排 mailbox，从 0 开始编号。<code>s[0]</code> 是第一个，<code>s[-1]</code> 是最后一个。</td></tr><tr><td>切片</td><td><code>s[0:5]</code> 取前 5 个，<code>s[-3:]</code> 取后 3 个，<code>[::-1]</code> 表示从头到尾倒着取，也就是反转。</td></tr><tr><td><code>len/count/find</code></td><td><code>len</code> 数长度，<code>count("e")</code> 数出现几次，<code>find("odd")</code> 找第一次出现的位置，找不到返回 -1。</td></tr><tr><td><code>replace/split/join</code></td><td><code>replace</code> 替换文字，<code>split()</code> 按空白切成单词列表，<code>"-".join(列表)</code> 用短横线拼回一句话。</td></tr><tr><td><code>strip/isalpha/isdigit</code></td><td><code>strip()</code> 去掉首尾空格；<code>isalpha()</code> 判断是否全是字母；<code>isdigit()</code> 判断是否全是数字。</td></tr><tr><td>回文</td><td>正着读反着读都一样的词，比如 level、Noon。做法是把字符串反转后和原串比一比。</td></tr></tbody></table>
+<blockquote><p><strong>小贴士</strong>：这是 GESP 三级字符串题的常客。切片写法 <code>[起点:终点:步长]</code> 里终点"取不到"，<code>[::-1]</code> 的步长是 -1，所以能倒着走。</p></blockquote>
+<h2>三、实训步骤</h2>
+<p><strong>第 1 步：给文章拍个 X 光（索引与切片）</strong></p>
+<p>新建 <code>check.py</code>，输入下面代码，按 F5 运行：</p>
+<pre><code class="language-python">para = "Never odd or even"
+print("第1个字符:", para[0], " 最后一个:", para[-1])
+print("前5个:", para[0:5], " 后3个:", para[-3:])</code></pre>
+<p>看到什么：<code>第1个字符: N  最后一个: n</code>，<code>前5个: Never  后3个: ven</code>。注意 <code>[0:5]</code> 拿到的是第 0 到第 4 个。</p>
+<p><strong>第 2 步：把句子倒过来读（秘密纸条）</strong></p>
+<pre><code class="language-python">print("反转:", para[::-1])
+print("abc 反转:", "abc"[::-1])</code></pre>
+<p>看到什么：<code>反转: neve ro ddo reveN</code>，<code>abc 反转: cba</code>。这就是传说中的"倒读密信"。</p>
+<blockquote><p><strong>注意</strong>：<code>[::-1]</code> 只是生成了新字符串，原来的 <code>para</code> 没有被改动。</p></blockquote>
+<p><strong>第 3 步：体检三件套（长度、次数、位置）</strong></p>
+<pre><code class="language-python">print("总字符数:", len(para))
+print("字母e次数:", para.count("e"))
+print("odd的位置:", para.find("odd"))
+print("替换后:", para.replace("odd", "ODD"))</code></pre>
+<p>看到什么：<code>总字符数: 17</code>、<code>字母e次数: 4</code>、<code>odd的位置: 6</code>、<code>替换后: Never ODD or even</code>。空格也算一个字符。</p>
+<p><strong>第 4 步：切词、拼回、去空格</strong></p>
+<pre><code class="language-python">print("切词:", para.split())
+print("空串切词:", "".split())
+print("拼回:", "-".join(para.split()))
+print("去空格:", repr("  hello  ".strip()))</code></pre>
+<p>看到什么：<code>切词: ['Never', 'odd', 'or', 'even']</code>、<code>空串切词: []</code>、<code>拼回: Never-odd-or-even</code>、<code>去空格: 'hello'</code>。</p>
+<blockquote><p><strong>注意</strong>：空字符串用 <code>split()</code> 切得到的是空列表 <code>[]</code>，不是 <code>['']</code>，考试常考这个坑。</p></blockquote>
+<p><strong>第 5 步：生成体检报告（回文 + 元音）</strong></p>
+<pre><code class="language-python">clean = "".join(c.lower() for c in para if c.isalpha())
+print("清洗后:", clean, "回文吗:", clean == clean[::-1])
+print("单词数:", len(para.split()))
+vowels = sum(para.lower().count(v) for v in "aeiou")
+print("元音数:", vowels)
+print("数字判定:", "2026".isdigit(), "2026a".isdigit())</code></pre>
+<p>看到什么：<code>清洗后: neveroddoreven 回文吗: True</code>、<code>单词数: 4</code>、<code>元音数: 6</code>、<code>数字判定: True False</code>。这句话去掉空格后正好是回文！</p>
+<h2>四、动手练习</h2>
+<ul><li>【必做】输入自己的名字拼音，用 <code>[::-1]</code> 反转，再用 <code>find</code> 查字母 a 的位置。</li><li>【必做】写程序统计一句英文里的空格数和句号数。</li><li>【选做】用 <code>join</code> 把 <code>["我", "爱", "Python"]</code> 拼成一句没有分隔符的话。</li><li>【选做】找出 <code>isalpha()</code> 对中文字符的返回结果，说说为什么。</li></ul>
+<h2>五、思考题</h2>
+<ol><li><code>s[1:4]</code> 到底取到几个字符？为什么最后一个总是取不到？</li><li>为什么空串 <code>"".split()</code> 的结果是 <code>[]</code> 而不是 <code>[""]</code>？</li><li>判断回文时为什么要先 <code>lower()</code> 并去掉非字母字符？</li></ol>
+<h2>六、常见错误速查表</h2>
+<table><thead><tr><th>报错 / 现象</th><th>原因</th><th>解决方法</th></tr></thead><tbody><tr><td><code>IndexError: string index out of range</code></td><td>索引超出范围</td><td>用 <code>len(s)</code> 先确认长度</td></tr><tr><td><code>TypeError: sequence item 0: expected str instance</code></td><td><code>join</code> 的列表里有数字</td><td>先用 <code>str()</code> 把元素转成字符串</td></tr><tr><td><code>[::-1]</code> 好像没变</td><td>忘了把结果重新赋值</td><td>写成 <code>s = s[::-1]</code></td></tr><tr><td>切片少字符</td><td>误以为终点能取到</td><td>记住"含起点不含终点"</td></tr><tr><td><code>find</code> 返回 -1 看不懂</td><td>没找到子串</td><td>检查拼写，或先判断结果是否为 -1</td></tr></tbody></table>
+</div>
+</body>
+</html>

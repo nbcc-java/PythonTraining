@@ -1,0 +1,321 @@
+{
+ "id": "U21",
+ "level": 5,
+ "title": "初等数论：整除与辗转相除",
+ "kicker": "五级 · 第 1 单元 / 共 5 讲",
+ "subtitle": "把两张纸裁成同样大的正方形，从整除一路走到 gcd 和 lcm",
+ "minutes": 40,
+ "pills": ["整除与因数", "素数合数", "取模与同余", "gcd 辗转相除", "lcm", "互质"],
+ "cover_code": "def gcd(a, b):\n    while b:\n        a, b = b, a % b\n    return a\nprint(gcd(48, 18))\nprint(-7 % 3)",
+ "objectives": {
+  "knowledge": [
+   "说出整除、因数、倍数、素数、合数、奇偶性的定义",
+   "记住 Python 取模的符号规则：余数符号跟着除数走",
+   "掌握 gcd 的递归与迭代两种写法，理解 lcm 公式",
+   "会用取模判断整除、奇偶，会枚举约数、判断互质"
+  ],
+  "skill": [
+   "用 a % b == 0 判断整除，用 -7 % 3 这类负数取模不踩坑",
+   "独立写出辗转相除法求 gcd",
+   "用 gcd 计算 lcm，并判断两数是否互质",
+   "枚举一个数的全部约数，完成数论综合小题"
+  ],
+  "literacy": [
+   "遇到负数取模，先写成「被除数 = 除数×商 + 余数」再核对",
+   "理解「先除后乘」能避免大数相乘溢出",
+   "养成用解释器验证语法细节的习惯，不凭感觉答题"
+  ]
+ },
+ "ideology": {
+  "title": "把纸裁到刚刚好",
+  "sub": "辗转相除里的「恰到好处」",
+  "quote": "两张长宽不同的纸，要裁成同样大的正方形又不许剩，边长取多少？<strong>答案藏在「不断用小的去除大的、再用余数顶上去」里，两步就收敛。</strong>古人在《九章算术》里就写下这个方法，今天它仍是计算机求公因数的核心。追求「刚刚好、不浪费」，既是数学的美，也是做事的态度。",
+  "topic": "讨论：为什么「余数顶上去」能让两个数越来越小，而不是越算越大？"
+ },
+ "outline": [
+  "整除、因数倍数：分糖分得完就叫整除",
+  "同余与取模：余数的符号跟着除数走",
+  "gcd 辗转相除：递归版与迭代版都写一遍",
+  "lcm、约数枚举与互质判定：数论四件套"
+ ],
+ "refs": [
+  {"t": "Python 官方标准库 · math.gcd 与 math.isqrt", "u": "https://docs.python.org/zh-cn/3/library/math.html"},
+  {"t": "Python 官方参考 · 取模与算术运算符", "u": "https://docs.python.org/zh-cn/3/reference/expressions.html"},
+  {"t": "菜鸟教程 · Python3 素数判定与数论基础", "u": "https://www.runoob.com/python3/python3-func-prime.html"},
+  {"t": "CCF GESP 编程能力等级认证官网（五级考纲与真题）", "u": "https://gesp.ccf.org.cn/"}
+ ],
+ "slides": [
+  {
+   "kind": "section", "num": "1.1",
+   "title": "整除与取模",
+   "sub": "先把「能不能整除」和「余数是多少」讲清楚。",
+   "tip": "考纲条目：整除、因数与倍数、素数合数、奇偶性、同余与取模"
+  },
+  {
+   "kind": "bullets", "kicker": "知识讲解",
+   "title": "整除：分得完，没有剩",
+   "sub": "生活类比：一袋糖分给小朋友，正好分完就叫整除",
+   "items": [
+    "<strong>整除</strong>：a ÷ b 余数为 0，记作 b | a，如 3 | 12。",
+    "<strong>因数与倍数</strong>：12 = 3 × 4，3 和 4 是 12 的因数，12 是它们的倍数。",
+    "一个数至少有 1 和它本身两个因数；<strong>1 只有自己</strong>。",
+    "<strong>偶数</strong>能被 2 整除，<strong>奇数</strong>不能；看个位 0/2/4/6/8 最快。",
+    "判定口诀：2 看个位、3 看各位和、5 看个位 0 或 5。",
+    "用 <code>a % b == 0</code> 判断 b 能不能整除 a，这是最常用的写法。"
+   ],
+   "hint": "<b>一句话记住：</b>整除看余数，余数为 0 才叫整除。"
+  },
+  {
+   "kind": "table", "kicker": "概念对照",
+   "title": "素数、合数与奇偶，别混",
+   "sub": "GESP 常考「哪个数是素数」和「余数是多少」",
+   "head": ["概念", "定义", "例子"],
+   "rows": [
+    ["素数", "只有 1 和本身两个因数", "2、3、5、7、11"],
+    ["合数", "除了 1 和本身还有因数", "4、6、8、9、12"],
+    ["1", "既不是素数也不是合数", "最容易考的陷阱"],
+    ["偶数", "能被 2 整除", "0、2、4、100"],
+    ["奇数", "不能被 2 整除", "1、3、7、99"],
+    ["互质", "两数 gcd 为 1", "8 和 9"]
+   ],
+   "note": "2 是最小的素数，也是唯一的偶素数；<b>1 既不是素数也不是合数</b>。"
+  },
+  {
+   "kind": "bullets", "kicker": "重点提醒",
+   "title": "取模 %：只要余数",
+   "sub": "生活类比：钟表转一圈回到原点，只看剩下的那一小段",
+   "items": [
+    "<code>%</code> 求余数，也叫取模：<code>7 % 3 = 1</code>。",
+    "重点！Python 中<strong>余数的符号跟着除数走</strong>：<code>-7 % 3 == 2</code>。",
+    "为什么？<code>-7 = 3 × (-3) + 2</code>，余数必须满足 0 ≤ r &lt; 3。",
+    "对比：<code>7 % -3 == -1</code>，除数是负的，余数就可能是负的。",
+    "<strong>同余</strong>：两数除以同一个数余数相同，记作 a ≡ b (mod m)。",
+    "整除判断、奇偶判断、循环取位，背后都是取模。"
+   ],
+   "hint": "<b>记住：</b>-7 % 3 是 2，不是 -1；余数永远和除数同号。"
+  },
+  {
+   "kind": "codebullets", "kicker": "语法讲解",
+   "title": "用 % 做三件小事",
+   "sub": "运行代码，看取模怎么判整除、取个位、判奇偶",
+   "bullets": [
+    "<code>n % 2 == 0</code> 判偶数，<code>n % 2 == 1</code> 判奇数。",
+    "<code>n % 10</code> 取个位，<code>n // 10 % 10</code> 取十位。",
+    "<code>a % b == 0</code> 判 b 是否整除 a。",
+    "负数取模要按「余数跟除数」的规矩算。"
+   ],
+   "code": {"file": "mod_demo.py", "text": "print(7 % 3, -7 % 3)\nprint(7 % -3, -7 % -3)\nprint(12 % 3 == 0)\nprint(365 % 10, 365 // 10 % 10)\nprint(4 % 2, 5 % 2)"},
+   "hint": "<b>输出：</b>1 2 / -1 -1 / True / 5 6 / 0 1。注意第二行，-7 % 3 是 2。"
+  },
+  {
+   "kind": "codetrace", "kicker": "执行追踪",
+   "title": "负数取模，一行行看清楚",
+   "sub": "重点看第 3 行为什么输出 2，而不是 -1",
+   "code": "a = -7\nb = 3\nprint(a % b)\nprint(a // b)\nprint(7 % 3)\nprint(-7 % -3)",
+   "trace": [
+    {"line": 1, "out": ""},
+    {"line": 2, "out": ""},
+    {"line": 3, "out": "2"},
+    {"line": 4, "out": "-3"},
+    {"line": 5, "out": "1"},
+    {"line": 6, "out": "-1"}
+   ],
+   "note": "第 3 行 <code>-7 % 3 = 2</code>：余数跟着除数 3，取 0≤r&lt;3 的那个。第 4 行 <code>//</code> 是向下取整，-7 // 3 = -3。"
+  },
+  {
+   "kind": "section", "num": "1.2",
+   "title": "gcd 与 lcm",
+   "sub": "用辗转相除法找最大公因数，再用它算最小公倍数。",
+   "tip": "考纲条目：gcd 辗转相除法、lcm、约数枚举、互质判定"
+  },
+  {
+   "kind": "bullets", "kicker": "知识讲解",
+   "title": "gcd：裁成一样大的正方形",
+   "sub": "生活类比：把两张纸裁成同样大的正方形且不许剩，边长要最大",
+   "items": [
+    "<strong>gcd(a,b)</strong> 是能同时整除 a 和 b 的最大数，叫最大公因数。",
+    "辗转相除法：<code>gcd(a,b) = gcd(b, a%b)</code>，直到 b 为 0。",
+    "为什么对？a 和 b 的公因数，也是 b 和 a%b 的公因数。",
+    "例：<code>gcd(48,18) → gcd(18,12) → gcd(12,6) → gcd(6,0) = 6</code>。",
+    "每走一步数都变小，所以很快结束，比一个个试因数快得多。"
+   ],
+   "hint": "<b>口诀：</b>大除小，余数顶上来；直到余数为 0，最后的除数就是 gcd。"
+  },
+  {
+   "kind": "codebullets", "kicker": "语法讲解",
+   "title": "gcd 的两种写法",
+   "sub": "递归版短，迭代版省空间；两种都要会写",
+   "bullets": [
+    "递归版：出口是 <code>b == 0</code>，返回 a；否则调用自己。",
+    "迭代版：用 while 反复更新 <code>a, b = b, a % b</code>。",
+    "<code>math.gcd(a,b)</code> 是标准库现成的，但考场常要求自己写。"
+   ],
+   "code": {"file": "gcd_demo.py", "text": "def gcd_rec(a, b):\n    return a if b == 0 else gcd_rec(b, a % b)\n\ndef gcd_iter(a, b):\n    while b:\n        a, b = b, a % b\n    return a\n\nprint(gcd_rec(48, 18), gcd_iter(48, 18))\nprint(gcd_iter(12, 8), gcd_iter(7, 3))"},
+   "hint": "<b>输出：</b>6 6 / 4 1。两个数互质时 gcd 是 1。"
+  },
+  {
+   "kind": "codetrace", "kicker": "执行追踪",
+   "title": "辗转相除怎么一步步变小",
+   "sub": "看 a、b 如何交换，直到 b 变成 0",
+   "code": "a, b = 48, 18\nwhile b:\n    print(a, b, a % b)\n    a, b = b, a % b\nprint(\"gcd =\", a)",
+   "trace": [
+    {"line": 1, "out": ""},
+    {"line": 2, "out": ""},
+    {"line": 3, "out": "48 18 12"},
+    {"line": 4, "out": ""},
+    {"line": 2, "out": ""},
+    {"line": 3, "out": "18 12 6"},
+    {"line": 4, "out": ""},
+    {"line": 2, "out": ""},
+    {"line": 3, "out": "12 6 0"},
+    {"line": 4, "out": ""},
+    {"line": 2, "out": ""},
+    {"line": 5, "out": "gcd = 6"}
+   ],
+   "note": "每轮打印「旧的 a、旧的 b、余数」，然后 <code>a,b = b, a%b</code> 把余数顶上来。b 变成 0 时循环结束，a 就是 gcd。"
+  },
+  {
+   "kind": "compare", "kicker": "易错对照",
+   "title": "数论四个高频错",
+   "sub": "取模符号、整除判断、lcm 公式、gcd 出口",
+   "a": {"h": "错误写法", "items": [
+    "以为 -7 % 3 = -1",
+    "用 a / b == 0 判断整除",
+    "lcm = a * b（忘了除以 gcd）",
+    "递归 gcd 忘了 b == 0 出口"
+   ]},
+   "b": {"h": "正确写法", "items": [
+    "-7 % 3 = 2，余数跟除数",
+    "用 a % b == 0 判断整除",
+    "lcm = a * b // gcd(a, b)",
+    "开头写 if b == 0: return a"
+   ]}
+  },
+  {
+   "kind": "bullets", "kicker": "知识讲解",
+   "title": "lcm 与互质",
+   "sub": "生活类比：lcm 是两张纸第一次同时到达的「共同节拍」",
+   "items": [
+    "<strong>lcm(a,b)</strong> 是能同时被 a、b 整除的最小数，叫最小公倍数。",
+    "公式：<code>lcm = a * b // gcd(a, b)</code>，先除再乘，别让乘积爆掉。",
+    "互质：<code>gcd(a,b) == 1</code> 时称 a、b 互质，如 8 和 9。",
+    "互质时 lcm 就是 <code>a * b</code>，因为 gcd 是 1。",
+    "判断互质只要一步：算出 gcd，看它是不是 1。"
+   ],
+   "hint": "例：gcd(48,18)=6，所以 lcm = 48×18÷6 = <b>144</b>。"
+  },
+  {
+   "kind": "bullets", "kicker": "知识讲解",
+   "title": "约数枚举：一个个问过来",
+   "sub": "生活类比：挨个敲门，能整除的就是约数",
+   "items": [
+    "从 1 数到 n，凡 <code>n % i == 0</code> 的 i 都是 n 的约数。",
+    "一行代码：<code>[i for i in range(1, n+1) if n % i == 0]</code>。",
+    "36 的约数：1 2 3 4 6 9 12 18 36，共 9 个。",
+    "优化：约数成对出现，只需枚举到 <code>i*i &lt;= n</code>。",
+    "成对记：若 i 是约数，n//i 也是约数，一次收两个。"
+   ],
+   "hint": "成对枚举把循环次数从 n 降到 √n，n 很大时才看得出差别。"
+  },
+  {
+   "kind": "code", "kicker": "完整程序",
+   "title": "完整程序：数论四合一",
+   "sub": "求 gcd、lcm、互质判定与约数个数，逐行输出",
+   "code": {"file": "number_theory.py", "text": "def gcd(a, b):\n    while b:\n        a, b = b, a % b\n    return a\n\na, b = 48, 18\ng = gcd(a, b)\nprint(\"gcd =\", g)\nprint(\"lcm =\", a * b // g)\nprint(\"互质\" if g == 1 else \"不互质\")\nprint(\"----\")\n\nn = 36\nds = [i for i in range(1, n + 1) if n % i == 0]\nprint(\"约数\", ds)\nprint(\"约数个数\", len(ds))"},
+   "note": "输出：gcd = 6、lcm = 144、不互质；36 的约数是 [1, 2, 3, 4, 6, 9, 12, 18, 36]，共 9 个。把 a、b 改成 8 和 9 再看互质。"
+  },
+  {
+   "kind": "task", "kicker": "任务驱动",
+   "title": "任务 21-1｜找互质搭档",
+   "sub": "写函数判断互质，再列出 1~n 中的互质数",
+   "goal": "新建 <code>coprime.py</code>，给定 n，列出 1 到 n 中与 n 互质的所有数，并打印个数。",
+   "steps": [
+    "写一个 gcd(a, b) 函数，用 while 循环加取模。",
+    "用列表推导式遍历 1 到 n，调用 gcd(i, n)。",
+    "若结果为 1，就把 i 收进列表。",
+    "打印列表和个数。",
+    "用 n = 12 试跑，核对结果。"
+   ],
+   "code": {"text": "def gcd(a, b):\n    while b:\n        a, b = b, a % b\n    return a\n\nn = 12\nans = [i for i in range(1, n + 1) if gcd(i, n) == 1]\nprint(n, \"的互质数：\", ans)\nprint(\"个数\", len(ans))"},
+   "note": "输出：12 的互质数： [1, 5, 7, 11]，个数 4。注意 print 用逗号会自动补一个空格。"
+  },
+  {
+   "kind": "ai", "kicker": "AI 前沿",
+   "title": "AI 会算，但你得会验",
+   "sub": "取模的符号陷阱，AI 也可能讲错",
+   "text": "把「-7 % 3 等于几」问 AI，它可能套用数学里的余数定义答 -1。<strong>Python 的 % 结果符号跟除数走，正确是 2。</strong>学会用解释器跑一遍，比记住答案更重要。",
+   "items": [
+    "让 AI 解释 % 的符号规则",
+    "自己跑 Python 验证结果",
+    "重点查边界：负数、0、大数",
+    "把结论写成自己的笔记"
+   ]
+  },
+  {
+   "kind": "quiz", "kicker": "随堂检测",
+   "title": "随堂检测",
+   "sub": "5 题：单选 3 道 + 判断 1 道 + 多选 1 道，五级客观题风格",
+   "items": [
+    {
+     "type": "single",
+     "q": "执行 -7 % 3 的结果是（　　）。",
+     "opts": ["-1", "1", "2", "-2"],
+     "answer": "C",
+     "tip": "Python 中余数符号跟除数走：-7 = 3×(-3) + 2，所以余数是 2。"
+    },
+    {
+     "type": "single",
+     "q": "gcd(48, 18) 的值是（　　）。",
+     "opts": ["2", "6", "12", "18"],
+     "answer": "B",
+     "tip": "辗转相除：48 与 18 → 18 与 12 → 12 与 6 → 6 与 0，结果是 6。"
+    },
+    {
+     "type": "single",
+     "q": "已知 gcd(12, 8) = 4，则 lcm(12, 8) 是（　　）。",
+     "opts": ["24", "48", "96", "20"],
+     "answer": "A",
+     "tip": "lcm = 12×8÷4 = 24。记住先除再乘，别直接写成 a*b。"
+    },
+    {
+     "type": "judge",
+     "q": "在 Python 中，1 既是素数也是合数。（　　）",
+     "answer": "B",
+     "tip": "1 只有自己一个因数，<b>既不是素数也不是合数</b>，这是常考陷阱。"
+    },
+    {
+     "type": "multi",
+     "q": "下列关于取模和整除的说法，正确的有（　　）。",
+     "opts": ["7 % 3 == 1", "a % b == 0 表示 b 整除 a", "-7 % 3 == -1", "偶数满足 n % 2 == 0"],
+     "answer": "ABD",
+     "tip": "-7 % 3 是 2 不是 -1；余数符号跟除数走，其余三项都正确。"
+    }
+   ]
+  },
+  {
+   "kind": "summary", "kicker": "本讲小结",
+   "title": "五句话带走数论",
+   "sub": "合上课件能复述这五句，数论地基就稳了",
+   "items": [
+    "整除看余数：<code>a % b == 0</code> 表示 b 整除 a。",
+    "取模符号跟除数：<code>-7 % 3 == 2</code>，余数 0≤r&lt;除数。",
+    "gcd 用辗转相除：<code>gcd(a,b) = gcd(b,a%b)</code>，出口 b==0。",
+    "lcm = <code>a*b//gcd(a,b)</code>；互质就是 gcd 为 1。",
+    "约数枚举用 <code>n%i==0</code>；成对枚举只需到 √n。"
+   ]
+  },
+  {
+   "kind": "homework", "kicker": "课后作业",
+   "title": "课后作业",
+   "sub": "建议 25 分钟完成，第 3 题下次课检查",
+   "items": [
+    "基础题：写出 -7 % 3、-7 // 3、7 % -3 三个结果。",
+    "辨析题：说明为什么 1 既不是素数也不是合数。",
+    "编程题：写迭代版 gcd，求 gcd(100, 35) 与对应的 lcm。",
+    "编程题：列出 60 的所有约数，并数出个数。",
+    "预习：下一讲学素数筛，先想想 36 = 2×2×3×3 意味着什么。"
+   ]
+  }
+ ],
+ "end_note": "下一讲：素数筛与唯一分解定理——用一把「筛子」快速找出一段里的所有素数"
+}

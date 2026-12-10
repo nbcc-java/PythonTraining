@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>实训 5-2　二分查找与二分答案：猜数字和切彩带</title>
+<style>
+* { box-sizing: border-box; }
+body { margin:0; padding:0; background:#eef1f6;
+  font-family:-apple-system,"PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;
+  color:#1f2937; line-height:1.85; font-size:15px; }
+.page { max-width:900px; margin:0 auto; background:#fff; padding:56px 64px 72px;
+  box-shadow:0 2px 24px rgba(15,23,42,.08); }
+h1.title { font-size:26px; line-height:1.45; margin:0 0 22px; color:#10325e;
+  border-bottom:3px solid #2563eb; padding-bottom:16px; }
+h2 { font-size:20px; color:#14395f; margin:34px 0 14px; padding-left:12px;
+  border-left:5px solid #2563eb; line-height:1.5; }
+h3 { font-size:16.5px; color:#1d4ed8; margin:22px 0 10px; }
+h4 { font-size:15px; color:#334155; margin:18px 0 8px; }
+p { margin:9px 0; }
+strong { color:#0f2f57; }
+ul, ol { margin:9px 0 9px 4px; padding-left:26px; }
+li { margin:5px 0; }
+code { font-family:"JetBrains Mono",Consolas,Menlo,monospace; font-size:13px;
+  background:#eef2f8; color:#b02a37; padding:1.5px 5px; border-radius:4px; border:1px solid #e0e7f0; }
+pre { background:#f6f8fb; border:1px solid #dfe6ef; border-left:4px solid #2563eb;
+  border-radius:6px; padding:14px 16px; overflow-x:auto; margin:12px 0; }
+pre code { background:none; border:none; color:#1e293b; padding:0; font-size:13px; line-height:1.7; }
+kbd { font-family:Consolas,monospace; font-size:12px; background:#fff; border:1px solid #c3ccda;
+  border-bottom-width:2px; border-radius:4px; padding:1px 6px; color:#334155; }
+table { border-collapse:collapse; width:100%; margin:14px 0; font-size:14px; }
+th, td { border:1px solid #d7dee8; padding:9px 12px; text-align:left; vertical-align:top; }
+th { background:#eaf1fb; color:#14395f; font-weight:600; }
+tbody tr:nth-child(even) { background:#fafbfd; }
+blockquote { margin:12px 0; padding:12px 16px; background:#eef6ff; border-left:4px solid #38bdf8;
+  border-radius:0 6px 6px 0; color:#0c4a6e; }
+blockquote p { margin:3px 0; }
+blockquote p:first-child { margin-top:0; }
+blockquote p:last-child { margin-bottom:0; }
+hr { border:none; border-top:1px dashed #cbd5e1; margin:22px 0; }
+@media print { body{background:#fff;} .page{box-shadow:none; max-width:none; padding:0;} }
+@media (max-width:680px){ .page{padding:24px 18px;} h1.title{font-size:22px;} }
+</style>
+</head>
+<body>
+<div class="page">
+<h1 class="title">实训 5-2　二分查找与二分答案：猜数字和切彩带</h1>
+<blockquote><p><strong>适用对象</strong>：14 岁左右初中生（GESP 一至八级备考，按级别递进）</p><p><strong>课程性质</strong>：青少年编程实训课（GESP 一至八级备考） · 实训课</p><p><strong>建议课时</strong>：1 课时（45 分钟）</p><p><strong>技术栈</strong>：Python 3.10+ · Thonny / IDLE / VS Code · Windows 10+ 或 macOS 12+</p><p><strong>教学理念</strong>：任务驱动，边做边学，做完能讲清</p><p><strong>对应教程</strong>：第 5 章 五级算法 · 项目任务 2（对应课件 U23 第 3 讲）</p><p><strong>更新时间</strong>：2026年12月10日</p><p><strong>编撰人</strong>：郑哲</p></blockquote>
+<hr>
+<h2>一、实训目标</h2>
+<ol><li>能用 <code>left</code>、<code>right</code>、<code>mid</code> 三个变量写出有序数组的二分查找；</li><li>能说清找不到时为什么返回 <code>-1</code>，并正确写出循环结束条件；</li><li>能用 <code>check(mid)</code> 把"切彩带"改成二分答案，求出每段最长长度；</li><li>能用真实输出验证"命中"与"找不到"两种结果。</li></ol>
+<h2>二、知识要点</h2>
+<table><thead><tr><th>概念 / 工具</th><th>要点说明</th></tr></thead><tbody><tr><td>二分查找</td><td>猜数字的办法：每次看正中间那个数，比目标小就丢掉左半边，比目标大就丢掉右半边。前提是数组有序。</td></tr><tr><td><code>left</code> 与 <code>right</code></td><td>两个"边界哨兵"，始终圈住还可能找到答案的范围。每猜一次，范围就砍掉一半。</td></tr><tr><td><code>mid = (left + right) // 2</code></td><td>中间位置。用整除取下标，数组下标从 0 开始。</td></tr><tr><td>找不到返回 <code>-1</code></td><td>循环结束还没碰上目标，说明这个数不在数组里。考试常用 <code>-1</code> 当"没找到"的信号。</td></tr><tr><td>二分答案</td><td>答案不好直接算，就先猜一个长度，用 <code>check(mid)</code> 判断行不行，行就往大了猜。要求"可行性"随长度单调变化。</td></tr></tbody></table>
+<blockquote><p><strong>小贴士</strong>：二分查找和二分答案，这是 GESP 五级考点，本节两个代码模板背下来，考场上能省很多时间。</p></blockquote>
+<h2>三、实训步骤</h2>
+<p><strong>第 1 步：猜数字，体会"每次砍一半"</strong></p>
+<p>心里想一个数（这里设为 68），让电脑来猜。每次猜中间值：</p>
+<pre><code class="language-python">target = 68
+left, right = 1, 100
+count = 0
+while left &lt;= right:
+    mid = (left + right) // 2
+    count += 1
+    if mid == target:
+        break
+    elif mid &lt; target:
+        left = mid + 1
+    else:
+        right = mid - 1
+print("猜中了", target, "用了", count, "次")</code></pre>
+<p>看到什么：输出 <code>猜中了 68 用了 4 次</code>。100 以内的数最多猜 7 次就能中，比一个个试快得多。</p>
+<blockquote><p><strong>注意</strong>：<code>mid &lt; target</code> 时答案是"在右边"，所以要写 <code>left = mid + 1</code>，不能写 <code>left = mid</code>，否则会死循环。</p></blockquote>
+<p><strong>第 2 步：有序数组二分查找（命中）</strong></p>
+<p>把上面的思路搬到数组上。数组必须已经从小到大排好：</p>
+<pre><code class="language-python">def binary_search(arr, target):
+    left, right = 0, len(arr) - 1
+    while left &lt;= right:
+        mid = (left + right) // 2
+        if arr[mid] == target:
+            return mid
+        elif arr[mid] &lt; target:
+            left = mid + 1
+        else:
+            right = mid - 1
+    return -1
+
+a = [2, 5, 8, 12, 16, 23, 38, 56, 72, 91]
+print(binary_search(a, 23))</code></pre>
+<p>看到什么：输出 <code>5</code>。<code>a[5]</code> 正好是 23，函数返回的是下标，不是值。</p>
+<p><strong>第 3 步：找不到就返回 -1</strong></p>
+<p>接着查一个不在数组里的数，并把每一步的中间值打出来看：</p>
+<pre><code class="language-python">a = [2, 5, 8, 12, 16, 23]
+target = 24
+left, right = 0, len(a) - 1
+while left &lt;= right:
+    mid = (left + right) // 2
+    print(f"看中间位置 {mid}，值是 {a[mid]}")
+    if a[mid] == target:
+        break
+    elif a[mid] &lt; target:
+        left = mid + 1
+    else:
+        right = mid - 1
+else:
+    print("没找到，返回 -1")</code></pre>
+<p>看到什么：依次输出 <code>看中间位置 2，值是 8</code>、<code>看中间位置 4，值是 16</code>、<code>看中间位置 5，值是 23</code>，最后 <code>没找到，返回 -1</code>。若调用第 2 步的 <code>binary_search(a, 24)</code>，得到的就是 <code>-1</code>。</p>
+<p><strong>第 4 步：切彩带——把"找答案"变成"猜长度"</strong></p>
+<p>有一根 100 厘米的彩带，要切成 7 段等长，每段最长多少？先写 <code>check(mid)</code>：它累加能切出的段数。</p>
+<pre><code class="language-python">def check(mid, lengths, k):
+    total = 0
+    for L in lengths:
+        total += L // mid
+    return total &gt;= k
+
+lengths = [100]
+k = 7
+left, right, ans = 1, max(lengths), 0
+while left &lt;= right:
+    mid = (left + right) // 2
+    if check(mid, lengths, k):
+        ans = mid
+        left = mid + 1
+    else:
+        right = mid - 1
+print(ans)</code></pre>
+<p>看到什么：输出 <code>14</code>，也就是每段最长 14 厘米。</p>
+<blockquote><p><strong>注意</strong>：这里 <code>check</code> 为真时<strong>不能马上输出</strong>，要先把 <code>ans = mid</code> 记下来，再往右边试更长的长度。</p></blockquote>
+<p><strong>第 5 步：检查边界，确认 14 是最大值</strong></p>
+<p>把两种长度分别算一下，心里就踏实了：</p>
+<pre><code class="language-python">def cut_count(mid, lengths):
+    total = 0
+    for L in lengths:
+        total += L // mid
+    return total
+
+lengths = [100]
+print("每段 14 厘米：", cut_count(14, lengths), "段")
+print("每段 15 厘米：", cut_count(15, lengths), "段")</code></pre>
+<p>看到什么：<code>每段 14 厘米： 7 段</code>、<code>每段 15 厘米： 6 段</code>。14 厘米刚好够 7 段，15 厘米只够 6 段，所以答案是 14。</p>
+<h2>四、动手练习</h2>
+<ul><li>【必做】把自己的 10 次数学成绩存成有序列表，用 <code>binary_search</code> 查其中一次成绩和一门不存在的 0 分。</li><li>【必做】把切彩带改成切 9 段，重新运行程序，说出新的最长长度。</li><li>【选做】把 <code>lengths</code> 改成 <code>[10, 24, 15]</code>、<code>k = 6</code>，体验 <code>check</code> 里累加多根绳子的段数。</li><li>【选做】把猜数字的范围改成 1 到 1000，用程序数一数最多猜几次。</li></ul>
+<h2>五、思考题</h2>
+<ol><li>二分查找为什么要求数组必须先排好序？</li><li>循环条件 <code>left &lt;= right</code> 如果写成 <code>left &lt; right</code>，会漏掉哪种情况？</li><li>切彩带时 <code>check(mid)</code> 已经为真，为什么还要继续往右找，而不是直接输出 <code>mid</code>？</li></ol>
+<h2>六、常见错误速查表</h2>
+<table><thead><tr><th>报错 / 现象</th><th>原因</th><th>解决方法</th></tr></thead><tbody><tr><td>查到的下标不对</td><td>把 <code>mid</code> 当成值返回，或数组下标从 1 开始算</td><td>返回 <code>mid</code>，并记住 Python 下标从 0 开始</td></tr><tr><td>程序卡住不结束</td><td><code>left = mid</code> 没加 1，范围不再缩小</td><td>改成 <code>left = mid + 1</code> 或 <code>right = mid - 1</code></td></tr><tr><td>明明有这个数却返回 <code>-1</code></td><td>数组没有先排序</td><td>先调用 <code>sorted()</code> 排好序再查</td></tr><tr><td>切彩带答案偏小</td><td><code>check</code> 为真时直接 <code>break</code></td><td>记下 <code>ans = mid</code> 后继续向右搜索</td></tr><tr><td><code>ZeroDivisionError</code></td><td><code>mid</code> 取到了 0</td><td>左边界从 1 开始，不要把 0 当作长度</td></tr></tbody></table>
+</div>
+</body>
+</html>

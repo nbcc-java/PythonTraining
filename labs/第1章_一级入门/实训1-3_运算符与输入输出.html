@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>实训 1-3　运算符与输入输出：零花钱计算器</title>
+<style>
+* { box-sizing: border-box; }
+body { margin:0; padding:0; background:#eef1f6;
+  font-family:-apple-system,"PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;
+  color:#1f2937; line-height:1.85; font-size:15px; }
+.page { max-width:900px; margin:0 auto; background:#fff; padding:56px 64px 72px;
+  box-shadow:0 2px 24px rgba(15,23,42,.08); }
+h1.title { font-size:26px; line-height:1.45; margin:0 0 22px; color:#10325e;
+  border-bottom:3px solid #2563eb; padding-bottom:16px; }
+h2 { font-size:20px; color:#14395f; margin:34px 0 14px; padding-left:12px;
+  border-left:5px solid #2563eb; line-height:1.5; }
+h3 { font-size:16.5px; color:#1d4ed8; margin:22px 0 10px; }
+h4 { font-size:15px; color:#334155; margin:18px 0 8px; }
+p { margin:9px 0; }
+strong { color:#0f2f57; }
+ul, ol { margin:9px 0 9px 4px; padding-left:26px; }
+li { margin:5px 0; }
+code { font-family:"JetBrains Mono",Consolas,Menlo,monospace; font-size:13px;
+  background:#eef2f8; color:#b02a37; padding:1.5px 5px; border-radius:4px; border:1px solid #e0e7f0; }
+pre { background:#f6f8fb; border:1px solid #dfe6ef; border-left:4px solid #2563eb;
+  border-radius:6px; padding:14px 16px; overflow-x:auto; margin:12px 0; }
+pre code { background:none; border:none; color:#1e293b; padding:0; font-size:13px; line-height:1.7; }
+kbd { font-family:Consolas,monospace; font-size:12px; background:#fff; border:1px solid #c3ccda;
+  border-bottom-width:2px; border-radius:4px; padding:1px 6px; color:#334155; }
+table { border-collapse:collapse; width:100%; margin:14px 0; font-size:14px; }
+th, td { border:1px solid #d7dee8; padding:9px 12px; text-align:left; vertical-align:top; }
+th { background:#eaf1fb; color:#14395f; font-weight:600; }
+tbody tr:nth-child(even) { background:#fafbfd; }
+blockquote { margin:12px 0; padding:12px 16px; background:#eef6ff; border-left:4px solid #38bdf8;
+  border-radius:0 6px 6px 0; color:#0c4a6e; }
+blockquote p { margin:3px 0; }
+blockquote p:first-child { margin-top:0; }
+blockquote p:last-child { margin-bottom:0; }
+hr { border:none; border-top:1px dashed #cbd5e1; margin:22px 0; }
+@media print { body{background:#fff;} .page{box-shadow:none; max-width:none; padding:0;} }
+@media (max-width:680px){ .page{padding:24px 18px;} h1.title{font-size:22px;} }
+</style>
+</head>
+<body>
+<div class="page">
+<h1 class="title">实训 1-3　运算符与输入输出：零花钱计算器</h1>
+<blockquote><p><strong>适用对象</strong>：14 岁左右初中生（GESP 一至八级备考，按级别递进）</p><p><strong>课程性质</strong>：青少年编程实训课（GESP 一至八级备考） · 实训课</p><p><strong>建议课时</strong>：1 课时（45 分钟）</p><p><strong>技术栈</strong>：Python 3.10+ · Thonny / IDLE / VS Code · Windows 10+ 或 macOS 12+</p><p><strong>教学理念</strong>：任务驱动，边做边学，做完能讲清</p><p><strong>对应教程</strong>：第 1 章 一级入门 · 项目任务 3（对应课件 U02·U03 第 3 讲）</p><p><strong>更新时间</strong>：2026年12月10日</p><p><strong>编撰人</strong>：郑哲</p></blockquote>
+<hr>
+<h2>一、实训目标</h2>
+<ol><li>能说出 <code>input()</code> 读进来的内容为什么是字符串，并会用 <code>int(input())</code> 转成整数；</li><li>能正确使用 <code>+</code>、<code>-</code>、<code>*</code>、<code>/</code>、<code>//</code>、<code>%</code>、<code>**</code> 七种运算符；</li><li>能用 <code>f"{}"</code> 把结果格式化成两位小数，做出一张零花钱结余单；</li><li>能排查忘记转换类型、除数为 0 这两类常见错误。</li></ol>
+<h2>二、知识要点</h2>
+<table><thead><tr><th>概念 / 工具</th><th>要点说明</th></tr></thead><tbody><tr><td><code>input()</code></td><td>从键盘读一句话。不管你输入数字还是文字，拿到的都是字符串（文字）。括号里的提示语会先显示出来。</td></tr><tr><td><code>int(input())</code></td><td>把读进来的文字变成整数。要做加减乘除，必须先转这一下。</td></tr><tr><td><code>/</code> 与 <code>//</code></td><td><code>/</code> 是普通除法，结果是小数，如 <code>17 / 5 = 3.4</code>；<code>//</code> 是整除，只留整数部分，如 <code>17 // 5 = 3</code>。</td></tr><tr><td><code>%</code> 与 <code>**</code></td><td><code>%</code> 求余数，如 <code>17 % 5 = 2</code>；<code>**</code> 是乘方，如 <code>2 ** 3 = 8</code>。</td></tr><tr><td><code>f"{}"</code></td><td>在字符串前加 <code>f</code>，花括号里写变量或算式。<code>{x:.2f}</code> 表示保留两位小数。</td></tr></tbody></table>
+<blockquote><p><strong>小贴士</strong>：这是 GESP 一级的高频考点——<code>input()</code> 返回字符串、 <code>/</code> 与 <code>//</code> 的区别，几乎每次都考。记牢"输入先转换，除法分两种"。</p></blockquote>
+<h2>三、实训步骤</h2>
+<p><strong>第 1 步：看看 input 拿到的到底是什么</strong></p>
+<p>打开 Thonny，新建文件保存为 <code>money.py</code>。输入以下代码，按 F5，在下方输入框里打 <code>50</code> 再回车：</p>
+<pre><code class="language-python">money = input("今天带了多少零花钱？")
+print("你输入的是：", money)
+print("它的类型是：", type(money))</code></pre>
+<p>看到什么：<code>你输入的是： 50</code>，下一行 <code>它的类型是： &lt;class 'str'&gt;</code>。你明明打的是数字，Python 却说它是文字。</p>
+<blockquote><p><strong>注意</strong>：<code>str</code> 就是字符串。直接用它做减法会报错，所以下一步必须转换。</p></blockquote>
+<p><strong>第 2 步：用 int(input()) 算今天剩多少</strong></p>
+<p>把代码改成下面这样，运行时依次输入 <code>50</code> 和 <code>18</code>：</p>
+<pre><code class="language-python">money = int(input("今天带了多少零花钱？"))
+spend = int(input("今天花了多少？"))
+left = money - spend
+print("今天剩下", left, "元")</code></pre>
+<p>看到什么：<code>今天剩下 32 元</code>。外层 <code>int()</code> 把输入的文字变成了整数，才能相减。</p>
+<p><strong>第 3 步：认识七种运算符</strong></p>
+<p>新建一段代码，逐行运行：</p>
+<pre><code class="language-python">a = 17
+b = 5
+print("加：", a + b)
+print("减：", a - b)
+print("乘：", a * b)
+print("除：", a / b)
+print("整除：", a // b)
+print("取余：", a % b)
+print("幂：", a ** b)</code></pre>
+<p>看到什么：依次输出 <code>加： 22</code>、<code>减： 12</code>、<code>乘： 85</code>、<code>除： 3.4</code>、<code>整除： 3</code>、<code>取余： 2</code>、<code>幂： 1419857</code>。注意 <code>/</code> 给的是小数 3.4，<code>//</code> 只给 3。</p>
+<p><strong>第 4 步：用 f-string 保留两位小数</strong></p>
+<p>买 4 瓶 3.5 元的饮料，算总价：</p>
+<pre><code class="language-python">price = 3.5
+count = 4
+total = price * count
+print(f"总价：{total:.2f} 元")</code></pre>
+<p>看到什么：<code>总价：14.00 元</code>。<code>:.2f</code> 让结果固定显示两位小数，哪怕末尾是 0 也不省略——打印价格特别好用。</p>
+<p><strong>第 5 步：做出一周结余单</strong></p>
+<p>综合起来，输入每天零花钱 <code>20</code>、一周花掉 <code>85</code>，运行：</p>
+<pre><code class="language-python">daily = int(input("每天零花钱（元）："))
+spend = int(input("一周花了（元）："))
+total = daily * 7
+left = total - spend
+per_day = left / 7
+print(f"一周共有 {total} 元")
+print(f"花掉 {spend} 元，结余 {left} 元")
+print(f"平均每天还能剩 {per_day:.2f} 元")
+print(f"每 10 元存一笔，还零 {left % 10} 元")
+print(f"如果每天存 {left // 7} 元，7 天共存 {left // 7 * 7} 元")</code></pre>
+<p>看到什么：<code>一周共有 140 元</code>、<code>花掉 85 元，结余 55 元</code>、<code>平均每天还能剩 7.86 元</code>、<code>每 10 元存一笔，还零 5 元</code>、<code>如果每天存 7 元，7 天共存 49 元</code>。一张结余单就完成了。</p>
+<h2>四、动手练习</h2>
+<ul><li>【必做】输入你真实的每天零花钱和一周花费，运行第 5 步代码，把结余单抄到本子上。</li><li>【必做】写三行代码，分别打印 <code>10 / 4</code>、<code>10 // 4</code>、<code>10 % 4</code>，说出三个结果为什么不一样。</li><li>【选做】把第 5 步的 <code>per_day</code> 改成用 <code>//</code> 计算，看看输出有什么变化。</li><li>【选做】加一行 <code>print(f"一周零花钱的平方是 {total ** 2}")</code>，看看数字有多大。</li></ul>
+<h2>五、思考题</h2>
+<ol><li>直接写 <code>money - spend</code> 为什么会报错？<code>int(input())</code> 在这里做了什么？</li><li><code>17 / 5</code> 和 <code>17 // 5</code> 的结果分别是多少？如果要算"17 个苹果分给 5 人，每人几个、剩几个"，该用哪两个运算符？</li><li><code>f"{x:.2f}"</code> 里的 <code>.2f</code> 如果去掉，输出会有什么不同？</li></ol>
+<h2>六、常见错误速查表</h2>
+<table><thead><tr><th>报错 / 现象</th><th>原因</th><th>解决方法</th></tr></thead><tbody><tr><td><code>TypeError: unsupported operand type(s) for -: 'str' and 'str'</code></td><td>忘了把 <code>input()</code> 的结果转成整数</td><td>写成 <code>int(input(...))</code></td></tr><tr><td><code>ValueError: invalid literal for int() with base 10: '3.5'</code></td><td>输入带小数点，<code>int()</code> 吃不消</td><td>改用 <code>float(input(...))</code></td></tr><tr><td><code>ZeroDivisionError: division by zero</code></td><td>除数是 0</td><td>检查输入，或先判断除数是否为 0</td></tr><tr><td>输出 <code>3.4</code> 却想要 <code>3</code></td><td>用了 <code>/</code> 而不是 <code>//</code></td><td>把 <code>/</code> 改成 <code>//</code></td></tr><tr><td><code>SyntaxError</code> 指向 <code>f"总价：{total}"</code></td><td>Python 版本太低或引号写错</td><td>用 3.10 以上版本，花括号用半角</td></tr></tbody></table>
+</div>
+</body>
+</html>

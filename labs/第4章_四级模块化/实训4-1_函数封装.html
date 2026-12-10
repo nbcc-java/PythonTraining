@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>实训 4-1　函数封装：豆浆机式函数</title>
+<style>
+* { box-sizing: border-box; }
+body { margin:0; padding:0; background:#eef1f6;
+  font-family:-apple-system,"PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;
+  color:#1f2937; line-height:1.85; font-size:15px; }
+.page { max-width:900px; margin:0 auto; background:#fff; padding:56px 64px 72px;
+  box-shadow:0 2px 24px rgba(15,23,42,.08); }
+h1.title { font-size:26px; line-height:1.45; margin:0 0 22px; color:#10325e;
+  border-bottom:3px solid #2563eb; padding-bottom:16px; }
+h2 { font-size:20px; color:#14395f; margin:34px 0 14px; padding-left:12px;
+  border-left:5px solid #2563eb; line-height:1.5; }
+h3 { font-size:16.5px; color:#1d4ed8; margin:22px 0 10px; }
+h4 { font-size:15px; color:#334155; margin:18px 0 8px; }
+p { margin:9px 0; }
+strong { color:#0f2f57; }
+ul, ol { margin:9px 0 9px 4px; padding-left:26px; }
+li { margin:5px 0; }
+code { font-family:"JetBrains Mono",Consolas,Menlo,monospace; font-size:13px;
+  background:#eef2f8; color:#b02a37; padding:1.5px 5px; border-radius:4px; border:1px solid #e0e7f0; }
+pre { background:#f6f8fb; border:1px solid #dfe6ef; border-left:4px solid #2563eb;
+  border-radius:6px; padding:14px 16px; overflow-x:auto; margin:12px 0; }
+pre code { background:none; border:none; color:#1e293b; padding:0; font-size:13px; line-height:1.7; }
+kbd { font-family:Consolas,monospace; font-size:12px; background:#fff; border:1px solid #c3ccda;
+  border-bottom-width:2px; border-radius:4px; padding:1px 6px; color:#334155; }
+table { border-collapse:collapse; width:100%; margin:14px 0; font-size:14px; }
+th, td { border:1px solid #d7dee8; padding:9px 12px; text-align:left; vertical-align:top; }
+th { background:#eaf1fb; color:#14395f; font-weight:600; }
+tbody tr:nth-child(even) { background:#fafbfd; }
+blockquote { margin:12px 0; padding:12px 16px; background:#eef6ff; border-left:4px solid #38bdf8;
+  border-radius:0 6px 6px 0; color:#0c4a6e; }
+blockquote p { margin:3px 0; }
+blockquote p:first-child { margin-top:0; }
+blockquote p:last-child { margin-bottom:0; }
+hr { border:none; border-top:1px dashed #cbd5e1; margin:22px 0; }
+@media print { body{background:#fff;} .page{box-shadow:none; max-width:none; padding:0;} }
+@media (max-width:680px){ .page{padding:24px 18px;} h1.title{font-size:22px;} }
+</style>
+</head>
+<body>
+<div class="page">
+<h1 class="title">实训 4-1　函数封装：豆浆机式函数</h1>
+<blockquote><p><strong>适用对象</strong>：14 岁左右初中生（GESP 一至八级备考，按级别递进）</p><p><strong>课程性质</strong>：青少年编程实训课（GESP 一至八级备考） · 实训课</p><p><strong>建议课时</strong>：1 课时（45 分钟）</p><p><strong>技术栈</strong>：Python 3.10+ · Thonny / IDLE / VS Code · Windows 10+ 或 macOS 12+</p><p><strong>教学理念</strong>：任务驱动，边做边学，做完能讲清</p><p><strong>对应教程</strong>：第 4 章 四级模块化 · 项目任务 1（对应课件 U16 第 1 讲）</p><p><strong>更新时间</strong>：2026年12月10日</p><p><strong>编撰人</strong>：郑哲</p></blockquote>
+<hr>
+<h2>一、实训目标</h2>
+<ol><li>能说出函数就像一台"豆浆机"：投进去的是参数，吐出来的是 <code>return</code> 的结果；</li><li>能用 <code>def</code> 把重复的代码打包成一个函数，并分清形参和实参；</li><li>能用 <code>return</code> 把计算结果交回调用处，而不是只在函数里打印一下；</li><li>能写出带默认参数和关键字参数的函数，跑通一个豆浆点单小程序。</li></ol>
+<h2>二、知识要点</h2>
+<table><thead><tr><th>概念 / 工具</th><th>要点说明</th></tr></thead><tbody><tr><td>函数</td><td>一段有名字、能反复用的代码。像豆浆机：放进黄豆和水，按固定流程做出豆浆。</td></tr><tr><td><code>def</code></td><td>定义函数的关键字，写法是 <code>def 名字(参数):</code>，下面缩进的代码叫函数体。</td></tr><tr><td>形参 / 实参</td><td>定义时括号里的叫形参，比如 <code>flavor</code>；调用时传进去的叫实参，比如 <code>"原味"</code>。</td></tr><tr><td><code>return</code></td><td>把结果"交"给调用者。没有它，函数默认返回 <code>None</code>，打印了也不等于拿到了结果。</td></tr><tr><td>默认参数</td><td>定义时写 <code>sugar="少糖"</code>，调用时省略这个参数，就自动用默认值。</td></tr><tr><td>关键字参数</td><td>调用时写 <code>sugar="半糖"</code>，按名字传值，顺序可以打乱。</td></tr></tbody></table>
+<blockquote><p><strong>小贴士</strong>：把重复的三段代码先抄一遍，再改成函数，最能体会"打包"的好处。函数定义、参数与返回值是 <strong>GESP 四级考点</strong>，选择题常问"这个函数最后返回什么"。</p></blockquote>
+<h2>三、实训步骤</h2>
+<p><strong>第 1 步：先用笨办法写三遍</strong></p>
+<p>小卖部要卖三种口味的豆浆。不用函数，把制作流程抄三遍：</p>
+<pre><code class="language-python">print("=== 第1步：不用函数 ===")
+print("磨豆 → 过滤 → 煮沸 → 装杯：原味豆浆")
+print("磨豆 → 过滤 → 煮沸 → 装杯：红枣豆浆")
+print("磨豆 → 过滤 → 煮沸 → 装杯：黑豆豆浆")</code></pre>
+<p>看到什么：三行几乎一样的流程，只有口味不同。以后加一种口味就要再抄一行，改一个字要改三处——这正是函数要解决的问题。</p>
+<p><strong>第 2 步：用 def 打包成一台"豆浆机"</strong></p>
+<pre><code class="language-python">print("=== 第2步：用 def 打包 ===")
+def make_soy(flavor):
+    print("磨豆 → 过滤 → 煮沸 → 装杯：" + flavor + "豆浆")
+
+make_soy("原味")
+make_soy("红枣")
+make_soy("黑豆")</code></pre>
+<p>看到什么：输出和第 1 步一模一样，但流程只写了一遍。<code>make_soy</code> 是函数名，括号里的 <code>flavor</code> 是形参；调用时的 <code>"原味"</code> 是实参，它把值交给了 <code>flavor</code>。</p>
+<blockquote><p><strong>注意</strong>：<code>def</code> 那一行结尾要有半角冒号 <code>:</code>，下面函数体要缩进 4 个空格，少一个都跑不起来。</p></blockquote>
+<p><strong>第 3 步：让函数用 return 吐出结果</strong></p>
+<pre><code class="language-python">print("=== 第3步：return 算钱 ===")
+def soy_price(cups, price):
+    total = cups * price
+    return total
+
+money = soy_price(4, 3)
+print("4 杯豆浆共", money, "元")</code></pre>
+<p>看到什么：<code>4 杯豆浆共 12 元</code>。如果函数里只写 <code>print(total)</code> 而不写 <code>return</code>，外面就接不到 12 这个数，<code>money</code> 会变成 <code>None</code>。<code>return</code> 还会立刻结束函数，它后面的代码不再执行。</p>
+<p><strong>第 4 步：加默认参数和关键字参数</strong></p>
+<pre><code class="language-python">print("=== 第4步：默认参数与关键字参数 ===")
+def make_cup(flavor, sugar="少糖", hot=True):
+    tip = "热的" if hot else "冰的"
+    print(flavor + "豆浆，" + sugar + "，" + tip)
+
+make_cup("原味")
+make_cup("黑豆", "无糖", False)
+make_cup(sugar="半糖", flavor="红枣", hot=False)</code></pre>
+<p>看到什么：</p>
+<pre><code class="language-text">原味豆浆，少糖，热的
+黑豆豆浆，无糖，冰的
+红枣豆浆，半糖，冰的</code></pre>
+<p>第一次没传糖度和冷热，自动用默认值"少糖""热的"；第三次用 <code>sugar="半糖"</code> 这种"点名"的方式传参，连顺序打乱了也对。</p>
+<p><strong>第 5 步：串成一张点单小票</strong></p>
+<pre><code class="language-python">print("=== 第5步：点单小票 ===")
+def order(flavor, cups, sugar="少糖"):
+    price = cups * 3
+    make_cup(flavor, sugar)
+    return price
+
+total = 0
+total += order("原味", 2)
+total += order("黑豆", 1, "无糖")
+print("本单合计", total, "元")</code></pre>
+<p>看到什么：先打印两行制作提示，最后输出 <code>本单合计 9 元</code>。这里函数一边打印提示，一边用 <code>return</code> 把钱交回来，两种本事都用上了。</p>
+<h2>四、动手练习</h2>
+<ul><li>【必做】给 <code>make_soy</code> 增加一个参数 <code>cup_size</code>，调用时传入"大杯"或"中杯"，让打印内容带上杯型。</li><li>【必做】写一个 <code>area(r)</code> 函数，用 <code>3.14 * r * r</code> 算圆面积并 <code>return</code>，调用 <code>area(2)</code> 打印结果。</li><li>【选做】把 <code>soy_price</code> 改成"买满 5 杯打 8 折"（提示：用 <code>if cups &gt;= 5</code>），分别测试 4 杯和 6 杯的价钱。</li><li>【选做】故意把 <code>return total</code> 改成 <code>print(total)</code>，看看 <code>money</code> 变成什么，再说说为什么。</li></ul>
+<h2>五、思考题</h2>
+<ol><li>形参和实参有什么区别？调用时传进去的是 <code>"原味"</code>，为什么函数里用的变量名却是 <code>flavor</code>？</li><li>函数里写 <code>print(12)</code> 和写 <code>return 12</code>，外面能拿到的结果一样吗？</li><li>如果每次点单都要换糖度，定义时还有必要写 <code>sugar="少糖"</code> 这个默认值吗？说说理由。</li></ol>
+<h2>六、常见错误速查表</h2>
+<table><thead><tr><th>报错 / 现象</th><th>原因</th><th>解决方法</th></tr></thead><tbody><tr><td><code>SyntaxError: invalid syntax</code></td><td><code>def</code> 行末忘了半角冒号</td><td>在 <code>def make_soy(flavor)</code> 后面补上 <code>:</code></td></tr><tr><td><code>IndentationError: expected an indented block</code></td><td>函数体没有缩进</td><td>函数体统一缩进 4 个空格</td></tr><tr><td><code>NameError: name 'make_soy' is not defined</code></td><td>函数名拼错，或在定义前就调用</td><td>检查拼写，务必先定义再调用</td></tr><tr><td>调用后打印出 <code>None</code></td><td>函数里忘了写 <code>return</code></td><td>需要拿结果就写 <code>return 结果</code></td></tr><tr><td>实参位置传反了</td><td>多个参数按位置传，容易错位</td><td>改用 <code>flavor="红枣"</code> 这样的关键字参数</td></tr></tbody></table>
+</div>
+</body>
+</html>

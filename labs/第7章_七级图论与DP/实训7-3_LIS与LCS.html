@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>实训 7-3　LIS 与 LCS</title>
+<style>
+* { box-sizing: border-box; }
+body { margin:0; padding:0; background:#eef1f6;
+  font-family:-apple-system,"PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;
+  color:#1f2937; line-height:1.85; font-size:15px; }
+.page { max-width:900px; margin:0 auto; background:#fff; padding:56px 64px 72px;
+  box-shadow:0 2px 24px rgba(15,23,42,.08); }
+h1.title { font-size:26px; line-height:1.45; margin:0 0 22px; color:#10325e;
+  border-bottom:3px solid #2563eb; padding-bottom:16px; }
+h2 { font-size:20px; color:#14395f; margin:34px 0 14px; padding-left:12px;
+  border-left:5px solid #2563eb; line-height:1.5; }
+h3 { font-size:16.5px; color:#1d4ed8; margin:22px 0 10px; }
+h4 { font-size:15px; color:#334155; margin:18px 0 8px; }
+p { margin:9px 0; }
+strong { color:#0f2f57; }
+ul, ol { margin:9px 0 9px 4px; padding-left:26px; }
+li { margin:5px 0; }
+code { font-family:"JetBrains Mono",Consolas,Menlo,monospace; font-size:13px;
+  background:#eef2f8; color:#b02a37; padding:1.5px 5px; border-radius:4px; border:1px solid #e0e7f0; }
+pre { background:#f6f8fb; border:1px solid #dfe6ef; border-left:4px solid #2563eb;
+  border-radius:6px; padding:14px 16px; overflow-x:auto; margin:12px 0; }
+pre code { background:none; border:none; color:#1e293b; padding:0; font-size:13px; line-height:1.7; }
+kbd { font-family:Consolas,monospace; font-size:12px; background:#fff; border:1px solid #c3ccda;
+  border-bottom-width:2px; border-radius:4px; padding:1px 6px; color:#334155; }
+table { border-collapse:collapse; width:100%; margin:14px 0; font-size:14px; }
+th, td { border:1px solid #d7dee8; padding:9px 12px; text-align:left; vertical-align:top; }
+th { background:#eaf1fb; color:#14395f; font-weight:600; }
+tbody tr:nth-child(even) { background:#fafbfd; }
+blockquote { margin:12px 0; padding:12px 16px; background:#eef6ff; border-left:4px solid #38bdf8;
+  border-radius:0 6px 6px 0; color:#0c4a6e; }
+blockquote p { margin:3px 0; }
+blockquote p:first-child { margin-top:0; }
+blockquote p:last-child { margin-bottom:0; }
+hr { border:none; border-top:1px dashed #cbd5e1; margin:22px 0; }
+@media print { body{background:#fff;} .page{box-shadow:none; max-width:none; padding:0;} }
+@media (max-width:680px){ .page{padding:24px 18px;} h1.title{font-size:22px;} }
+</style>
+</head>
+<body>
+<div class="page">
+<h1 class="title">实训 7-3　LIS 与 LCS</h1>
+<blockquote><p><strong>适用对象</strong>：14 岁左右初中生（GESP 一至八级备考，按级别递进）</p><p><strong>课程性质</strong>：青少年编程实训课（GESP 一至八级备考） · 实训课</p><p><strong>建议课时</strong>：1 课时（45 分钟）</p><p><strong>技术栈</strong>：Python 3.10+ · Thonny / IDLE / VS Code · Windows 10+ 或 macOS 12+</p><p><strong>教学理念</strong>：任务驱动，边做边学，做完能讲清</p><p><strong>对应教程</strong>：第 7 章 七级图论与DP · 项目任务 3（对应课件 U33 第 3 讲）</p><p><strong>更新时间</strong>：2026年12月10日</p><p><strong>编撰人</strong>：郑哲</p></blockquote>
+<hr>
+<h2>一、实训目标</h2>
+<ol><li>能说清 LIS（最长上升子序列）的意思，并用 <code>O(n²)</code> 的 <code>dp</code> 求出长度；</li><li>能用 <code>bisect_left</code> 写出 <code>O(n log n)</code> 版 LIS，并验证两种写法答案一致；</li><li>能用二维 <code>dp</code> 求两个短串的 LCS（最长公共子序列）长度；</li><li>能从 <code>dp</code> 表回溯出一个具体的公共子序列，并说清回溯方向。</li></ol>
+<h2>二、知识要点</h2>
+<table><thead><tr><th>概念 / 工具</th><th>要点说明</th></tr></thead><tbody><tr><td>子序列</td><td>从序列里挑出若干个元素，不改变先后顺序，可以不连续，像从队伍里挑人但前后顺序不能乱。</td></tr><tr><td>LIS</td><td>最长上升子序列：挑出的人分数一个比一个高，人数还要尽量多。</td></tr><tr><td><code>O(n²)</code> LIS</td><td><code>dp[i]</code> 表示"以第 i 个数结尾"的最长上升长度，用两层循环比较每一对。</td></tr><tr><td><code>bisect_left</code></td><td>二分查找工具，返回插入位置。<code>O(n log n)</code> 版 LIS 用它维护一个 <code>tails</code> 数组，快很多。</td></tr><tr><td>LCS</td><td>最长公共子序列：两个串里都出现、顺序又一致的最长片段，可用来粗略衡量文本相似度。</td></tr><tr><td>回溯</td><td>从 <code>dp</code> 表右下角往回走，字符相同就记下来，最后翻转，得到具体的公共子序列。</td></tr></tbody></table>
+<blockquote><p><strong>小贴士</strong>：这是 GESP 七级考点。LIS 和 LCS 是七级 DP 的两道经典题，选择题常考复杂度，编程题常考"求长度再加输出方案"。</p></blockquote>
+<h2>三、实训步骤</h2>
+<p><strong>第 1 步：用两层循环求 LIS</strong></p>
+<p>新建 <code>lis_lcs.py</code>。8 位同学的分数依次是 10、9、2、5、3、7、101、18。找出"一次比一次高"的最长队伍。<code>dp[i]</code> 记第 i 个同学当结尾时能排多长。</p>
+<pre><code class="language-python">scores = [10, 9, 2, 5, 3, 7, 101, 18]
+n = len(scores)
+dp = [1] * n
+for i in range(n):
+    for j in range(i):
+        if scores[j] &lt; scores[i]:
+            dp[i] = max(dp[i], dp[j] + 1)
+print("O(n^2) LIS 长度：", max(dp))</code></pre>
+<p>看到什么：<code>O(n^2) LIS 长度： 4</code>。最长的上升队伍有 4 人，比如 2、3、7、101。</p>
+<p><strong>第 2 步：用 bisect_left 提速到 O(n log n)</strong></p>
+<p><code>tails[k]</code> 记"长度为 k+1 的上升序列，结尾最小能是多少"。新来一个数，用 <code>bisect_left</code> 找它该放的位置：比所有 <code>tails</code> 都大就接在后面，否则替换掉第一个不小于它的。</p>
+<pre><code class="language-python">from bisect import bisect_left
+
+tails = []
+for x in scores:
+    k = bisect_left(tails, x)
+    if k == len(tails):
+        tails.append(x)
+    else:
+        tails[k] = x
+print("O(n log n) LIS 长度：", len(tails))
+print("tails =", tails)</code></pre>
+<p>看到什么：<code>O(n log n) LIS 长度： 4</code>，<code>tails = [2, 3, 7, 18]</code>。两种写法答案都是 4，但快的这遍只扫 8 次、每次二分，数据一多差距就明显了。</p>
+<blockquote><p><strong>注意</strong>：<code>bisect_left</code> 找的是"第一个大于等于 x 的位置"。换成 <code>bisect_right</code> 会把相等的也放行，算出来的就不是严格上升了。</p></blockquote>
+<p><strong>第 3 步：用二维 dp 求 LCS 长度</strong></p>
+<p>新建 <code>lcs.py</code>。两段英文串 <code>ABCBDAB</code> 和 <code>BDCABA</code>，求最长公共子序列的长度。<code>L[i][j]</code> 表示前 i 个字符和前 j 个字符的最长公共长度。</p>
+<pre><code class="language-python">s1, s2 = "ABCBDAB", "BDCABA"
+m, n = len(s1), len(s2)
+L = [[0] * (n + 1) for _ in range(m + 1)]
+for i in range(1, m + 1):
+    for j in range(1, n + 1):
+        if s1[i - 1] == s2[j - 1]:
+            L[i][j] = L[i - 1][j - 1] + 1
+        else:
+            L[i][j] = max(L[i - 1][j], L[i][j - 1])
+print("LCS 长度：", L[m][n])</code></pre>
+<p>看到什么：<code>LCS 长度： 4</code>。两段串最多能挑出 4 个共同字符。</p>
+<p><strong>第 4 步：回溯出具体的公共子序列</strong></p>
+<p>从右下角 <code>L[m][n]</code> 往回走：字符相同就把字符记下来、斜着退一格；不同就往"值较大的那个方向"退。最后把记下的字符翻转过来。</p>
+<pre><code class="language-python">i, j = m, n
+ans = []
+while i &gt; 0 and j &gt; 0:
+    if s1[i - 1] == s2[j - 1]:
+        ans.append(s1[i - 1])
+        i -= 1
+        j -= 1
+    elif L[i - 1][j] &gt;= L[i][j - 1]:
+        i -= 1
+    else:
+        j -= 1
+print("回溯出的公共子序列：", "".join(ans[::-1]))</code></pre>
+<p>看到什么：<code>回溯出的公共子序列： BCBA</code>。它确实是两段串里都按顺序出现的 4 个字符。</p>
+<blockquote><p><strong>注意</strong>：回溯可能得到不同的合法答案，比如 <code>BDAB</code> 也对，只要长度是 4 就算正确。</p></blockquote>
+<h2>四、动手练习</h2>
+<ul><li>【必做】把第 1 步的分数表换成 <code>[1, 3, 2, 4, 5]</code>，算出 LIS 长度，再验证第 2 步也给出同样结果。</li><li>【必做】把第 3 步的 <code>s2</code> 改成和 <code>s1</code> 一样的 <code>ABCBDAB</code>，LCS 长度会变成多少？</li><li>【选做】把 LIS 的 <code>O(n²)</code> 写法里 <code>dp</code> 数组打印出来，找出具体是哪 4 个数组成了上升队伍。</li><li>【选做】试着把 LCS 的回溯结果改成另一种合法答案，比如 <code>BDAB</code>。</li></ul>
+<h2>五、思考题</h2>
+<ol><li>为什么 <code>O(n²)</code> 版要"以第 i 个数结尾"？如果不固定结尾，<code>dp[i]</code> 的含义会乱在哪里？</li><li><code>tails</code> 数组里的数一定是真正的 LIS 吗？结合 <code>tails = [2, 3, 7, 18]</code> 说说它究竟记录了什么。</li><li>LCS 和"最长公共子串"有什么不同？为什么"子序列"可以不连续？</li></ol>
+<h2>六、常见错误速查表</h2>
+<table><thead><tr><th>报错 / 现象</th><th>原因</th><th>解决方法</th></tr></thead><tbody><tr><td><code>ImportError</code> 找不到 bisect</td><td>没导入模块</td><td>写 <code>from bisect import bisect_left</code></td></tr><tr><td>LIS 两种写法答案不一致</td><td><code>tails</code> 用错了二分函数</td><td>用 <code>bisect_left</code>，不是 <code>bisect_right</code></td></tr><tr><td>LCS 长度算成了字符总个数</td><td>比较时用了整个串</td><td>比较单个字符 <code>s1[i-1] == s2[j-1]</code></td></tr><tr><td><code>IndexError</code> 越界</td><td>忘了 <code>dp</code> 表要多留一行一列</td><td>建 <code>(m+1)×(n+1)</code> 的表，先全填 0</td></tr><tr><td>回溯出来的串是反的</td><td>没翻转记下的字符</td><td>输出 <code>"".join(ans[::-1])</code></td></tr></tbody></table>
+</div>
+</body>
+</html>

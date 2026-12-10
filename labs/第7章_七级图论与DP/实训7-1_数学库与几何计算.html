@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>实训 7-1　数学库与几何计算</title>
+<style>
+* { box-sizing: border-box; }
+body { margin:0; padding:0; background:#eef1f6;
+  font-family:-apple-system,"PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;
+  color:#1f2937; line-height:1.85; font-size:15px; }
+.page { max-width:900px; margin:0 auto; background:#fff; padding:56px 64px 72px;
+  box-shadow:0 2px 24px rgba(15,23,42,.08); }
+h1.title { font-size:26px; line-height:1.45; margin:0 0 22px; color:#10325e;
+  border-bottom:3px solid #2563eb; padding-bottom:16px; }
+h2 { font-size:20px; color:#14395f; margin:34px 0 14px; padding-left:12px;
+  border-left:5px solid #2563eb; line-height:1.5; }
+h3 { font-size:16.5px; color:#1d4ed8; margin:22px 0 10px; }
+h4 { font-size:15px; color:#334155; margin:18px 0 8px; }
+p { margin:9px 0; }
+strong { color:#0f2f57; }
+ul, ol { margin:9px 0 9px 4px; padding-left:26px; }
+li { margin:5px 0; }
+code { font-family:"JetBrains Mono",Consolas,Menlo,monospace; font-size:13px;
+  background:#eef2f8; color:#b02a37; padding:1.5px 5px; border-radius:4px; border:1px solid #e0e7f0; }
+pre { background:#f6f8fb; border:1px solid #dfe6ef; border-left:4px solid #2563eb;
+  border-radius:6px; padding:14px 16px; overflow-x:auto; margin:12px 0; }
+pre code { background:none; border:none; color:#1e293b; padding:0; font-size:13px; line-height:1.7; }
+kbd { font-family:Consolas,monospace; font-size:12px; background:#fff; border:1px solid #c3ccda;
+  border-bottom-width:2px; border-radius:4px; padding:1px 6px; color:#334155; }
+table { border-collapse:collapse; width:100%; margin:14px 0; font-size:14px; }
+th, td { border:1px solid #d7dee8; padding:9px 12px; text-align:left; vertical-align:top; }
+th { background:#eaf1fb; color:#14395f; font-weight:600; }
+tbody tr:nth-child(even) { background:#fafbfd; }
+blockquote { margin:12px 0; padding:12px 16px; background:#eef6ff; border-left:4px solid #38bdf8;
+  border-radius:0 6px 6px 0; color:#0c4a6e; }
+blockquote p { margin:3px 0; }
+blockquote p:first-child { margin-top:0; }
+blockquote p:last-child { margin-bottom:0; }
+hr { border:none; border-top:1px dashed #cbd5e1; margin:22px 0; }
+@media print { body{background:#fff;} .page{box-shadow:none; max-width:none; padding:0;} }
+@media (max-width:680px){ .page{padding:24px 18px;} h1.title{font-size:22px;} }
+</style>
+</head>
+<body>
+<div class="page">
+<h1 class="title">实训 7-1　数学库与几何计算</h1>
+<blockquote><p><strong>适用对象</strong>：14 岁左右初中生（GESP 一至八级备考，按级别递进）</p><p><strong>课程性质</strong>：青少年编程实训课（GESP 一至八级备考） · 实训课</p><p><strong>建议课时</strong>：1 课时（45 分钟）</p><p><strong>技术栈</strong>：Python 3.10+ · Thonny / IDLE / VS Code · Windows 10+ 或 macOS 12+</p><p><strong>教学理念</strong>：任务驱动，边做边学，做完能讲清</p><p><strong>对应教程</strong>：第 7 章 七级图论与DP · 项目任务 1（对应课件 U31 第 1 讲）</p><p><strong>更新时间</strong>：2026年12月10日</p><p><strong>编撰人</strong>：郑哲</p></blockquote>
+<hr>
+<h2>一、实训目标</h2>
+<ol><li>能用 <code>math.dist()</code> 算出操场上两点的直线距离，说清它和勾股定理的关系；</li><li>能用海伦公式算三角形地块面积，并按要求保留两位小数；</li><li>能用 <code>math.radians()</code> 配合三角函数算出正六边形花坛的面积；</li><li>能说出 <code>math.log2</code>／<code>math.log10</code>／<code>math.exp</code> 各算什么，并用 <code>abs(a-b) &lt; 1e-9</code> 安全比较浮点数。</li></ol>
+<h2>二、知识要点</h2>
+<table><thead><tr><th>概念 / 工具</th><th>要点说明</th></tr></thead><tbody><tr><td><code>math</code> 库</td><td>Python 自带的"数学工具箱"，用 <code>import math</code> 请进来，里面有开方、三角函数、对数。</td></tr><tr><td><code>math.dist(p1, p2)</code></td><td>算两点的直线距离，输入两个坐标 <code>(x, y)</code>，就像用尺子量操场对角线。</td></tr><tr><td>海伦公式</td><td>已知三角形三边 <code>a、b、c</code>，先算半周长 <code>s=(a+b+c)/2</code>，面积就是 <code>sqrt(s(s-a)(s-b)(s-c))</code>，不用量高。</td></tr><tr><td><code>math.radians()</code></td><td>把"度"换成"弧度"。<code>sin</code>、<code>cos</code>、<code>tan</code> 只认弧度，30 度要先转成 <code>math.radians(30)</code>。</td></tr><tr><td><code>log2</code> / <code>log10</code> / <code>exp</code></td><td><code>log2(8)</code> 问"2 乘几次得 8"；<code>log10(1000)</code> 问"10 乘几次得 1000"；<code>exp(1)</code> 是 <code>e</code> 的 1 次方，约 2.718。</td></tr><tr><td>浮点误差</td><td>小数在电脑里存不精确，<code>sqrt(2)**2</code> 会得到 2.0000000000000004，判相等要写 <code>abs(a-b) &lt; 1e-9</code>。</td></tr></tbody></table>
+<blockquote><p><strong>小贴士</strong>：这是 GESP 七级考点。数学库函数和浮点误差处理在七级选择题、编程题里都常出现，<code>import math</code> 记得写在文件开头。</p></blockquote>
+<h2>三、实训步骤</h2>
+<p><strong>第 1 步：量出操场两角的直线距离</strong></p>
+<p>新建 <code>area.py</code>。操场左下角是 <code>(0, 0)</code>，右上角是 <code>(3, 4)</code>，单位是米。<code>math.dist</code> 直接算两点距离。</p>
+<pre><code class="language-python">import math
+
+p1 = (0, 0)
+p2 = (3, 4)
+d = math.dist(p1, p2)
+print("两角距离：", d)</code></pre>
+<p>看到什么：<code>两角距离： 5.0</code>。这正是勾股定理：横 3 米、竖 4 米，斜边正好 5 米。</p>
+<blockquote><p><strong>注意</strong>：<code>import math</code> 要放在最上面。漏掉 import 或拼成 <code>import maths</code>，用到 <code>math</code> 时会报 <code>NameError</code>。</p></blockquote>
+<p><strong>第 2 步：用海伦公式算三角形草坪面积</strong></p>
+<p>一块三角形草坪三边是 3、4、5 米。不知道高也能算：用海伦公式，最后 <code>round(..., 2)</code> 保留两位小数。</p>
+<pre><code class="language-python">a, b, c = 3.0, 4.0, 5.0
+s = (a + b + c) / 2
+area = math.sqrt(s * (s - a) * (s - b) * (s - c))
+print("三角形面积：", round(area, 2))</code></pre>
+<p>看到什么：<code>三角形面积： 6.0</code>。正好 6 平方米，和"底 3、高 4、除以 2"算出来的一样。</p>
+<p><strong>第 3 步：度要先转弧度，再算三角函数</strong></p>
+<p>正六边形花坛边长 2 米，可以切成 6 个等边三角形。<code>sin</code>、<code>cos</code>、<code>tan</code> 都只认弧度，所以 30 度要先 <code>math.radians()</code> 转一下。</p>
+<pre><code class="language-python">print("sin30 =", round(math.sin(math.radians(30)), 4))
+
+n = 6           # 六条边
+side = 2        # 边长 2 米
+hex_area = n * side ** 2 / (4 * math.tan(math.pi / n))
+print("正六边形面积：", round(hex_area, 2))</code></pre>
+<p>看到什么：<code>sin30 = 0.5</code>、<code>正六边形面积： 10.39</code>。<code>math.pi</code> 就是圆周率 π，<code>math.tan(math.pi / 6)</code> 算的是 tan30°。</p>
+<blockquote><p><strong>注意</strong>：千万别写 <code>math.sin(30)</code>！那算的是 30 弧度的正弦，结果完全不对。一定先 <code>math.radians(30)</code>。</p></blockquote>
+<p><strong>第 4 步：用 log 和 exp 描述"翻几倍"</strong></p>
+<p>面积从 1 平方米变成 8 平方米，每步翻 2 倍，翻了几次？这就是 <code>log2</code>。顺手把 <code>log10</code>、<code>exp</code> 也试一试。</p>
+<pre><code class="language-python">print("log2(8) =", math.log2(8))
+print("log10(1000) =", math.log10(1000))
+print("exp(1) =", round(math.exp(1), 4))</code></pre>
+<p>看到什么：<code>log2(8) = 3.0</code>、<code>log10(1000) = 3.0</code>、<code>exp(1) = 2.7183</code>。<code>log2(8)=3</code> 表示 2 要乘 3 次（2×2×2）才到 8。</p>
+<p><strong>第 5 步：浮点数不能直接用 == 比</strong></p>
+<p>电脑存小数会有细小误差。<code>sqrt(2)</code> 平方后并不正好是 2，直接比较会"明明相等却判成不等"。</p>
+<pre><code class="language-python">x = math.sqrt(2) ** 2
+print("x =", x)
+print("直接比相等：", x == 2.0)
+print("误差小于 1e-9：", abs(x - 2.0) &lt; 1e-9)</code></pre>
+<p>看到什么：<code>x = 2.0000000000000004</code>，<code>直接比相等： False</code>，<code>误差小于 1e-9： True</code>。所以判断两个小数是否相等，要看它们的差是不是小于一个极小的数，这里用 <code>1e-9</code>，也就是 0.000000001。</p>
+<h2>四、动手练习</h2>
+<ul><li>【必做】把第 1 步的两角改成 <code>(0, 0)</code> 和 <code>(6, 8)</code>，算出新的距离，看是不是 10.0。</li><li>【必做】给第 2 步换成边长 5、12、13 的直角三角形，算出面积（提示：答案是 30.0）。</li><li>【选做】用 <code>math.radians(60)</code> 和 <code>math.sin</code> 算等边三角形的高，再乘底除以 2，验证六边形面积还是 10.39。</li><li>【选做】试一试 <code>math.log2(1024)</code> 和 <code>math.exp(0)</code>，说说结果为什么分别是 10.0 和 1.0。</li></ul>
+<h2>五、思考题</h2>
+<ol><li>为什么 <code>math.sin(math.radians(30))</code> 得到 0.5，直接写 <code>math.sin(30)</code> 却不是？</li><li>海伦公式里的 <code>s</code> 表示什么？如果三边是 2、3、100，还能围成三角形吗？这时候公式会出问题吗？</li><li>电脑上 <code>0.1 + 0.2 == 0.3</code> 是 False。结合今天学的 <code>abs(a-b) &lt; 1e-9</code>，说清该怎么判断它们相等。</li></ol>
+<h2>六、常见错误速查表</h2>
+<table><thead><tr><th>报错 / 现象</th><th>原因</th><th>解决方法</th></tr></thead><tbody><tr><td><code>NameError: name 'math' is not defined</code></td><td>没导入数学库</td><td>文件开头写 <code>import math</code></td></tr><tr><td>三角函数结果明显不对</td><td>把"度"直接传给 <code>sin</code>／<code>cos</code>／<code>tan</code></td><td>先写 <code>math.radians(度数)</code> 再传进去</td></tr><tr><td><code>AttributeError</code> 说模块没有某函数</td><td>函数名记错了</td><td>用 <code>math.log2</code>、<code>math.log10</code> 或 <code>math.sqrt</code></td></tr><tr><td>小数相等判断总是 False</td><td>直接用 <code>==</code> 比浮点数</td><td>改成 <code>abs(a-b) &lt; 1e-9</code></td></tr><tr><td><code>ZeroDivisionError</code></td><td><code>math.tan</code> 的分母接近 0</td><td>检查角度，别取 90 度这类值</td></tr></tbody></table>
+</div>
+</body>
+</html>

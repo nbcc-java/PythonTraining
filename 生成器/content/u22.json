@@ -1,0 +1,334 @@
+{
+ "id": "U22",
+ "level": 5,
+ "title": "素数筛与唯一分解定理",
+ "kicker": "五级 · 第 2 单元 / 共 5 讲",
+ "subtitle": "用筛子筛豆子找出一段素数，再把整数拆成质数连乘",
+ "minutes": 40,
+ "pills": ["试除到 √n", "埃氏筛", "线性筛", "唯一分解", "约数个数", "约数和"],
+ "cover_code": "from math import isqrt\n\ndef is_prime(n):\n    if n < 2:\n        return False\n    for i in range(2, isqrt(n) + 1):\n        if n % i == 0:\n            return False\n    return True",
+ "objectives": {
+  "knowledge": [
+   "理解试除法为什么只查到 √n 就能判定素数",
+   "说出埃氏筛的布尔表与「从 i*i 起划」的原理",
+   "了解线性筛「每个合数只被最小质因子筛一次」的思想",
+   "掌握唯一分解定理，会用分解求约数个数与约数和"
+  ],
+  "skill": [
+   "用 math.isqrt 写 is_prime，正确判断 0、1 与大数",
+   "独立写出埃氏筛，统计区间内的素数个数",
+   "写出线性筛，理解 break 时机",
+   "把整数分解为质因数字典，计算约数个数与和"
+  ],
+  "literacy": [
+   "遇到算法先想「能不能少做重复功」，养成优化意识",
+   "自己列一张小数据表验证算法边界，不盲信结论",
+   "理解「唯一分解」背后的秩序感：复杂事物有简洁结构"
+  ]
+ },
+ "ideology": {
+  "title": "一把筛子，筛出秩序",
+  "sub": "从重复劳动到一次到位",
+  "quote": "埃氏筛把「一个个试」变成「成批划掉」，线性筛又让每个合数只被处理一次。<strong>同样的答案，方法不同，工作量能差出几十倍。</strong>学习和做事也一样：先想清楚再做，少做无用功，把精力留给真正难的部分。",
+  "topic": "讨论：为什么「少做重复功」比「埋头苦干」更值得先想？举一个你生活里的例子。"
+ },
+ "outline": [
+  "试除法判定素数：为什么查到 √n 就够",
+  "埃氏筛：布尔表、从 i*i 起划、区间素数统计",
+  "线性筛：每个合数只被最小质因子筛一次",
+  "唯一分解定理：约数个数与约数和一把抓"
+ ],
+ "refs": [
+  {"t": "Python 官方标准库 · math.isqrt 整数平方根", "u": "https://docs.python.org/zh-cn/3/library/math.html"},
+  {"t": "Python 官方标准库 · 内置函数与数据类型", "u": "https://docs.python.org/zh-cn/3/library/functions.html"},
+  {"t": "菜鸟教程 · Python3 素数判定与算法示例", "u": "https://www.runoob.com/python3/python3-func-prime.html"},
+  {"t": "CCF GESP 编程能力等级认证官网（五级考纲与真题）", "u": "https://gesp.ccf.org.cn/"}
+ ],
+ "slides": [
+  {
+   "kind": "section", "num": "1.1",
+   "title": "试除与埃氏筛",
+   "sub": "从「一个一个试」升级到「一把筛子筛」。",
+   "tip": "考纲条目：试除法、√n、埃氏筛、区间素数统计"
+  },
+  {
+   "kind": "bullets", "kicker": "知识讲解",
+   "title": "试除法：只查到 √n 就够了",
+   "sub": "生活类比：找因数像配对，查过一半就全知道了",
+   "items": [
+    "素数只有 1 和本身两个因数；合数还有别的因数。",
+    "试除法：用 2 到 √n 的整数依次除 n，都不整除就是素数。",
+    "为什么到 √n？因数成对，若 n = a×b，必有一个不超过 √n。",
+    "例：36 = 6×6，查到 6 就够；再大的因数总会和小的配对。",
+    "用 <code>math.isqrt(n)</code> 取整数平方根，比 <code>int(n**0.5)</code> 更稳。",
+    "n &lt; 2 一定要先挡掉，否则 0 和 1 会被误判成素数。"
+   ],
+   "hint": "<b>口诀：</b>小到大，试到根；都被整除才是合数，否则素数。"
+  },
+  {
+   "kind": "codebullets", "kicker": "语法讲解",
+   "title": "写一个 is_prime 函数",
+   "sub": "注意 isqrt 与 n < 2 这两个前置判断",
+   "bullets": [
+    "先处理 n &lt; 2，直接返回 False。",
+    "循环范围 <code>range(2, isqrt(n)+1)</code>，要包含右端点。",
+    "一旦发现能整除，立刻 <code>return False</code> 提前结束。"
+   ],
+   "code": {"file": "is_prime.py", "text": "from math import isqrt\n\ndef is_prime(n):\n    if n < 2:\n        return False\n    for i in range(2, isqrt(n) + 1):\n        if n % i == 0:\n            return False\n    return True\n\nprint(is_prime(37), is_prime(36))"},
+   "hint": "<b>输出：</b>True False。37 是素数；36 被 2 整除，直接返回 False。"
+  },
+  {
+   "kind": "codetrace", "kicker": "执行追踪",
+   "title": "35 是怎么被试出来的",
+   "sub": "一直试到 i=5 才整除，5 正好是 √35 的整数部分",
+   "code": "n = 35\nfor i in range(2, int(n ** 0.5) + 1):\n    print(i, n % i)\n    if n % i == 0:\n        break",
+   "trace": [
+    {"line": 1, "out": ""},
+    {"line": 2, "out": ""},
+    {"line": 3, "out": "2 1"},
+    {"line": 4, "out": ""},
+    {"line": 2, "out": ""},
+    {"line": 3, "out": "3 2"},
+    {"line": 4, "out": ""},
+    {"line": 2, "out": ""},
+    {"line": 3, "out": "4 3"},
+    {"line": 4, "out": ""},
+    {"line": 2, "out": ""},
+    {"line": 3, "out": "5 0"},
+    {"line": 4, "out": ""},
+    {"line": 5, "out": ""}
+   ],
+   "note": "i 从 2 试到 5，只有 i=5 时余数为 0，于是 break。<b>因数成对</b>，所以查到 √n 就能判定。"
+  },
+  {
+   "kind": "bullets", "kicker": "知识讲解",
+   "title": "埃氏筛：像筛子一样筛豆子",
+   "sub": "生活类比：把合数当杂质，用素数这把筛子一层层筛掉",
+   "items": [
+    "埃拉托斯特尼筛：造一张布尔表，True 表示「还是素数」。",
+    "先把 0 和 1 划掉：它们既不是素数也不是合数。",
+    "从 i=2 开始，若 is_p[i] 还是 True，就用它划掉倍数。",
+    "关键：从 <code>i*i</code> 开始划，不是从 <code>2*i</code>。",
+    "为什么？小于 i×i 的倍数，早被更小的素数划走了。",
+    "筛到 <code>√n</code> 就停，剩下的 True 全是素数。"
+   ],
+   "hint": "<b>类比：</b>筛豆子时，小沙粒先漏走，留在筛子上的才是一颗颗好豆。"
+  },
+  {
+   "kind": "codebullets", "kicker": "语法讲解",
+   "title": "埃氏筛的核心八行",
+   "sub": "从 i*i 起步，跳过已是 False 的 i",
+   "bullets": [
+    "<code>is_p = [True]*(n+1)</code> 造布尔表，下标就是那个数。",
+    "<code>is_p[0] = is_p[1] = False</code> 先划掉 0 和 1。",
+    "内层步长是 i，一次划掉 i 的所有倍数。",
+    "最后用列表推导式收集还是 True 的下标。"
+   ],
+   "code": {"file": "sieve.py", "text": "from math import isqrt\nn = 30\nis_p = [True] * (n + 1)\nis_p[0] = is_p[1] = False\nfor i in range(2, isqrt(n) + 1):\n    if is_p[i]:\n        for j in range(i * i, n + 1, i):\n            is_p[j] = False\nprint([i for i in range(2, n + 1) if is_p[i]])"},
+   "hint": "<b>输出：</b>[2, 3, 5, 7, 11, 13, 17, 19, 23, 29]，共 10 个。"
+  },
+  {
+   "kind": "codetrace", "kicker": "执行追踪",
+   "title": "筛子怎么把 10 以内的合数筛掉",
+   "sub": "用小数据 n=10 看清「从 i*i 起划」的全过程",
+   "code": "n = 10\nis_p = [True] * (n + 1)\nis_p[0] = is_p[1] = False\nfor i in range(2, int(n ** 0.5) + 1):\n    if is_p[i]:\n        for j in range(i * i, n + 1, i):\n            is_p[j] = False\nprint([i for i in range(2, n + 1) if is_p[i]])",
+   "trace": [
+    {"line": 1, "out": ""},
+    {"line": 2, "out": ""},
+    {"line": 3, "out": ""},
+    {"line": 4, "out": ""},
+    {"line": 5, "out": ""},
+    {"line": 6, "out": ""},
+    {"line": 7, "out": ""},
+    {"line": 6, "out": ""},
+    {"line": 7, "out": ""},
+    {"line": 6, "out": ""},
+    {"line": 7, "out": ""},
+    {"line": 6, "out": ""},
+    {"line": 7, "out": ""},
+    {"line": 4, "out": ""},
+    {"line": 5, "out": ""},
+    {"line": 6, "out": ""},
+    {"line": 7, "out": ""},
+    {"line": 8, "out": "[2, 3, 5, 7]"}
+   ],
+   "note": "i=2 从 4 开始划掉 4、6、8、10；i=3 从 9 开始划掉 9。剩下的 2、3、5、7 就是 10 以内素数。"
+  },
+  {
+   "kind": "code", "kicker": "完整程序",
+   "title": "完整程序：区间素数统计",
+   "sub": "筛出 1~R 的表，再数 [L,R] 里有多少素数",
+   "code": {"file": "prime_range.py", "text": "from math import isqrt\n\ndef count_primes(L, R):\n    is_p = [True] * (R + 1)\n    if R >= 0:\n        is_p[0] = False\n    if R >= 1:\n        is_p[1] = False\n    for i in range(2, isqrt(R) + 1):\n        if is_p[i]:\n            for j in range(i * i, R + 1, i):\n                is_p[j] = False\n    return [i for i in range(L, R + 1) if is_p[i]]\n\nps = count_primes(30, 60)\nprint(ps)\nprint(\"个数\", len(ps))"},
+   "note": "输出：[31, 37, 41, 43, 47, 53, 59]，个数 7。筛一次表，任意区间都能立刻查。"
+  },
+  {
+   "kind": "section", "num": "1.2",
+   "title": "线性筛与唯一分解",
+   "sub": "让每个合数只被筛一次，再把整数拆成质数连乘。",
+   "tip": "考纲条目：线性筛、唯一分解定理、约数个数与约数和"
+  },
+  {
+   "kind": "bullets", "kicker": "知识讲解",
+   "title": "线性筛：一个合数只筛一次",
+   "sub": "生活类比：埃氏筛像反复过筛，线性筛像每人只领一份",
+   "items": [
+    "埃氏筛里 12 会被 2 和 3 各划一次，做了重复功。",
+    "线性筛规定：每个合数只由它的<strong>最小质因子</strong>划掉。",
+    "维护一个 primes 列表，从小到大地用质数去乘 i。",
+    "一旦 <code>i % p == 0</code>，说明 p 已是最小的质因子，立刻 break。",
+    "这样每个合数恰好被生成一次，时间复杂度是 O(n)。"
+   ],
+   "hint": "<b>口诀：</b>质数排队来，遇到最小因子就刹车，不重复、不遗漏。"
+  },
+  {
+   "kind": "bullets", "kicker": "知识讲解",
+   "title": "唯一分解：整数的「身份证」",
+   "sub": "生活类比：任何整数都能拆成一串质数相乘，而且拆法唯一",
+   "items": [
+    "定理：n = p₁^a₁ × p₂^a₂ × … × pₖ^aₖ，p 是质数，a 是次数。",
+    "例：<code>360 = 2³ × 3² × 5</code>；<code>36 = 2² × 3²</code>。",
+    "「唯一」指不计顺序，拆法只有一种，像身份证号。",
+    "试除时 p 从 2 开始，能整除就一直除到除不尽。",
+    "最后若 n &gt; 1，说明剩一个质因子，直接收进结果。"
+   ],
+   "hint": "例：12 = 2×2×3 = 2²×3，写成字典就是 <code>{2:2, 3:1}</code>。"
+  },
+  {
+   "kind": "bullets", "kicker": "知识讲解",
+   "title": "用分解算约数个数与和",
+   "sub": "生活类比：知道配方，就能算出所有搭配方式",
+   "items": [
+    "约数个数 = <code>(a₁+1)(a₂+1)…(aₖ+1)</code>。",
+    "原因：每个质因子可选 0 到 aᵢ 次，共 aᵢ+1 种选法。",
+    "约数和 = <code>∏(1 + pᵢ + pᵢ² + … + pᵢ^aᵢ)</code>。",
+    "等比数列求和：<code>(p^(a+1) - 1) // (p - 1)</code>。",
+    "例：360 = 2³×3²×5，个数 = 4×3×2 = 24，和 = 15×13×6 = 1170。"
+   ],
+   "hint": "36 的约数个数是 9，约数和是 91，可以用枚举验证。"
+  },
+  {
+   "kind": "compare", "kicker": "易错对照",
+   "title": "筛法四个高频错",
+   "sub": "从 i*i 起、isqrt 边界、线性筛 break、1 的处理",
+   "a": {"h": "错误写法", "items": [
+    "从 2*i 开始划倍数",
+    "循环到 isqrt(n)-1 就停",
+    "线性筛忘了 i%p==0 时 break",
+    "把 1 当成素数留下"
+   ]},
+   "b": {"h": "正确写法", "items": [
+    "从 i*i 起划，小的已被划过",
+    "range(2, isqrt(n)+1) 含右端",
+    "遇到最小质因子立即 break",
+    "先设 is_p[0]=is_p[1]=False"
+   ]}
+  },
+  {
+   "kind": "code", "kicker": "完整程序",
+   "title": "完整程序：线性筛",
+   "sub": "每个合数只被最小质因子筛一次，输出 30 以内素数",
+   "code": {"file": "linear_sieve.py", "text": "def linear_sieve(n):\n    primes = []\n    is_comp = [False] * (n + 1)\n    for i in range(2, n + 1):\n        if not is_comp[i]:\n            primes.append(i)\n        for p in primes:\n            if i * p > n:\n                break\n            is_comp[i * p] = True\n            if i % p == 0:\n                break\n    return primes\n\nprint(linear_sieve(30))"},
+   "note": "输出：[2, 3, 5, 7, 11, 13, 17, 19, 23, 29]。is_comp[i*p]=True 只发生一次，所以整体是 O(n)。"
+  },
+  {
+   "kind": "code", "kicker": "完整程序",
+   "title": "完整程序：分解求约数",
+   "sub": "360 分解为 2³×3²×5，顺手算出约数个数与和",
+   "code": {"file": "factor.py", "text": "def factor(n):\n    d = {}\n    p = 2\n    while p * p <= n:\n        while n % p == 0:\n            d[p] = d.get(p, 0) + 1\n            n //= p\n        p += 1\n    if n > 1:\n        d[n] = d.get(n, 0) + 1\n    return d\nn = 360\nfac = factor(n)\ncnt, sm = 1, 1\nfor p, a in fac.items():\n    cnt *= a + 1\n    sm *= (p ** (a + 1) - 1) // (p - 1)\nprint(n, fac)\nprint(\"约数个数\", cnt)\nprint(\"约数和\", sm)"},
+   "note": "输出：360 {2: 3, 3: 2, 5: 1} / 约数个数 24 / 约数和 1170。把 n 改成 36 试试，答案是 9 和 91。"
+  },
+  {
+   "kind": "task", "kicker": "任务驱动",
+   "title": "任务 22-1｜区间素数统计",
+   "sub": "筛一次表，回答两次查询",
+   "goal": "新建 <code>prime_query.py</code>，筛出 100 以内素数，统计 [10,30] 与 [20,40] 各有多少个。",
+   "steps": [
+    "用布尔表筛出 1~100 的素数，i 筛到 √100=10。",
+    "写函数 count(L, R)，收集区间内为 True 的下标。",
+    "调用 count(10, 30) 和 count(20, 40)。",
+    "打印两个列表和个数。",
+    "核对答案：分别是 6 个和 4 个。"
+   ],
+   "code": {"text": "from math import isqrt\n\nn = 100\nis_p = [True] * (n + 1)\nis_p[0] = is_p[1] = False\nfor i in range(2, isqrt(n) + 1):\n    if is_p[i]:\n        for j in range(i * i, n + 1, i):\n            is_p[j] = False\n\nfor L, R in [(10, 30), (20, 40)]:\n    ps = [i for i in range(L, R + 1) if is_p[i]]\n    print(L, R, ps, len(ps))"},
+   "note": "输出：[10,30] 得 [11,13,17,19,23,29] 共 6 个；[20,40] 得 [23,29,31,37] 共 4 个。"
+  },
+  {
+   "kind": "ai", "kicker": "AI 前沿",
+   "title": "AI 给的筛法，边界要你查",
+   "sub": "isqrt、i*i、n<2，三处最容易错",
+   "text": "让 AI 写素数筛，它可能把 2 到 n 全试一遍，慢十倍；也可能漏掉 0 和 1。<strong>能看出「从哪里开始划、到哪里停」，才算真懂筛法。</strong>把边界问清楚，再用 n=10 跑一遍验证。",
+   "items": [
+    "让 AI 写出筛法代码",
+    "检查 isqrt 与 +1 边界",
+    "检查 i*i 起点对不对",
+    "用小数据 n=10 验证"
+   ]
+  },
+  {
+   "kind": "quiz", "kicker": "随堂检测",
+   "title": "随堂检测",
+   "sub": "5 题：单选 3 道 + 判断 1 道 + 多选 1 道，素数与分解风格",
+   "items": [
+    {
+     "type": "single",
+     "q": "用试除法判断 n 是否为素数，只需试除到（　　）。",
+     "opts": ["n/2", "n-1", "√n", "n"],
+     "answer": "C",
+     "tip": "因数成对出现，若 n 有因数，必有一个不超过 √n，所以试到 √n 即可。"
+    },
+    {
+     "type": "single",
+     "q": "30 以内的素数个数是（　　）。",
+     "opts": ["8", "9", "10", "11"],
+     "answer": "C",
+     "tip": "2、3、5、7、11、13、17、19、23、29，一共 10 个。"
+    },
+    {
+     "type": "single",
+     "q": "360 = 2³×3²×5，它的约数个数是（　　）。",
+     "opts": ["12", "18", "24", "36"],
+     "answer": "C",
+     "tip": "(3+1)×(2+1)×(1+1) = 4×3×2 = 24。"
+    },
+    {
+     "type": "judge",
+     "q": "埃氏筛中从 2*i 开始划掉 i 的倍数，与从 i*i 开始划结果相同，只是慢一些。（　　）",
+     "answer": "A",
+     "tip": "结果一样但更慢；从 i*i 起才不会重复划已被更小素数划过的数。"
+    },
+    {
+     "type": "multi",
+     "q": "关于唯一分解与筛法，下列说法正确的有（　　）。",
+     "opts": ["36 = 2²×3²", "每个合数的质因数分解唯一（不计顺序）", "线性筛中每个合数只被筛一次", "1 是素数"],
+     "answer": "ABC",
+     "tip": "1 <b>既不是素数也不是合数</b>；其余三项都正确。"
+    }
+   ]
+  },
+  {
+   "kind": "summary", "kicker": "本讲小结",
+   "title": "五句话带走筛法",
+   "sub": "合上课件能复述这五句，筛法与分解就入门了",
+   "items": [
+    "试除到 √n：因数成对，小因数不会超过根号。",
+    "埃氏筛：布尔表 + 从 i×i 起划，筛到 √n 停。",
+    "线性筛：每个合数只被最小质因子筛一次，O(n)。",
+    "唯一分解：n = p₁^a₁·p₂^a₂…，拆法唯一。",
+    "约数个数 ∏(aᵢ+1)，约数和 ∏(1+p+…+p^a)。"
+   ]
+  },
+  {
+   "kind": "homework", "kicker": "课后作业",
+   "title": "课后作业",
+   "sub": "建议 25 分钟完成，第 4 题下次课检查",
+   "items": [
+    "基础题：写出 36 和 60 的唯一分解式。",
+    "辨析题：为什么埃氏筛从 i*i 起划，而不是 2*i？",
+    "编程题：用 isqrt 写 is_prime，判断 97 和 91。",
+    "编程题：算出 100 的约数个数与约数和。",
+    "预习：下一讲学二分查找，想想猜数字怎么猜得最快。"
+   ]
+  }
+ ],
+ "end_note": "下一讲：二分查找与二分答案——从「猜数字」出发，学会用单调性把答案逼出来"
+}

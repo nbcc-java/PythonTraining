@@ -1,0 +1,331 @@
+{
+ "id": "U39",
+ "level": 8,
+ "title": "最小生成树",
+ "kicker": "八级 · 第 4 单元 / 共 5 讲",
+ "subtitle": "给几个村修路花最少的钱，学会 Kruskal 与 Prim 两种贪心",
+ "minutes": 40,
+ "pills": ["生成树", "MST", "Kruskal", "并查集", "Prim", "复杂度选择"],
+ "cover_code": "edges = [(0,1,2),(0,3,6),(1,2,3),(1,3,8),(1,4,5),(2,4,4),(3,4,7)]\nedges.sort(key=lambda e: e[2])\nprint(\"按权排序后:\", edges)\nprint(\"选边权 2,3,4,6，总权值 = 15\")",
+ "objectives": {
+  "knowledge": [
+   "理解生成树与最小生成树（MST）的概念",
+   "掌握 Kruskal 的排序 + 并查集判环思想",
+   "理解并查集 find / union 与路径压缩",
+   "掌握 Prim 从一点扩展的做法与适用场景"
+  ],
+  "skill": [
+   "写出带路径压缩的并查集完整实现",
+   "用 Kruskal 求 MST 并输出选中的边",
+   "用 Prim 求 MST 并核对结果一致",
+   "按稀疏 / 稠密图选择算法并估算复杂度"
+  ],
+  "literacy": [
+   "把现实里的'修路最省钱'抽象成带权图",
+   "写代码前先想清楚'如何判断成环'",
+   "同一个结果用两种算法互相验证"
+  ]
+ },
+ "ideology": {
+  "title": "把钱花在刀刃上",
+  "sub": "从乡村道路看全局最优",
+  "quote": "几个村要通公路，钱却有限。每条路单独看都该修，但全修就超预算。<strong>最小生成树教我们：局部看着好的，未必整体最好；有取舍、有规则，才能把钱花在刀刃上。</strong>生活里的资源分配也是如此，先定清楚目标，再一步步选。",
+  "topic": "讨论：如果修路还要避开一条河，你会怎么调整算法？"
+ },
+ "outline": [
+  "生成树与 MST：n 个点、n-1 条边",
+  "并查集 find / union 与路径压缩",
+  "Kruskal：边排序 + 判环",
+  "Prim：逐步取最近点，复杂度与选择"
+ ],
+ "refs": [
+  {"t": "OI Wiki · 最小生成树", "u": "https://oi-wiki.org/graph/mst/"},
+  {"t": "OI Wiki · 并查集", "u": "https://oi-wiki.org/ds/dsu/"},
+  {"t": "Python 官方教程 · 数据结构（sort 与 key）", "u": "https://docs.python.org/zh-cn/3/tutorial/datastructures.html"},
+  {"t": "菜鸟教程 · Python3 列表排序", "u": "https://www.runoob.com/python3/python3-list.html"},
+  {"t": "CCF GESP 编程能力等级认证官网（八级真题）", "u": "https://gesp.ccf.org.cn/"}
+ ],
+ "slides": [
+  {
+   "kind": "section", "num": "1.1",
+   "title": "最小生成树是什么",
+   "sub": "连通所有点，又不多花一分钱。",
+   "tip": "考纲条目：生成树、最小生成树、贪心思想"
+  },
+  {
+   "kind": "bullets", "kicker": "知识讲解",
+   "title": "生活类比：给几个村修路",
+   "sub": "每条路都有造价，怎样最省钱",
+   "items": [
+    "生活类比：5 个村要通公路，每修一条都有造价。",
+    "要求所有村连通，同时总造价最低。",
+    "这就是最小生成树（MST）问题。",
+    "生成树：n 个点用 n-1 条边连起来，没有环。",
+    "同一个图可能有多种生成树，权值和最小的叫 MST。",
+    "MST 一定有 n-1 条边，不多也不少。"
+   ],
+   "hint": "<b>口诀：</b>n 个点、n-1 条边、连通、无环、总权最小。"
+  },
+  {
+   "kind": "table", "kicker": "概念对照",
+   "title": "生成树的三个特征",
+   "sub": "以 5 个村为例，一条都不能少",
+   "head": ["特征", "含义", "5 个村的例子"],
+   "rows": [
+    ["点数", "n 个顶点全在内", "5 个村一个不少"],
+    ["边数", "恰好 n-1 条", "4 条路"],
+    ["连通", "任意两点可达", "从任一村能到所有村"],
+    ["无环", "没有绕一圈的路", "多修一条就成环"],
+    ["最小", "权值和最小", "我们要的 MST"]
+   ],
+   "note": "<b>注意：</b>带权图才谈'最小'；不带权的图，任意生成树都一样。"
+  },
+  {
+   "kind": "table", "kicker": "方案对比",
+   "title": "Kruskal 与 Prim 概览",
+   "sub": "目标相同，走法不同",
+   "head": ["算法", "思路", "适合", "核心工具"],
+   "rows": [
+    ["Kruskal", "边按权从小到大选", "稀疏图（边少）", "并查集判环"],
+    ["Prim", "从一点往外长", "稠密图（边多）", "每次取最近点"],
+    ["共同点", "都选 n-1 条边", "权值和相同", "贪心思想"]
+   ],
+   "note": "<b>贪心：</b>每步都选当前最优，在这里能推出整体最优。"
+  },
+  {
+   "kind": "section", "num": "1.2",
+   "title": "Kruskal：从小到大选边",
+   "sub": "每条边试一试，成环就丢掉。",
+   "tip": "考纲条目：Kruskal 算法、并查集判环、路径压缩"
+  },
+  {
+   "kind": "bullets", "kicker": "知识讲解",
+   "title": "Kruskal 的四个步骤",
+   "sub": "先排序，再逐条试",
+   "items": [
+    "把所有边按权值从小到大排序。",
+    "准备空集合，依次尝试每条边。",
+    "两端还没连通就加入；已经连通会成环，丢掉。",
+    "选够 n-1 条边立刻停，这就是 MST。",
+    "判断'连通没'用并查集，又快又准。",
+    "边权相同顺序随意，MST 权值和不变。"
+   ],
+   "hint": "<b>口诀：</b>排序后逐条试，不成环就收，收满 n-1 条收工。"
+  },
+  {
+   "kind": "code", "kicker": "完整实现",
+   "title": "并查集：find / union 与路径压缩",
+   "sub": "判断两点是否连通的利器",
+   "code": {"file": "dsu.py", "text": "class DSU:\n    def __init__(self, n):\n        self.p = list(range(n))\n\n    def find(self, x):\n        if self.p[x] != x:\n            self.p[x] = self.find(self.p[x])\n        return self.p[x]\n\n    def union(self, a, b):\n        ra, rb = self.find(a), self.find(b)\n        if ra == rb:\n            return False\n        self.p[ra] = rb\n        return True"},
+   "note": "<b>路径压缩：</b>find 时把节点直接挂到根上，以后查找接近 O(1)。union 返回 False 表示成环。"
+  },
+  {
+   "kind": "codetrace", "kicker": "执行追踪",
+   "title": "union 之后，find 的结果变了",
+   "sub": "看 0 和 1 怎么变成同一组",
+   "code": "p = list(range(5))\ndef find(x):\n    if p[x] != x:\n        p[x] = find(p[x])\n    return p[x]\nprint(find(0), find(1))\np[find(0)] = find(1)\nprint(find(0), find(1))",
+   "trace": [
+    {"line": 1, "out": ""},
+    {"line": 2, "out": ""},
+    {"line": 3, "out": ""},
+    {"line": 4, "out": ""},
+    {"line": 5, "out": "0 1"},
+    {"line": 6, "out": ""},
+    {"line": 7, "out": "1 1"}
+   ],
+   "note": "<b>输出：</b>0 1 与 1 1。合并后 0 的根也变成 1，两点属于同一组。"
+  },
+  {
+   "kind": "codebullets", "kicker": "语法讲解",
+   "title": "排序 + 合并：Kruskal 主体",
+   "sub": "配合上一页的 DSU 类使用",
+   "bullets": [
+    "<code>edges.sort(key=lambda e: e[2])</code> 按权升序。",
+    "每条边写成 (u, v, w)，w 是修建费用。",
+    "建 DSU(n)，起初 n 个点各自独立。",
+    "union 成功就把 w 加进答案，计数加 1。"
+   ],
+   "code": {"file": "kruskal.py", "text": "edges = [(0,1,2),(0,3,6),(1,2,3),(1,3,8),(1,4,5),(2,4,4),(3,4,7)]\nedges.sort(key=lambda e: e[2])\nd = DSU(5)\nans = cnt = 0\nfor u, v, w in edges:\n    if d.union(u, v):\n        ans += w\n        cnt += 1\n        if cnt == 4:\n            break\nprint(\"MST 权值和 =\", ans)"},
+   "hint": "<b>输出：</b>MST 权值和 = 15，选中的边权是 2、3、4、6。"
+  },
+  {
+   "kind": "code", "kicker": "完整程序",
+   "title": "Kruskal 全过程：看选了哪些边",
+   "sub": "自带 find，可直接运行",
+   "code": {"file": "kruskal_full.py", "text": "p = list(range(5))\ndef find(x):\n    while p[x] != x:\n        p[x] = p[p[x]]\n        x = p[x]\n    return x\nedges = [(0,1,2),(0,3,6),(1,2,3),(1,3,8),(1,4,5),(2,4,4),(3,4,7)]\nedges.sort(key=lambda e: e[2])\nans = cnt = 0\nfor u, v, w in edges:\n    a, b = find(u), find(v)\n    if a != b:\n        p[a] = b\n        ans += w\n        cnt += 1\n        print(\"选边\", u, v, \"权\", w)\n        if cnt == 4: break\nprint(\"总权值 =\", ans)"},
+   "note": "<b>输出：</b>依次选 0-1(2)、1-2(3)、2-4(4)、0-3(6)，总权值 = 15。"
+  },
+  {
+   "kind": "compare", "kicker": "易错对照",
+   "title": "易错：判环与停止条件",
+   "sub": "读程序题最爱在这里设坑",
+   "a": {"h": "常见错误", "items": [
+    "边没排序就开始选",
+    "成环的边也加进答案",
+    "选满 n 条边才停",
+    "并查集不做路径压缩"
+   ]},
+   "b": {"h": "正确做法", "items": [
+    "按权值升序排序",
+    "find 相同就跳过这条边",
+    "选满 n-1 条立刻停",
+    "find 里把父节点压到根"
+   ]},
+   "note": "<b>陷阱：</b>选 n 条边一定成环；生成树只许 n-1 条。"
+  },
+  {
+   "kind": "section", "num": "1.3",
+   "title": "Prim 与算法选择",
+   "sub": "从一点慢慢长成一棵树。",
+   "tip": "考纲条目：Prim 算法、复杂度对比、稠密稀疏选择"
+  },
+  {
+   "kind": "bullets", "kicker": "知识讲解",
+   "title": "Prim：从一点往外长",
+   "sub": "生活类比：铺路队每次接最近的村",
+   "items": [
+    "从任意一点出发，如 0 号点。",
+    "minw[i] 记录未访问点 i 到已访问集合的最短边。",
+    "每轮选 minw 最小的未访问点 u。",
+    "把 u 标记访问，minw[u] 加进答案。",
+    "用 u 的邻边更新其它点的 minw。",
+    "重复 n 次，就得到 MST。"
+   ],
+   "hint": "<b>类比：</b>铺路队从村子出发，每次把'离队伍最近'的村接进来。"
+  },
+  {
+   "kind": "code", "kicker": "完整程序",
+   "title": "Prim 完整实现",
+   "sub": "邻接矩阵存图，每轮取最近点",
+   "code": {"file": "prim.py", "text": "n = 5\ng = [[0]*n for _ in range(n)]\nE = [(0,1,2),(0,3,6),(1,2,3),(1,3,8),(1,4,5),(2,4,4),(3,4,7)]\nfor u, v, w in E:\n    g[u][v] = g[v][u] = w\nINF = 10**9\nminw = [INF]*n\nvis = [False]*n\nminw[0] = 0\nans = 0\nfor _ in range(n):\n    u = min((minw[i], i) for i in range(n) if not vis[i])[1]\n    vis[u] = True\n    ans += minw[u]\n    for v in range(n):\n        if not vis[v] and g[u][v] and g[u][v] < minw[v]:\n            minw[v] = g[u][v]\nprint(\"MST 权值和 =\", ans)"},
+   "note": "<b>输出：</b>MST 权值和 = 15，与 Kruskal 一致。两种算法可互相验证。"
+  },
+  {
+   "kind": "codetrace", "kicker": "执行追踪",
+   "title": "Prim 关键：选 minw 最小的点",
+   "sub": "当前最近的是 1 号点",
+   "code": "minw = [0, 2, 10**9, 6, 10**9]\nvis = [True, False, False, False, False]\nu = min((minw[i], i) for i in range(4) if not vis[i])[1]\nprint(\"选中\", u)\nvis[u] = True\nprint(\"已访问\", vis[u])",
+   "trace": [
+    {"line": 1, "out": ""},
+    {"line": 2, "out": ""},
+    {"line": 3, "out": ""},
+    {"line": 4, "out": "选中 1"},
+    {"line": 5, "out": ""},
+    {"line": 6, "out": "已访问 True"}
+   ],
+   "note": "<b>输出：</b>选中 1 与 已访问 True。候选点是 1、2、3、4，minw 最小的是 2。"
+  },
+  {
+   "kind": "table", "kicker": "复杂度对比",
+   "title": "复杂度与算法选择",
+   "sub": "看边的疏密来选工具",
+   "head": ["算法", "核心操作", "复杂度", "适合"],
+   "rows": [
+    ["Kruskal", "边排序 + 并查集", "O(E log E)", "稀疏图，边少"],
+    ["Prim 朴素", "每轮扫所有点", "O(n²)", "稠密图，边多"],
+    ["Prim 堆优化", "优先队列取最小", "O(E log V)", "大图通用"],
+    ["空间", "邻接表 / 矩阵", "O(E) / O(n²)", "看稀疏程度"]
+   ],
+   "note": "<b>选择：</b>边数远少于 n² 用 Kruskal；几乎每两点都有边用 Prim。"
+  },
+  {
+   "kind": "task", "kicker": "任务驱动",
+   "title": "任务39-1｜修路最小花费",
+   "sub": "5 个村 7 条路，求最小总造价",
+   "goal": "新建 <code>mst.py</code>，用 Kruskal 求 MST，输出选中的边与总权值。",
+   "steps": [
+    "把边写成 (u, v, w) 元组列表。",
+    "按 w 升序排序。",
+    "写 DSU 类，find 带路径压缩。",
+    "依次尝试每条边，union 成功就加入。",
+    "累计权值和，选满 4 条就停。",
+    "输出选中边与总权值，核对等于 15。"
+   ],
+   "code": {"text": "class DSU:\n    def __init__(self, n):\n        self.p = list(range(n))\n    def find(self, x):\n        if self.p[x] != x:\n            self.p[x] = self.find(self.p[x])\n        return self.p[x]\n    def union(self, a, b):\n        ra, rb = self.find(a), self.find(b)\n        if ra == rb:\n            return False\n        self.p[ra] = rb\n        return True\n\nn = 5\nedges = [(0,1,2),(0,3,6),(1,2,3),(1,3,8),(1,4,5),(2,4,4),(3,4,7)]\nedges.sort(key=lambda e: e[2])\nd = DSU(n)\nans = cnt = 0\nfor u, v, w in edges:\n    if d.union(u, v):\n        ans += w\n        cnt += 1\n        print(\"选边\", u, \"-\", v, \"权\", w)\n        if cnt == n - 1:\n            break\nprint(\"MST 权值和 =\", ans)"},
+   "note": "样例输出：选边 0-1 权 2 / 1-2 权 3 / 2-4 权 4 / 0-3 权 6 / MST 权值和 = 15。"
+  },
+  {
+   "kind": "ai", "kicker": "AI 前沿",
+   "title": "AI 前沿：让 AI 讲思路，自己跑代码",
+   "sub": "两种算法互相验算",
+   "text": "让 AI 解释'为什么成环就跳过'，它能讲清并查集的作用。<strong>但它写的代码常常漏掉路径压缩或停止条件。</strong>把 Kruskal 和 Prim 的结果都跑出来，两个 15 对上了，才放心。",
+   "items": [
+    "让 AI 解释判环原理",
+    "检查排序和停止条件",
+    "Kruskal 与 Prim 对答案",
+    "把坑记进易错清单"
+   ]
+  },
+  {
+   "kind": "quiz", "kicker": "随堂检测",
+   "title": "随堂检测",
+   "sub": "5 题：单选 3 道 + 判断 1 道 + 多选 1 道",
+   "items": [
+    {
+     "type": "single",
+     "q": "Kruskal 算法的第一步是（　　）。",
+     "opts": ["任选一点出发", "把所有边按权值排序", "找最小的一条边", "随机选一条边"],
+     "answer": "B",
+     "tip": "Kruskal 先把所有边按权值升序排好，再逐条尝试。"
+    },
+    {
+     "type": "single",
+     "q": "5 个点的最小生成树有几条边？（　　）",
+     "opts": ["3", "4", "5", "6"],
+     "answer": "B",
+     "tip": "n 个点的生成树恰好 n-1 条边，5 个点就是 4 条。"
+    },
+    {
+     "type": "single",
+     "q": "并查集中 find 使用路径压缩的目的是（　　）。",
+     "opts": ["让树更高", "让查找更快", "让边更多", "让权值更小"],
+     "answer": "B",
+     "tip": "路径压缩把节点直接挂到根，后续查找接近 O(1)。"
+    },
+    {
+     "type": "judge",
+     "q": "Kruskal 中，若一条边两端已连通就跳过，否则会成环。（　　）",
+     "answer": "A",
+     "tip": "用并查集 find 判断，根相同说明已连通，必须跳过。"
+    },
+    {
+     "type": "multi",
+     "q": "关于 Kruskal 与 Prim，下列说法正确的有（　　）。",
+     "opts": [
+      "Kruskal 适合稀疏图",
+      "Prim 适合稠密图",
+      "两者得到的 MST 权值和相同",
+      "生成树都有 n-1 条边"
+     ],
+     "answer": "ABCD",
+     "tip": "四项全对。算法不同，但同一个图的最小生成树权值和唯一。"
+    }
+   ]
+  },
+  {
+   "kind": "summary", "kicker": "本讲小结",
+   "title": "五句话带走这一讲",
+   "sub": "能复述这五句，图论又进一步",
+   "items": [
+    "生成树：n 个点、n-1 条边、连通、无环。",
+    "MST 是所有生成树里权值和最小的那棵。",
+    "Kruskal：边排序 + 并查集判环，适合稀疏图。",
+    "Prim：从一点每次取最近点，适合稠密图。",
+    "本例 MST 权值和 = 15，选边权 2、3、4、6。"
+   ]
+  },
+  {
+   "kind": "homework", "kicker": "课后作业",
+   "title": "课后作业",
+   "sub": "建议 25 分钟完成，第 3 题下次课检查",
+   "items": [
+    "基础题：写出 find 的路径压缩版本，说说它为什么快。",
+    "改数题：把本讲 7 条边中一条权值改掉，重算 MST。",
+    "手算题：用 Prim 手算一遍，列出每轮选中的点。",
+    "思考题：查资料，弄懂'最小生成树可能不唯一'。",
+    "预习：读下一讲，想想最短路和 MST 有什么区别。"
+   ]
+  }
+ ],
+ "end_note": "下一讲：单源最短路、效率优化与八级冲刺——导航找最快路线，收官八级"
+}

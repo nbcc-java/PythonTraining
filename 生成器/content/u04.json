@@ -1,0 +1,466 @@
+{
+ "id": "U04",
+ "level": 1,
+ "title": "分支结构：让程序做选择",
+ "kicker": "一级 · 第 4 单元 / 共 5 讲",
+ "subtitle": "用 if、elif、else 把「如果……就……」写进程序",
+ "minutes": 40,
+ "pills": [
+  "if / else",
+  "elif 链",
+  "冒号与缩进",
+  "多条件",
+  "嵌套分支",
+  "条件表达式"
+ ],
+ "cover_code": "score = 85\nif score >= 90:\n    grade = \"A\"\nelif score >= 60:\n    grade = \"B\"\nelse:\n    grade = \"C\"\nprint(grade)",
+ "objectives": {
+  "knowledge": [
+   "掌握 if、elif、else 的语法与执行顺序",
+   "知道冒号和缩进在分支中的作用",
+   "会用比较与逻辑运算符写复合条件",
+   "了解条件表达式和 pass 占位符的用法"
+  ],
+  "skill": [
+   "能写出判断奇偶、成绩等级的分支程序",
+   "能按先严后松的顺序排列 elif 条件",
+   "能用嵌套分支处理两层判断",
+   "能读懂分支程序并说出会走哪条路"
+  ],
+  "literacy": [
+   "写条件前先想清楚边界值，别让判断重叠",
+   "缩进对齐是语法，不是排版，要养成习惯",
+   "把复杂判断拆成小条件，一步一步验证"
+  ]
+ },
+ "ideology": {
+  "title": "条件清楚，世界才有序",
+  "sub": "从红绿灯到闰年规则",
+  "quote": "红绿灯用三条简单规则，让繁忙的路口通行有序。程序里的 if 也是规则：<strong>条件写清楚，边界划明白，程序才知道什么时候该走哪条路。</strong>闰年的「四年一闰、百年不闰、四百年再闰」，正是人类为时间定下的精确约定。学会写条件，就是学会把模糊变成清楚。",
+  "topic": "讨论：生活里还有哪些「满足条件才能做」的规则？它们为什么要有边界？"
+ },
+ "outline": [
+  "if 语句：满足条件才执行",
+  "if / elif / else：多条路怎么选",
+  "多条件、嵌套与易错陷阱",
+  "条件表达式、pass 与典型题"
+ ],
+ "refs": [
+  {
+   "t": "Python 官方教程 · 控制流（if 语句）",
+   "u": "https://docs.python.org/zh-cn/3/tutorial/controlflow.html#if-statements"
+  },
+  {
+   "t": "菜鸟教程 · Python3 条件语句",
+   "u": "https://www.runoob.com/python3/python3-conditional-statements.html"
+  },
+  {
+   "t": "菜鸟教程 · Python3 运算符",
+   "u": "https://www.runoob.com/python3/python3-basic-operators.html"
+  },
+  {
+   "t": "Python 官方文档 · 比较运算",
+   "u": "https://docs.python.org/zh-cn/3/library/stdtypes.html#comparisons"
+  },
+  {
+   "t": "CCF GESP 编程能力等级认证官网",
+   "u": "https://gesp.ccf.org.cn/"
+  }
+ ],
+ "slides": [
+  {
+   "kind": "section",
+   "num": "4.1",
+   "title": "分支：程序学会做选择",
+   "sub": "生活类比：走到岔路口，看条件决定走哪条路。",
+   "tip": "考纲条目：分支结构"
+  },
+  {
+   "kind": "bullets",
+   "kicker": "知识讲解",
+   "title": "if 语句：满足条件才做",
+   "sub": "生活类比：如果下雨就带伞，否则就不带",
+   "items": [
+    "<strong>生活类比：</strong>如果下雨就带伞——「下雨」是条件，「带伞」是要做的事。",
+    "<strong>语法：</strong><code>if 条件:</code> 下一行缩进写要做的事。",
+    "<strong>冒号别漏：</strong>if 后面必须有英文冒号，写中文冒号会报错。",
+    "<strong>缩进 4 格：</strong>缩进的代码才属于 if，表示「条件成立时才做」。",
+    "<strong>不缩进：</strong>不管条件成不成立，不缩进的代码都会执行。"
+   ],
+   "hint": "<b>记牢：</b>冒号 + 缩进，是 Python 划分「谁属于谁」的方式，不是排版好看。"
+  },
+  {
+   "kind": "bullets",
+   "kicker": "知识讲解",
+   "title": "if / else 与 elif：多条路",
+   "sub": "二选一用 else，多选一用 elif",
+   "items": [
+    "<strong>if…else：</strong>二选一，条件成立走 if，否则走 else。",
+    "<strong>elif：</strong>意思是「否则如果」，用来检查下一个条件。",
+    "<strong>多选一：</strong>if / elif / elif / else 从上往下依次判断。",
+    "<strong>只走一条：</strong>第一个成立的分支执行完，整个结构就结束了。",
+    "<strong>else 可省：</strong>条件都不满足就不做事，这时可以不写 else。"
+   ],
+   "hint": "<b>顺序很重要：</b>elif 要按「先严后松」排。把宽的条件放前面，后面的就没机会了。"
+  },
+  {
+   "kind": "table",
+   "kicker": "对照表",
+   "title": "条件怎么写才对",
+   "sub": "比较运算和逻辑运算，经常一起出现在 if 后面",
+   "head": [
+    "写法",
+    "意思",
+    "例子"
+   ],
+   "rows": [
+    [
+     "==",
+     "相等",
+     "a == 3"
+    ],
+    [
+     "!=",
+     "不相等",
+     "a != 3"
+    ],
+    [
+     ">",
+     "大于",
+     "a > 3"
+    ],
+    [
+     "<=",
+     "小于等于",
+     "a <= 3"
+    ],
+    [
+     "and",
+     "两边都真",
+     "a>0 and a<10"
+    ],
+    [
+     "or",
+     "一边真就行",
+     "a<0 or a>10"
+    ]
+   ],
+   "note": "判断范围有个更简单的写法：0 < a < 10，意思和 a > 0 and a < 10 一样。"
+  },
+  {
+   "kind": "codebullets",
+   "kicker": "语法讲解",
+   "title": "判断奇偶：第一个分支程序",
+   "sub": "用取余 % 判断一个数能不能被 2 整除",
+   "bullets": [
+    "<strong>条件后面加冒号：</strong>if n % 2 == 0:。",
+    "<strong>属于 if 的语句缩进：</strong>统一用 4 个空格。",
+    "<strong>else 也要加冒号：</strong>后面同样缩进。",
+    "<strong>取余判断：</strong>n % 2 == 0 就是偶数，否则是奇数。"
+   ],
+   "code": {
+    "file": "odd_even.py",
+    "text": "n = 7\nif n % 2 == 0:\n    print(n, \"是偶数\")\nelse:\n    print(n, \"是奇数\")"
+   },
+   "hint": "<b>试一试：</b>把 n 改成 8 再运行，看看会走哪一条分支。"
+  },
+  {
+   "kind": "codetrace",
+   "kicker": "执行追踪",
+   "title": "逐行看：分支到底走哪条",
+   "sub": "空着的行表示那一步没执行，注意区分",
+   "code": "score = 85\nif score >= 60:\n    print(\"及格\")\nelse:\n    print(\"不及格\")\nprint(\"判断结束\")",
+   "trace": [
+    {
+     "line": 1,
+     "out": ""
+    },
+    {
+     "line": 2,
+     "out": ""
+    },
+    {
+     "line": 3,
+     "out": "及格"
+    },
+    {
+     "line": 4,
+     "out": ""
+    },
+    {
+     "line": 5,
+     "out": ""
+    },
+    {
+     "line": 6,
+     "out": "判断结束"
+    }
+   ],
+   "note": "85 >= 60 成立，只执行第 3 行；else 那一支被跳过。最后一行不缩进，所以一定会执行。"
+  },
+  {
+   "kind": "section",
+   "num": "4.2",
+   "title": "多分支与嵌套",
+   "sub": "条件越来越多，怎么写得又短又不出错。",
+   "tip": "考纲条目：多分支、嵌套、条件表达式"
+  },
+  {
+   "kind": "bullets",
+   "kicker": "知识讲解",
+   "title": "elif 链：先严后松",
+   "sub": "成绩分级是 GESP 最经典的分支题",
+   "items": [
+    "<strong>先写最严的：</strong>score >= 90 给 A。",
+    "<strong>再慢慢放宽：</strong>>= 80 给 B，>= 70 给 C，>= 60 给 D。",
+    "<strong>最后兜底：</strong>else 里给 E，处理剩下的情况。",
+    "<strong>顺序错就全错：</strong>如果先写 >= 60，所有人都只会拿到 D。",
+    "<strong>数量限制：</strong>elif 可以有多个，else 只能有一个且放在最后。"
+   ],
+   "hint": "<b>口诀：</b>好条件排前面，差条件排后面，else 永远压轴。"
+  },
+  {
+   "kind": "table",
+   "kicker": "真题对照",
+   "title": "三个典型判断怎么写",
+   "sub": "奇偶、闰年、三角形，都是高频考点",
+   "head": [
+    "题目",
+    "关键条件",
+    "要点"
+   ],
+   "rows": [
+    [
+     "判奇偶",
+     "n % 2 == 0",
+     "余数为 0 是偶数"
+    ],
+    [
+     "闰年",
+     "能被 400 整除",
+     "或 4 的倍数但非 100 的倍数"
+    ],
+    [
+     "三数最大",
+     "a >= b 且 a >= c",
+     "先比两个再比第三个"
+    ],
+    [
+     "三角形",
+     "两边和大于第三边",
+     "任意两边和都要大于第三边"
+    ],
+    [
+     "阶梯计费",
+     "按用量分段",
+     "每段算完再相加"
+    ]
+   ],
+   "note": "闰年口诀：<b>四年一闰，百年不闰，四百年再闰。</b>别漏掉百年那条特例。"
+  },
+  {
+   "kind": "compare",
+   "kicker": "易错对照",
+   "title": "易错：冒号、等号与缩进",
+   "sub": "三类错误占了分支题报错的大半",
+   "a": {
+    "h": "错误写法",
+    "items": [
+     "if age >= 18 print(...) → 漏冒号，语法错。",
+     "if x = 5: → 一个等号是赋值，会报错。",
+     "if 条件: 后面 print 不缩进 → 逻辑错。"
+    ]
+   },
+   "b": {
+    "h": "正确写法",
+    "items": [
+     "if age >= 18: 换行再缩进 4 格。",
+     "if x == 5: 两个等号才是比较。",
+     "属于分支的语句必须缩进，层级要对齐。"
+    ]
+   }
+  },
+  {
+   "kind": "bullets",
+   "kicker": "知识讲解",
+   "title": "嵌套分支与 pass",
+   "sub": "先分大类，再在大类里分小类",
+   "items": [
+    "<strong>嵌套：</strong>if 里面再写 if，适合处理两层判断。",
+    "<strong>例子：</strong>先看及不及格，及格里再分优秀和良好。",
+    "<strong>缩进要数清：</strong>内层比外层多缩进 4 个空格。",
+    "<strong>pass 是什么：</strong>占位符，什么都不做，防止空代码块报错。",
+    "<strong>什么时候用：</strong>先搭好框架，细节以后再补，例如 if x > 0: pass。"
+   ],
+   "hint": "<b>提醒：</b>嵌套别超过两层，太深会看晕；能用 elif 拉平的就别嵌套。"
+  },
+  {
+   "kind": "code",
+   "kicker": "语法讲解",
+   "title": "条件表达式：一行二选一",
+   "sub": "a if 条件 else b，适合简单赋值",
+   "code": {
+    "file": "ternary.py",
+    "text": "age = 16\nticket = \"半价\" if age < 18 else \"全价\"\nprint(ticket)\nflag = True\nx = 10 if flag else 20\nprint(x)"
+   },
+   "note": "条件表达式也叫三元表达式。只有简单二选一时才用，复杂判断还是写 if 更清楚。"
+  },
+  {
+   "kind": "codetrace",
+   "kicker": "进阶追踪",
+   "title": "闰年判断：elif 怎么走",
+   "sub": "用 2024 年推一遍，看看哪条分支被选中",
+   "code": "y = 2024\nif y % 400 == 0:\n    print(\"闰年\")\nelif y % 4 == 0 and y % 100 != 0:\n    print(\"闰年\")\nelse:\n    print(\"平年\")",
+   "trace": [
+    {
+     "line": 1,
+     "out": ""
+    },
+    {
+     "line": 2,
+     "out": ""
+    },
+    {
+     "line": 3,
+     "out": ""
+    },
+    {
+     "line": 4,
+     "out": ""
+    },
+    {
+     "line": 5,
+     "out": "闰年"
+    },
+    {
+     "line": 6,
+     "out": ""
+    },
+    {
+     "line": 7,
+     "out": ""
+    }
+   ],
+   "note": "2024 不能被 400 整除，但能被 4 整除且不能被 100 整除，所以走 elif 分支，输出「闰年」。"
+  },
+  {
+   "kind": "task",
+   "kicker": "任务驱动",
+   "title": "任务：输入成绩输出等级",
+   "sub": "把五个等级写成一条 elif 链",
+   "goal": "输入 0~100 的分数，按 A/B/C/D/E 五个等级输出",
+   "steps": [
+    "用 s = int(input(...)) 读入分数。",
+    "用 if / elif / else 从高到低判断。",
+    "90 分以上 A，80~89 是 B，70~79 是 C，60~69 是 D。",
+    "剩下的情况放 else，输出 E。",
+    "用 95、85、55 三个分数各测一次。"
+   ],
+   "code": {
+    "text": "s = int(input(\"分数：\"))\nif s >= 90:\n    print(\"A\")\nelif s >= 80:\n    print(\"B\")\nelif s >= 70:\n    print(\"C\")\nelif s >= 60:\n    print(\"D\")\nelse:\n    print(\"E\")"
+   }
+  },
+  {
+   "kind": "ai",
+   "kicker": "AI 前沿",
+   "title": "逻辑顺序要自己把关",
+   "sub": "AI 也会把条件顺序写反",
+   "text": "AI 能很快写出 if / elif 链，但它偶尔把条件顺序写反：把 >= 60 放在最前面，于是所有人都拿 D。分支题的陷阱不在语法，而在「先检查哪个条件」。把几个边界值交给它，让它自己跑一遍，你再核对。",
+   "items": [
+    "<b>给边界：</b>90、80、60 都测。",
+    "<b>看顺序：</b>先严后松别写反。",
+    "<b>跑程序：</b>用样例验证输出。",
+    "<b>懂缩进：</b>看清谁属于谁。"
+   ]
+  },
+  {
+   "kind": "quiz",
+   "kicker": "随堂检测",
+   "title": "随堂检测",
+   "sub": "5 题，对应 GESP 一级客观题风格",
+   "items": [
+    {
+     "type": "single",
+     "q": "执行以下代码，输出是（　　）。\nx = 5\nif x > 3:\n    print(\"A\")\nelse:\n    print(\"B\")",
+     "opts": [
+      "A",
+      "B",
+      "AB",
+      "报错"
+     ],
+     "answer": "A",
+     "tip": "5 > 3 成立，只执行 if 分支，输出 A；else 那一支被跳过。"
+    },
+    {
+     "type": "single",
+     "q": "关于 elif，下列说法正确的是（　　）。",
+     "opts": [
+      "一个 if 后面最多只能有一个 elif",
+      "elif 必须写在 else 的后面",
+      "多个 elif 按从上到下顺序判断",
+      "elif 后面不需要写冒号"
+     ],
+     "answer": "C",
+     "tip": "elif 可以有多个，必须写在 else 前面，行末同样要加英文冒号。"
+    },
+    {
+     "type": "single",
+     "q": "表达式 10 if 3 > 5 else 20 的结果是（　　）。",
+     "opts": [
+      "10",
+      "20",
+      "True",
+      "报错"
+     ],
+     "answer": "B",
+     "tip": "条件 3 > 5 为假，所以取 else 后面的值 20。"
+    },
+    {
+     "type": "judge",
+     "q": "在 if 语句中，缩进只是为了好看，删掉缩进程序照样能正确运行。",
+     "answer": "B",
+     "tip": "Python 用缩进划分代码块。缩进是语法，删掉会报错，或者改变程序的逻辑。"
+    },
+    {
+     "type": "multi",
+     "q": "判断年份 y 是不是闰年，正确的条件有（　　）。",
+     "opts": [
+      "y % 400 == 0",
+      "y % 4 == 0 and y % 100 != 0",
+      "y % 4 == 0",
+      "y % 100 == 0"
+     ],
+     "answer": "AB",
+     "tip": "闰年口诀：四年一闰、百年不闰、四百年再闰。C、D 单独都不充分。"
+    }
+   ]
+  },
+  {
+   "kind": "summary",
+   "kicker": "本讲小结",
+   "title": "五句话带走这一讲",
+   "sub": "能复述这五句，分支结构就入门了",
+   "items": [
+    "<strong>基本写法：</strong>if 条件: 后面缩进 4 格；冒号不能漏，缩进不能乱。",
+    "<strong>多条路：</strong>if / elif / else 从上往下判断，只走第一个成立的分支。",
+    "<strong>先严后松：</strong>严格的条件排前面，else 放最后兜底。",
+    "<strong>复杂条件：</strong>and、or、not 连接多个判断，拿不准就加括号。",
+    "<strong>两个小工具：</strong>条件表达式 a if c else b 一行二选一；pass 用来占位。"
+   ]
+  },
+  {
+   "kind": "homework",
+   "kicker": "课后作业",
+   "title": "课后作业",
+   "sub": "建议 25 分钟内完成，第 3 题下次课检查",
+   "items": [
+    "<strong>基础题：</strong>写程序输入一个数，输出「正数」「负数」或「零」。",
+    "<strong>辨析题：</strong>把 1900、2000、2024 三个年份分别判断是不是闰年，写出理由。",
+    "<strong>操作题：</strong>输入三角形三条边，判断能否构成三角形，能则输出「是」。",
+    "<strong>三数最大：</strong>输入三个整数，用分支输出其中最大的那个。",
+    "<strong>预习：</strong>下一讲学循环，想想打印 1 到 100 要不要写 100 行 print。"
+   ]
+  }
+ ],
+ "end_note": "下一讲：循环结构——让程序不知疲倦地重复干活"
+}
