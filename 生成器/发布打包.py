@@ -53,6 +53,99 @@ def copy_tree(src, dst):
     shutil.copytree(src, dst)
 
 
+# ── 实训 ↔ 课件 双向关联：每份实训顶部加「返回课件总目录 / 配套课件 Uxx」
+LAB_TO_UNITS = {
+    "1-1": [1], "1-2": [2], "1-3": [3], "1-4": [4], "1-5": [5],
+    "2-1": [7], "2-2": [8], "2-3": [9], "2-4": [10],
+    "3-1": [11, 12], "3-2": [13], "3-3": [14], "3-4": [15],
+    "4-1": [16], "4-2": [17], "4-3": [18], "4-4": [19, 20],
+    "5-1": [21, 22], "5-2": [23], "5-3": [24], "5-4": [25],
+    "6-1": [26], "6-2": [27], "6-3": [28], "6-4": [29],
+    "7-1": [31], "7-2": [32], "7-3": [33], "7-4": [34, 35],
+    "8-1": [36], "8-2": [37], "8-3": [39], "8-4": [40],
+}
+NAV_CSS = """
+.xnav{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 20px;padding:9px 14px;
+  border-radius:10px;background:#f4f8ff;border:1px solid #dee8f9;font-size:13px;line-height:1.6}
+.xnav a{color:#1d4ed8;text-decoration:none;font-weight:700}
+.xnav a:hover{text-decoration:underline}
+.xnav i{color:#b9c6da;font-style:normal}
+@media print{.xnav{display:none}}
+"""
+
+
+def lab_key(name: str):
+    m = re.search(r"实训(\d+)-(\d+)_", name)
+    return "%s-%s" % (m.group(1), m.group(2)) if m else None
+
+
+def inject_lab_nav(html: str, units, deck_files) -> str:
+    """实训页顶栏注入：返回课件总目录 + 配套课件直达（多对多时给多个入口）。"""
+    import urllib.parse as up
+    parts = ['<a href="../../index.html">← 课件总目录</a>']
+    for u in units:
+        fn = deck_files.get(u)
+        if not fn:
+            continue
+        parts.append('<i>|</i>')
+        parts.append('<a href="../../decks/%s/%s">配套课件 U%02d ↗</a>'
+                     % (LV_DIR[lv_of(u)], up.quote(fn), u))
+    nav = '<div class="xnav">' + "".join(parts) + "</div>\n"
+    if "</style>" in html and ".xnav{" not in html:
+        html = html.replace("</style>", NAV_CSS + "</style>", 1)
+    m = re.search(r"(<h1 class=\"title\">[\s\S]*?</h1>)\s*\n", html)
+    if not m:
+        return html
+    return html[:m.end(1)] + "\n" + nav + html[m.end(1):]
+
+
+def copy_labs(src, dst, deck_files):
+    """拷贝实训 HTML，并给每份页顶加课件导航（md 目录原样拷贝）。"""
+    copy_tree(src, dst)
+    n = 0
+    for root, dirs, files in os.walk(dst):
+        if os.path.basename(root) == "md":
+            continue
+        for f in files:
+            if not f.endswith(".html"):
+                continue
+            key = lab_key(f)
+            if not key or key not in LAB_TO_UNITS:
+                continue
+            p = os.path.join(root, f)
+            html = open(p, encoding="utf-8").read()
+            open(p, "w", encoding="utf-8").write(inject_lab_nav(html, LAB_TO_UNITS[key], deck_files))
+            n += 1
+    print("  实训页注入导航 %d 份" % n)
+
+
+def build_deck_zip(src, dst_zip, labs_dir):
+    """课件包 = 站点版首页 + decks/<级别>/ + labs/，目录层级与站点一致，站内链接原样可用。"""
+    import zipfile
+    TOP = "Python课件"
+    n = 0
+    with zipfile.ZipFile(dst_zip, "w", zipfile.ZIP_DEFLATED) as z:
+        idx = open(os.path.join(src, "out", "index.html"), encoding="utf-8").read()
+        z.writestr(TOP + "/index.html", rewrite_index(idx))
+        decks = os.path.join(src, "out", "decks")
+        for f in sorted(os.listdir(decks)):
+            if not f.endswith(".html"):
+                continue
+            u = u_of(f)
+            if u is None:
+                continue
+            z.writestr(TOP + "/decks/%s/%s" % (LV_DIR[lv_of(u)], f),
+                       rewrite_deck(open(os.path.join(decks, f), encoding="utf-8").read()))
+            n += 1
+        for root, dirs, files in os.walk(labs_dir):
+            if os.path.basename(root) == "md":
+                continue
+            for f in files:
+                p = os.path.join(root, f)
+                z.write(p, TOP + "/labs/" + os.path.relpath(p, labs_dir))
+    print("  课件包 %d 讲 + 实训，%.1f MB" % (n, os.path.getsize(dst_zip) / 1048576.0))
+
+
 def rewrite_deck(html: str) -> str:
     """单页内的相对链接：返回总目录 + 同目录兄弟页 → 跨级别目录。"""
     html = html.replace('href="../index.html"', 'href="../../index.html"')
@@ -215,12 +308,13 @@ docs/                      课程教学计划、课件总览、实训手册总�
 ├── content/               课件内容源 U01–U40.json + 内容规范.md
 ├── scripts/               build.py（构建）、render.py（渲染）、validate.py（校验）、qa_overflow.py（溢出体检）
 └── assets/                deck.css / deck.js / deck.extra.css / deck.extra.js
-dist/                      两个 zip 整包（发学生用）
+dist/                      两个 zip 整包（发学生用；课件包内已含 labs/ 实训，解压后首页课件与实训可互跳）
 ```
 
 ## 三、课件怎么用
 
 - 双击 `index.html` 选一讲进入，浏览器全屏（F11 或按 `F`）即可投影。
+- 每讲卡片右下角有配套实训入口：点卡片主体进课件，点「实训 x-x」直接进对应实训手册，讲完当堂就能练。
 - 快捷键：`← →`/空格翻页，`O` 目录抽屉，`F` 全屏，`C` 点击翻页开关，`P` 打印成 PDF。
 - 「点击翻页」默认开启：点画面右半翻下一页、左半上一页；拖动圈选文字时不翻页。
 - 每讲有一页「随堂检测」：选完点「查看答案」自动判分、标绿正确项，可单题或全部重做。
@@ -247,6 +341,7 @@ dist/                      两个 zip 整包（发学生用）
 
 每份固定六节：实训目标 / 知识要点 / 实训步骤 / 动手练习 / 思考题 / 常见错误速查表。
 篇头信息面板统一：适用对象、课程性质、课时、技术栈、教学理念（任务驱动，边做边学，做完能讲清）、对应课件、更新时间、编撰人。
+每份实训页顶部有一条导航：`← 课件总目录` 与 `配套课件 Uxx ↗`，学生练完可一键回到对应课件复看（一份实训对应两讲时给两个入口）。
 
 ## 六、改了内容怎么重新生成
 
@@ -298,6 +393,7 @@ def main():
     # 1) 单页课件 → decks/<级别目录>/
     decks_src = os.path.join(src, "out", "decks")
     n_deck = 0
+    deck_files = {}
     for fn in sorted(os.listdir(decks_src)):
         if not fn.endswith(".html"):
             continue
@@ -305,6 +401,7 @@ def main():
         if u is None:
             print("  ! 跳过无法识别编号的文件：%s" % fn, file=sys.stderr)
             continue
+        deck_files[u] = fn
         d = os.path.join(dst, "decks", LV_DIR[lv_of(u)])
         os.makedirs(d, exist_ok=True)
         html = open(os.path.join(decks_src, fn), encoding="utf-8").read()
@@ -316,7 +413,7 @@ def main():
     open(os.path.join(dst, "index.html"), "w", encoding="utf-8").write(rewrite_index(idx))
 
     # 3) 实训 HTML / md / docx
-    copy_tree(os.path.join(src, "实验手册", "html"), os.path.join(dst, "labs"))
+    copy_labs(os.path.join(src, "实验手册", "html"), os.path.join(dst, "labs"), deck_files)
     copy_tree(os.path.join(src, "实验手册", "docx"), os.path.join(dst, "docx"))
     copy_tree(os.path.join(src, "实验手册", "md"), os.path.join(dst, "labs", "md"))
 
@@ -331,12 +428,17 @@ def main():
         if os.path.isdir(p):
             shutil.rmtree(p)
 
-    # 5) dist
+    # 5) dist：课件包用装配后的 labs（含顶部导航），实训三格式包直接拷
     os.makedirs(os.path.join(dst, "dist"), exist_ok=True)
-    for z in ("Python课件_40讲.zip", "实验手册_三格式.zip"):
-        p = os.path.join(src, z)
-        if os.path.exists(p):
-            shutil.copy2(p, os.path.join(dst, "dist", z))
+    build_deck_zip(src, os.path.join(dst, "dist", "Python课件_40讲.zip"), os.path.join(dst, "labs"))
+    p = os.path.join(src, "实验手册_三格式.zip")
+    if os.path.exists(p):
+        shutil.copy2(p, os.path.join(dst, "dist", "实验手册_三格式.zip"))
+    # 同步源工程根目录的课件包，保证「源 = 发布」
+    try:
+        build_deck_zip(src, os.path.join(src, "Python课件_40讲.zip"), os.path.join(dst, "labs"))
+    except OSError as e:
+        print("  ! 源工程课件包未更新：%s" % e, file=sys.stderr)
 
     # 6) docs + README + .gitignore
     gen_docs(src, dst)

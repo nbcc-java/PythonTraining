@@ -40,11 +40,20 @@ blockquote p:last-child { margin-bottom:0; }
 hr { border:none; border-top:1px dashed #cbd5e1; margin:22px 0; }
 @media print { body{background:#fff;} .page{box-shadow:none; max-width:none; padding:0;} }
 @media (max-width:680px){ .page{padding:24px 18px;} h1.title{font-size:22px;} }
+
+.xnav{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 20px;padding:9px 14px;
+  border-radius:10px;background:#f4f8ff;border:1px solid #dee8f9;font-size:13px;line-height:1.6}
+.xnav a{color:#1d4ed8;text-decoration:none;font-weight:700}
+.xnav a:hover{text-decoration:underline}
+.xnav i{color:#b9c6da;font-style:normal}
+@media print{.xnav{display:none}}
 </style>
 </head>
 <body>
 <div class="page">
 <h1 class="title">实训 5-4　贪心与链表：排队接水和手工链表</h1>
+<div class="xnav"><a href="../../index.html">← 课件总目录</a><i>|</i><a href="../../decks/五级-数论与算法/U25%20%E8%B4%AA%E5%BF%83%E3%80%81%E5%A4%8D%E6%9D%82%E5%BA%A6%E4%B8%8E%E9%93%BE%E8%A1%A8.html">配套课件 U25 ↗</a></div>
+
 <blockquote><p><strong>适用对象</strong>：14 岁左右初中生（GESP 一至八级备考，按级别递进）</p><p><strong>课程性质</strong>：青少年编程实训课（GESP 一至八级备考） · 实训课</p><p><strong>建议课时</strong>：1 课时（45 分钟）</p><p><strong>技术栈</strong>：Python 3.10+ · Thonny / IDLE / VS Code · Windows 10+ 或 macOS 12+</p><p><strong>教学理念</strong>：任务驱动，边做边学，做完能讲清</p><p><strong>对应教程</strong>：第 5 章 五级算法 · 项目任务 4（对应课件 U25 第 5 讲）</p><p><strong>更新时间</strong>：2026年12月10日</p><p><strong>编撰人</strong>：郑哲</p></blockquote>
 <hr>
 <h2>一、实训目标</h2>
