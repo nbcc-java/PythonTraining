@@ -1,6 +1,6 @@
 # PythonTraining · GESP Python 一至八级教学资源库
 
-面向 14 岁左右初中生的 Python 教学包：**40 讲 HTML 课件（1065 页 / 200 道随堂题）+ 33 份实训手册（HTML / DOCX / Markdown）**，
+面向 14 岁左右初中生的 Python 教学包：**40 讲 HTML 课件（1070 页 / 200 道随堂题）+ 33 份实训手册（HTML / DOCX / Markdown）**，
 考点逐条对齐 CCF GESP（中国计算机学会编程能力等级认证）Python 一至八级认证标准。
 
 ## 一、在线看
@@ -140,7 +140,7 @@ python3 scripts/qa_overflow.py         # 无头 Chrome 逐页测溢出
 | 检查 | 结果 |
 | --- | --- |
 | `validate.py` 40 份内容源 | 全部通过，0 警告 |
-| `qa_overflow.py` 1065 页逐页测量 | 0 页溢出（含内部滚动容器） |
+| `qa_overflow.py` 1070 页逐页测量 | 0 页溢出（含内部滚动容器） |
 | 实训 `check` | 33 份不合规 0 |
 | 代码实跑核对 | 排序每轮、`gcd(48,18)=6`、`-7%3=2`、WPL=29、背包 8/完全 9、MST 权值 16、Dijkstra `[0,4,2,9,11]` |
 

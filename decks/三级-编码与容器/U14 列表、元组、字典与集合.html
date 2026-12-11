@@ -776,6 +776,18 @@ d = {<span class="st">&quot;a&quot;</span>: <span class="num">1</span>}
     <p class="sec-sub an" style="--i:3">列表是可变的，随时能往里塞、往外拿、换掉其中一段。</p>
     <div class="sec-tip an" style="--i:4">考纲条目：列表的增删改查、切片赋值与排序</div>
   </div>
+</section><section class="slide" data-kind="table">
+  <header class="s-head">
+    <div class="s-head-left">
+      <div class="kicker an" style="--i:0">语法格式</div>
+      <h2 class="s-title an" style="--i:1">列表的完整语法：七个模板覆盖常规操作</h2>
+      <p class="s-sub an" style="--i:2">列表 = 方括号 + 逗号；能改、能排、什么类型都能装</p>
+    </div>
+  </header>
+  <div class="s-body"><div class="tbl-wrap">
+    <table class="tbl dense"><thead><tr><th>用途</th><th>语法写法</th><th>说明</th></tr></thead><tbody><tr class="an" style="--i:1"><td>创建</td><td>a = [1, 2, 3] ／ [] ／ list("ab")</td><td>方括号加逗号，空列表写 []</td></tr><tr class="an" style="--i:2"><td>推导式</td><td>[x * x for x in a if x > 0]</td><td>一行从旧列表造出新列表</td></tr><tr class="an" style="--i:3"><td>取值</td><td>a[i] ／ a[-1] ／ a[1:3]</td><td>下标从 0，负数从右，切片含头不含尾</td></tr><tr class="an" style="--i:4"><td>增</td><td>a.append(x) ／ a.insert(i, x) ／ a += [x]</td><td>尾部加一个、指定位置插一个、整段拼接</td></tr><tr class="an" style="--i:5"><td>删</td><td>a.pop() ／ a.pop(i) ／ a.remove(x) ／ del a[i]</td><td>删末尾、删指定位置、按值删、按下标删</td></tr><tr class="an" style="--i:6"><td>改</td><td>a[i] = x ／ a[1:3] = [x, y]</td><td>换一个元素，或一次换掉一段</td></tr><tr class="an" style="--i:7"><td>查</td><td>len(a) ／ a.index(x) ／ a.count(x) ／ x in a</td><td>个数、首次位置、出现次数、是否存在</td></tr></tbody></table>
+    <div class="caption an" style="--i:8">四个方法要分清返回值：<code>append</code>、<code>insert</code>、<code>remove</code> 都<b>没有返回值</b>（写出来是 None），只有 <code>pop()</code> 把删掉的值给你。</div>
+  </div></div>
 </section><section class="slide" data-kind="bullets">
   <header class="s-head">
     <div class="s-head-left">
@@ -849,6 +861,18 @@ matrix = [[<span class="num">1</span>, <span class="num">2</span>, <span class="
     <p class="sec-sub an" style="--i:3">元组一旦建好不能改，字典按「名字」找值，各有各的脾气。</p>
     <div class="sec-tip an" style="--i:4">考纲条目：元组、字典的基本操作</div>
   </div>
+</section><section class="slide" data-kind="table">
+  <header class="s-head">
+    <div class="s-head-left">
+      <div class="kicker an" style="--i:0">语法格式</div>
+      <h2 class="s-title an" style="--i:1">元组与字典的完整语法：两种括号怎么用</h2>
+      <p class="s-sub an" style="--i:2">元组用圆括号只读，字典用花括号按键查值</p>
+    </div>
+  </header>
+  <div class="s-body"><div class="tbl-wrap">
+    <table class="tbl dense"><thead><tr><th>用途</th><th>语法写法</th><th>说明</th></tr></thead><tbody><tr class="an" style="--i:1"><td>元组创建</td><td>t = (1, 2) ／ t = 1, 2 ／ (5,)</td><td>括号可省，单元素必须留逗号</td></tr><tr class="an" style="--i:2"><td>元组解包</td><td>a, b = t ／ a, b = b, a</td><td>一次拆成多个变量，顺带完成交换</td></tr><tr class="an" style="--i:3"><td>字典创建</td><td>d = {"a": 1} ／ dict(a=1) ／ {}</td><td>键值对用冒号连接，空字典是 {}</td></tr><tr class="an" style="--i:4"><td>字典推导式</td><td>{k: v for k, v in d.items()}</td><td>一行造字典，常配 items() 使用</td></tr><tr class="an" style="--i:5"><td>字典取值</td><td>d[k] ／ d.get(k, 默认值)</td><td>前者缺键报 KeyError，后者返回默认值</td></tr><tr class="an" style="--i:6"><td>字典增改</td><td>d[k] = v ／ d.update({"c": 3})</td><td>键在就覆盖，键不在就新增</td></tr><tr class="an" style="--i:7"><td>字典删除</td><td>d.pop(k) ／ del d[k] ／ d.clear()</td><td>删一个键、删一个键、清空全部</td></tr><tr class="an" style="--i:8"><td>字典遍历</td><td>for k, v in d.items():</td><td>另有 keys() 拿键、values() 拿值</td></tr></tbody></table>
+    <div class="caption an" style="--i:9"><code>t[0] = 9</code> 会报 <code>TypeError</code>：元组不可变。字典的<b>键必须唯一且不可变</b>，字符串、数字、元组都行，列表不行。</div>
+  </div></div>
 </section><section class="slide" data-kind="bullets">
   <header class="s-head">
     <div class="s-head-left">
@@ -924,6 +948,18 @@ matrix = [[<span class="num">1</span>, <span class="num">2</span>, <span class="
     <p class="sec-sub an" style="--i:3">集合管去重，内置函数管统计；还有一个默认参数的坑要认得。</p>
     <div class="sec-tip an" style="--i:4">考纲条目：集合运算、内置函数、enumerate/zip</div>
   </div>
+</section><section class="slide" data-kind="table">
+  <header class="s-head">
+    <div class="s-head-left">
+      <div class="kicker an" style="--i:0">语法格式</div>
+      <h2 class="s-title an" style="--i:1">集合的完整语法：去重、增删与四则运算</h2>
+      <p class="s-sub an" style="--i:2">集合用花括号但不存键值对，元素唯一且无序</p>
+    </div>
+  </header>
+  <div class="s-body"><div class="tbl-wrap">
+    <table class="tbl dense"><thead><tr><th>用途</th><th>语法写法</th><th>说明</th></tr></thead><tbody><tr class="an" style="--i:1"><td>创建</td><td>s = {1, 2, 3} ／ set([1, 1, 2])</td><td>重复自动去掉；空集合只能写 set()</td></tr><tr class="an" style="--i:2"><td>推导式</td><td>{x for x in a if x > 0}</td><td>一行完成去重加筛选</td></tr><tr class="an" style="--i:3"><td>增</td><td>s.add(x) ／ s.update([2, 3])</td><td>加一个元素、加一批元素</td></tr><tr class="an" style="--i:4"><td>删</td><td>s.remove(x) ／ s.discard(x) ／ s.pop()</td><td>remove 缺元素报错，discard 不报</td></tr><tr class="an" style="--i:5"><td>判定</td><td>x in s ／ len(s)</td><td>查找比列表快，但不保证顺序</td></tr><tr class="an" style="--i:6"><td>运算</td><td>A | B ／ A & B ／ A - B ／ A ^ B</td><td>并集、交集、差集、对称差</td></tr><tr class="an" style="--i:7"><td>转换</td><td>list(s) ／ set("abc")</td><td>与列表互转，转换后顺序不保证</td></tr></tbody></table>
+    <div class="caption an" style="--i:8"><code>{}</code> 是<b>空字典</b>不是空集合；想做空集合只能写 <code>set()</code>。</div>
+  </div></div>
 </section><section class="slide" data-kind="table">
   <header class="s-head">
     <div class="s-head-left">
@@ -1106,13 +1142,13 @@ d = {}
     <span class="btn" id="btnClick" data-on="1" title="开启 / 关闭点击鼠标切换页面（快捷键 C）">点击翻页 开</span>
     <span class="btn" id="btnNav">目录</span>
     <span class="btn" id="btnFull">全屏</span>
-    <span class="pageno"><b id="cur">1</b> / 26</span>
+    <span class="pageno"><b id="cur">1</b> / 29</span>
   </div>
   <div class="flip-toast" id="flipToast"></div>
   <div class="drawer" id="drawer">
     <div class="drawer-panel">
       <div class="drawer-h">本单元目录 <span id="drawerClose">关闭 ✕</span></div>
-      <ul id="drawerList"><li data-go="0"><span class="nv-idx">01</span><span class="nv-t">列表、元组、字典与集合</span></li><li data-go="1"><span class="nv-idx">02</span><span class="nv-t">本单元我们要达成什么</span></li><li data-go="2"><span class="nv-idx">03</span><span class="nv-t">分类存放，做事才高效</span></li><li data-go="3"><span class="nv-idx">04</span><span class="nv-t">本单元导览</span></li><li data-go="4"><span class="nv-idx">05</span><span class="nv-t">列表：能装能改的一列柜子</span></li><li data-go="5"><span class="nv-idx">06</span><span class="nv-t">列表增删改查，五个动作就够</span></li><li data-go="6"><span class="nv-idx">07</span><span class="nv-t">六个列表操作，写法与结果一一对照</span></li><li data-go="7"><span class="nv-idx">08</span><span class="nv-t">列表推导式与二维列表：两行变一行的魔法</span></li><li data-go="8"><span class="nv-idx">09</span><span class="nv-t">sort 与 sorted：谁改了原列表</span></li><li data-go="9"><span class="nv-idx">10</span><span class="nv-t">元组与字典：封死的盒子与查号台</span></li><li data-go="10"><span class="nv-idx">11</span><span class="nv-t">元组：贴了封条的快递盒</span></li><li data-go="11"><span class="nv-idx">12</span><span class="nv-t">字典：按名字查号的查号台</span></li><li data-go="12"><span class="nv-idx">13</span><span class="nv-t">字典六个操作，写法与返回值</span></li><li data-go="13"><span class="nv-idx">14</span><span class="nv-t">四种容器的四个常错点</span></li><li data-go="14"><span class="nv-idx">15</span><span class="nv-t">进阶：字典、集合、enumerate 一起上</span></li><li data-go="15"><span class="nv-idx">16</span><span class="nv-t">集合、内置函数与一个隐藏坑</span></li><li data-go="16"><span class="nv-idx">17</span><span class="nv-t">集合四则运算：交并差与对称差</span></li><li data-go="17"><span class="nv-idx">18</span><span class="nv-t">内置函数与一个隐藏坑</span></li><li data-go="18"><span class="nv-idx">19</span><span class="nv-t">词频统计加去重：一页看懂组合用法</span></li><li data-go="19"><span class="nv-idx">20</span><span class="nv-t">任务 14-1｜成绩小助手</span></li><li data-go="20"><span class="nv-idx">21</span><span class="nv-t">让 AI 选容器，你来问为什么</span></li><li data-go="21"><span class="nv-idx">22</span><span class="nv-t">随堂检测</span></li><li data-go="22"><span class="nv-idx">23</span><span class="nv-t">五句话带走这一讲</span></li><li data-go="23"><span class="nv-idx">24</span><span class="nv-t">课后作业</span></li><li data-go="24"><span class="nv-idx">25</span><span class="nv-t">出处与参考</span></li><li data-go="25"><span class="nv-idx">26</span><span class="nv-t">U14 · 本讲结束</span></li></ul>
+      <ul id="drawerList"><li data-go="0"><span class="nv-idx">01</span><span class="nv-t">列表、元组、字典与集合</span></li><li data-go="1"><span class="nv-idx">02</span><span class="nv-t">本单元我们要达成什么</span></li><li data-go="2"><span class="nv-idx">03</span><span class="nv-t">分类存放，做事才高效</span></li><li data-go="3"><span class="nv-idx">04</span><span class="nv-t">本单元导览</span></li><li data-go="4"><span class="nv-idx">05</span><span class="nv-t">列表：能装能改的一列柜子</span></li><li data-go="5"><span class="nv-idx">06</span><span class="nv-t">列表的完整语法：七个模板覆盖常规操作</span></li><li data-go="6"><span class="nv-idx">07</span><span class="nv-t">列表增删改查，五个动作就够</span></li><li data-go="7"><span class="nv-idx">08</span><span class="nv-t">六个列表操作，写法与结果一一对照</span></li><li data-go="8"><span class="nv-idx">09</span><span class="nv-t">列表推导式与二维列表：两行变一行的魔法</span></li><li data-go="9"><span class="nv-idx">10</span><span class="nv-t">sort 与 sorted：谁改了原列表</span></li><li data-go="10"><span class="nv-idx">11</span><span class="nv-t">元组与字典：封死的盒子与查号台</span></li><li data-go="11"><span class="nv-idx">12</span><span class="nv-t">元组与字典的完整语法：两种括号怎么用</span></li><li data-go="12"><span class="nv-idx">13</span><span class="nv-t">元组：贴了封条的快递盒</span></li><li data-go="13"><span class="nv-idx">14</span><span class="nv-t">字典：按名字查号的查号台</span></li><li data-go="14"><span class="nv-idx">15</span><span class="nv-t">字典六个操作，写法与返回值</span></li><li data-go="15"><span class="nv-idx">16</span><span class="nv-t">四种容器的四个常错点</span></li><li data-go="16"><span class="nv-idx">17</span><span class="nv-t">进阶：字典、集合、enumerate 一起上</span></li><li data-go="17"><span class="nv-idx">18</span><span class="nv-t">集合、内置函数与一个隐藏坑</span></li><li data-go="18"><span class="nv-idx">19</span><span class="nv-t">集合的完整语法：去重、增删与四则运算</span></li><li data-go="19"><span class="nv-idx">20</span><span class="nv-t">集合四则运算：交并差与对称差</span></li><li data-go="20"><span class="nv-idx">21</span><span class="nv-t">内置函数与一个隐藏坑</span></li><li data-go="21"><span class="nv-idx">22</span><span class="nv-t">词频统计加去重：一页看懂组合用法</span></li><li data-go="22"><span class="nv-idx">23</span><span class="nv-t">任务 14-1｜成绩小助手</span></li><li data-go="23"><span class="nv-idx">24</span><span class="nv-t">让 AI 选容器，你来问为什么</span></li><li data-go="24"><span class="nv-idx">25</span><span class="nv-t">随堂检测</span></li><li data-go="25"><span class="nv-idx">26</span><span class="nv-t">五句话带走这一讲</span></li><li data-go="26"><span class="nv-idx">27</span><span class="nv-t">课后作业</span></li><li data-go="27"><span class="nv-idx">28</span><span class="nv-t">出处与参考</span></li><li data-go="28"><span class="nv-idx">29</span><span class="nv-t">U14 · 本讲结束</span></li></ul>
     </div>
   </div>
 </div></div>

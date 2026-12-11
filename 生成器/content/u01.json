@@ -246,6 +246,24 @@
   },
   {
    "kind": "codebullets",
+   "kicker": "语法格式",
+   "title": "print() 的完整语法：一个函数，五个开关",
+   "sub": "括号里能塞任意多个值，逗号后面那五个参数管「怎么排版」",
+   "bullets": [
+    "<strong>objects 打印内容</strong>：给几个就打几个，用逗号分隔；<code>print()</code> 空着则输出一个空行。",
+    "<strong>sep 分隔符</strong>：默认一个空格；<code>sep=\"\"</code> 紧贴，<code>sep=\"/\"</code> 变成斜杠分隔。",
+    "<strong>end 结尾符</strong>：默认换行 <code>\\n</code>；<code>end=\"\"</code> 不换行，<code>end=\"--\"</code> 每行收尾加横线。",
+    "<strong>file ／ flush 进阶开关</strong>：<code>file</code> 默认 <code>sys.stdout</code> 屏幕，可换成文件对象；<code>flush=True</code> 立刻刷出缓冲。",
+    "<strong>参数名不能拼错</strong>：<code>sept=</code>、<code>ends=</code> 都不认，直接报 <code>TypeError</code>。"
+   ],
+   "code": {
+    "file": "print_syntax.py",
+    "text": "# print() 的完整签名（后面五个都可以省略）\nprint(*objects, sep=\" \", end=\"\\n\",\n      file=sys.stdout, flush=False)\n\nprint(\"我\", 14)           # objects：给几个打几个\nprint(\"我\", 14, sep=\"-\")  # sep：值之间用什么隔开\nprint(\"加载中\", end=\"\")    # end：结尾不换行\nprint(\"日志\", file=f)      # file：写进文件"
+   },
+   "hint": "<b>考试口径：</b>只需分清 <code>sep</code> 管「中间」、<code>end</code> 管「结尾」；<code>file</code>、<code>flush</code> 知道有这回事即可。"
+  },
+  {
+   "kind": "codebullets",
    "kicker": "语法讲解",
    "title": "print() 的三件事：打印什么、怎么隔、怎么收尾",
    "sub": "记住这个签名：print(*objects, sep=' ', end='\\n')",
