@@ -914,6 +914,26 @@ b = <span class="num">2</span>
     </div>
   </header>
 <div class="s-body col"><ul class="blist small"><li class="an" style="--i:1"><span class="bl-dot"></span><span><strong>and：</strong>两边都真才真，True and False 得 False。</span></li><li class="an" style="--i:2"><span class="bl-dot"></span><span><strong>or：</strong>一边真就真，True or False 得 True。</span></li><li class="an" style="--i:3"><span class="bl-dot"></span><span><strong>not：</strong>取反，not True 得 False。</span></li><li class="an" style="--i:4"><span class="bl-dot"></span><span><strong>优先级：</strong>先算 not，再算 and，最后算 or；括号最优先。</span></li><li class="an" style="--i:5"><span class="bl-dot"></span><span><strong>常用搭配：</strong>age >= 12 and age <= 15 判断年龄是否在这个范围。</span></li></ul><div class="hint an" style="--i:6"><b>小技巧：</b>拿不准优先级就加括号，括号里的永远先算，读代码的人也看得懂。</div></div>
+</section><section class="slide" data-kind="codebullets">
+  <header class="s-head">
+    <div class="s-head-left">
+      <div class="kicker an" style="--i:0">语法格式</div>
+      <h2 class="s-title an" style="--i:1">input() 的完整语法：一步拿到键盘输入</h2>
+      <p class="s-sub an" style="--i:2">括号里写提示语，返回值永远是字符串，想算数就得先转换</p>
+    </div>
+  </header>
+  <div class="s-body two">
+    <div class="col-l"><ul class="blist small dense"><li class="an" style="--i:1"><span class="bl-dot"></span><span><strong>完整写法</strong>：<code>变量 = input("提示语")</code>，等号左边接住键盘敲进来的内容，括号里写屏幕上要显示的话。</span></li><li class="an" style="--i:2"><span class="bl-dot"></span><span><strong>返回值一定是 str</strong>：输 <code>14</code> 得到的是 <code>"14"</code>，不是数字 14，所以算数前要套 <code>int()</code> 或 <code>float()</code>。</span></li><li class="an" style="--i:3"><span class="bl-dot"></span><span><strong>提示语可省略</strong>：<code>input()</code> 也能用，但屏幕一片空白，用户根本不知道要输什么。</span></li><li class="an" style="--i:4"><span class="bl-dot"></span><span><strong>读到回车为止</strong>：一次读一整行，回车只是结束信号，不会被存进字符串里。</span></li><li class="an" style="--i:5"><span class="bl-dot"></span><span><strong>想一次读多个数</strong>：先用 <code>input()</code> 拿整行，再用 <code>split()</code> 拆开，四级以后会专门练。</span></li></ul><div class="hint an" style="--i:6"><b>考试口径：</b><code>input()</code> 拿到的永远是字符串；<code>int(input())</code> 是最常见的连写，漏掉 <code>int()</code> 就会得到 <code>"14" + 1</code> 的报错。</div></div>
+    <div class="col-r"><div class="codebox cb-t1" data-lines="7">
+      <div class="cb-bar"><span class="cb-lang">Python</span><span class="cb-file">input_syntax.py</span></div>
+      <pre class="cb-code"><span class="c"># 完整写法：变量 = input(提示语)</span>
+name = <span class="fn">input</span>(<span class="st">&quot;你叫什么？&quot;</span>)      <span class="c"># str</span>
+age = <span class="fn">int</span>(<span class="fn">input</span>(<span class="st">&quot;今年几岁？&quot;</span>))  <span class="c"># 转 int</span>
+<span class="fn">print</span>(<span class="st">&quot;你好&quot;</span>, name, <span class="st">&quot;明年&quot;</span>, age + <span class="num">1</span>, <span class="st">&quot;岁&quot;</span>)
+
+x = <span class="fn">input</span>(<span class="st">&quot;随便输：&quot;</span>)
+<span class="fn">print</span>(<span class="fn">type</span>(x))   <span class="c"># 永远是 &lt;class &#x27;str&#x27;&gt;</span></pre></div></div>
+  </div>
 </section><section class="slide" data-kind="codetrace">
   <header class="s-head">
     <div class="s-head-left">
@@ -1074,13 +1094,13 @@ next_age = age + <span class="num">1</span>
     <span class="btn" id="btnClick" data-on="1" title="开启 / 关闭点击鼠标切换页面（快捷键 C）">点击翻页 开</span>
     <span class="btn" id="btnNav">目录</span>
     <span class="btn" id="btnFull">全屏</span>
-    <span class="pageno"><b id="cur">1</b> / 24</span>
+    <span class="pageno"><b id="cur">1</b> / 25</span>
   </div>
   <div class="flip-toast" id="flipToast"></div>
   <div class="drawer" id="drawer">
     <div class="drawer-panel">
       <div class="drawer-h">本单元目录 <span id="drawerClose">关闭 ✕</span></div>
-      <ul id="drawerList"><li data-go="0"><span class="nv-idx">01</span><span class="nv-t">变量、数据类型与运算</span></li><li data-go="1"><span class="nv-idx">02</span><span class="nv-t">本单元我们要达成什么</span></li><li data-go="2"><span class="nv-idx">03</span><span class="nv-t">从准确记录到精确计算</span></li><li data-go="3"><span class="nv-idx">04</span><span class="nv-t">本单元导览</span></li><li data-go="4"><span class="nv-idx">05</span><span class="nv-t">变量：给数据贴标签</span></li><li data-go="5"><span class="nv-idx">06</span><span class="nv-t">变量 = 贴了名字的盒子</span></li><li data-go="6"><span class="nv-idx">07</span><span class="nv-t">四种基本数据类型</span></li><li data-go="7"><span class="nv-idx">08</span><span class="nv-t">type()：一眼看出类型</span></li><li data-go="8"><span class="nv-idx">09</span><span class="nv-t">变量与常量</span></li><li data-go="9"><span class="nv-idx">10</span><span class="nv-t">赋值与算术：7 种运算符</span></li><li data-go="10"><span class="nv-idx">11</span><span class="nv-t">逐行看：算术运算输出什么</span></li><li data-go="11"><span class="nv-idx">12</span><span class="nv-t">字符串、比较与输入</span></li><li data-go="12"><span class="nv-idx">13</span><span class="nv-t">字符串：文字也能做运算</span></li><li data-go="13"><span class="nv-idx">14</span><span class="nv-t">比较运算：结果只有真假</span></li><li data-go="14"><span class="nv-idx">15</span><span class="nv-t">易错：= 和 == 别搞混</span></li><li data-go="15"><span class="nv-idx">16</span><span class="nv-t">逻辑运算与优先级</span></li><li data-go="16"><span class="nv-idx">17</span><span class="nv-t">类型转换与复合赋值</span></li><li data-go="17"><span class="nv-idx">18</span><span class="nv-t">任务｜输入年龄算明年</span></li><li data-go="18"><span class="nv-idx">19</span><span class="nv-t">类型错误要靠自己发现</span></li><li data-go="19"><span class="nv-idx">20</span><span class="nv-t">随堂检测</span></li><li data-go="20"><span class="nv-idx">21</span><span class="nv-t">五句话带走这一讲</span></li><li data-go="21"><span class="nv-idx">22</span><span class="nv-t">课后作业</span></li><li data-go="22"><span class="nv-idx">23</span><span class="nv-t">出处与参考</span></li><li data-go="23"><span class="nv-idx">24</span><span class="nv-t">U02 · 本讲结束</span></li></ul>
+      <ul id="drawerList"><li data-go="0"><span class="nv-idx">01</span><span class="nv-t">变量、数据类型与运算</span></li><li data-go="1"><span class="nv-idx">02</span><span class="nv-t">本单元我们要达成什么</span></li><li data-go="2"><span class="nv-idx">03</span><span class="nv-t">从准确记录到精确计算</span></li><li data-go="3"><span class="nv-idx">04</span><span class="nv-t">本单元导览</span></li><li data-go="4"><span class="nv-idx">05</span><span class="nv-t">变量：给数据贴标签</span></li><li data-go="5"><span class="nv-idx">06</span><span class="nv-t">变量 = 贴了名字的盒子</span></li><li data-go="6"><span class="nv-idx">07</span><span class="nv-t">四种基本数据类型</span></li><li data-go="7"><span class="nv-idx">08</span><span class="nv-t">type()：一眼看出类型</span></li><li data-go="8"><span class="nv-idx">09</span><span class="nv-t">变量与常量</span></li><li data-go="9"><span class="nv-idx">10</span><span class="nv-t">赋值与算术：7 种运算符</span></li><li data-go="10"><span class="nv-idx">11</span><span class="nv-t">逐行看：算术运算输出什么</span></li><li data-go="11"><span class="nv-idx">12</span><span class="nv-t">字符串、比较与输入</span></li><li data-go="12"><span class="nv-idx">13</span><span class="nv-t">字符串：文字也能做运算</span></li><li data-go="13"><span class="nv-idx">14</span><span class="nv-t">比较运算：结果只有真假</span></li><li data-go="14"><span class="nv-idx">15</span><span class="nv-t">易错：= 和 == 别搞混</span></li><li data-go="15"><span class="nv-idx">16</span><span class="nv-t">逻辑运算与优先级</span></li><li data-go="16"><span class="nv-idx">17</span><span class="nv-t">input() 的完整语法：一步拿到键盘输入</span></li><li data-go="17"><span class="nv-idx">18</span><span class="nv-t">类型转换与复合赋值</span></li><li data-go="18"><span class="nv-idx">19</span><span class="nv-t">任务｜输入年龄算明年</span></li><li data-go="19"><span class="nv-idx">20</span><span class="nv-t">类型错误要靠自己发现</span></li><li data-go="20"><span class="nv-idx">21</span><span class="nv-t">随堂检测</span></li><li data-go="21"><span class="nv-idx">22</span><span class="nv-t">五句话带走这一讲</span></li><li data-go="22"><span class="nv-idx">23</span><span class="nv-t">课后作业</span></li><li data-go="23"><span class="nv-idx">24</span><span class="nv-t">出处与参考</span></li><li data-go="24"><span class="nv-idx">25</span><span class="nv-t">U02 · 本讲结束</span></li></ul>
     </div>
   </div>
 </div></div>
