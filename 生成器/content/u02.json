@@ -329,14 +329,14 @@
    "sub": "括号里写提示语，返回值永远是字符串，想算数就得先转换",
    "bullets": [
     "<strong>完整写法</strong>：<code>变量 = input(\"提示语\")</code>，等号左边接住键盘敲进来的内容，括号里写屏幕上要显示的话。",
-    "<strong>返回值一定是 str</strong>：输 <code>14</code> 得到的是 <code>\"14\"</code>，不是数字 14，所以算数前要套 <code>int()</code> 或 <code>float()</code>。",
+    "<strong>返回值一定是 str</strong>：输 <code>14</code> 拿到的是 <code>\"14\"</code>，要整数套 <code>int()</code>、要小数套 <code>float()</code>；不做转换直接算数，会报 <code>TypeError</code> 或得到字符串拼接。",
     "<strong>提示语可省略</strong>：<code>input()</code> 也能用，但屏幕一片空白，用户根本不知道要输什么。",
     "<strong>读到回车为止</strong>：一次读一整行，回车只是结束信号，不会被存进字符串里。",
     "<strong>想一次读多个数</strong>：先用 <code>input()</code> 拿整行，再用 <code>split()</code> 拆开，四级以后会专门练。"
    ],
    "code": {
     "file": "input_syntax.py",
-    "text": "# 完整写法：变量 = input(提示语)\nname = input(\"你叫什么？\")      # str\nage = int(input(\"今年几岁？\"))  # 转 int\nprint(\"你好\", name, \"明年\", age + 1, \"岁\")\n\nx = input(\"随便输：\")\nprint(type(x))   # 永远是 <class 'str'>"
+    "text": "# 完整写法：变量 = input(提示语)\nname = input(\"你叫什么？\")           # str 原样\nage  = int(input(\"今年几岁？\"))       # 转整数\nh    = float(input(\"身高多少米？\"))   # 转小数\nprint(\"你好\", name, \"明年\", age + 1, \"岁\")\nprint(\"身高\", h, \"米\")\n\nx = input(\"随便输：\")\nprint(type(x))   # 永远是 <class 'str'>"
    },
    "hint": "<b>考试口径：</b><code>input()</code> 拿到的永远是字符串；<code>int(input())</code> 是最常见的连写，漏掉 <code>int()</code> 就会得到 <code>\"14\" + 1</code> 的报错。"
   },

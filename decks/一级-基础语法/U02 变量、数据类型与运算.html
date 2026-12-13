@@ -923,13 +923,15 @@ b = <span class="num">2</span>
     </div>
   </header>
   <div class="s-body two">
-    <div class="col-l"><ul class="blist small dense"><li class="an" style="--i:1"><span class="bl-dot"></span><span><strong>完整写法</strong>：<code>变量 = input("提示语")</code>，等号左边接住键盘敲进来的内容，括号里写屏幕上要显示的话。</span></li><li class="an" style="--i:2"><span class="bl-dot"></span><span><strong>返回值一定是 str</strong>：输 <code>14</code> 得到的是 <code>"14"</code>，不是数字 14，所以算数前要套 <code>int()</code> 或 <code>float()</code>。</span></li><li class="an" style="--i:3"><span class="bl-dot"></span><span><strong>提示语可省略</strong>：<code>input()</code> 也能用，但屏幕一片空白，用户根本不知道要输什么。</span></li><li class="an" style="--i:4"><span class="bl-dot"></span><span><strong>读到回车为止</strong>：一次读一整行，回车只是结束信号，不会被存进字符串里。</span></li><li class="an" style="--i:5"><span class="bl-dot"></span><span><strong>想一次读多个数</strong>：先用 <code>input()</code> 拿整行，再用 <code>split()</code> 拆开，四级以后会专门练。</span></li></ul><div class="hint an" style="--i:6"><b>考试口径：</b><code>input()</code> 拿到的永远是字符串；<code>int(input())</code> 是最常见的连写，漏掉 <code>int()</code> 就会得到 <code>"14" + 1</code> 的报错。</div></div>
-    <div class="col-r"><div class="codebox cb-t1" data-lines="7">
+    <div class="col-l"><ul class="blist small dense"><li class="an" style="--i:1"><span class="bl-dot"></span><span><strong>完整写法</strong>：<code>变量 = input("提示语")</code>，等号左边接住键盘敲进来的内容，括号里写屏幕上要显示的话。</span></li><li class="an" style="--i:2"><span class="bl-dot"></span><span><strong>返回值一定是 str</strong>：输 <code>14</code> 拿到的是 <code>"14"</code>，要整数套 <code>int()</code>、要小数套 <code>float()</code>；不做转换直接算数，会报 <code>TypeError</code> 或得到字符串拼接。</span></li><li class="an" style="--i:3"><span class="bl-dot"></span><span><strong>提示语可省略</strong>：<code>input()</code> 也能用，但屏幕一片空白，用户根本不知道要输什么。</span></li><li class="an" style="--i:4"><span class="bl-dot"></span><span><strong>读到回车为止</strong>：一次读一整行，回车只是结束信号，不会被存进字符串里。</span></li><li class="an" style="--i:5"><span class="bl-dot"></span><span><strong>想一次读多个数</strong>：先用 <code>input()</code> 拿整行，再用 <code>split()</code> 拆开，四级以后会专门练。</span></li></ul><div class="hint an" style="--i:6"><b>考试口径：</b><code>input()</code> 拿到的永远是字符串；<code>int(input())</code> 是最常见的连写，漏掉 <code>int()</code> 就会得到 <code>"14" + 1</code> 的报错。</div></div>
+    <div class="col-r"><div class="codebox cb-t1" data-lines="9">
       <div class="cb-bar"><span class="cb-lang">Python</span><span class="cb-file">input_syntax.py</span></div>
       <pre class="cb-code"><span class="c"># 完整写法：变量 = input(提示语)</span>
-name = <span class="fn">input</span>(<span class="st">&quot;你叫什么？&quot;</span>)      <span class="c"># str</span>
-age = <span class="fn">int</span>(<span class="fn">input</span>(<span class="st">&quot;今年几岁？&quot;</span>))  <span class="c"># 转 int</span>
+name = <span class="fn">input</span>(<span class="st">&quot;你叫什么？&quot;</span>)           <span class="c"># str 原样</span>
+age  = <span class="fn">int</span>(<span class="fn">input</span>(<span class="st">&quot;今年几岁？&quot;</span>))       <span class="c"># 转整数</span>
+h    = <span class="fn">float</span>(<span class="fn">input</span>(<span class="st">&quot;身高多少米？&quot;</span>))   <span class="c"># 转小数</span>
 <span class="fn">print</span>(<span class="st">&quot;你好&quot;</span>, name, <span class="st">&quot;明年&quot;</span>, age + <span class="num">1</span>, <span class="st">&quot;岁&quot;</span>)
+<span class="fn">print</span>(<span class="st">&quot;身高&quot;</span>, h, <span class="st">&quot;米&quot;</span>)
 
 x = <span class="fn">input</span>(<span class="st">&quot;随便输：&quot;</span>)
 <span class="fn">print</span>(<span class="fn">type</span>(x))   <span class="c"># 永远是 &lt;class &#x27;str&#x27;&gt;</span></pre></div></div>

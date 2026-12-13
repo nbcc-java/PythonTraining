@@ -131,7 +131,7 @@
    "bullets": [
     "<strong>三个参数</strong>：<code>start</code> 起点（含，可省，默认 0）、<code>stop</code> 终点（不含，必填）、<code>step</code> 步长（可省，默认 1）。",
     "<strong>由少到多三种写法</strong>：<code>range(5)</code>、<code>range(2, 6)</code>、<code>range(1, 10, 3)</code>，参数越多控制越细。",
-    "<strong>返回的不是列表</strong>：直接打印只看到 <code>range(0, 5)</code>，要看具体数字得 <code>list(range(5))</code>。",
+    "<strong>返回的不是列表</strong>：打印只看到 <code>range(0, 5)</code>，要数字得 <code>list(range(5))</code>；个数 = <code>(stop-start)//step</code>。",
     "<strong>只收整数</strong>：<code>range(1.5)</code> 报 <code>TypeError</code>；<code>step</code> 写成 0 报 <code>ValueError</code>。",
     "<strong>方向要自洽</strong>：起点比终点大时 <code>step</code> 必须为负，否则一个数都不产出。"
    ],
@@ -139,7 +139,7 @@
     "file": "range_syntax.py",
     "text": "# range(start, stop, step)\nrange(5)           # 0 1 2 3 4\nrange(2, 6)        # 2 3 4 5\nrange(1, 10, 3)    # 1 4 7\nrange(5, 0, -1)    # 5 4 3 2 1\nlist(range(3))     # [0, 1, 2]\nlen(range(1, 11))  # 10 个数\nfor i in range(1, 4):\n    print(i, end=\" \")   # 1 2 3"
    },
-   "hint": "<b>记口诀：</b>含起点、不含终点、步长默认 1；报不准有几个数，就 <code>list()</code> 打出来数一遍。"
+   "hint": "<b>记口诀：</b>含起点、不含终点、步长默认 1；数不准有几个，<code>len(range(...))</code> 一算就知道。"
   },
   {
    "kind": "bullets",
