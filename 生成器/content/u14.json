@@ -254,6 +254,42 @@
    "note": "<code>a.sort()</code> <b>原地改 a 且返回 None</b>；<code>sorted(a)</code> 不碰 a，返回排好的新列表。最后切片赋值把第 1、2 位换成了一个 9。"
   },
   {
+   "kind": "codebullets",
+   "kicker": "语法格式",
+   "title": "列表切片：一次取一段，还能整段替换",
+   "sub": "a[start:stop:step]：含头不含尾，三个参数都能省，越界不报错",
+   "bullets": [
+    "<strong>格式</strong>：<code>a[start:stop:step]</code>，起点含、终点不含；<code>a[:]</code> 是整份复制，最常用的复制写法。",
+    "<strong>步长可以为负</strong>：<code>a[::-1]</code> 直接得到倒序副本，原列表一点不动。",
+    "<strong>切片产生新列表</strong>：<code>b = a[:]</code> 之后改 b 不影响 a；但 <code>b = a</code> 只是起了个别名，改 b 等于改 a。",
+    "<strong>越界不报错</strong>：<code>a[10:20]</code> 返回 <code>[]</code>；而 <code>a[10]</code> 取单个元素会 IndexError。",
+    "<strong>切片能赋值</strong>：<code>a[1:3] = [9]</code> 用 1 个元素换掉 2 个，列表长度跟着变。"
+   ],
+   "code": {
+    "file": "slice_demo.py",
+    "text": "a = [0, 1, 2, 3, 4, 5]\na[1:4]     # [1, 2, 3]   含头不含尾\na[:3]      # [0, 1, 2]   省略起点\na[3:]      # [3, 4, 5]   省略终点\na[::2]     # [0, 2, 4]   步长 2\na[::-1]    # [5,4,3,2,1] 倒序副本\nb = a[:]   # 复制，改 b 不动 a\nprint(a[10:20])   # [] 越界不报错"
+   },
+   "hint": "<b>易错：</b><code>a[3:1]</code> 得到 <code>[]</code> 而不是报错；要倒着取必须写负步长 <code>a[3:1:-1]</code>。"
+  },
+  {
+   "kind": "codebullets",
+   "kicker": "操作速查",
+   "title": "列表方法速查：一行一个，看清返回什么",
+   "sub": "会改原列表的方法都返回 None，别写成 b = a.sort()",
+   "bullets": [
+    "<strong>加</strong>：<code>append(x)</code> 加一个，<code>extend([...])</code> 加多个；写成 <code>append([4,5])</code> 会变成嵌套列表。",
+    "<strong>原地的都返回 None</strong>：<code>sort / reverse / append / clear</code>，<code>b = a.sort()</code> 只能拿到 None。",
+    "<strong>要新表用 sorted()</strong>：<code>sorted(a)</code>，可加 <code>reverse=True</code> 或 <code>key=len</code>。",
+    "<strong>找不到就报错</strong>：<code>index(x)</code>、<code>remove(x)</code> 遇不存在的值报 ValueError，先 <code>x in a</code> 判断。",
+    "<strong>copy() 是浅拷贝</strong>：只复制外层，内层列表还共享同一份。"
+   ],
+   "code": {
+    "file": "list_methods.py",
+    "text": "a = [3, 1, 2]\na.append(4)       # [3,1,2,4] 加一个\na.extend([5, 6])  # 一次加多个\na.index(1)        # 1  首次位置\na.count(1)        # 1  出现几次\na.sort()          # 原地升序，None\na.reverse()       # 原地倒序，None\nb = sorted(a)     # 新表，a 不变\nc = a.copy()      # 复制一层"
+   },
+   "hint": "<b>三个高频组合：</b><code>sorted(a, reverse=True)</code> 降序、<code>a.sort(key=len)</code> 按长度排、<code>a[::-1]</code> 倒序副本。"
+  },
+  {
    "kind": "section",
    "num": "1.2",
    "title": "元组与字典：封死的盒子与查号台",
@@ -330,6 +366,24 @@
    "hint": "<b>一句话记住：</b>元组是「只读版列表」，看可以、改不行。"
   },
   {
+   "kind": "codebullets",
+   "kicker": "语法格式",
+   "title": "元组解包：一次给多个变量赋值",
+   "sub": "等号两边个数要对上；多出来的用带星号的变量兜住",
+   "bullets": [
+    "<strong>基本解包</strong>：<code>a, b = (1, 2)</code> 分别赋值；交换写 <code>a, b = b, a</code>，不用临时变量。",
+    "<strong>个数必须对上</strong>：<code>a, b = (1, 2, 3)</code> 报 <code>ValueError: too many values</code>。",
+    "<strong>星号收集剩余</strong>：<code>first, *rest = [1, 2, 3]</code> 得 1 和 <code>[2, 3]</code>；星号变量一定是列表。",
+    "<strong>返回多值就是元组</strong>：<code>return x, y</code> 不用写括号，调用处 <code>a, b = f()</code> 直接拆开。",
+    "<strong>单元素要带逗号</strong>：<code>(1)</code> 是整数，<code>(1,)</code> 才是元组。"
+   ],
+   "code": {
+    "file": "tuple_unpack.py",
+    "text": "a, b = 1, 2          # 解包赋值\na, b = b, a          # 交换：2 1\nfirst, *rest = [1, 2, 3]   # 1 [2, 3]\nt = (1)              # int，不是元组\nt = (1,)             # 单元素元组\ndef f():\n    return 1, 2      # 返回元组\nx, y = f()           # 拆开接\nfor i, ch in enumerate(\"ab\"):\n    print(i, ch)     # 0 a / 1 b"
+   },
+   "hint": "<b>为什么元组能当字典键：</b>它不可变、可哈希；列表内容会变，Python 不让它做键，写 <code>{[1]: 2}</code> 直接 TypeError。"
+  },
+  {
    "kind": "bullets",
    "kicker": "知识讲解",
    "title": "字典：按名字查号的查号台",
@@ -394,6 +448,73 @@
     ]
    ],
    "note": "Python 3.7 起字典<b>保持插入顺序</b>，所以遍历顺序和写入顺序一致，考试按这个判断输出。"
+  },
+  {
+   "kind": "codebullets",
+   "kicker": "操作速查",
+   "title": "遍历字典：三种写法，各管一件事",
+   "sub": "直接 for 拿键、values() 拿值、items() 拿键值对，别在循环里改字典",
+   "bullets": [
+    "<strong>三种遍历</strong>：<code>for k in d</code> 拿键、<code>for v in d.values()</code> 拿值、<code>for k, v in d.items()</code> 拿键值对。",
+    "<strong>顺序</strong>：按键插入顺序遍历；要排序用 <code>sorted(d)</code> 或 <code>sorted(d.items())</code>。",
+    "<strong><code>in</code> 判断的是键</strong>：查值要写 <code>90 in d.values()</code>。",
+    "<strong>循环里别增删</strong>：先存进列表再删，否则报 <code>RuntimeError: dictionary changed size</code>。",
+    "<strong>嵌套字典</strong>：<code>d[\"小明\"][\"语文\"]</code> 一层层取，取前先判 <code>in</code>。"
+   ],
+   "code": {
+    "file": "dict_loop.py",
+    "text": "d = {\"语文\": 90, \"数学\": 95}\nfor k in d:            # 只拿键\n    print(k, d[k])\nfor v in d.values():   # 只拿值\n    print(v)\nfor k, v in d.items(): # 键值一起\n    print(k, \"=\", v)\nfor k in sorted(d):    # 按键排序\n    print(k, d[k])"
+   },
+   "hint": "<b>计数模板：</b><code>d[w] = d.get(w, 0) + 1</code>；想做「谁出现几次」的统计，这一行就是全部秘密。"
+  },
+  {
+   "kind": "table",
+   "kicker": "选择指南",
+   "title": "四种容器怎么选：先看需求，再挑工具",
+   "sub": "选对了代码短一半，选错了到处是坑",
+   "head": [
+    "你的需求",
+    "选它",
+    "理由"
+   ],
+   "rows": [
+    [
+     "一串数据有顺序、还要增删",
+     "list <code>[ ]</code>",
+     "能下标、能改、能排序"
+    ],
+    [
+     "顺序固定，不想被改",
+     "tuple <code>( )</code>",
+     "不可变，还能当字典键"
+    ],
+    [
+     "按名字查值（姓名→成绩）",
+     "dict <code>{k: v}</code>",
+     "按键直接查，不用遍历"
+    ],
+    [
+     "只关心有没有、去重",
+     "set <code>{ }</code>",
+     "自动去重，in 判断快"
+    ],
+    [
+     "找共同项、各自独有",
+     "set",
+     "&amp; | - ^ 一行算完"
+    ],
+    [
+     "表格、矩阵、多行数据",
+     "list 套 list",
+     "<code>m[行][列]</code> 两层下标"
+    ],
+    [
+     "统计谁出现过几次",
+     "dict",
+     "<code>get(w, 0) + 1</code> 计数"
+    ]
+   ],
+   "note": "考试里 90% 的题：一堆有序数据用 list，一一对应关系用 dict，去重和集合运算用 set，不再修改的坐标/记录用 tuple。"
   },
   {
    "kind": "compare",

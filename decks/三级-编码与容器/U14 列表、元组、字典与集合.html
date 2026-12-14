@@ -853,6 +853,49 @@ matrix = [[<span class="num">1</span>, <span class="num">2</span>, <span class="
       <div class="ct-note an" style="--i:3"><code>a.sort()</code> <b>原地改 a 且返回 None</b>；<code>sorted(a)</code> 不碰 a，返回排好的新列表。最后切片赋值把第 1、2 位换成了一个 9。</div>
     </div>
   </div>
+</section><section class="slide" data-kind="codebullets">
+  <header class="s-head">
+    <div class="s-head-left">
+      <div class="kicker an" style="--i:0">语法格式</div>
+      <h2 class="s-title an" style="--i:1">列表切片：一次取一段，还能整段替换</h2>
+      <p class="s-sub an" style="--i:2">a[start:stop:step]：含头不含尾，三个参数都能省，越界不报错</p>
+    </div>
+  </header>
+  <div class="s-body two">
+    <div class="col-l"><ul class="blist small dense"><li class="an" style="--i:1"><span class="bl-dot"></span><span><strong>格式</strong>：<code>a[start:stop:step]</code>，起点含、终点不含；<code>a[:]</code> 是整份复制，最常用的复制写法。</span></li><li class="an" style="--i:2"><span class="bl-dot"></span><span><strong>步长可以为负</strong>：<code>a[::-1]</code> 直接得到倒序副本，原列表一点不动。</span></li><li class="an" style="--i:3"><span class="bl-dot"></span><span><strong>切片产生新列表</strong>：<code>b = a[:]</code> 之后改 b 不影响 a；但 <code>b = a</code> 只是起了个别名，改 b 等于改 a。</span></li><li class="an" style="--i:4"><span class="bl-dot"></span><span><strong>越界不报错</strong>：<code>a[10:20]</code> 返回 <code>[]</code>；而 <code>a[10]</code> 取单个元素会 IndexError。</span></li><li class="an" style="--i:5"><span class="bl-dot"></span><span><strong>切片能赋值</strong>：<code>a[1:3] = [9]</code> 用 1 个元素换掉 2 个，列表长度跟着变。</span></li></ul><div class="hint an" style="--i:6"><b>易错：</b><code>a[3:1]</code> 得到 <code>[]</code> 而不是报错；要倒着取必须写负步长 <code>a[3:1:-1]</code>。</div></div>
+    <div class="col-r"><div class="codebox cb-t1" data-lines="8">
+      <div class="cb-bar"><span class="cb-lang">Python</span><span class="cb-file">slice_demo.py</span></div>
+      <pre class="cb-code">a = [<span class="num">0</span>, <span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>, <span class="num">4</span>, <span class="num">5</span>]
+a[<span class="num">1</span>:<span class="num">4</span>]     <span class="c"># [1, 2, 3]   含头不含尾</span>
+a[:<span class="num">3</span>]      <span class="c"># [0, 1, 2]   省略起点</span>
+a[<span class="num">3</span>:]      <span class="c"># [3, 4, 5]   省略终点</span>
+a[::<span class="num">2</span>]     <span class="c"># [0, 2, 4]   步长 2</span>
+a[::-<span class="num">1</span>]    <span class="c"># [5,4,3,2,1] 倒序副本</span>
+b = a[:]   <span class="c"># 复制，改 b 不动 a</span>
+<span class="fn">print</span>(a[<span class="num">10</span>:<span class="num">20</span>])   <span class="c"># [] 越界不报错</span></pre></div></div>
+  </div>
+</section><section class="slide" data-kind="codebullets">
+  <header class="s-head">
+    <div class="s-head-left">
+      <div class="kicker an" style="--i:0">操作速查</div>
+      <h2 class="s-title an" style="--i:1">列表方法速查：一行一个，看清返回什么</h2>
+      <p class="s-sub an" style="--i:2">会改原列表的方法都返回 None，别写成 b = a.sort()</p>
+    </div>
+  </header>
+  <div class="s-body two">
+    <div class="col-l"><ul class="blist small dense"><li class="an" style="--i:1"><span class="bl-dot"></span><span><strong>加</strong>：<code>append(x)</code> 加一个，<code>extend([...])</code> 加多个；写成 <code>append([4,5])</code> 会变成嵌套列表。</span></li><li class="an" style="--i:2"><span class="bl-dot"></span><span><strong>原地的都返回 None</strong>：<code>sort / reverse / append / clear</code>，<code>b = a.sort()</code> 只能拿到 None。</span></li><li class="an" style="--i:3"><span class="bl-dot"></span><span><strong>要新表用 sorted()</strong>：<code>sorted(a)</code>，可加 <code>reverse=True</code> 或 <code>key=len</code>。</span></li><li class="an" style="--i:4"><span class="bl-dot"></span><span><strong>找不到就报错</strong>：<code>index(x)</code>、<code>remove(x)</code> 遇不存在的值报 ValueError，先 <code>x in a</code> 判断。</span></li><li class="an" style="--i:5"><span class="bl-dot"></span><span><strong>copy() 是浅拷贝</strong>：只复制外层，内层列表还共享同一份。</span></li></ul><div class="hint an" style="--i:6"><b>三个高频组合：</b><code>sorted(a, reverse=True)</code> 降序、<code>a.sort(key=len)</code> 按长度排、<code>a[::-1]</code> 倒序副本。</div></div>
+    <div class="col-r"><div class="codebox cb-t1" data-lines="9">
+      <div class="cb-bar"><span class="cb-lang">Python</span><span class="cb-file">list_methods.py</span></div>
+      <pre class="cb-code">a = [<span class="num">3</span>, <span class="num">1</span>, <span class="num">2</span>]
+a.append(<span class="num">4</span>)       <span class="c"># [3,1,2,4] 加一个</span>
+a.extend([<span class="num">5</span>, <span class="num">6</span>])  <span class="c"># 一次加多个</span>
+a.index(<span class="num">1</span>)        <span class="c"># 1  首次位置</span>
+a.count(<span class="num">1</span>)        <span class="c"># 1  出现几次</span>
+a.sort()          <span class="c"># 原地升序，None</span>
+a.reverse()       <span class="c"># 原地倒序，None</span>
+b = <span class="fn">sorted</span>(a)     <span class="c"># 新表，a 不变</span>
+c = a.copy()      <span class="c"># 复制一层</span></pre></div></div>
+  </div>
 </section><section class="slide s-section" data-kind="section">
   <div class="sec-inner">
     <div class="sec-num an" style="--i:0">1.2</div>
@@ -882,6 +925,29 @@ matrix = [[<span class="num">1</span>, <span class="num">2</span>, <span class="
     </div>
   </header>
 <div class="s-body col"><ul class="blist small"><li class="an" style="--i:1"><span class="bl-dot"></span><span>元组写成 <code>t = (1, 2)</code>；<code>t[0]</code> 能读，<code>t[0] = 9</code> 报 TypeError。</span></li><li class="an" style="--i:2"><span class="bl-dot"></span><span><strong>单元素元组必须写 <code>(1,)</code></strong>，括号可以省，逗号不能省。</span></li><li class="an" style="--i:3"><span class="bl-dot"></span><span>元组能当字典的键（因为不可变），列表不行——列表不能哈希。</span></li><li class="an" style="--i:4"><span class="bl-dot"></span><span><code>tuple([1,2])</code> 把列表转元组；<code>list(t)</code> 反过来。</span></li><li class="an" style="--i:5"><span class="bl-dot"></span><span>元组支持 <code>len / max / min / in / 切片</code>，读法和列表几乎一样。</span></li><li class="an" style="--i:6"><span class="bl-dot"></span><span>解包赋值 <code>a, b = (1, 2)</code> 得 a=1、b=2；两数交换就写 <code>a, b = b, a</code>。</span></li></ul><div class="hint an" style="--i:7"><b>一句话记住：</b>元组是「只读版列表」，看可以、改不行。</div></div>
+</section><section class="slide" data-kind="codebullets">
+  <header class="s-head">
+    <div class="s-head-left">
+      <div class="kicker an" style="--i:0">语法格式</div>
+      <h2 class="s-title an" style="--i:1">元组解包：一次给多个变量赋值</h2>
+      <p class="s-sub an" style="--i:2">等号两边个数要对上；多出来的用带星号的变量兜住</p>
+    </div>
+  </header>
+  <div class="s-body two">
+    <div class="col-l"><ul class="blist small dense"><li class="an" style="--i:1"><span class="bl-dot"></span><span><strong>基本解包</strong>：<code>a, b = (1, 2)</code> 分别赋值；交换写 <code>a, b = b, a</code>，不用临时变量。</span></li><li class="an" style="--i:2"><span class="bl-dot"></span><span><strong>个数必须对上</strong>：<code>a, b = (1, 2, 3)</code> 报 <code>ValueError: too many values</code>。</span></li><li class="an" style="--i:3"><span class="bl-dot"></span><span><strong>星号收集剩余</strong>：<code>first, *rest = [1, 2, 3]</code> 得 1 和 <code>[2, 3]</code>；星号变量一定是列表。</span></li><li class="an" style="--i:4"><span class="bl-dot"></span><span><strong>返回多值就是元组</strong>：<code>return x, y</code> 不用写括号，调用处 <code>a, b = f()</code> 直接拆开。</span></li><li class="an" style="--i:5"><span class="bl-dot"></span><span><strong>单元素要带逗号</strong>：<code>(1)</code> 是整数，<code>(1,)</code> 才是元组。</span></li></ul><div class="hint an" style="--i:6"><b>为什么元组能当字典键：</b>它不可变、可哈希；列表内容会变，Python 不让它做键，写 <code>{[1]: 2}</code> 直接 TypeError。</div></div>
+    <div class="col-r"><div class="codebox cb-t1" data-lines="10">
+      <div class="cb-bar"><span class="cb-lang">Python</span><span class="cb-file">tuple_unpack.py</span></div>
+      <pre class="cb-code">a, b = <span class="num">1</span>, <span class="num">2</span>          <span class="c"># 解包赋值</span>
+a, b = b, a          <span class="c"># 交换：2 1</span>
+first, *rest = [<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>]   <span class="c"># 1 [2, 3]</span>
+t = (<span class="num">1</span>)              <span class="c"># int，不是元组</span>
+t = (<span class="num">1</span>,)             <span class="c"># 单元素元组</span>
+<span class="k">def</span> f():
+    <span class="k">return</span> <span class="num">1</span>, <span class="num">2</span>      <span class="c"># 返回元组</span>
+x, y = f()           <span class="c"># 拆开接</span>
+<span class="k">for</span> i, ch <span class="k">in</span> <span class="fn">enumerate</span>(<span class="st">&quot;ab&quot;</span>):
+    <span class="fn">print</span>(i, ch)     <span class="c"># 0 a / 1 b</span></pre></div></div>
+  </div>
 </section><section class="slide" data-kind="bullets">
   <header class="s-head">
     <div class="s-head-left">
@@ -902,6 +968,40 @@ matrix = [[<span class="num">1</span>, <span class="num">2</span>, <span class="
   <div class="s-body"><div class="tbl-wrap">
     <table class="tbl dense"><thead><tr><th>操作</th><th>写法</th><th>说明</th><th>结果</th></tr></thead><tbody><tr class="an" style="--i:1"><td>增改</td><td>d["b"]=2</td><td>键在则覆盖</td><td>更新值</td></tr><tr class="an" style="--i:2"><td>安全取</td><td>d.get("c",0)</td><td>不在给默认值</td><td>0</td></tr><tr class="an" style="--i:3"><td>取键</td><td>list(d.keys())</td><td>拿到所有键</td><td>['a', 'b']</td></tr><tr class="an" style="--i:4"><td>取值</td><td>list(d.values())</td><td>拿到所有值</td><td>[1, 2]</td></tr><tr class="an" style="--i:5"><td>键值对</td><td>list(d.items())</td><td>可拆包遍历</td><td>[('a',1),...]</td></tr><tr class="an" style="--i:6"><td>批量更新</td><td>d.update({"c":3})</td><td>一次加多组</td><td>新键 c</td></tr></tbody></table>
     <div class="caption an" style="--i:7">Python 3.7 起字典<b>保持插入顺序</b>，所以遍历顺序和写入顺序一致，考试按这个判断输出。</div>
+  </div></div>
+</section><section class="slide" data-kind="codebullets">
+  <header class="s-head">
+    <div class="s-head-left">
+      <div class="kicker an" style="--i:0">操作速查</div>
+      <h2 class="s-title an" style="--i:1">遍历字典：三种写法，各管一件事</h2>
+      <p class="s-sub an" style="--i:2">直接 for 拿键、values() 拿值、items() 拿键值对，别在循环里改字典</p>
+    </div>
+  </header>
+  <div class="s-body two">
+    <div class="col-l"><ul class="blist small dense"><li class="an" style="--i:1"><span class="bl-dot"></span><span><strong>三种遍历</strong>：<code>for k in d</code> 拿键、<code>for v in d.values()</code> 拿值、<code>for k, v in d.items()</code> 拿键值对。</span></li><li class="an" style="--i:2"><span class="bl-dot"></span><span><strong>顺序</strong>：按键插入顺序遍历；要排序用 <code>sorted(d)</code> 或 <code>sorted(d.items())</code>。</span></li><li class="an" style="--i:3"><span class="bl-dot"></span><span><strong><code>in</code> 判断的是键</strong>：查值要写 <code>90 in d.values()</code>。</span></li><li class="an" style="--i:4"><span class="bl-dot"></span><span><strong>循环里别增删</strong>：先存进列表再删，否则报 <code>RuntimeError: dictionary changed size</code>。</span></li><li class="an" style="--i:5"><span class="bl-dot"></span><span><strong>嵌套字典</strong>：<code>d["小明"]["语文"]</code> 一层层取，取前先判 <code>in</code>。</span></li></ul><div class="hint an" style="--i:6"><b>计数模板：</b><code>d[w] = d.get(w, 0) + 1</code>；想做「谁出现几次」的统计，这一行就是全部秘密。</div></div>
+    <div class="col-r"><div class="codebox cb-t1" data-lines="9">
+      <div class="cb-bar"><span class="cb-lang">Python</span><span class="cb-file">dict_loop.py</span></div>
+      <pre class="cb-code">d = {<span class="st">&quot;语文&quot;</span>: <span class="num">90</span>, <span class="st">&quot;数学&quot;</span>: <span class="num">95</span>}
+<span class="k">for</span> k <span class="k">in</span> d:            <span class="c"># 只拿键</span>
+    <span class="fn">print</span>(k, d[k])
+<span class="k">for</span> v <span class="k">in</span> d.values():   <span class="c"># 只拿值</span>
+    <span class="fn">print</span>(v)
+<span class="k">for</span> k, v <span class="k">in</span> d.items(): <span class="c"># 键值一起</span>
+    <span class="fn">print</span>(k, <span class="st">&quot;=&quot;</span>, v)
+<span class="k">for</span> k <span class="k">in</span> <span class="fn">sorted</span>(d):    <span class="c"># 按键排序</span>
+    <span class="fn">print</span>(k, d[k])</pre></div></div>
+  </div>
+</section><section class="slide" data-kind="table">
+  <header class="s-head">
+    <div class="s-head-left">
+      <div class="kicker an" style="--i:0">选择指南</div>
+      <h2 class="s-title an" style="--i:1">四种容器怎么选：先看需求，再挑工具</h2>
+      <p class="s-sub an" style="--i:2">选对了代码短一半，选错了到处是坑</p>
+    </div>
+  </header>
+  <div class="s-body"><div class="tbl-wrap">
+    <table class="tbl dense"><thead><tr><th>你的需求</th><th>选它</th><th>理由</th></tr></thead><tbody><tr class="an" style="--i:1"><td>一串数据有顺序、还要增删</td><td>list <code>[ ]</code></td><td>能下标、能改、能排序</td></tr><tr class="an" style="--i:2"><td>顺序固定，不想被改</td><td>tuple <code>( )</code></td><td>不可变，还能当字典键</td></tr><tr class="an" style="--i:3"><td>按名字查值（姓名→成绩）</td><td>dict <code>{k: v}</code></td><td>按键直接查，不用遍历</td></tr><tr class="an" style="--i:4"><td>只关心有没有、去重</td><td>set <code>{ }</code></td><td>自动去重，in 判断快</td></tr><tr class="an" style="--i:5"><td>找共同项、各自独有</td><td>set</td><td>&amp; | - ^ 一行算完</td></tr><tr class="an" style="--i:6"><td>表格、矩阵、多行数据</td><td>list 套 list</td><td><code>m[行][列]</code> 两层下标</td></tr><tr class="an" style="--i:7"><td>统计谁出现过几次</td><td>dict</td><td><code>get(w, 0) + 1</code> 计数</td></tr></tbody></table>
+    <div class="caption an" style="--i:8">考试里 90% 的题：一堆有序数据用 list，一一对应关系用 dict，去重和集合运算用 set，不再修改的坐标/记录用 tuple。</div>
   </div></div>
 </section><section class="slide" data-kind="compare">
   <header class="s-head">
@@ -1142,13 +1242,13 @@ d = {}
     <span class="btn" id="btnClick" data-on="1" title="开启 / 关闭点击鼠标切换页面（快捷键 C）">点击翻页 开</span>
     <span class="btn" id="btnNav">目录</span>
     <span class="btn" id="btnFull">全屏</span>
-    <span class="pageno"><b id="cur">1</b> / 29</span>
+    <span class="pageno"><b id="cur">1</b> / 34</span>
   </div>
   <div class="flip-toast" id="flipToast"></div>
   <div class="drawer" id="drawer">
     <div class="drawer-panel">
       <div class="drawer-h">本单元目录 <span id="drawerClose">关闭 ✕</span></div>
-      <ul id="drawerList"><li data-go="0"><span class="nv-idx">01</span><span class="nv-t">列表、元组、字典与集合</span></li><li data-go="1"><span class="nv-idx">02</span><span class="nv-t">本单元我们要达成什么</span></li><li data-go="2"><span class="nv-idx">03</span><span class="nv-t">分类存放，做事才高效</span></li><li data-go="3"><span class="nv-idx">04</span><span class="nv-t">本单元导览</span></li><li data-go="4"><span class="nv-idx">05</span><span class="nv-t">列表：能装能改的一列柜子</span></li><li data-go="5"><span class="nv-idx">06</span><span class="nv-t">列表的完整语法：七个模板覆盖常规操作</span></li><li data-go="6"><span class="nv-idx">07</span><span class="nv-t">列表增删改查，五个动作就够</span></li><li data-go="7"><span class="nv-idx">08</span><span class="nv-t">六个列表操作，写法与结果一一对照</span></li><li data-go="8"><span class="nv-idx">09</span><span class="nv-t">列表推导式与二维列表：两行变一行的魔法</span></li><li data-go="9"><span class="nv-idx">10</span><span class="nv-t">sort 与 sorted：谁改了原列表</span></li><li data-go="10"><span class="nv-idx">11</span><span class="nv-t">元组与字典：封死的盒子与查号台</span></li><li data-go="11"><span class="nv-idx">12</span><span class="nv-t">元组与字典的完整语法：两种括号怎么用</span></li><li data-go="12"><span class="nv-idx">13</span><span class="nv-t">元组：贴了封条的快递盒</span></li><li data-go="13"><span class="nv-idx">14</span><span class="nv-t">字典：按名字查号的查号台</span></li><li data-go="14"><span class="nv-idx">15</span><span class="nv-t">字典六个操作，写法与返回值</span></li><li data-go="15"><span class="nv-idx">16</span><span class="nv-t">四种容器的四个常错点</span></li><li data-go="16"><span class="nv-idx">17</span><span class="nv-t">进阶：字典、集合、enumerate 一起上</span></li><li data-go="17"><span class="nv-idx">18</span><span class="nv-t">集合、内置函数与一个隐藏坑</span></li><li data-go="18"><span class="nv-idx">19</span><span class="nv-t">集合的完整语法：去重、增删与四则运算</span></li><li data-go="19"><span class="nv-idx">20</span><span class="nv-t">集合四则运算：交并差与对称差</span></li><li data-go="20"><span class="nv-idx">21</span><span class="nv-t">内置函数与一个隐藏坑</span></li><li data-go="21"><span class="nv-idx">22</span><span class="nv-t">词频统计加去重：一页看懂组合用法</span></li><li data-go="22"><span class="nv-idx">23</span><span class="nv-t">任务 14-1｜成绩小助手</span></li><li data-go="23"><span class="nv-idx">24</span><span class="nv-t">让 AI 选容器，你来问为什么</span></li><li data-go="24"><span class="nv-idx">25</span><span class="nv-t">随堂检测</span></li><li data-go="25"><span class="nv-idx">26</span><span class="nv-t">五句话带走这一讲</span></li><li data-go="26"><span class="nv-idx">27</span><span class="nv-t">课后作业</span></li><li data-go="27"><span class="nv-idx">28</span><span class="nv-t">出处与参考</span></li><li data-go="28"><span class="nv-idx">29</span><span class="nv-t">U14 · 本讲结束</span></li></ul>
+      <ul id="drawerList"><li data-go="0"><span class="nv-idx">01</span><span class="nv-t">列表、元组、字典与集合</span></li><li data-go="1"><span class="nv-idx">02</span><span class="nv-t">本单元我们要达成什么</span></li><li data-go="2"><span class="nv-idx">03</span><span class="nv-t">分类存放，做事才高效</span></li><li data-go="3"><span class="nv-idx">04</span><span class="nv-t">本单元导览</span></li><li data-go="4"><span class="nv-idx">05</span><span class="nv-t">列表：能装能改的一列柜子</span></li><li data-go="5"><span class="nv-idx">06</span><span class="nv-t">列表的完整语法：七个模板覆盖常规操作</span></li><li data-go="6"><span class="nv-idx">07</span><span class="nv-t">列表增删改查，五个动作就够</span></li><li data-go="7"><span class="nv-idx">08</span><span class="nv-t">六个列表操作，写法与结果一一对照</span></li><li data-go="8"><span class="nv-idx">09</span><span class="nv-t">列表推导式与二维列表：两行变一行的魔法</span></li><li data-go="9"><span class="nv-idx">10</span><span class="nv-t">sort 与 sorted：谁改了原列表</span></li><li data-go="10"><span class="nv-idx">11</span><span class="nv-t">列表切片：一次取一段，还能整段替换</span></li><li data-go="11"><span class="nv-idx">12</span><span class="nv-t">列表方法速查：一行一个，看清返回什么</span></li><li data-go="12"><span class="nv-idx">13</span><span class="nv-t">元组与字典：封死的盒子与查号台</span></li><li data-go="13"><span class="nv-idx">14</span><span class="nv-t">元组与字典的完整语法：两种括号怎么用</span></li><li data-go="14"><span class="nv-idx">15</span><span class="nv-t">元组：贴了封条的快递盒</span></li><li data-go="15"><span class="nv-idx">16</span><span class="nv-t">元组解包：一次给多个变量赋值</span></li><li data-go="16"><span class="nv-idx">17</span><span class="nv-t">字典：按名字查号的查号台</span></li><li data-go="17"><span class="nv-idx">18</span><span class="nv-t">字典六个操作，写法与返回值</span></li><li data-go="18"><span class="nv-idx">19</span><span class="nv-t">遍历字典：三种写法，各管一件事</span></li><li data-go="19"><span class="nv-idx">20</span><span class="nv-t">四种容器怎么选：先看需求，再挑工具</span></li><li data-go="20"><span class="nv-idx">21</span><span class="nv-t">四种容器的四个常错点</span></li><li data-go="21"><span class="nv-idx">22</span><span class="nv-t">进阶：字典、集合、enumerate 一起上</span></li><li data-go="22"><span class="nv-idx">23</span><span class="nv-t">集合、内置函数与一个隐藏坑</span></li><li data-go="23"><span class="nv-idx">24</span><span class="nv-t">集合的完整语法：去重、增删与四则运算</span></li><li data-go="24"><span class="nv-idx">25</span><span class="nv-t">集合四则运算：交并差与对称差</span></li><li data-go="25"><span class="nv-idx">26</span><span class="nv-t">内置函数与一个隐藏坑</span></li><li data-go="26"><span class="nv-idx">27</span><span class="nv-t">词频统计加去重：一页看懂组合用法</span></li><li data-go="27"><span class="nv-idx">28</span><span class="nv-t">任务 14-1｜成绩小助手</span></li><li data-go="28"><span class="nv-idx">29</span><span class="nv-t">让 AI 选容器，你来问为什么</span></li><li data-go="29"><span class="nv-idx">30</span><span class="nv-t">随堂检测</span></li><li data-go="30"><span class="nv-idx">31</span><span class="nv-t">五句话带走这一讲</span></li><li data-go="31"><span class="nv-idx">32</span><span class="nv-t">课后作业</span></li><li data-go="32"><span class="nv-idx">33</span><span class="nv-t">出处与参考</span></li><li data-go="33"><span class="nv-idx">34</span><span class="nv-t">U14 · 本讲结束</span></li></ul>
     </div>
   </div>
 </div></div>
