@@ -686,6 +686,24 @@
    "note": "<code>{}</code> 是<b>空字典</b>不是空集合；集合无序，打印顺序不保证，考试按「里面有哪些元素」判断。"
   },
   {
+   "kind": "codebullets",
+   "kicker": "语法格式",
+   "title": "zip() 的完整语法：两根拉链咬在一起",
+   "sub": "zip(序列1, 序列2)：同位置的元素配成元组，按短的那个截断",
+   "bullets": [
+    "<strong>格式</strong>：<code>zip(a, b)</code> 把 a 的第 i 个和 b 的第 i 个配成元组；结果不是列表，要 <code>list(zip(a, b))</code> 才看得到。",
+    "<strong>最常用写法</strong>：<code>for x, y in zip(xs, ys)</code> 并行遍历两个列表，不用再写 <code>xs[i]</code> 按下标取。",
+    "<strong>按短的截断</strong>：两个列表长度不等时，多出来的直接丢掉，不会报下标错。",
+    "<strong>两列变字典</strong>：<code>dict(zip(keys, values))</code> 一行生成字典，考级常考。",
+    "<strong>只能用一遍</strong>：zip 对象遍历后就空了，想再用要重新 <code>zip(...)</code>；<code>zip(*pairs)</code> 还能反着拆回两列。"
+   ],
+   "code": {
+    "file": "zip_demo.py",
+    "text": "names = [\"小明\", \"小红\", \"小刚\"]\nscores = [90, 95, 88]\nlist(zip(names, scores))   # 三个 (姓名, 成绩)\nfor n, s in zip(names, scores):\n    print(n, s)            # 小明 90\ndict(zip(names, scores))   # 两列变字典\nz = zip(\"ab\", [1, 2, 3])\nlist(z)                    # [('a',1), ('b',2)]\nlist(z)                    # [] 已经用光"
+   },
+   "hint": "<b>和 enumerate 分工：</b>要「序号 + 值」用 <code>enumerate</code>，要「两列同位置对齐」用 <code>zip</code>，两个都常配 <code>for</code> 拆包。"
+  },
+  {
    "kind": "bullets",
    "kicker": "知识讲解",
    "title": "内置函数与一个隐藏坑",
