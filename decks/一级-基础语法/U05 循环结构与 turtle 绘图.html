@@ -892,6 +892,38 @@ count = <span class="num">0</span>
     </div>
   </header>
 <div class="s-body col"><ul class="blist small"><li class="an" style="--i:1"><span class="bl-dot"></span><span><strong>break：</strong>立刻结束整个循环，后面的轮次都不做了。</span></li><li class="an" style="--i:2"><span class="bl-dot"></span><span><strong>continue：</strong>跳过本轮剩下的语句，直接进入下一轮。</span></li><li class="an" style="--i:3"><span class="bl-dot"></span><span><strong>生活类比：</strong>break 是提前下课；continue 是这题跳过，做下一题。</span></li><li class="an" style="--i:4"><span class="bl-dot"></span><span><strong>常见搭配：</strong>while True 里用 break，等条件满足再跳出。</span></li><li class="an" style="--i:5"><span class="bl-dot"></span><span><strong>例子：</strong>一直输入，输入 q 时 break，游戏就结束了。</span></li></ul><div class="hint an" style="--i:6"><b>别搞混：</b>break 是「不玩了」，continue 是「这轮不算，下轮继续」。</div></div>
+</section><section class="slide" data-kind="codebullets">
+  <header class="s-head">
+    <div class="s-head-left">
+      <div class="kicker an" style="--i:0">语法格式</div>
+      <h2 class="s-title an" style="--i:1">for...else：没被 break 才执行 else</h2>
+      <p class="s-sub an" style="--i:2">else 与 for 对齐：循环自然跑完走 else，被 break 打断就跳过</p>
+    </div>
+  </header>
+  <div class="s-body two">
+    <div class="col-l"><ul class="blist small dense"><li class="an" style="--i:1"><span class="bl-dot"></span><span><strong>语法格式</strong>：<code>for 变量 in 序列:</code> 下面写循环体，再写一个与 <code>for</code> 对齐的 <code>else:</code> 块；<code>while</code> 也能这样配。</span></li><li class="an" style="--i:2"><span class="bl-dot"></span><span><strong>执行时机</strong>：循环把序列跑完（或 while 条件变假）→ 执行 <code>else</code>；中途遇到 <code>break</code> → 整个 <code>else</code> 跳过。</span></li><li class="an" style="--i:3"><span class="bl-dot"></span><span><strong>最典型用途</strong>：查找 / 判断「没找到」——循环里 <code>break</code> 表示找到了，<code>else</code> 表示全查完也没找到（如判断质数）。</span></li><li class="an" style="--i:4"><span class="bl-dot"></span><span><strong>一次都没循环也会走 else</strong>：<code>for i in range(0):</code> 没被 break 打断，条件自然结束，<code>else</code> 照样执行。</span></li><li class="an" style="--i:5"><span class="bl-dot"></span><span><strong>别和 if 的 else 混</strong>：<code>else</code> 要缩进到与 <code>for</code> 同列；<code>continue</code> 不算打断，不会跳过 <code>else</code>。</span></li></ul><div class="hint an" style="--i:6"><b>一句话：</b>else 是「循环正常毕业」的奖励——只有没被 <code>break</code> 中途叫走才领得到。</div></div>
+    <div class="col-r"><div class="codebox cb-t3" data-lines="19">
+      <div class="cb-bar"><span class="cb-lang">Python</span><span class="cb-file">for_else.py</span></div>
+      <pre class="cb-code"><span class="c"># for 变量 in 序列:</span>
+<span class="c">#     循环体        # 找到就 break</span>
+<span class="c"># else:</span>
+<span class="c">#     没 break 才执行</span>
+
+nums = [<span class="num">3</span>, <span class="num">7</span>, <span class="num">9</span>, <span class="num">12</span>]
+<span class="k">for</span> n <span class="k">in</span> nums:
+    <span class="k">if</span> n % <span class="num">2</span> == <span class="num">0</span>:
+        <span class="fn">print</span>(<span class="st">&quot;第一个偶数:&quot;</span>, n)
+        <span class="k">break</span>              <span class="c"># 打断 → 跳过 else</span>
+<span class="k">else</span>:
+    <span class="fn">print</span>(<span class="st">&quot;全是奇数&quot;</span>)       <span class="c"># 没 break 才走</span>
+
+n = <span class="num">7</span>
+<span class="k">for</span> i <span class="k">in</span> <span class="fn">range</span>(<span class="num">2</span>, n):
+    <span class="k">if</span> n % i == <span class="num">0</span>:
+        <span class="fn">print</span>(n, <span class="st">&quot;不是质数&quot;</span>); <span class="k">break</span>
+<span class="k">else</span>:
+    <span class="fn">print</span>(n, <span class="st">&quot;是质数&quot;</span>)       <span class="c"># 没被整除过</span></pre></div></div>
+  </div>
 </section><section class="slide" data-kind="compare">
   <header class="s-head">
     <div class="s-head-left">
@@ -1142,13 +1174,13 @@ t.end_fill()
     <span class="btn" id="btnClick" data-on="1" title="开启 / 关闭点击鼠标切换页面（快捷键 C）">点击翻页 开</span>
     <span class="btn" id="btnNav">目录</span>
     <span class="btn" id="btnFull">全屏</span>
-    <span class="pageno"><b id="cur">1</b> / 28</span>
+    <span class="pageno"><b id="cur">1</b> / 29</span>
   </div>
   <div class="flip-toast" id="flipToast"></div>
   <div class="drawer" id="drawer">
     <div class="drawer-panel">
       <div class="drawer-h">本单元目录 <span id="drawerClose">关闭 ✕</span></div>
-      <ul id="drawerList"><li data-go="0"><span class="nv-idx">01</span><span class="nv-t">循环结构与 turtle 绘图</span></li><li data-go="1"><span class="nv-idx">02</span><span class="nv-t">本单元我们要达成什么</span></li><li data-go="2"><span class="nv-idx">03</span><span class="nv-t">重复，是最朴素的力量</span></li><li data-go="3"><span class="nv-idx">04</span><span class="nv-t">本单元导览</span></li><li data-go="4"><span class="nv-idx">05</span><span class="nv-t">循环：让程序重复干活</span></li><li data-go="5"><span class="nv-idx">06</span><span class="nv-t">while：条件成立就一直做</span></li><li data-go="6"><span class="nv-idx">07</span><span class="nv-t">while 与 for：什么时候用谁</span></li><li data-go="7"><span class="nv-idx">08</span><span class="nv-t">range() 的完整语法：起点、终点、步长</span></li><li data-go="8"><span class="nv-idx">09</span><span class="nv-t">range()：生成一串整数</span></li><li data-go="9"><span class="nv-idx">10</span><span class="nv-t">for + range：累加与计数</span></li><li data-go="10"><span class="nv-idx">11</span><span class="nv-t">逐行看：1 到 3 怎么加起来</span></li><li data-go="11"><span class="nv-idx">12</span><span class="nv-t">跳出循环与嵌套</span></li><li data-go="12"><span class="nv-idx">13</span><span class="nv-t">break 与 continue：两种跳出</span></li><li data-go="13"><span class="nv-idx">14</span><span class="nv-t">易错：range 边界与死循环</span></li><li data-go="14"><span class="nv-idx">15</span><span class="nv-t">嵌套循环：循环里还有循环</span></li><li data-go="15"><span class="nv-idx">16</span><span class="nv-t">九九乘法表：嵌套循环经典题</span></li><li data-go="16"><span class="nv-idx">17</span><span class="nv-t">break / continue：谁被跳过</span></li><li data-go="17"><span class="nv-idx">18</span><span class="nv-t">turtle 绘图入门</span></li><li data-go="18"><span class="nv-idx">19</span><span class="nv-t">turtle 常用画笔命令</span></li><li data-go="19"><span class="nv-idx">20</span><span class="nv-t">用循环画正多边形</span></li><li data-go="20"><span class="nv-idx">21</span><span class="nv-t">while True 做累加器</span></li><li data-go="21"><span class="nv-idx">22</span><span class="nv-t">任务：画一个彩色正方形</span></li><li data-go="22"><span class="nv-idx">23</span><span class="nv-t">让 AI 帮你画图形</span></li><li data-go="23"><span class="nv-idx">24</span><span class="nv-t">随堂检测</span></li><li data-go="24"><span class="nv-idx">25</span><span class="nv-t">五句话带走这一讲</span></li><li data-go="25"><span class="nv-idx">26</span><span class="nv-t">课后作业</span></li><li data-go="26"><span class="nv-idx">27</span><span class="nv-t">出处与参考</span></li><li data-go="27"><span class="nv-idx">28</span><span class="nv-t">U05 · 本讲结束</span></li></ul>
+      <ul id="drawerList"><li data-go="0"><span class="nv-idx">01</span><span class="nv-t">循环结构与 turtle 绘图</span></li><li data-go="1"><span class="nv-idx">02</span><span class="nv-t">本单元我们要达成什么</span></li><li data-go="2"><span class="nv-idx">03</span><span class="nv-t">重复，是最朴素的力量</span></li><li data-go="3"><span class="nv-idx">04</span><span class="nv-t">本单元导览</span></li><li data-go="4"><span class="nv-idx">05</span><span class="nv-t">循环：让程序重复干活</span></li><li data-go="5"><span class="nv-idx">06</span><span class="nv-t">while：条件成立就一直做</span></li><li data-go="6"><span class="nv-idx">07</span><span class="nv-t">while 与 for：什么时候用谁</span></li><li data-go="7"><span class="nv-idx">08</span><span class="nv-t">range() 的完整语法：起点、终点、步长</span></li><li data-go="8"><span class="nv-idx">09</span><span class="nv-t">range()：生成一串整数</span></li><li data-go="9"><span class="nv-idx">10</span><span class="nv-t">for + range：累加与计数</span></li><li data-go="10"><span class="nv-idx">11</span><span class="nv-t">逐行看：1 到 3 怎么加起来</span></li><li data-go="11"><span class="nv-idx">12</span><span class="nv-t">跳出循环与嵌套</span></li><li data-go="12"><span class="nv-idx">13</span><span class="nv-t">break 与 continue：两种跳出</span></li><li data-go="13"><span class="nv-idx">14</span><span class="nv-t">for...else：没被 break 才执行 else</span></li><li data-go="14"><span class="nv-idx">15</span><span class="nv-t">易错：range 边界与死循环</span></li><li data-go="15"><span class="nv-idx">16</span><span class="nv-t">嵌套循环：循环里还有循环</span></li><li data-go="16"><span class="nv-idx">17</span><span class="nv-t">九九乘法表：嵌套循环经典题</span></li><li data-go="17"><span class="nv-idx">18</span><span class="nv-t">break / continue：谁被跳过</span></li><li data-go="18"><span class="nv-idx">19</span><span class="nv-t">turtle 绘图入门</span></li><li data-go="19"><span class="nv-idx">20</span><span class="nv-t">turtle 常用画笔命令</span></li><li data-go="20"><span class="nv-idx">21</span><span class="nv-t">用循环画正多边形</span></li><li data-go="21"><span class="nv-idx">22</span><span class="nv-t">while True 做累加器</span></li><li data-go="22"><span class="nv-idx">23</span><span class="nv-t">任务：画一个彩色正方形</span></li><li data-go="23"><span class="nv-idx">24</span><span class="nv-t">让 AI 帮你画图形</span></li><li data-go="24"><span class="nv-idx">25</span><span class="nv-t">随堂检测</span></li><li data-go="25"><span class="nv-idx">26</span><span class="nv-t">五句话带走这一讲</span></li><li data-go="26"><span class="nv-idx">27</span><span class="nv-t">课后作业</span></li><li data-go="27"><span class="nv-idx">28</span><span class="nv-t">出处与参考</span></li><li data-go="28"><span class="nv-idx">29</span><span class="nv-t">U05 · 本讲结束</span></li></ul>
     </div>
   </div>
 </div></div>

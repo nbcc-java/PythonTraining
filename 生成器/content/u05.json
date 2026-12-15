@@ -248,6 +248,24 @@
    "hint": "<b>别搞混：</b>break 是「不玩了」，continue 是「这轮不算，下轮继续」。"
   },
   {
+   "kind": "codebullets",
+   "kicker": "语法格式",
+   "title": "for...else：没被 break 才执行 else",
+   "sub": "else 与 for 对齐：循环自然跑完走 else，被 break 打断就跳过",
+   "bullets": [
+    "<strong>语法格式</strong>：<code>for 变量 in 序列:</code> 下面写循环体，再写一个与 <code>for</code> 对齐的 <code>else:</code> 块；<code>while</code> 也能这样配。",
+    "<strong>执行时机</strong>：循环把序列跑完（或 while 条件变假）→ 执行 <code>else</code>；中途遇到 <code>break</code> → 整个 <code>else</code> 跳过。",
+    "<strong>最典型用途</strong>：查找 / 判断「没找到」——循环里 <code>break</code> 表示找到了，<code>else</code> 表示全查完也没找到（如判断质数）。",
+    "<strong>一次都没循环也会走 else</strong>：<code>for i in range(0):</code> 没被 break 打断，条件自然结束，<code>else</code> 照样执行。",
+    "<strong>别和 if 的 else 混</strong>：<code>else</code> 要缩进到与 <code>for</code> 同列；<code>continue</code> 不算打断，不会跳过 <code>else</code>。"
+   ],
+   "code": {
+    "file": "for_else.py",
+    "text": "# for 变量 in 序列:\n#     循环体        # 找到就 break\n# else:\n#     没 break 才执行\n\nnums = [3, 7, 9, 12]\nfor n in nums:\n    if n % 2 == 0:\n        print(\"第一个偶数:\", n)\n        break              # 打断 → 跳过 else\nelse:\n    print(\"全是奇数\")       # 没 break 才走\n\nn = 7\nfor i in range(2, n):\n    if n % i == 0:\n        print(n, \"不是质数\"); break\nelse:\n    print(n, \"是质数\")       # 没被整除过"
+   },
+   "hint": "<b>一句话：</b>else 是「循环正常毕业」的奖励——只有没被 <code>break</code> 中途叫走才领得到。"
+  },
+  {
    "kind": "compare",
    "kicker": "易错对照",
    "title": "易错：range 边界与死循环",
