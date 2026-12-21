@@ -946,6 +946,33 @@ n = <span class="num">7</span>
     </div>
   </header>
 <div class="s-body col"><ul class="blist small"><li class="an" style="--i:1"><span class="bl-dot"></span><span><strong>规则：</strong>外层每走一轮，内层都要完整跑一遍。</span></li><li class="an" style="--i:2"><span class="bl-dot"></span><span><strong>经典题：</strong>乘法表，外层控制行，内层控制列。</span></li><li class="an" style="--i:3"><span class="bl-dot"></span><span><strong>核心模板：</strong>for i in range(1,10): 里面再 for j in range(1,i+1)。</span></li><li class="an" style="--i:4"><span class="bl-dot"></span><span><strong>同一行输出：</strong>print 默认换行，要加 end="" 才行。</span></li><li class="an" style="--i:5"><span class="bl-dot"></span><span><strong>列对齐：</strong>用 \t 分开各列，表格更整齐。</span></li></ul><div class="hint an" style="--i:6"><b>数次数：</b>外层 3 轮、内层每轮 2 次，里面的语句一共执行 3 × 2 = 6 次。</div></div>
+</section><section class="slide" data-kind="codebullets">
+  <header class="s-head">
+    <div class="s-head-left">
+      <div class="kicker an" style="--i:0">语法格式</div>
+      <h2 class="s-title an" style="--i:1">循环里的 _：用不上变量时的占位符</h2>
+      <p class="s-sub an" style="--i:2">for _ in range(j + 1)：只关心跑 j+1 次，值不用存</p>
+    </div>
+  </header>
+  <div class="s-body two">
+    <div class="col-l"><ul class="blist small dense"><li class="an" style="--i:1"><span class="bl-dot"></span><span><strong>含义</strong>：<code>_</code> 只是合法的变量名，循环里约定表示「这个值我用不上，占个位」；<code>for _ in range(j + 1):</code> 就是让循环跑 <code>j+1</code> 次。</span></li><li class="an" style="--i:2"><span class="bl-dot"></span><span><strong>好处</strong>：一眼看出「只关心次数、不关心第几轮」，比写 <code>for i in ...</code> 又不用 <code>i</code> 更清楚。</span></li><li class="an" style="--i:3"><span class="bl-dot"></span><span><strong>典型场景</strong>：固定次数重复（画图、打印）、<code>for _, v in enumerate(xs):</code> 只要值不要下标、配合 <code>input()</code> 读多行。</span></li><li class="an" style="--i:4"><span class="bl-dot"></span><span><strong>注意</strong>：<code>_</code> 不是关键字，循环结束后它保留最后一次的值（<code>range(3)</code> 后是 2）；循环体里真要取值就别用 <code>_</code>。</span></li></ul><div class="hint an" style="--i:5"><b>判断：</b>循环体里不用这个变量 → 写 <code>_</code> 表意更清楚；要用到它 → 老实写 <code>i</code>。</div></div>
+    <div class="col-r"><div class="codebox cb-t2" data-lines="14">
+      <div class="cb-bar"><span class="cb-lang">Python</span><span class="cb-file">underscore_demo.py</span></div>
+      <pre class="cb-code"><span class="c"># 只关心跑几次：用 _ 占位</span>
+<span class="k">for</span> _ <span class="k">in</span> <span class="fn">range</span>(<span class="num">3</span>):
+    <span class="fn">print</span>(<span class="st">&quot;你好&quot;</span>)        <span class="c"># 打印 3 行</span>
+
+j = <span class="num">2</span>
+<span class="k">for</span> _ <span class="k">in</span> <span class="fn">range</span>(j + <span class="num">1</span>):   <span class="c"># 跑 j+1 = 3 次</span>
+    <span class="fn">print</span>(<span class="st">&quot;重复&quot;</span>)
+
+<span class="c"># 只要值，不要下标</span>
+<span class="k">for</span> _, v <span class="k">in</span> <span class="fn">enumerate</span>([<span class="num">10</span>, <span class="num">20</span>]):
+    <span class="fn">print</span>(v)             <span class="c"># 10 20</span>
+
+<span class="k">for</span> _ <span class="k">in</span> <span class="fn">range</span>(<span class="num">3</span>): <span class="k">pass</span>
+<span class="fn">print</span>(_)                 <span class="c"># 2 最后一次的值</span></pre></div></div>
+  </div>
 </section><section class="slide" data-kind="code">
   <header class="s-head">
     <div class="s-head-left">
@@ -1174,13 +1201,13 @@ t.end_fill()
     <span class="btn" id="btnClick" data-on="1" title="开启 / 关闭点击鼠标切换页面（快捷键 C）">点击翻页 开</span>
     <span class="btn" id="btnNav">目录</span>
     <span class="btn" id="btnFull">全屏</span>
-    <span class="pageno"><b id="cur">1</b> / 29</span>
+    <span class="pageno"><b id="cur">1</b> / 30</span>
   </div>
   <div class="flip-toast" id="flipToast"></div>
   <div class="drawer" id="drawer">
     <div class="drawer-panel">
       <div class="drawer-h">本单元目录 <span id="drawerClose">关闭 ✕</span></div>
-      <ul id="drawerList"><li data-go="0"><span class="nv-idx">01</span><span class="nv-t">循环结构与 turtle 绘图</span></li><li data-go="1"><span class="nv-idx">02</span><span class="nv-t">本单元我们要达成什么</span></li><li data-go="2"><span class="nv-idx">03</span><span class="nv-t">重复，是最朴素的力量</span></li><li data-go="3"><span class="nv-idx">04</span><span class="nv-t">本单元导览</span></li><li data-go="4"><span class="nv-idx">05</span><span class="nv-t">循环：让程序重复干活</span></li><li data-go="5"><span class="nv-idx">06</span><span class="nv-t">while：条件成立就一直做</span></li><li data-go="6"><span class="nv-idx">07</span><span class="nv-t">while 与 for：什么时候用谁</span></li><li data-go="7"><span class="nv-idx">08</span><span class="nv-t">range() 的完整语法：起点、终点、步长</span></li><li data-go="8"><span class="nv-idx">09</span><span class="nv-t">range()：生成一串整数</span></li><li data-go="9"><span class="nv-idx">10</span><span class="nv-t">for + range：累加与计数</span></li><li data-go="10"><span class="nv-idx">11</span><span class="nv-t">逐行看：1 到 3 怎么加起来</span></li><li data-go="11"><span class="nv-idx">12</span><span class="nv-t">跳出循环与嵌套</span></li><li data-go="12"><span class="nv-idx">13</span><span class="nv-t">break 与 continue：两种跳出</span></li><li data-go="13"><span class="nv-idx">14</span><span class="nv-t">for...else：没被 break 才执行 else</span></li><li data-go="14"><span class="nv-idx">15</span><span class="nv-t">易错：range 边界与死循环</span></li><li data-go="15"><span class="nv-idx">16</span><span class="nv-t">嵌套循环：循环里还有循环</span></li><li data-go="16"><span class="nv-idx">17</span><span class="nv-t">九九乘法表：嵌套循环经典题</span></li><li data-go="17"><span class="nv-idx">18</span><span class="nv-t">break / continue：谁被跳过</span></li><li data-go="18"><span class="nv-idx">19</span><span class="nv-t">turtle 绘图入门</span></li><li data-go="19"><span class="nv-idx">20</span><span class="nv-t">turtle 常用画笔命令</span></li><li data-go="20"><span class="nv-idx">21</span><span class="nv-t">用循环画正多边形</span></li><li data-go="21"><span class="nv-idx">22</span><span class="nv-t">while True 做累加器</span></li><li data-go="22"><span class="nv-idx">23</span><span class="nv-t">任务：画一个彩色正方形</span></li><li data-go="23"><span class="nv-idx">24</span><span class="nv-t">让 AI 帮你画图形</span></li><li data-go="24"><span class="nv-idx">25</span><span class="nv-t">随堂检测</span></li><li data-go="25"><span class="nv-idx">26</span><span class="nv-t">五句话带走这一讲</span></li><li data-go="26"><span class="nv-idx">27</span><span class="nv-t">课后作业</span></li><li data-go="27"><span class="nv-idx">28</span><span class="nv-t">出处与参考</span></li><li data-go="28"><span class="nv-idx">29</span><span class="nv-t">U05 · 本讲结束</span></li></ul>
+      <ul id="drawerList"><li data-go="0"><span class="nv-idx">01</span><span class="nv-t">循环结构与 turtle 绘图</span></li><li data-go="1"><span class="nv-idx">02</span><span class="nv-t">本单元我们要达成什么</span></li><li data-go="2"><span class="nv-idx">03</span><span class="nv-t">重复，是最朴素的力量</span></li><li data-go="3"><span class="nv-idx">04</span><span class="nv-t">本单元导览</span></li><li data-go="4"><span class="nv-idx">05</span><span class="nv-t">循环：让程序重复干活</span></li><li data-go="5"><span class="nv-idx">06</span><span class="nv-t">while：条件成立就一直做</span></li><li data-go="6"><span class="nv-idx">07</span><span class="nv-t">while 与 for：什么时候用谁</span></li><li data-go="7"><span class="nv-idx">08</span><span class="nv-t">range() 的完整语法：起点、终点、步长</span></li><li data-go="8"><span class="nv-idx">09</span><span class="nv-t">range()：生成一串整数</span></li><li data-go="9"><span class="nv-idx">10</span><span class="nv-t">for + range：累加与计数</span></li><li data-go="10"><span class="nv-idx">11</span><span class="nv-t">逐行看：1 到 3 怎么加起来</span></li><li data-go="11"><span class="nv-idx">12</span><span class="nv-t">跳出循环与嵌套</span></li><li data-go="12"><span class="nv-idx">13</span><span class="nv-t">break 与 continue：两种跳出</span></li><li data-go="13"><span class="nv-idx">14</span><span class="nv-t">for...else：没被 break 才执行 else</span></li><li data-go="14"><span class="nv-idx">15</span><span class="nv-t">易错：range 边界与死循环</span></li><li data-go="15"><span class="nv-idx">16</span><span class="nv-t">嵌套循环：循环里还有循环</span></li><li data-go="16"><span class="nv-idx">17</span><span class="nv-t">循环里的 _：用不上变量时的占位符</span></li><li data-go="17"><span class="nv-idx">18</span><span class="nv-t">九九乘法表：嵌套循环经典题</span></li><li data-go="18"><span class="nv-idx">19</span><span class="nv-t">break / continue：谁被跳过</span></li><li data-go="19"><span class="nv-idx">20</span><span class="nv-t">turtle 绘图入门</span></li><li data-go="20"><span class="nv-idx">21</span><span class="nv-t">turtle 常用画笔命令</span></li><li data-go="21"><span class="nv-idx">22</span><span class="nv-t">用循环画正多边形</span></li><li data-go="22"><span class="nv-idx">23</span><span class="nv-t">while True 做累加器</span></li><li data-go="23"><span class="nv-idx">24</span><span class="nv-t">任务：画一个彩色正方形</span></li><li data-go="24"><span class="nv-idx">25</span><span class="nv-t">让 AI 帮你画图形</span></li><li data-go="25"><span class="nv-idx">26</span><span class="nv-t">随堂检测</span></li><li data-go="26"><span class="nv-idx">27</span><span class="nv-t">五句话带走这一讲</span></li><li data-go="27"><span class="nv-idx">28</span><span class="nv-t">课后作业</span></li><li data-go="28"><span class="nv-idx">29</span><span class="nv-t">出处与参考</span></li><li data-go="29"><span class="nv-idx">30</span><span class="nv-t">U05 · 本讲结束</span></li></ul>
     </div>
   </div>
 </div></div>

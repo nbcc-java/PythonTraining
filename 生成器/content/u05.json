@@ -302,6 +302,23 @@
    "hint": "<b>数次数：</b>外层 3 轮、内层每轮 2 次，里面的语句一共执行 3 × 2 = 6 次。"
   },
   {
+   "kind": "codebullets",
+   "kicker": "语法格式",
+   "title": "循环里的 _：用不上变量时的占位符",
+   "sub": "for _ in range(j + 1)：只关心跑 j+1 次，值不用存",
+   "bullets": [
+    "<strong>含义</strong>：<code>_</code> 只是合法的变量名，循环里约定表示「这个值我用不上，占个位」；<code>for _ in range(j + 1):</code> 就是让循环跑 <code>j+1</code> 次。",
+    "<strong>好处</strong>：一眼看出「只关心次数、不关心第几轮」，比写 <code>for i in ...</code> 又不用 <code>i</code> 更清楚。",
+    "<strong>典型场景</strong>：固定次数重复（画图、打印）、<code>for _, v in enumerate(xs):</code> 只要值不要下标、配合 <code>input()</code> 读多行。",
+    "<strong>注意</strong>：<code>_</code> 不是关键字，循环结束后它保留最后一次的值（<code>range(3)</code> 后是 2）；循环体里真要取值就别用 <code>_</code>。"
+   ],
+   "code": {
+    "file": "underscore_demo.py",
+    "text": "# 只关心跑几次：用 _ 占位\nfor _ in range(3):\n    print(\"你好\")        # 打印 3 行\n\nj = 2\nfor _ in range(j + 1):   # 跑 j+1 = 3 次\n    print(\"重复\")\n\n# 只要值，不要下标\nfor _, v in enumerate([10, 20]):\n    print(v)             # 10 20\n\nfor _ in range(3): pass\nprint(_)                 # 2 最后一次的值"
+   },
+   "hint": "<b>判断：</b>循环体里不用这个变量 → 写 <code>_</code> 表意更清楚；要用到它 → 老实写 <code>i</code>。"
+  },
+  {
    "kind": "code",
    "kicker": "进阶示例",
    "title": "九九乘法表：嵌套循环经典题",
