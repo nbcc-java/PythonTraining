@@ -876,6 +876,32 @@ body{background:radial-gradient(1200px 800px at 12% 0%,#e6efff 0%,transparent 55
     <table class="tbl dense"><thead><tr><th>写法</th><th>结果</th><th>说明</th></tr></thead><tbody><tr class="an" style="--i:1"><td>int('123')</td><td>123</td><td>纯数字字符串可以转</td></tr><tr class="an" style="--i:2"><td>int('12.5')</td><td>报错</td><td>有小数点，int 不吃</td></tr><tr class="an" style="--i:3"><td>float('3.14')</td><td>3.14</td><td>小数字符串可以转</td></tr><tr class="an" style="--i:4"><td>str(100)</td><td>'100'</td><td>任何值都能变字符串</td></tr><tr class="an" style="--i:5"><td>int(3.9)</td><td>3</td><td>直接截断小数部分</td></tr><tr class="an" style="--i:6"><td>1 + 2.0</td><td>3.0</td><td>整数自动变浮点数</td></tr></tbody></table>
     <div class="caption an" style="--i:7"><b>陷阱：</b>int('12.5') 会让程序直接崩掉，题目常问「哪一行会报错」。</div>
   </div></div>
+</section><section class="slide" data-kind="codebullets">
+  <header class="s-head">
+    <div class="s-head-left">
+      <div class="kicker an" style="--i:0">语法格式</div>
+      <h2 class="s-title an" style="--i:1">bool()：非零就是 True，True 还能当 1 用</h2>
+      <p class="s-sub an" style="--i:2">bool(5)、bool(-5)、bool(5.0) 全是 True，相加得 3</p>
+    </div>
+  </header>
+  <div class="s-body two">
+    <div class="col-l"><ul class="blist small dense"><li class="an" style="--i:1"><span class="bl-dot"></span><span><strong>语法格式</strong>：<code>bool(x)</code> 把任意值转成 <code>True</code> 或 <code>False</code>；<code>True</code> 当 1、<code>False</code> 当 0，能直接算术运算。</span></li><li class="an" style="--i:2"><span class="bl-dot"></span><span><strong>False 只有「空和零」</strong>：<code>0</code>、<code>0.0</code>、<code>""</code>、<code>None</code>、<code>[]</code>、<code>{}</code> 为 False；负数 <code>bool(-5)</code>、非空串 <code>"0"</code> 都是 True。</span></li><li class="an" style="--i:3"><span class="bl-dot"></span><span><strong>例题</strong>：<code>bool(5)+bool(-5)+bool(5.0)</code> = <code>True+True+True</code> = 1+1+1 = <strong>3</strong>；<code>bool(0)+bool("")+bool([])</code> = 0。</span></li><li class="an" style="--i:4"><span class="bl-dot"></span><span><strong>常用场景</strong>：<code>if 列表:</code> 判空；<code>sum(s &gt;= 60 for s in scores)</code> 统计及格人数（True 自动当 1 相加）。</span></li></ul><div class="hint an" style="--i:5"><b>记口诀：</b>「空、零为假，其余为真」；<code>bool(5)+bool(-5)+bool(5.0)</code> 三个都是 True，所以结果是 <code>3</code>。</div></div>
+    <div class="col-r"><div class="codebox cb-t2" data-lines="13">
+      <div class="cb-bar"><span class="cb-lang">Python</span><span class="cb-file">bool_demo.py</span></div>
+      <pre class="cb-code"><span class="fn">print</span>(<span class="fn">bool</span>(<span class="num">5</span>))        <span class="c"># True</span>
+<span class="fn">print</span>(<span class="fn">bool</span>(-<span class="num">5</span>))       <span class="c"># True  负数不等于 0</span>
+<span class="fn">print</span>(<span class="fn">bool</span>(<span class="num">5.0</span>))      <span class="c"># True</span>
+<span class="fn">print</span>(<span class="fn">bool</span>(<span class="num">0</span>), <span class="fn">bool</span>(<span class="num">0.0</span>))    <span class="c"># False False</span>
+<span class="fn">print</span>(<span class="fn">bool</span>(<span class="st">&quot;&quot;</span>), <span class="fn">bool</span>(<span class="st">&quot;0&quot;</span>))   <span class="c"># False True 非空为真</span>
+
+<span class="c"># True 当 1、False 当 0，直接相加</span>
+<span class="fn">print</span>(<span class="fn">bool</span>(<span class="num">5</span>) + <span class="fn">bool</span>(-<span class="num">5</span>) + <span class="fn">bool</span>(<span class="num">5.0</span>))  <span class="c"># 3</span>
+<span class="fn">print</span>(<span class="k">True</span> + <span class="k">True</span>)                     <span class="c"># 2</span>
+<span class="fn">print</span>(<span class="fn">bool</span>(<span class="num">0</span>) + <span class="fn">bool</span>(<span class="st">&quot;&quot;</span>))              <span class="c"># 0</span>
+
+scores = [<span class="num">59</span>, <span class="num">60</span>, <span class="num">85</span>]
+<span class="fn">print</span>(<span class="fn">sum</span>(s &gt;= <span class="num">60</span> <span class="k">for</span> s <span class="k">in</span> scores))    <span class="c"># 2 人及格</span></pre></div></div>
+  </div>
 </section><section class="slide" data-kind="bullets">
   <header class="s-head">
     <div class="s-head-left">
@@ -1074,13 +1100,13 @@ code = <span class="fn">ord</span>(ch) - <span class="num">32</span>
     <span class="btn" id="btnClick" data-on="1" title="开启 / 关闭点击鼠标切换页面（快捷键 C）">点击翻页 开</span>
     <span class="btn" id="btnNav">目录</span>
     <span class="btn" id="btnFull">全屏</span>
-    <span class="pageno"><b id="cur">1</b> / 24</span>
+    <span class="pageno"><b id="cur">1</b> / 25</span>
   </div>
   <div class="flip-toast" id="flipToast"></div>
   <div class="drawer" id="drawer">
     <div class="drawer-panel">
       <div class="drawer-h">本单元目录 <span id="drawerClose">关闭 ✕</span></div>
-      <ul id="drawerList"><li data-go="0"><span class="nv-idx">01</span><span class="nv-t">ASCII 与类型转换：字符背后的数字</span></li><li data-go="1"><span class="nv-idx">02</span><span class="nv-t">本单元我们要达成什么</span></li><li data-go="2"><span class="nv-idx">03</span><span class="nv-t">从电报码到统一编码：让每个字符都有身份证</span></li><li data-go="3"><span class="nv-idx">04</span><span class="nv-t">本单元导览</span></li><li data-go="4"><span class="nv-idx">05</span><span class="nv-t">字符背后的数字</span></li><li data-go="5"><span class="nv-idx">06</span><span class="nv-t">ASCII：给每个字符发一个门牌号</span></li><li data-go="6"><span class="nv-idx">07</span><span class="nv-t">四个关键值：记住起点就能推出全部</span></li><li data-go="7"><span class="nv-idx">08</span><span class="nv-t">大小写互换：差的就是 32</span></li><li data-go="8"><span class="nv-idx">09</span><span class="nv-t">ord() 与 chr()：字符和编号来回切</span></li><li data-go="9"><span class="nv-idx">10</span><span class="nv-t">一步一算：大写是怎么变成小写的</span></li><li data-go="10"><span class="nv-idx">11</span><span class="nv-t">类型转换</span></li><li data-go="11"><span class="nv-idx">12</span><span class="nv-t">转换三兄弟：int()、float()、str()</span></li><li data-go="12"><span class="nv-idx">13</span><span class="nv-t">六种常见转换：哪个能转，哪个会崩</span></li><li data-go="13"><span class="nv-idx">14</span><span class="nv-t">input() 回来的一律是字符串</span></li><li data-go="14"><span class="nv-idx">15</span><span class="nv-t">易错对照：截断、舍入与拼接</span></li><li data-go="15"><span class="nv-idx">16</span><span class="nv-t">四种转换一起看：结果到底长什么样</span></li><li data-go="16"><span class="nv-idx">17</span><span class="nv-t">同一份输入，两种结果</span></li><li data-go="17"><span class="nv-idx">18</span><span class="nv-t">任务 7-1｜做个小写转大写转换器</span></li><li data-go="18"><span class="nv-idx">19</span><span class="nv-t">AI 时代，为什么还要懂编码</span></li><li data-go="19"><span class="nv-idx">20</span><span class="nv-t">随堂检测</span></li><li data-go="20"><span class="nv-idx">21</span><span class="nv-t">五句话带走这一讲</span></li><li data-go="21"><span class="nv-idx">22</span><span class="nv-t">课后作业</span></li><li data-go="22"><span class="nv-idx">23</span><span class="nv-t">出处与参考</span></li><li data-go="23"><span class="nv-idx">24</span><span class="nv-t">U07 · 本讲结束</span></li></ul>
+      <ul id="drawerList"><li data-go="0"><span class="nv-idx">01</span><span class="nv-t">ASCII 与类型转换：字符背后的数字</span></li><li data-go="1"><span class="nv-idx">02</span><span class="nv-t">本单元我们要达成什么</span></li><li data-go="2"><span class="nv-idx">03</span><span class="nv-t">从电报码到统一编码：让每个字符都有身份证</span></li><li data-go="3"><span class="nv-idx">04</span><span class="nv-t">本单元导览</span></li><li data-go="4"><span class="nv-idx">05</span><span class="nv-t">字符背后的数字</span></li><li data-go="5"><span class="nv-idx">06</span><span class="nv-t">ASCII：给每个字符发一个门牌号</span></li><li data-go="6"><span class="nv-idx">07</span><span class="nv-t">四个关键值：记住起点就能推出全部</span></li><li data-go="7"><span class="nv-idx">08</span><span class="nv-t">大小写互换：差的就是 32</span></li><li data-go="8"><span class="nv-idx">09</span><span class="nv-t">ord() 与 chr()：字符和编号来回切</span></li><li data-go="9"><span class="nv-idx">10</span><span class="nv-t">一步一算：大写是怎么变成小写的</span></li><li data-go="10"><span class="nv-idx">11</span><span class="nv-t">类型转换</span></li><li data-go="11"><span class="nv-idx">12</span><span class="nv-t">转换三兄弟：int()、float()、str()</span></li><li data-go="12"><span class="nv-idx">13</span><span class="nv-t">六种常见转换：哪个能转，哪个会崩</span></li><li data-go="13"><span class="nv-idx">14</span><span class="nv-t">bool()：非零就是 True，True 还能当 1 用</span></li><li data-go="14"><span class="nv-idx">15</span><span class="nv-t">input() 回来的一律是字符串</span></li><li data-go="15"><span class="nv-idx">16</span><span class="nv-t">易错对照：截断、舍入与拼接</span></li><li data-go="16"><span class="nv-idx">17</span><span class="nv-t">四种转换一起看：结果到底长什么样</span></li><li data-go="17"><span class="nv-idx">18</span><span class="nv-t">同一份输入，两种结果</span></li><li data-go="18"><span class="nv-idx">19</span><span class="nv-t">任务 7-1｜做个小写转大写转换器</span></li><li data-go="19"><span class="nv-idx">20</span><span class="nv-t">AI 时代，为什么还要懂编码</span></li><li data-go="20"><span class="nv-idx">21</span><span class="nv-t">随堂检测</span></li><li data-go="21"><span class="nv-idx">22</span><span class="nv-t">五句话带走这一讲</span></li><li data-go="22"><span class="nv-idx">23</span><span class="nv-t">课后作业</span></li><li data-go="23"><span class="nv-idx">24</span><span class="nv-t">出处与参考</span></li><li data-go="24"><span class="nv-idx">25</span><span class="nv-t">U07 · 本讲结束</span></li></ul>
     </div>
   </div>
 </div></div>

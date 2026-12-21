@@ -262,6 +262,23 @@
    "note": "<b>陷阱：</b>int('12.5') 会让程序直接崩掉，题目常问「哪一行会报错」。"
   },
   {
+   "kind": "codebullets",
+   "kicker": "语法格式",
+   "title": "bool()：非零就是 True，True 还能当 1 用",
+   "sub": "bool(5)、bool(-5)、bool(5.0) 全是 True，相加得 3",
+   "bullets": [
+    "<strong>语法格式</strong>：<code>bool(x)</code> 把任意值转成 <code>True</code> 或 <code>False</code>；<code>True</code> 当 1、<code>False</code> 当 0，能直接算术运算。",
+    "<strong>False 只有「空和零」</strong>：<code>0</code>、<code>0.0</code>、<code>\"\"</code>、<code>None</code>、<code>[]</code>、<code>{}</code> 为 False；负数 <code>bool(-5)</code>、非空串 <code>\"0\"</code> 都是 True。",
+    "<strong>例题</strong>：<code>bool(5)+bool(-5)+bool(5.0)</code> = <code>True+True+True</code> = 1+1+1 = <strong>3</strong>；<code>bool(0)+bool(\"\")+bool([])</code> = 0。",
+    "<strong>常用场景</strong>：<code>if 列表:</code> 判空；<code>sum(s &gt;= 60 for s in scores)</code> 统计及格人数（True 自动当 1 相加）。"
+   ],
+   "code": {
+    "file": "bool_demo.py",
+    "text": "print(bool(5))        # True\nprint(bool(-5))       # True  负数不等于 0\nprint(bool(5.0))      # True\nprint(bool(0), bool(0.0))    # False False\nprint(bool(\"\"), bool(\"0\"))   # False True 非空为真\n\n# True 当 1、False 当 0，直接相加\nprint(bool(5) + bool(-5) + bool(5.0))  # 3\nprint(True + True)                     # 2\nprint(bool(0) + bool(\"\"))              # 0\n\nscores = [59, 60, 85]\nprint(sum(s >= 60 for s in scores))    # 2 人及格"
+   },
+   "hint": "<b>记口诀：</b>「空、零为假，其余为真」；<code>bool(5)+bool(-5)+bool(5.0)</code> 三个都是 True，所以结果是 <code>3</code>。"
+  },
+  {
    "kind": "bullets",
    "kicker": "输入组合",
    "title": "input() 回来的一律是字符串",
